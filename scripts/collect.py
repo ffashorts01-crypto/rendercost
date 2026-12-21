@@ -124,6 +124,7 @@ def main():
     json.dump(dict(run_at=now, results=report), open(rp, "w"), indent=1)
     bad = [r for r in report if r["status"] in ("BROKEN", "CHANGED", "SIGNAL")]
     if bad:
+        os.makedirs(os.path.join(ROOT, "notes"), exist_ok=True)
         with open(os.path.join(ROOT, "notes", "alerts.log"), "a") as f:
             for r in bad:
                 f.write(clean_text(f"{now} {r['status']} {r['tool']} {r['url']} {r.get('reason','')} signals={r.get('signals',[])} +{r.get('added',[])[:8]} -{r.get('removed',[])[:8]}")+"\n")
