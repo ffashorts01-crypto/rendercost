@@ -1,0 +1,81 @@
+---
+import { pricedService, priceOffer } from '../../../lib/schema';
+import Base from '../../../layouts/Base.astro';
+import Faq from '../../../components/Faq.astro';
+import Icon from '../../../components/Icon.astro';
+import LlmTable from '../../../components/LlmTable.astro';
+import NewsLatest from '../../../components/NewsLatest.astro';
+import { monthYear, fit, usdShort, faqLd, ART_CHATBOT, ART_ROUNDUP } from '../../../lib/seo';
+import { llmProviders, modelsOf, providerUrl, modelUrl, providerThin, usdTok, usdAmt, LLM_CHECKED, planPrice, planBilling, planRankable, type LlmProvider } from '../../../lib/llm';
+export function getStaticPaths() { return llmProviders.map((p) => ({ params: { provider: p.id }, props: { p } })); }
+const { p } = Astro.props as { p: LlmProvider };
+const all = modelsOf(p.id, true); const pub = modelsOf(p.id);
+const thin = providerThin(p);
+const cheap = [...pub].sort((a, b) => a.blended_1m - b.blended_1m)[0];
+const top = [...pub].sort((a, b) => b.blended_1m - a.blended_1m)[0];
+const plans = p.plans;
+const paid = plans.filter(planRankable);
+const listed = plans.filter((x) => !x.under_review && x.price !== null && x.price > 0);
+const checked = [...all.map((m) => m.checked_at), ...plans.map((x) => x.checked_at)].sort().pop() || LLM_CHECKED;
+const faq = [
+  ...(cheap && pub.length > 1 ? [{ q: `What is the cheapest ${p.name} model?`, a: `${cheap.name}: ${usdTok(cheap.input)} input and ${usdTok(cheap.output)} output per 1M tokens, about ${usdAmt(cheap.cost_1k_words)} per 1,000 words written.` }] : []),
+  ...(top && top !== cheap ? [{ q: `How much is ${p.name}’s most expensive model?`, a: `${top.name}: ${usdTok(top.input)} input and ${usdTok(top.output)} output per 1M tokens.` }] : []),
+  ...(listed.length ? [{ q: `How much does ${p.consumer || p.name} cost per month?`, a: listed.map((x) => `${x.name} ${planPrice(x)}${x.billing === 'annual' ? ' a month billed annually' : ' a month'}`).join('; ') + `, per the official page checked ${paid[0].checked_at}.` }] : []),
+  ...(p.browser_needed.length ? [{ q: 'Why are some prices missing?', a: `These pages do not show a price to a plain fetch (prices load in the browser or the site blocks automated reads): ${p.browser_needed.join(', ')}. We never fill gaps from third-party sites, so the numbers will appear after a manual browser check.` }] : []),
+];
+const freePlan = plans.find((x) => !x.under_review && x.price === 0);
+if (cheap) faq.unshift({ q: `How much does the ${p.name} API cost?`, a: pub.length === 1 ? `${cheap.name} costs ${usdTok(cheap.input)} per 1M input tokens and ${usdTok(cheap.output)} per 1M output tokens${cheap.cached_input !== null ? `, with cached input at ${usdTok(cheap.cached_input)}` : ''}. Official page checked ${checked}.` : `${p.name} lists ${pub.length} API models we track. Prices run from ${usdTok(cheap.input)} input / ${usdTok(cheap.output)} output per 1M tokens (${cheap.name}) to ${usdTok(top.input)} input / ${usdTok(top.output)} output (${top.name}). Official page checked ${checked}.` });
+if (p.notes.length) faq.splice(cheap ? 1 : 0, 0, { q: `Are there extra ${p.name} charges beyond the token prices?`, a: p.notes.slice(0, 2).join(' ') + ` Source: ${p.notes_src || p.website}, checked ${checked}.` });
+if (freePlan) faq.push({ q: `Is there a free ${p.consumer || p.name} plan?`, a: `Yes: the ${freePlan.name} plan is $0 (${freePlan.evidence}), per the official page checked ${freePlan.checked_at}.` });
+const sched = pub.flatMap((m) => m.notes.filter((n) => /Scheduled change/i.test(n)).map((n) => `${m.name}: ${n}`));
+if (sched.length) faq.push({ q: `Are any ${p.name} prices changing soon?`, a: sched.join(' ') });
+const faqShown = faq.slice(0, 5);
+const ld: any[] = faqShown.length ? [faqLd(faqShown)] : [];
+const my = monthYear(checked);
+const minPlan = listed.length ? Math.min(...listed.map((x) => x.price as number)) : null;
+const title = thin ? `${p.name} Pricing (${my}): Prices Under Review` : fit(60,
+  p.id === 'google' && cheap && minPlan !== null && `Google Gemini Cost (${my}): from ${usdShort(cheap.input)}/1M, ${usdShort(minPlan)}/mo`,
+  cheap && minPlan !== null && `${p.name} Pricing (${my}): API from ${usdShort(cheap.input)}/1M, Plans ${usdShort(minPlan)}/mo`,
+  cheap && `${p.name} API Pricing (${my}): from ${usdShort(cheap.input)} In / ${usdShort(cheap.output)} Out`,
+  minPlan !== null && `${p.name} Pricing (${my}): Plans from ${usdShort(minPlan)}/mo`,
+  `${p.name} Pricing (${my})`);
+const descr = fit(155, `${p.name} cost, ${my}: API ${cheap ? `from ${usdTok(cheap.input)} input / ${usdTok(cheap.output)} output per 1M tokens` : 'prices'}${minPlan !== null ? `, plans from ${usdShort(minPlan)}/month` : ''}. Official sources, checked ${checked}.`, `${p.name} pricing, ${my}: ${cheap ? `API from ${usdTok(cheap.input)}/${usdTok(cheap.output)} per 1M tokens` : 'API and plans'}. Checked ${checked}.`);
+const answerTxt = [
+  all.length && cheap && top === cheap ? `${top.name} API costs ${usdTok(top.input)} input / ${usdTok(top.output)} output per 1M tokens.` : all.length && cheap ? `${p.name} API prices run from ${usdTok(cheap.input)} input / ${usdTok(cheap.output)} output per 1M tokens (${cheap.name}) to ${usdTok(top.input)} / ${usdTok(top.output)} (${top.name}).` : '',
+  listed.length ? `Paid plans (${p.consumer || p.name}): ${listed.slice(0, 5).map((x) => `${x.name} ${planPrice(x)}${x.billing === 'annual' ? '/mo billed annually' : '/mo'}`).join(', ')}.` : '',
+  freePlan ? 'A free plan is available.' : '',
+].filter(Boolean).join(' ');
+const apiSrcUrl = p.sources.find((x) => x.kind === 'api')?.url || p.notes_src || p.website;
+const moneyNotes = p.notes.slice(0, 1);
+if (paid.length) ld.push(pricedService({ name: p.consumer || p.name, description: `${p.consumer || p.name} plan prices from ${p.name}'s official pricing page, checked ${checked}.`, pagePath: providerUrl(p), category: 'AI chat assistant subscription', provider: { name: p.name, url: p.website }, vendorUrl: p.website, dateModified: checked, offers: paid.map((x) => priceOffer({ name: `${x.name} (${x.per ? `per ${x.per}, ` : ''}${x.billing})`, price: x.price as number, currency: x.currency, url: x.source_url })) }));
+---
+<Base title={title} description={descr} crumbs={[{ name: 'Text / LLM', href: '/llm/' }, { name: p.name, href: providerUrl(p) }]} ogSlug="llm" dateModified={checked} noindex={thin} jsonld={ld}>
+  <h1>{p.name} pricing{p.id === 'google' ? ' and cost' : ''} ({my})</h1>
+  <div class="chips"><span class="chip"><Icon name="cal" size={12} />Checked {checked}</span><a class="chip" href={p.website} rel="nofollow noopener" target="_blank">Official site <Icon name="ext" size={12} /></a></div>
+  <p class="answer"><strong>Quick answer:</strong> {answerTxt} <span class="mut">Checked {checked} on <a href={apiSrcUrl} rel="nofollow noopener" target="_blank">{p.name}’s official pricing page</a>.</span></p>
+  <p class="lead">{all.length ? `${p.name} lists ${all.length} model${all.length === 1 ? '' : 's'} we track${cheap ? `, from ${cheap.name} at ${usdTok(cheap.blended_1m)} to ${top.name} at ${usdTok(top.blended_1m)} per 1M tokens on a 3:1 input-to-output mix` : ''}.` : ''} {listed.length ? `${p.consumer} paid plans start at $${Math.min(...listed.map((x) => x.price as number))} a month.` : ''} Prices are copied from {p.name}’s own pages with the date we checked them.</p>
+  {all.length > 0 && <><h2>API prices per 1M tokens</h2><LlmTable rows={all} showProvider={false} />
+    {all.filter((m) => m.under_review).map((m) => <div class="note" role="note"><strong>{m.name} is under review:</strong> {m.review_reason}</div>)}</>}
+  {plans.length > 0 && <>
+    <h2>{p.consumer || p.name} plans</h2>
+    <div class="scroll"><table><thead><tr><th scope="col">Plan</th><th scope="col" class="num">Price</th><th scope="col">Billing</th><th scope="col">Quoted</th><th scope="col">Source</th></tr></thead><tbody>
+      {plans.map((x) => <tr><td>{x.name}{x.under_review && <span class="badge b-review">Under review</span>}{x.region && <span class="sub">{x.region}</span>}{x.note && <span class="sub">{x.note}</span>}{x.promo && <span class="sub"><span class="badge b-promo" style="margin-left:0">Promo</span> {x.promo}{x.promo_ends ? ` (ends ${x.promo_ends})` : ''}</span>}</td><td class="num">{planPrice(x)}</td><td>{planBilling(x)}</td><td class="mut">“{x.evidence}”</td><td><a class="chip" href={x.source_url} rel="nofollow noopener" target="_blank">Official page</a></td></tr>)}
+    </tbody></table></div>
+    {plans.filter((x) => x.under_review).map((x) => <div class="note" role="note"><strong>{x.name} is under review:</strong> {x.review_reason}</div>)}
+  </>}
+  {p.browser_needed.length > 0 && <div class="note" role="note"><strong>Not shown yet:</strong> prices on {p.browser_needed.map((u, i) => <>{i ? ', ' : ''}<a href={u} rel="nofollow noopener" target="_blank">{u.replace(/^https:\/\//, '')}</a></>)} load only in a browser or block automated reads. We will add them after a manual check and never estimate them.</div>}
+  {p.notes.length > 0 && <><h2>Billing details</h2><ul>{p.notes.map((n) => <li>{n}</li>)}</ul>{p.notes_src && <p class="mut"><a href={p.notes_src} rel="nofollow noopener" target="_blank">Source</a></p>}</>}
+  <NewsLatest ids={[p.id, ...all.map((m) => m.id)]} />
+  <h2>Related pricing pages</h2>
+  <ul class="related-links">
+    {pub.map((m) => <li><a href={modelUrl(m)}>{m.name} API pricing</a></li>)}
+    {llmProviders.filter((x) => x.id !== p.id && !providerThin(x)).slice(0, 4).map((x) => <li><a href={providerUrl(x)}>{x.name} pricing</a></li>)}
+    <li><a href="/llm/cheapest-api/">Cheapest LLM API per 1M tokens</a></li>
+    <li><a href="/llm/chat-subscriptions/">ChatGPT, Claude, Gemini and Perplexity subscription prices</a></li>
+    <li><a href="/calculators/llm-cost/">LLM API cost calculator</a></li>
+    <li><a href={ART_CHATBOT.href}>{ART_CHATBOT.name}</a></li>
+    <li><a href={ART_ROUNDUP.href}>{ART_ROUNDUP.name}</a></li>
+    <li><a href="/llm/">All LLM prices</a></li>
+  </ul>
+  {faqShown.length > 0 && <Faq items={faqShown} />}
+</Base>

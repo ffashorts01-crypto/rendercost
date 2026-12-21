@@ -1,0 +1,41 @@
+---
+import Base from '../layouts/Base.astro';
+import { CHECKED } from '../lib/data';
+import { FX } from '../lib/fx';
+---
+<Base title="Methodology: how we calculate the real cost of AI tools" description="Open formulas for cost per second of video, per minute of audio and per image, data sources, check dates and what we refuse to estimate." ogSlug="methodology" dateModified={CHECKED} crumbs={[{name:'Methodology',href:'/methodology/'}]}>
+  <h1>Methodology</h1>
+  <p class="lead">All numbers come from the vendor's own pricing page or official API documentation. We store the exact text we read, the URL and the date ({CHECKED} for the current data set).</p>
+  <h2>Formulas</h2>
+  <div class="card">
+    <p><strong>Subscription, credit-based:</strong> cost per unit = plan price ÷ credits included per month × credits the vendor charges per unit.</p>
+    <p>Example (Runway Standard, monthly): $15 ÷ 625 credits × 12 credits per second = $0.288 per second ≈ $17.28 per minute of Gen-4.5 video.</p>
+    <p><strong>Subscription, minute-based:</strong> cost per minute = plan price ÷ minutes the vendor says are included.</p>
+    <p><strong>API:</strong> the vendor's per-second, per-image or per-1,000-character price as published. Token-priced APIs are converted only when the vendor itself states the per-unit equivalent (e.g. Google's “≈ $0.07 per second”).</p>
+  </div>
+  <h2>Rules</h2>
+  <ol>
+    <li>Reference units: video — 1 second (and per-minute equivalent); avatar/editor video — 1 finished minute; voice — 1 minute of speech and 1,000 characters; images — 1 image at ~1K resolution where offered.</li>
+    <li>Different models, resolutions and audio settings are separate rows. We never average them.</li>
+    <li>Generators, avatar tools and editors are compared within their own group.</li>
+    <li>We store list price, offer price (with end date) and billing period separately. Headline numbers use the regular monthly price unless marked “offer”.</li>
+    <li>We assume every credit is spent on the model in that row and that nothing is re-generated. Real costs are higher if you re-roll.</li>
+    <li>Subscriptions that bundle other products (e.g. Google AI plans) are attributed 100% to the tool — an upper bound.</li>
+    <li>“~” marks a figure the vendor itself labels approximate.</li>
+    <li>If a page needs JavaScript we cannot render, blocks automated access, or doesn't state a conversion, the cell stays empty. We never bypass bot protection.</li>
+    <li>When a vendor changes a price or a formula, the old value stays in the <a href="/changes/">change log</a>.</li>
+  </ol>
+  <h2 id="index-composition">Price index composition</h2>
+  <p>The <a href="/ai-price-index/">RenderCost AI Price Index</a> is the median of each tool\u2019s lowest verified list rate. From 2026-12-15 the video series excludes avatar-only APIs (Hedra), since they are not general text/image-to-video; the 2026-12-15 video value was recomputed (median $0.040 with Hedra, $0.041 without; 11 tools became 10). Earlier points (December 5, 6 and 14) predate Hedra\u2019s addition and are unchanged. Details are on the <a href="/ai-price-index/#composition-2026-12-15">index page</a>.</p>
+  <h2>How data is collected</h2>
+  <p>A collector re-fetches each source page, extracts every price-like token and compares it with the last accepted snapshot. Changes go to a human review queue; a broken page (fetch error or prices vanished) keeps the last good data and raises an alert, so the site never shows zeros or garbage.</p>
+  <h2 id="currency">Currency: USD first, EUR and GBP as approximate conversions</h2>
+  <p>Every price on RenderCost is stored and published in the currency the vendor charges, which is US dollars for almost every tool. The currency selector in the header (USD, EUR, GBP) only changes how those USD amounts are <em>displayed</em> in your browser. The HTML that search engines and our CSV downloads contain stays in USD, and your choice is remembered in your browser only.</p>
+  <ul>
+    <li><strong>Converted values are approximations.</strong> They are marked “≈” (for example “≈ €18.40”), underlined, and hovering shows the original, e.g. “converted from $20 at the ECB reference rate of {FX.rate_date}”. A converted figure is never the vendor’s own EUR or GBP price; vendors bill in USD and your card issuer or the vendor’s checkout applies its own rate, plus VAT or taxes where relevant.</li>
+    <li><strong>Rate source:</strong> <a href={FX.source_url} rel="nofollow noopener" target="_blank">European Central Bank euro foreign exchange reference rates</a>, fetched when the site is built (the site is rebuilt every day). GBP is a cross rate via EUR (1 USD = GBP rate ÷ USD rate, both against the euro).</li>
+    <li><strong>Current rates (ECB reference date {FX.rate_date}):</strong> 1 EUR = {FX.eur_usd} USD, 1 EUR = {FX.eur_gbp} GBP, so 1 USD ≈ {FX.usd_eur} EUR ≈ {FX.usd_gbp} GBP. The ECB publishes rates on working days only, so the rate date can be a few days old. If the ECB feed cannot be fetched during a build, we keep the last stored rates and their date; we never guess a rate.</li>
+    <li><strong>What is converted:</strong> dollar amounts in tables, calculators, comparisons, articles and news. Prices a vendor itself lists in euros, pounds or other currencies are left exactly as published. Page titles, meta descriptions and structured data stay in USD.</li>
+  </ul>
+  <p class="mut">Directories where RenderCost is listed or submitted: <a href="/featured/">Featured on</a>.</p>
+</Base>

@@ -1,0 +1,33 @@
+---
+import Base from '../../layouts/Base.astro';
+import { costs, toolById, toolUrl, CHECKED } from '../../lib/data';
+const rows = costs.filter((c) => c.unit === 'video_second' && c.currency === 'USD' && c.tool_id !== 'hedra').map((c) => {
+  const t = toolById(c.tool_id); if (!t) return null as any; const plans = t.plans; const p = plans.find((p) => p.name === c.plan_name && p.billing === c.plan_billing);
+  return { tool: t.name, url: toolUrl(t), sub: t.subtype, label: c.label, perSec: c.value, api: c.method.startsWith('api'), planPrice: p?.price ?? null, approx: c.approx, src: c.source_url };
+}).filter(Boolean);
+function calc(rows, s, k, f) {
+  const r = rows.filter((x) => !f || x.sub === f).map((x) => ({ ...x, m: x.perSec * s * k })).sort((a, b) => a.m - b.m);
+  const top = r[0];
+  const result = top ? '<div class="stat"><span class="k">Lowest cost at published rates for your volume</span><span class="v">$' + top.m.toFixed(2) + ' <small>/ month</small></span><span class="s">' + top.tool + ' · ' + top.label + '</span></div><div class="stat"><span class="k">Volume</span><span class="v">' + Math.round(s * k) + ' <small>sec generated</small></span><span class="s">' + s + ' sec kept × ' + k + ' attempts</span></div>' : '';
+  const body = r.map((x) => '<tr class="' + (x === top ? 'best' : '') + '"><td><a href="' + x.url + '">' + x.tool + '</a></td><td>' + x.label + (x.api ? '<br><span class="badge b-api">API</span>' : '<br><span class="badge b-plan">Plan</span>') + '</td><td class="num">' + (x.approx ? '~' : '') + '$' + x.perSec.toFixed(3) + '</td><td class="num"><span class="val">$' + x.m.toFixed(2) + '</span></td><td class="mut">' + (x.api ? 'pay-as-you-go API' : (x.planPrice !== null && x.m > x.planPrice ? 'exceeds one plan’s credits – needs top-ups/bigger plan' : 'fits within plan price')) + '</td></tr>').join('');
+  return { result, body };
+}
+const init = calc(rows, 120, 2, '');
+---
+<Base title="AI video cost calculator: monthly cost for your seconds of video" description={`Enter how many seconds or minutes of AI video you need per month and compare the real monthly cost across tools and APIs. Data checked ${CHECKED}.`} crumbs={[{name:'Calculators',href:'/calculators/video-cost/'},{name:'AI video cost',href:'/calculators/video-cost/'}]} ogSlug="calculator" dateModified={CHECKED}>
+  <h1>AI video cost calculator</h1>
+  <p class="lead">How much will your monthly video volume cost on each tool? Uses the per-second costs from our tables (vendor numbers, checked {CHECKED}). Subscription rows note when you'd need more credits than one plan includes.</p>
+  <div class="calc-panel" role="group" aria-label="Calculator inputs">
+    <div class="field"><div class="field-top"><label for="secs">Seconds of finished video / month</label><input id="secs" type="number" min="1" value="120" /></div><input type="range" min="10" max="1800" step="10" value="120" data-for="secs" aria-label="Seconds per month slider" /></div>
+    <div class="field"><div class="field-top"><label for="tries">Attempts per keeper (re-rolls)</label><input id="tries" type="number" min="1" step="0.5" value="2" /></div><input type="range" min="1" max="6" step="0.5" value="2" data-for="tries" aria-label="Attempts slider" /></div>
+    <div class="field"><span class="field-top"><label id="type-l">Type</label></span><div class="seg" role="radiogroup" aria-labelledby="type-l"><label><input type="radio" name="sub" value="" checked /><span>All</span></label><label><input type="radio" name="sub" value="generator" /><span>Generators</span></label><label><input type="radio" name="sub" value="editor" /><span>Editors</span></label></div></div>
+  </div>
+  <div class="result" aria-live="polite" id="result" style="min-height:150px" set:html={init.result}></div>
+  <div class="scroll"><table id="calc"><thead><tr><th>Tool</th><th>Model / plan</th><th class="num">Per second</th><th class="num">Monthly cost</th><th>Note</th></tr></thead><tbody set:html={init.body}></tbody></table></div>
+  <p class="mut">Monthly cost = seconds × attempts × cost per second. For subscriptions this assumes you can buy enough credits at the same rate; in reality you may need a bigger plan or top-ups priced differently.</p>
+  <script is:inline set:html={`(function(){const rows=${JSON.stringify(rows)};const calc=${calc.toString()};
+    const $=(id)=>document.getElementById(id);
+    function render(){const s=+$('secs').value||0,k=+$('tries').value||1,f=(document.querySelector('input[name=sub]:checked')||{}).value||'';const o=calc(rows,s,k,f);$('result').innerHTML=o.result;$('calc').tBodies[0].innerHTML=o.body;}
+    ['secs','tries'].forEach((i)=>$(i).addEventListener('input',render));document.querySelectorAll('input[name=sub]').forEach((e)=>e.addEventListener('change',render));
+  })();`}></script>
+</Base>

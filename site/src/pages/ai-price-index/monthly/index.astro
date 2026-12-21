@@ -1,0 +1,24 @@
+---
+import Base from '../../../layouts/Base.astro';
+import Icon from '../../../components/Icon.astro';
+import { months, monthUrl, CATEGORY_LABEL } from '../../../lib/monthly';
+import { money, CHECKED } from '../../../lib/data';
+const list = [...months].reverse();
+const ld = [{ '@context': 'https://schema.org', '@type': 'CollectionPage', name: 'RenderCost AI Price Index: monthly reports', description: 'One report per month: AI price changes, new models with prices, index movement, cheapest tools per category and CSV downloads.', url: new URL('/ai-price-index/monthly/', Astro.site).href, dateModified: CHECKED, isPartOf: { '@type': 'WebSite', name: 'RenderCost', url: new URL('/', Astro.site).href }, mainEntity: { '@type': 'ItemList', itemListElement: list.map((m, i) => ({ '@type': 'ListItem', position: i + 1, name: `RenderCost AI Price Index, ${m.name}`, url: new URL(monthUrl(m.key), Astro.site).href })) } }];
+---
+<Base title="RenderCost AI Price Index: monthly AI pricing reports" description={`Monthly RenderCost AI Price Index reports: price increases and decreases, new models with prices, index movement, cheapest AI tools per category and CSV downloads. ${list.length} report${list.length === 1 ? '' : 's'}, latest ${list[0]?.name}.`} crumbs={[{ name: 'RenderCost Price Index', href: '/ai-price-index/' }, { name: 'Monthly reports', href: '/ai-price-index/monthly/' }]} ogSlug="price-index" dateModified={CHECKED} jsonld={ld}>
+  <span class="eyebrow" style="margin-top:24px"><Icon name="shield" size={16} /> Open data · CC BY 4.0</span>
+  <h1 style="margin-top:8px">RenderCost AI Price Index: monthly reports</h1>
+  <p class="lead">One page per month, built from the verified RenderCost dataset: what got more expensive or cheaper, which new models and plans came with a price, how the median cost of AI video, speech, images and LLM tokens moved, and which tools are cheapest. Each report has a CSV and a citation box.</p>
+  <ul class="events">
+    {list.map((m) => <li><span class="d">{m.key}</span><span class="t"><a href={monthUrl(m.key)}><strong>RenderCost AI Price Index, {m.name}</strong></a>{!m.complete && <> <span class="badge b-partial">month to date</span></>}<br />
+      <span class="mut">{m.news.length} news post{m.news.length === 1 ? '' : 's'} · {(m.byCat.price_increase || []).length} increase{(m.byCat.price_increase || []).length === 1 ? '' : 's'} · {(m.byCat.price_decrease || []).length} decrease{(m.byCat.price_decrease || []).length === 1 ? '' : 's'} · {(m.byCat.new_model || []).length + (m.byCat.new_plan || []).length} new model/plan · data through {m.through}</span></span></li>)}
+  </ul>
+  <h2>How it works</h2>
+  <ul>
+    <li>Reports are generated at build time from <code>index_history.json</code>, <code>history.json</code> and <code>news.json</code>. A new month appears by itself with the first data update of that month.</li>
+    <li>Only changes confirmed on a vendor’s own page are included, each with its source and check date.</li>
+    <li>The index starts on 2026-12-05. Earlier months are not back-filled.</li>
+  </ul>
+  <p>Related: the live <a href="/ai-price-index/">RenderCost AI Price Index</a>, <a href="/changes/weekly/">weekly reports</a>, <a href="/news/">AI pricing news</a>, and the free <a href="/embed/">price widget</a>.</p>
+</Base>

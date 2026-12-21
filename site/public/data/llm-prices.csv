@@ -1,0 +1,35 @@
+provider,model,api_id,input_usd_per_1m,output_usd_per_1m,cached_input_usd_per_1m,batch_input_usd_per_1m,batch_output_usd_per_1m,batch_discount_pct,context_tokens,price_tier,blended_usd_per_1m_75in_25out,usd_per_1000_words_written,words_per_token_used,source_url,checked_at
+OpenAI,GPT-6.3 Astra,gpt-6.3-astra,8.0,40.0,0.4,4.0,20.0,50,1050000,short context (up to 272K input tokens),16.0,0.055467,0.75,https://platform.openai.com/docs/pricing,2026-12-14
+OpenAI,GPT-6.2 Astra,gpt-6.2-astra,8.0,40.0,0.4,4.0,20.0,50,1050000,short context (up to 272K input tokens),16.0,0.055467,0.75,https://platform.openai.com/docs/pricing,2026-12-14
+OpenAI,GPT-6.2 Sol,gpt-6.2-sol,2.0,10.0,0.1,1.0,5.0,50,1050000,short context (up to 272K input tokens),4.0,0.013867,0.75,https://platform.openai.com/docs/pricing,2026-12-14
+OpenAI,GPT-6.1 Terra,gpt-6.1-terra,1.0,5.0,0.05,0.5,2.5,50,1050000,short context (up to 272K input tokens),2.0,0.006933,0.75,https://platform.openai.com/docs/pricing,2026-12-14
+OpenAI,GPT-6 Luna,gpt-6-luna,0.1,0.5,0.01,0.05,0.25,50,1050000,short context (up to 272K input tokens),0.2,0.000693,0.75,https://platform.openai.com/docs/pricing,2026-12-14
+Anthropic,Claude Fable 5.2,,8,40,0.2,4,20,50,1000000,,16.0,0.074955,0.555,https://docs.anthropic.com/en/docs/about-claude/pricing,2026-12-06
+Anthropic,Claude Opus 5.5,,4,20,0.2,2,10,50,1000000,,8.0,0.037477,0.555,https://docs.anthropic.com/en/docs/about-claude/pricing,2026-12-06
+Anthropic,Claude Sonnet 5.5,,2,10,0.1,1,5,50,1000000,,4.0,0.018739,0.555,https://docs.anthropic.com/en/docs/about-claude/pricing,2026-12-06
+Anthropic,Claude Haiku 5.5,,0.1,0.5,0.01,0.05,0.25,50,1000000,"prompts up to 100,000 tokens",0.2,0.000937,0.555,https://docs.anthropic.com/en/docs/about-claude/pricing,2026-12-06
+Google Gemini,Gemini 4 Carbon,gemini-4-carbon,4.0,20.0,0.2,,,50,,,8.0,0.027733,0.75,https://ai.google.dev/gemini-api/docs/pricing,2026-12-06
+Google Gemini,Gemini 4 Neon,gemini-4-neon,3.0,15.0,0.15,,,50,1000000,,6.0,0.0208,0.75,https://ai.google.dev/gemini-api/docs/pricing,2026-12-06
+Google Gemini,Gemini 4 Hydrogen,gemini-4-hydrogen,1.5,7.5,0.075,,,50,1000000,,3.0,0.0104,0.75,https://ai.google.dev/gemini-api/docs/pricing,2026-12-06
+Google Gemini,Gemini 3.8 Flash,gemini-3.8-flash,0.75,3.75,0.075,,,50,,,1.5,0.0052,0.75,https://ai.google.dev/gemini-api/docs/pricing,2026-12-06
+Google Gemini,Gemini Live 1,gemini-live-1,0.75,4.5,0.0375,,,,,,1.6875,0.0062,0.75,https://ai.google.dev/gemini-api/docs/pricing,2026-12-17
+Google Gemini,Gemini 3.5 Flash-Lite,gemini-3.5-flash-lite,0.3,2.5,0.03,,,50,,,0.85,0.003413,0.75,https://ai.google.dev/gemini-api/docs/pricing,2026-12-06
+xAI Grok,Grok 4.7,grok-4.7,2.0,6.0,0.5,,,,500000,prompts under 200K tokens,3.0,0.008533,0.75,https://docs.x.ai/docs/models,2026-12-06
+xAI Grok,Grok 4.3,grok-4.3,1.25,2.5,0.2,,,,1000000,prompts under 200K tokens,1.5625,0.003667,0.75,https://docs.x.ai/docs/models,2026-12-06
+Mistral AI,Mistral Large 4,mistral-large-4-0,0.7,2.1,0.07,,,50,1000000,,1.05,0.002987,0.75,https://docs.mistral.ai/models/mistral-large-4-0,2026-12-06
+Mistral AI,Mistral Small 4,mistral-small-4-0-26-03,0.15,0.6,,,,50,256000,,0.2625,0.00084,0.75,https://docs.mistral.ai/models/model-cards/mistral-small-4-0-26-03,2026-12-06
+Mistral AI,Mistral 5 Flash,mistral-5-flash,0.21,0.6,0.025,,,50,1000000,,0.3075,0.000856,0.75,https://docs.mistral.ai/inference/pricing,2026-12-18
+Mistral AI,Mistral 5 Nano,mistral-5-nano,0.105,0.3,0.0125,,,50,1000000,,0.15375,0.000428,0.75,https://docs.mistral.ai/inference/pricing,2026-12-18
+DeepSeek,DeepSeek V4.1 Flash,deepseek-flash,0.3,1.2,0.006,,,,1000000,peak hours (off-peak is half),0.525,0.00168,0.75,https://api-docs.deepseek.com/quick_start/pricing,2026-12-15
+DeepSeek,DeepSeek V4 Pro,deepseek-v4-pro,1.32,3.96,0.044,,,,1000000,peak hours (off-peak is half),1.98,0.005632,0.75,https://api-docs.deepseek.com/quick_start/pricing,2026-12-15
+Meta (Muse),Muse Wonder 1.0,muse-wonder-1.0,4.0,20.0,0.2,,,,1000000,,8.0,0.027733,0.75,https://dev.meta.ai/products/meta-model-api,2026-12-06
+Meta (Muse),Muse Spark 1.3,muse-spark-1.3,1.25,4.25,0.15,,,,1000000,,2.0,0.006,0.75,https://dev.meta.ai/products/meta-model-api,2026-12-06
+Meta (Muse),Muse Ember 1.0,muse-ember-1.0,0.1,0.5,0.004,,,,1000000,requests under 200K input tokens,0.2,0.000693,0.75,https://dev.meta.ai/products/meta-model-api,2026-12-06
+Meta (Muse),Muse Ember 1.1,muse-ember-1.1,0.07,0.35,0.002,,,,1000000,,0.14,0.000485,0.75,https://dev.meta.ai/products/meta-model-api,2026-12-14
+MiniMax,MiniMax-M4,MiniMax-M4,0.8,3.1,0.05,,,,,,1.375,0.004347,0.75,https://platform.minimax.io/docs/guides/pricing,2026-12-18
+MiniMax,MiniMax-M4-Highspeed,MiniMax-M4-Highspeed,1.6,6.2,0.1,,,,,,2.75,0.008693,0.75,https://platform.minimax.io/docs/guides/pricing,2026-12-18
+MiniMax,MiniMax-M3.1-Flash,MiniMax-M3.1-Flash,0.15,0.6,0.015,,,,,,0.2625,0.00084,0.75,https://platform.minimax.io/docs/guides/pricing,2026-12-18
+Alibaba Qwen,Qwen4 Max,qwen4-max,1.5,4.5,,,,,,"Singapore (International), 0-1M input tokens",2.25,0.0064,0.75,https://www.alibabacloud.com/help/en/model-studio/model-pricing,2026-12-06
+Alibaba Qwen,Qwen3.8 Flash,qwen3.8-flash,0.15,0.47,,,,,,"Singapore (International), 0-1M input tokens",0.23,0.000667,0.75,https://www.alibabacloud.com/help/en/model-studio/model-pricing,2026-12-06
+Perplexity,Perplexity Sonar,perplexity/sonar,0.25,2.5,0.0625,,,,,,0.8125,0.0034,0.75,https://docs.perplexity.ai/docs/agent-api/models,2026-12-06
+Cohere,Command R,command-r,0.15,0.6,,,,,128000,,0.2625,0.00084,0.75,https://cohere.com/pricing,2026-12-06

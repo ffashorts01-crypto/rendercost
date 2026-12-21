@@ -1,0 +1,103 @@
+---
+import Base from '../../../../layouts/Base.astro';
+import Faq from '../../../../components/Faq.astro';
+import Icon from '../../../../components/Icon.astro';
+import { months, monthUrl, monthCsvUrl, monthSections, fmtChange, CATEGORY_LABEL, newsItemUrl, historyLink, type Month } from '../../../../lib/monthly';
+import { money, CHECKED, toolById, toolUrl } from '../../../../lib/data';
+export function getStaticPaths() { return months.map((m) => ({ params: { month: m.key }, props: { m } })); }
+const { m } = Astro.props as { m: Month };
+const url = new URL(monthUrl(m.key), Astro.site).href;
+const n = (c: string) => (m.byCat[c] || []).length;
+const counts = [
+  [n('price_increase'), 'price increase', 'price increases'], [n('price_decrease'), 'price decrease', 'price decreases'],
+  [n('new_model') + n('new_plan'), 'new model or plan with a price', 'new models or plans with prices'], [n('promo') + n('plan_removed'), 'promo or removed plan', 'promos and removed plans'],
+  [n('upcoming_change') + n('shutdown'), 'announced future change', 'announced future changes'],
+].filter((c) => (c[0] as number) > 0).map((c) => `${c[0]} ${c[0] === 1 ? c[1] : c[2]}`);
+const status = m.complete ? `Final report for ${m.name}.` : `Month to date: data through ${m.through}. This page is rebuilt with every data update until the month ends.`;
+const mov = m.movements;
+const moved = (x: (typeof mov)[number]) => (x.pct == null ? 'single data point' : `${x.pct > 0 ? '+' : ''}${x.pct.toFixed(1)}%`);
+const summaryBits = mov.filter((x) => x.pct != null).map((x) => `${x.name.toLowerCase()} median ${money(x.from.median!)} → ${money(x.to.median!)} ${x.per}`);
+const metaDesc = `RenderCost AI Price Index for ${m.name}: ${counts.length ? counts.join(', ') : 'no confirmed price changes'}, index movement, cheapest tools per category and CSV downloads. Data through ${m.through}.`;
+const citeText = `RenderCost. “RenderCost AI Price Index, ${m.name}.” rendercost.com, ${m.complete ? 'published' : 'data through'} ${m.through}. ${url}`;
+const citeHtml = `<a href="${url}">RenderCost AI Price Index, ${m.name}</a> (data from official vendor pages, checked ${m.through})`;
+const csvs = [
+  { file: 'price-index' as const, label: 'Index points (CSV)', note: `${m.points.length} data point${m.points.length === 1 ? '' : 's'}: median, range and tool count per series` },
+  { file: 'news' as const, label: 'Price news (CSV)', note: `${m.news.length} verified post${m.news.length === 1 ? '' : 's'} with sources` },
+  { file: 'changes' as const, label: 'Change log (CSV)', note: `${m.changes.length + m.announced.length} logged change${m.changes.length + m.announced.length === 1 ? '' : 's'} with old and new values` },
+];
+const faq = [
+  { q: `How did AI tool prices move in ${m.name}?`, a: `${status} ${counts.length ? 'Confirmed on vendor pages: ' + counts.join(', ') + '.' : 'No price changes were confirmed.'} ${summaryBits.length ? 'Index medians: ' + summaryBits.join('; ') + '.' : 'The index has a single data point so far, so no movement is shown.'}` },
+  { q: 'Why can an index median move when no price changed?', a: 'The index is the median of each tool’s lowest verified rate. It also moves when a tool is added to or removed from a group, which is why every row shows the number of tools next to the median. Read the movement together with the price changes listed on this page.' },
+  { q: 'Can I reuse this data?', a: 'Yes. The data is open under CC BY 4.0: link to this page when you use it. Use the citation box on this page, or embed live prices with the free widget.' },
+];
+const ld = [
+  { '@context': 'https://schema.org', '@type': 'Dataset', name: `RenderCost AI Price Index, ${m.name}`, description: `Monthly extract of the RenderCost AI Price Index for ${m.name}: medians of verified list prices per second of AI video, per minute of speech, per image and per 1M LLM tokens in USD, plus the price changes, new models and plans confirmed on vendor pages that month. Data through ${m.through}.`, url, dateModified: m.through, datePublished: m.start, temporalCoverage: `${m.start}/${m.end}`, license: 'https://creativecommons.org/licenses/by/4.0/', isAccessibleForFree: true, inLanguage: 'en', creator: { '@type': 'Organization', name: 'RenderCost', url: new URL('/', Astro.site).href }, isPartOf: { '@type': 'Dataset', name: 'RenderCost AI Price Index', url: new URL('/ai-price-index/', Astro.site).href }, keywords: ['AI pricing', 'AI video cost', 'text to speech price', 'AI image price', 'LLM API price'], citation: citeText, distribution: csvs.map((c) => ({ '@type': 'DataDownload', encodingFormat: 'text/csv', name: c.label, contentUrl: new URL(monthCsvUrl(m.key, c.file), Astro.site).href })) },
+  { '@context': 'https://schema.org', '@type': 'FAQPage', mainEntity: faq.map((f) => ({ '@type': 'Question', name: f.q, acceptedAnswer: { '@type': 'Answer', text: f.a } })) },
+];
+const mon = months.find((x) => x.key === m.prev), nxt = months.find((x) => x.key === m.next);
+---
+<Base title={`RenderCost AI Price Index, ${m.name}: price changes and cheapest tools`} description={metaDesc} crumbs={[{ name: 'RenderCost Price Index', href: '/ai-price-index/' }, { name: 'Monthly reports', href: '/ai-price-index/monthly/' }, { name: m.name, href: monthUrl(m.key) }]} ogSlug="price-index" dateModified={m.through} datePublished={m.start} jsonld={ld}>
+  <span class="eyebrow" style="margin-top:24px"><Icon name="shield" size={16} /> Open data · CC BY 4.0</span>
+  <h1 style="margin-top:8px">RenderCost AI Price Index: {m.name}</h1>
+  <div class="chips"><span class="chip"><Icon name="cal" size={12} />{m.start} to {m.complete ? m.end : m.through}</span><span class="chip">Data checked {m.through}</span>{!m.complete && <span class="badge b-partial">month to date</span>}</div>
+  <p class="lead">{counts.length ? `In ${m.name} we confirmed ${counts.join(', ')} on the vendors’ own pages. ` : `We confirmed no price changes in ${m.name}. `}{status} Every figure below comes from the RenderCost dataset: official pages, with a source and a check date.</p>
+
+  {mov.length > 0 && <>
+    <h2>Index movement</h2>
+    <div class="scroll"><table><thead><tr><th scope="col">Series</th><th scope="col" class="num">Start</th><th scope="col" class="num">End</th><th scope="col" class="num">Change</th><th scope="col" class="num">Range at end</th></tr></thead>
+      <tbody>{mov.map((x) => <tr><td>{x.name}<span class="sub">USD {x.per}</span></td>
+        <td class="num"><span class="val">{money(x.from.median!)}</span><span class="sub">{x.fromDate} · {x.from.n} tools</span></td>
+        <td class="num"><span class="val">{money(x.to.median!)}</span><span class="sub">{x.toDate} · {x.to.n} tools</span></td>
+        <td class="num">{moved(x)}</td>
+        <td class="num">{x.to.min != null ? money(x.to.min) : '—'} to {x.to.max != null ? money(x.to.max) : '—'}</td></tr>)}</tbody></table></div>
+    <p class="mut">The index is the median of each tool’s lowest verified list rate (promos, under-review rows and non-USD prices excluded). It moves when prices change and also when tools join or leave a group, so read it with the tool counts and the changes below. Start is the last data point before the month, or the first point of the month when the series began in it. See the <a href="/ai-price-index/">live index</a> and the <a href="/methodology/">methodology</a>.</p>
+  </>}
+
+  {monthSections.map((s) => { const items = s.cat.flatMap((c) => m.byCat[c] || []).sort((a, b) => b.date.localeCompare(a.date)); return items.length > 0 && <>
+    <h2>{s.title} ({items.length})</h2>
+    <p>{s.intro}</p>
+    <ul class="events">{items.map((p) => <li><span class="d">{p.date}</span><span class="t"><a href={newsItemUrl(p)}><strong>{p.headline}</strong></a> <span class="badge">{CATEGORY_LABEL[p.category]}</span><br />{p.summary}{p.changes.length > 0 && <ul>{p.changes.filter((c) => !/unchanged/i.test(c.new)).slice(0, 4).map((c) => <li>{c.item}: {c.old} → {c.new}</li>)}</ul>}<span class="mut">Checked {p.checked_at} · {p.sources.map((src, i) => <>{i ? ', ' : ''}<a href={src.url} rel="nofollow noopener" target="_blank">{src.label}</a></>)}</span></span></li>)}</ul>
+  </>; })}
+  {m.news.length === 0 && <p class="note">No news posts were published for {m.name}; see the change log below if any dated changes were logged.</p>}
+
+  {(m.changes.length > 0 || m.announced.length > 0) && <>
+    <h2>Change log for the month</h2>
+    <p>Rows from <code>history.json</code>, the verified change history behind the dataset. Rows with a future date were announced by the vendor during the month.</p>
+    <div class="scroll"><table><thead><tr><th scope="col">Date</th><th scope="col">Tool</th><th scope="col">What changed</th><th scope="col" class="num">Old → new</th><th scope="col">Source</th></tr></thead>
+      <tbody>{[...m.changes, ...m.announced].map((h) => { const l = historyLink(h); return <tr><td>{h.date}</td><td>{l ? <a href={l.href}>{l.name}</a> : h.tool_id}</td><td>{h.note} <span class="badge">{h.change.replace(/_/g, ' ')}</span></td><td class="num">{fmtChange(h)}</td><td><a class="chip" href={h.source_url} rel="nofollow noopener" target="_blank">source</a></td></tr>; })}</tbody></table></div>
+  </>}
+
+  {m.cheapest.length > 0 && <>
+    <h2>Cheapest per category</h2>
+    <p>The three lowest verified rates in each index series on the last data point of the month. Plans and APIs are mixed, so open the tool page for what the rate includes.</p>
+    {m.cheapest.map((c) => <>
+      <h3>{c.name} <span class="mut">USD {c.per} · as of {c.asOf}</span></h3>
+      {c.namesKnown ? <div class="scroll"><table><thead><tr><th scope="col">#</th><th scope="col">Tool</th><th scope="col">Rate used</th><th scope="col" class="num">USD {c.per}</th><th scope="col">Source</th></tr></thead>
+        <tbody>{c.items.map((r, i) => <tr><td>{i + 1}</td><td>{r.tool}</td><td>{r.label}</td><td class="num"><span class="val">{money(r.value)}</span></td><td><a class="chip" href={r.source_url} rel="nofollow noopener" target="_blank">source</a></td></tr>)}</tbody></table></div>
+      : <p class="mut">Lowest verified rate: {c.min != null ? money(c.min) : '—'} {c.per}. Tool names were not stored for this date.</p>}
+    </>)}
+    <p>Live rankings: <a href="/ai-video/cheapest/">cheapest AI video</a>, <a href="/ai-voice/cheapest/">cheapest AI voice</a>, <a href="/ai-image/cheapest/">cheapest AI image</a>, <a href="/llm/cheapest-api/">cheapest LLM API</a>.</p>
+  </>}
+
+  <h2>Download the data</h2>
+  <ul>{csvs.map((c) => <li><a class="btn btn-ghost" href={monthCsvUrl(m.key, c.file)} download>{c.label}</a> <span class="mut">{c.note}</span></li>)}</ul>
+  <p class="mut">All series since the start: <a href="/data/price-index.csv">price-index.csv</a> · all prices: <a href="/data/prices.csv">prices.csv</a></p>
+
+  <h2>How to cite this report</h2>
+  <p>You may quote, chart and republish this data under CC BY 4.0. Please link back to this page.</p>
+  <label for="cite-text"><strong>Text</strong></label>
+  <textarea id="cite-text" readonly rows="3" style="width:100%;font:14px/1.45 system-ui,sans-serif;padding:10px;border:1px solid var(--line-2);border-radius:10px;background:var(--surface-2);color:var(--fg)">{citeText}</textarea>
+  <label for="cite-html" style="display:block;margin-top:12px"><strong>HTML</strong></label>
+  <textarea id="cite-html" readonly rows="3" style="width:100%;font:13px/1.4 ui-monospace,Menlo,Consolas,monospace;padding:10px;border:1px solid var(--line-2);border-radius:10px;background:var(--surface-2);color:var(--fg)">{citeHtml}</textarea>
+  <p>Want live numbers instead? Use the <a href="/embed/">free price widget</a>.</p>
+
+  <h2>How this report is made</h2>
+  <ul>
+    <li>It is generated at build time from <code>index_history.json</code> (index points), <code>history.json</code> (verified changes) and <code>news.json</code> (news posts). Nothing is typed by hand.</li>
+    <li>A new monthly page appears by itself after the first data update of a month. While a month is open its page is marked “month to date” and refreshed with each update.</li>
+    <li>Only changes confirmed on a vendor’s own page are listed. Collector detections that nobody has reviewed are never published.</li>
+    <li>The index starts on 2026-12-05; we do not back-fill earlier months.</li>
+  </ul>
+  <p>{mon ? <><a href={monthUrl(mon.key)}>← {mon.name}</a> · </> : ''}{nxt ? <><a href={monthUrl(nxt.key)}>{nxt.name} →</a> · </> : ''}<a href="/ai-price-index/monthly/">All monthly reports</a> · <a href="/changes/weekly/">Weekly reports</a> · <a href="/news/">News</a></p>
+  <Faq items={faq} />
+</Base>

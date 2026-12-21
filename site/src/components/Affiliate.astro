@@ -1,0 +1,14 @@
+---
+import type { Tool } from '../lib/data';
+import Icon from './Icon.astro';
+const { tool } = Astro.props as { tool: Tool };
+---
+{tool.affiliate.allowed ? (
+  <div class="card" style="display:flex;gap:14px;align-items:center;flex-wrap:wrap">
+    <!-- AFFILIATE SLOT: replace href with approved partner link. Rankings/prices are never adjusted for commission. -->
+    <a class="cta" href={tool.website} rel="nofollow sponsored noopener" target="_blank" data-affiliate-slot={tool.id}>Visit {tool.name} <Icon name="ext" size={16} /></a>
+    <span class="mut" style="flex:1 1 260px">We may earn a commission if you buy through some links. It never changes our numbers. <a href="/disclosure/">Disclosure</a></span>
+  </div>
+) : (
+  <div class="card" style="display:flex;gap:14px;align-items:center;flex-wrap:wrap"><a class="btn btn-ghost" href={tool.website} rel="nofollow noopener" target="_blank">Official {tool.name} website <Icon name="ext" size={16} /></a> <span class="mut">No affiliate relationship.</span></div>
+)}

@@ -1,0 +1,48 @@
+name: checks
+on:
+  pull_request:
+  workflow_dispatch: {}
+permissions:
+  contents: read
+concurrency:
+  group: checks-${{ github.ref }}
+  cancel-in-progress: true
+jobs:
+  build-and-check:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+          cache-dependency-path: site/package-lock.json
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Launch settings
+        run: grep -E '^[A-Z_]+=' launch.env >> "$GITHUB_ENV"
+      - name: Secret scan (tokens must never be in the repo)
+        run: python3 scripts/scan_secrets.py
+      - name: Python syntax
+        run: python3 -m py_compile scripts/*.py data/seed_tools.py data/seed_events.py data/seed_free.py data/seed_deals.py
+      - name: Python deps and fonts
+        run: |
+          python3 -m pip install --quiet pillow
+          test -f /usr/share/fonts/truetype/dejavu/DejaVuSans-Bold.ttf || sudo apt-get install -y --no-install-recommends fonts-dejavu-core
+      - name: Validate data
+        run: bash scripts/prepare_site.sh
+      - name: Collector sanitizer self-test
+        run: python3 scripts/test_sanitize.py
+      - run: npm ci
+        working-directory: site
+      - name: npm audit (high and critical fail the check)
+        run: npm audit --audit-level=high
+        working-directory: site
+      - run: npm run build
+        working-directory: site
+      - name: Meta, canonical, JSON-LD, internal links, sitemap, noindex flag
+        run: python3 scripts/check_site.py
+      - name: Lighthouse CI budget
+        run: npx --yes @lhci/cli@0.14.x autorun --config=lighthouserc.json

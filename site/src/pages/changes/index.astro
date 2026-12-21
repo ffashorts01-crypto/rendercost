@@ -1,0 +1,15 @@
+---
+import Base from '../../layouts/Base.astro';
+import { history, discontinued, CHECKED, historyLink } from '../../lib/data';
+const ev = history.filter((h) => h.change !== 'first_seen').sort((a, b) => b.date.localeCompare(a.date));
+const first = history.filter((h) => h.change === 'first_seen').length;
+---
+<Base title="AI tool price change log" description="Every price, credit, shutdown and plan change we detect on AI video, voice and image tools, with dates and sources." crumbs={[{name:'Price changes',href:'/changes/'}]} ogSlug="changes" dateModified={CHECKED}>
+  <h1>Price change log</h1>
+  <p><a href="/articles/">Articles and monthly roundups</a> explain what these changes mean in dollars. <a href="/shutdowns/">Shut down or cut back — what to switch to</a> covers shutdowns, acquisitions, removed features and sharp increases with export steps.</p>
+  <p class="lead">Tracking started {history[0]?.date} with {first} baseline price points. Detected changes and announced changes appear below.</p>
+  <table><thead><tr><th>Date</th><th>Tool</th><th>Event</th><th>Old → new</th><th>Source</th></tr></thead>
+  <tbody>{ev.map((h) => { const link = historyLink(h); return <tr><td>{h.date}</td><td>{link ? <a href={link.href}>{link.name}</a> : h.tool_id}</td><td>{h.note} <span class="badge">{h.change.replace('_', ' ')}</span></td><td>{String(h.old ?? '—')} → {String(h.new ?? '—')}</td><td><a href={h.source_url} rel="nofollow noopener">link</a></td></tr>; })}</tbody></table>
+  <h2>Discontinued tools</h2>
+  <ul>{discontinued.map((d) => <li>{d.name}: {d.note} <a href={d.source_url} rel="nofollow noopener">source</a></li>)}</ul>
+</Base>

@@ -1,0 +1,41 @@
+---
+import Base from '../../layouts/Base.astro';
+import { costs, toolById, toolUrl, CHECKED } from '../../lib/data';
+// Tools that have both a subscription-derived and an API unit cost in USD video_second or audio_minute.
+const byTool: Record<string, typeof costs> = {};
+for (const c of costs) {
+  if (c.currency !== 'USD') continue;
+  (byTool[c.tool_id] ||= []).push(c);
+}
+const rows = Object.entries(byTool).flatMap(([id, list]) => {
+  const t = toolById(id); if (!t) return [];
+  const plan = list.filter((c) => !c.method.startsWith('api'));
+  const api = list.filter((c) => c.method.startsWith('api'));
+  const out: any[] = [];
+  for (const p of plan) {
+    const match = api.find((a) => a.unit === p.unit || (p.unit === 'audio_minute' && a.unit === 'per_1k_chars') || (p.unit === 'video_second' && a.unit === 'video_second'));
+    if (!match) continue;
+    const apiPer = match.unit === p.unit ? match.value : (p.unit === 'audio_minute' && match.unit === 'per_1k_chars' ? match.value : match.value);
+    out.push({ tool: t.name, url: toolUrl(t), planLabel: p.label, apiLabel: match.label, planPer: p.value, apiPer, unit: p.unit, approx: p.approx || match.approx });
+  }
+  return out;
+});
+---
+<Base title="Plan vs API calculator: when a subscription beats pay-as-you-go" description={`Break-even volume where an official subscription unit cost meets an official API unit cost, for tools that publish both. Data checked ${CHECKED}.`} crumbs={[{name:'Calculators',href:'/calculators/video-cost/'},{name:'Plan vs API',href:'/calculators/plan-vs-api/'}]} ogSlug="calculator" dateModified={CHECKED} noindex={rows.length===0}>
+  <h1>Plan vs API: break-even volume</h1>
+  <p class="lead">Shown only when we have both a subscription-derived unit cost and an API unit cost for the same tool, from official pages (checked {CHECKED}). This does not include taxes, failed generations or plan features other than the listed model.</p>
+  <div class="scroll"><table>
+    <thead><tr><th scope="col">Tool</th><th scope="col">Subscription row</th><th scope="col" class="num">Plan unit cost</th><th scope="col">API row</th><th scope="col" class="num">API unit cost</th><th scope="col">Which is cheaper</th></tr></thead>
+    <tbody>{rows.map((r) => (
+      <tr>
+        <td><a href={r.url}>{r.tool}</a></td>
+        <td>{r.planLabel}</td>
+        <td class="num">{r.approx ? '~' : ''}{r.planPer.toFixed(4)}</td>
+        <td>{r.apiLabel}</td>
+        <td class="num">{r.approx ? '~' : ''}{r.apiPer.toFixed(4)}</td>
+        <td>{r.planPer < r.apiPer ? 'Subscription unit cost is lower for this pair' : r.apiPer < r.planPer ? 'API unit cost is lower for this pair' : 'About the same'}</td>
+      </tr>
+    ))}</tbody>
+  </table></div>
+  <p class="mut">If you already pay for a plan, unused credits that expire still cost you the plan price. See each tool page for rollover rules.</p>
+</Base>

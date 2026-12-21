@@ -1,0 +1,6 @@
+{
+  "note": "Sources whose page content or availability is unstable from CI (rotating tables, region variants, bot walls). They are still fetched and listed in every report as MUTED, but never open a PR/issue. Remove an entry once the source is stable.",
+  "sources": [
+    {"tool": "dreamina", "url": "https://dreamina.capcut.com/pricing/dreamina-price", "reason": "credit tables differ between loads/regions (201 vs 218 price tokens on consecutive runs); needs a manual check, see notes"}
+  ]
+}

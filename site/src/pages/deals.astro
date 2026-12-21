@@ -1,0 +1,59 @@
+---
+import Base from '../layouts/Base.astro';
+import Faq from '../components/Faq.astro';
+import Icon from '../components/Icon.astro';
+import { toolById, toolUrl } from '../lib/data';
+import { providerById, providerUrl, modelById, modelUrl } from '../lib/llm';
+import { dealsActive, dealsAll, BUILD_DATE, DEALS_CHECKED, DEAL_TYPE_LABEL, longDate, list } from '../lib/free';
+import { monthYear, faqLd, fit } from '../lib/seo';
+const items = dealsActive();
+const my = monthYear(BUILD_DATE);
+const link = (d: any) => d.id === 'gemini-38-flash-doubles' && modelById('gemini-3-8-flash') ? { href: modelUrl(modelById('gemini-3-8-flash')!), name: 'Gemini 3.8 Flash API pricing' }
+  : toolById(d.tool_id) ? { href: toolUrl(toolById(d.tool_id)!), name: toolById(d.tool_id)!.name + ' pricing' }
+  : providerById(d.tool_id) ? { href: providerUrl(providerById(d.tool_id)!), name: providerById(d.tool_id)!.name + ' pricing' } : null;
+const promos = items.filter((d) => d.type === 'promo_ends');
+const changes = items.filter((d) => d.type === 'price_change');
+const next = items[0];
+const title = fit(60, `AI Tool Deals & Promo Deadlines (${my})`, `AI Tool Deals & Promo Deadlines`);
+const description = fit(155, `AI tool deals, ${my}: ${items.length} promo deadlines and price changes with exact dates, sources and check dates. Expired offers are removed.`, `AI tool deals and promo deadlines with dates, sources and check dates.`);
+const answer = items.length ? `${items.length} dated AI tool offers and price changes are open or upcoming as of this build (${BUILD_DATE}). Next: ${next.title} on ${longDate(next.date)}. ${promos.length} are promos that end, ${changes.length} are announced price changes.` : `No dated AI tool deadlines are open as of ${BUILD_DATE}. Expired offers are removed automatically.`;
+const faq = [
+  ...(items.length ? [{ q: 'Which AI tool promos end soon?', a: promos.length ? promos.slice(0, 5).map((d) => `${d.title} (${longDate(d.date)})`).join('; ') + `. Each date comes from the vendor page linked in the table and was checked on the date shown.` : 'We have no dated promo deadlines open right now.' }] : []),
+  ...(changes.length ? [{ q: 'Which AI prices are about to change?', a: changes.map((d) => `${d.title} on ${longDate(d.date)}`).join('; ') + '. These are announced on the vendors\' own pages.' }] : []),
+  { q: 'How do you find these deals?', a: `Every row comes from our price-change calendar (data/history) or from a vendor's official pricing page that we re-read on the check date shown. We do not use coupon sites or third-party lists, and we do not invent dates.` },
+  { q: 'What happens to expired offers?', a: 'They are removed automatically at build time, and the table also hides any row whose date has passed when you open the page. Past price changes stay in our price change log.' },
+  { q: 'Do you earn commissions on these deals?', a: 'There are no affiliate links on this page. If we add any, they will be marked sponsored and explained in our affiliate disclosure, and they never change a date, price or order.' },
+];
+---
+<Base title={title} description={description} crumbs={[{ name: 'Deals', href: '/deals/' }]} ogSlug="default" dateModified={DEALS_CHECKED} jsonld={[faqLd(faq), { '@context': 'https://schema.org', '@type': 'ItemList', name: 'AI tool deals and promo deadlines', numberOfItems: items.length }]}>
+  <h1>AI tool deals and promo deadlines ({my})</h1>
+  <p class="answer"><strong>Quick answer:</strong> {answer}</p>
+  <p class="lead">Promos that are about to end and price changes that are already announced, with the exact date, the vendor page it came from and the day we checked it. Sorted by date; expired items disappear on their own. Data checked {DEALS_CHECKED}.</p>
+  {items.length > 0 ? <div class="scroll"><table id="deals-table">
+    <thead><tr><th scope="col">Date</th><th scope="col">Tool</th><th scope="col">What happens</th><th scope="col">Type</th><th scope="col">Checked / source</th></tr></thead>
+    <tbody>{items.map((d) => { const l = link(d); return (
+      <tr data-end={d.date} id={d.id}>
+        <td><strong>{longDate(d.date)}</strong></td>
+        <td>{l ? <a href={l.href}>{d.tool_name}</a> : d.tool_name}</td>
+        <td><strong>{d.title}</strong><span class="sub">{d.detail}</span><span class="sub mut">Vendor wording: “{d.evidence}”</span>{d.conflict && <span class="sub"><strong>Note:</strong> {d.conflict}</span>}</td>
+        <td><span class={`badge ${d.type === 'promo_ends' ? 'b-promo' : 'b-partial'}`}>{DEAL_TYPE_LABEL[d.type]}</span></td>
+        <td><span class="chip"><Icon name="cal" size={12} />{d.checked_at}</span> <a class="chip" href={d.source_url} rel="nofollow noopener" target="_blank">Source <Icon name="ext" size={11} /></a></td>
+      </tr>); })}</tbody>
+  </table></div> : <p>No dated deadlines are open right now. Check back soon, or see the <a href="/changes/">price change log</a>.</p>}
+  <p class="mut">The date shown is the day the promo ends or the new price starts, as stated by the vendor. Offers can end earlier or change without notice, so confirm at checkout. This page has no affiliate links; see the <a href="/disclosure/">affiliate disclosure</a>.</p>
+  <Faq items={faq} />
+  <h2>Related pages</h2>
+  <ul class="related-links">
+    <li><a href="/changes/">Price change log</a></li>
+    <li><a href="/changes/weekly/">Weekly price change reports</a></li>
+    <li><a href="/ai-video/free/">Free AI video generators</a></li>
+    <li><a href="/ai-voice/free/">Free text to speech and AI voice generators</a></li>
+    <li><a href="/ai-image/free/">Free AI image generators</a></li>
+    <li><a href="/llm/free/">Free AI chat plans and free LLM APIs</a></li>
+    <li><a href="/ai-video/cheapest/">Cheapest AI video generator</a></li>
+    <li><a href="/llm/cheapest-api/">Cheapest LLM API</a></li>
+  </ul>
+  <script is:inline>
+    (function () { var t = new Date().toISOString().slice(0, 10); document.querySelectorAll('#deals-table tr[data-end]').forEach(function (r) { if (t > r.getAttribute('data-end')) r.hidden = true; }); })();
+  </script>
+</Base>

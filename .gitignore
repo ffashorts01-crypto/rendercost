@@ -1,0 +1,37 @@
+# secrets / env
+.env
+.env.*
+!.env.example
+*.pem
+*.key
+.dev.vars
+.wrangler/
+cloudflare-*.json
+secrets/
+
+# dependencies / build output (rebuilt in CI)
+site/node_modules/
+site/dist/
+site/.astro/
+node_modules/
+
+# python
+**/__pycache__/
+*.pyc
+
+# local-only artifacts
+snapshots/reports/
+notes/alerts.log
+notes/lh/
+.lighthouseci/
+lhci_reports/
+
+# large raw vendor HTML (kept locally as evidence; text baselines + small evidence notes ARE committed)
+snapshots/raw/*.html
+health_report.md
+pr_body.md
+issue_body.md
+.indexnow/
+
+# internal notes (local only)
+notes/

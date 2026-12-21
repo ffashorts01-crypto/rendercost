@@ -1,0 +1,681 @@
+{
+ "date": "2026-12-19",
+ "series": {
+  "video_second": {
+   "label": "AI video generators, USD per second of video",
+   "median": 0.042,
+   "n": 11,
+   "min": 0.005,
+   "max": 0.1712,
+   "n_approx": 1,
+   "published": true,
+   "api_median": 0.07,
+   "api_n": 7,
+   "plan_median": 0.037,
+   "plan_n": 6
+  },
+  "audio_minute": {
+   "label": "Text to speech, USD per minute of speech",
+   "median": 0.034015,
+   "n": 4,
+   "min": 0.0135,
+   "max": 0.1375,
+   "n_approx": 3,
+   "published": true,
+   "api_median": 0.02675,
+   "api_n": 2,
+   "plan_median": 0.1375,
+   "plan_n": 3
+  },
+  "image": {
+   "label": "Image generators, USD per image",
+   "median": 0.025,
+   "n": 9,
+   "min": 0.009,
+   "max": 0.064,
+   "n_approx": 2,
+   "published": true,
+   "api_median": 0.03,
+   "api_n": 5,
+   "plan_median": 0.02375,
+   "plan_n": 4
+  },
+  "llm_1m": {
+   "label": "Text / LLM APIs, USD per 1M tokens (75% input / 25% output)",
+   "median": 1.625,
+   "n": 34,
+   "min": 0.14,
+   "max": 16.0,
+   "n_approx": 0,
+   "published": true,
+   "api_median": 1.625,
+   "api_n": 34,
+   "plan_median": null,
+   "plan_n": 0
+  }
+ },
+ "tools": {
+  "video_second": [
+   {
+    "tool_id": "google-flow",
+    "tool": "Google Flow / Veo / Gemini Omni",
+    "api": false,
+    "approx": false,
+    "value": 0.005,
+    "cost_id": "veo31lite_ultra200",
+    "label": "Veo 3.1 Lite 8s 720p in Flow, Google AI Ultra ($199.99)",
+    "source_url": "https://support.google.com/flow/answer/16526234?hl=en"
+   },
+   {
+    "tool_id": "pika",
+    "tool": "Pika",
+    "api": false,
+    "approx": false,
+    "value": 0.033333,
+    "cost_id": "h3flex_starter_m",
+    "label": "Pika H3 Flex 768p, Starter (monthly)",
+    "source_url": "https://pika.art/pricing"
+   },
+   {
+    "tool_id": "hailuo",
+    "tool": "Hailuo (MiniMax)",
+    "api": false,
+    "approx": false,
+    "value": 0.034,
+    "cost_id": "std_h3max_480",
+    "label": "MiniMax H3 Max 480p, Standard plan (yearly billing)",
+    "source_url": "https://hailuoai.video/subscribe"
+   },
+   {
+    "tool_id": "pixverse",
+    "tool": "PixVerse",
+    "api": true,
+    "approx": false,
+    "value": 0.039996,
+    "cost_id": "api_v6_720",
+    "label": "PixVerse V6 API, 720p, no audio",
+    "source_url": "https://pixverse.ai/en/ai-info-page"
+   },
+   {
+    "tool_id": "luma",
+    "tool": "Luma Dream Machine",
+    "api": false,
+    "approx": false,
+    "value": 0.04,
+    "cost_id": "ray32_720_ultra_m",
+    "label": "Ray3.2 720p, Ultra (monthly)",
+    "source_url": "https://lumalabs.ai/pricing"
+   },
+   {
+    "tool_id": "kling",
+    "tool": "Kling AI",
+    "api": true,
+    "approx": false,
+    "value": 0.042,
+    "cost_id": "api_k25t_720",
+    "label": "Kling 2.5 Turbo API, 720p",
+    "source_url": "https://kling.ai/document-api/pricing/base/video.md"
+   },
+   {
+    "tool_id": "meta-muse-video",
+    "tool": "Meta Muse Video 2 (Meta Model API)",
+    "api": true,
+    "approx": false,
+    "value": 0.08,
+    "cost_id": "api_mv2",
+    "label": "Muse Video 2 API, generated video (with audio)",
+    "source_url": "https://dev.meta.ai/docs/pricing-rate-limits"
+   },
+   {
+    "tool_id": "wan",
+    "tool": "Wan (Alibaba)",
+    "api": true,
+    "approx": false,
+    "value": 0.082513,
+    "cost_id": "api_fra_720",
+    "label": "Wan 3.0 API, 720p (Frankfurt/US region)",
+    "source_url": "https://www.alibabacloud.com/help/en/model-studio/wan3-0-video"
+   },
+   {
+    "tool_id": "runway",
+    "tool": "Runway",
+    "api": false,
+    "approx": false,
+    "value": 0.096,
+    "cost_id": "gen45_max_a",
+    "label": "Gen-4.5, Max plan (annual)",
+    "source_url": "https://runwayml.com/pricing"
+   },
+   {
+    "tool_id": "flux-video",
+    "tool": "FLUX 3.1 Video (Black Forest Labs)",
+    "api": true,
+    "approx": false,
+    "value": 0.1,
+    "cost_id": "f_t2v_hd",
+    "label": "FLUX 3.1 Video Fast, Text/Image to Video, HD (list price)",
+    "source_url": "https://bfl.ai/pricing"
+   },
+   {
+    "tool_id": "krea",
+    "tool": "Krea",
+    "api": false,
+    "approx": true,
+    "value": 0.1712,
+    "cost_id": "seed25_basic_a",
+    "label": "Seedance 2.5 720p, Basic (annual)",
+    "source_url": "https://www.krea.ai/pricing"
+   }
+  ],
+  "audio_minute": [
+   {
+    "tool_id": "google-tts",
+    "tool": "Google Cloud TTS / Gemini TTS",
+    "api": true,
+    "approx": false,
+    "value": 0.0135,
+    "cost_id": "gem38_min",
+    "label": "Gemini 3.8 Flash TTS (output audio only)",
+    "source_url": "https://ai.google.dev/gemini-api/docs/pricing"
+   },
+   {
+    "tool_id": "cartesia",
+    "tool": "Cartesia",
+    "api": false,
+    "approx": true,
+    "value": 0.02803,
+    "cost_id": "scale_min",
+    "label": "Sonic TTS, Scale",
+    "source_url": "https://www.cartesia.ai/pricing"
+   },
+   {
+    "tool_id": "elevenlabs",
+    "tool": "ElevenLabs",
+    "api": true,
+    "approx": true,
+    "value": 0.04,
+    "cost_id": "api_flash_min",
+    "label": "API Flash/Turbo",
+    "source_url": "https://elevenlabs.io/pricing/api"
+   },
+   {
+    "tool_id": "murf",
+    "tool": "Murf AI",
+    "api": false,
+    "approx": true,
+    "value": 0.1375,
+    "cost_id": "business_a_min",
+    "label": "Studio Business (annual billing)",
+    "source_url": "https://murf.ai/pricing"
+   }
+  ],
+  "image": [
+   {
+    "tool_id": "flux-bfl",
+    "tool": "FLUX (Black Forest Labs)",
+    "api": true,
+    "approx": false,
+    "value": 0.009,
+    "cost_id": "f3klein",
+    "label": "FLUX 3 Klein 1K",
+    "source_url": "https://bfl.ai/pricing"
+   },
+   {
+    "tool_id": "meta-muse-image",
+    "tool": "Meta Muse Image (Meta Model API)",
+    "api": true,
+    "approx": false,
+    "value": 0.01,
+    "cost_id": "mi2",
+    "label": "Muse Image 2.0 API",
+    "source_url": "https://dev.meta.ai/docs/pricing-rate-limits"
+   },
+   {
+    "tool_id": "adobe-firefly",
+    "tool": "Adobe Firefly",
+    "api": false,
+    "approx": true,
+    "value": 0.019999,
+    "cost_id": "premium_img",
+    "label": "Credit-based image, Firefly Premium",
+    "source_url": "https://www.adobe.com/products/firefly/plans.html"
+   },
+   {
+    "tool_id": "luma",
+    "tool": "Luma Dream Machine",
+    "api": false,
+    "approx": false,
+    "value": 0.0225,
+    "cost_id": "img26_low_1k_plus_a",
+    "label": "GPT Image 2.6 Low-1K, Plus (annual)",
+    "source_url": "https://lumalabs.ai/pricing"
+   },
+   {
+    "tool_id": "krea",
+    "tool": "Krea",
+    "api": false,
+    "approx": true,
+    "value": 0.025,
+    "cost_id": "nb21_basic_a",
+    "label": "Nano Banana 2.1 image, Basic (annual)",
+    "source_url": "https://www.krea.ai/pricing"
+   },
+   {
+    "tool_id": "ideogram",
+    "tool": "Ideogram",
+    "api": true,
+    "approx": false,
+    "value": 0.03,
+    "cost_id": "api_low",
+    "label": "Ideogram 4.6 API, Low quality 1K",
+    "source_url": "https://ideogram.ai/pricing"
+   },
+   {
+    "tool_id": "gemini-image",
+    "tool": "Gemini Image (Nano Banana)",
+    "api": true,
+    "approx": false,
+    "value": 0.0336,
+    "cost_id": "nb21",
+    "label": "Nano Banana 2.1, 1K",
+    "source_url": "https://ai.google.dev/gemini-api/docs/pricing"
+   },
+   {
+    "tool_id": "recraft",
+    "tool": "Recraft",
+    "api": true,
+    "approx": false,
+    "value": 0.035,
+    "cost_id": "v41",
+    "label": "Recraft V4.1 API",
+    "source_url": "https://www.recraft.ai/docs/api-reference/pricing"
+   },
+   {
+    "tool_id": "runway",
+    "tool": "Runway",
+    "api": false,
+    "approx": false,
+    "value": 0.064,
+    "cost_id": "img_max_a",
+    "label": "Gen-4 Image 1080p, Max (annual)",
+    "source_url": "https://runwayml.com/pricing"
+   }
+  ],
+  "llm_1m": [
+   {
+    "tool_id": "llm:muse-ember-1-1",
+    "tool": "Meta (Muse) Muse Ember 1.1",
+    "href": "/llm/muse-ember-1-1-api-pricing/",
+    "api": true,
+    "approx": false,
+    "value": 0.14,
+    "cost_id": "muse-ember-1-1",
+    "label": "Muse Ember 1.1 API, 75% input / 25% output",
+    "source_url": "https://dev.meta.ai/products/meta-model-api"
+   },
+   {
+    "tool_id": "llm:mistral-5-nano",
+    "tool": "Mistral AI Mistral 5 Nano",
+    "href": "/llm/mistral-5-nano-api-pricing/",
+    "api": true,
+    "approx": false,
+    "value": 0.15375,
+    "cost_id": "mistral-5-nano",
+    "label": "Mistral 5 Nano API, 75% input / 25% output",
+    "source_url": "https://docs.mistral.ai/inference/pricing"
+   },
+   {
+    "tool_id": "llm:gpt-6-luna",
+    "tool": "OpenAI GPT-6 Luna",
+    "href": "/llm/gpt-6-luna-api-pricing/",
+    "api": true,
+    "approx": false,
+    "value": 0.2,
+    "cost_id": "gpt-6-luna",
+    "label": "GPT-6 Luna API, 75% input / 25% output",
+    "source_url": "https://platform.openai.com/docs/pricing"
+   },
+   {
+    "tool_id": "llm:claude-haiku-5-5",
+    "tool": "Anthropic Claude Haiku 5.5",
+    "href": "/llm/claude-haiku-5-5-api-pricing/",
+    "api": true,
+    "approx": false,
+    "value": 0.2,
+    "cost_id": "claude-haiku-5-5",
+    "label": "Claude Haiku 5.5 API, 75% input / 25% output",
+    "source_url": "https://docs.anthropic.com/en/docs/about-claude/pricing"
+   },
+   {
+    "tool_id": "llm:muse-ember-1",
+    "tool": "Meta (Muse) Muse Ember 1.0",
+    "href": "/llm/muse-ember-1-api-pricing/",
+    "api": true,
+    "approx": false,
+    "value": 0.2,
+    "cost_id": "muse-ember-1",
+    "label": "Muse Ember 1.0 API, 75% input / 25% output",
+    "source_url": "https://dev.meta.ai/products/meta-model-api"
+   },
+   {
+    "tool_id": "llm:qwen3-8-flash",
+    "tool": "Alibaba Qwen Qwen3.8 Flash",
+    "href": "/llm/qwen3-8-flash-api-pricing/",
+    "api": true,
+    "approx": false,
+    "value": 0.23,
+    "cost_id": "qwen3-8-flash",
+    "label": "Qwen3.8 Flash API, 75% input / 25% output",
+    "source_url": "https://www.alibabacloud.com/help/en/model-studio/model-pricing"
+   },
+   {
+    "tool_id": "llm:mistral-small-4",
+    "tool": "Mistral AI Mistral Small 4",
+    "href": "/llm/mistral-small-4-api-pricing/",
+    "api": true,
+    "approx": false,
+    "value": 0.2625,
+    "cost_id": "mistral-small-4",
+    "label": "Mistral Small 4 API, 75% input / 25% output",
+    "source_url": "https://docs.mistral.ai/models/model-cards/mistral-small-4-0-26-03"
+   },
+   {
+    "tool_id": "llm:minimax-m3-1-flash",
+    "tool": "MiniMax MiniMax-M3.1-Flash",
+    "href": "/llm/minimax-m3-1-flash-api-pricing/",
+    "api": true,
+    "approx": false,
+    "value": 0.2625,
+    "cost_id": "minimax-m3-1-flash",
+    "label": "MiniMax-M3.1-Flash API, 75% input / 25% output",
+    "source_url": "https://platform.minimax.io/docs/guides/pricing"
+   },
+   {
+    "tool_id": "llm:cohere-command-r",
+    "tool": "Cohere Command R",
+    "href": "/llm/cohere-command-r-api-pricing/",
+    "api": true,
+    "approx": false,
+    "value": 0.2625,
+    "cost_id": "cohere-command-r",
+    "label": "Command R API, 75% input / 25% output",
+    "source_url": "https://cohere.com/pricing"
+   },
+   {
+    "tool_id": "llm:mistral-5-flash",
+    "tool": "Mistral AI Mistral 5 Flash",
+    "href": "/llm/mistral-5-flash-api-pricing/",
+    "api": true,
+    "approx": false,
+    "value": 0.3075,
+    "cost_id": "mistral-5-flash",
+    "label": "Mistral 5 Flash API, 75% input / 25% output",
+    "source_url": "https://docs.mistral.ai/inference/pricing"
+   },
+   {
+    "tool_id": "llm:deepseek-flash",
+    "tool": "DeepSeek DeepSeek V4.1 Flash",
+    "href": "/llm/deepseek-flash-api-pricing/",
+    "api": true,
+    "approx": false,
+    "value": 0.525,
+    "cost_id": "deepseek-flash",
+    "label": "DeepSeek V4.1 Flash API, 75% input / 25% output",
+    "source_url": "https://api-docs.deepseek.com/quick_start/pricing"
+   },
+   {
+    "tool_id": "llm:perplexity-sonar",
+    "tool": "Perplexity Perplexity Sonar",
+    "href": "/llm/perplexity-sonar-api-pricing/",
+    "api": true,
+    "approx": false,
+    "value": 0.8125,
+    "cost_id": "perplexity-sonar",
+    "label": "Perplexity Sonar API, 75% input / 25% output",
+    "source_url": "https://docs.perplexity.ai/docs/agent-api/models"
+   },
+   {
+    "tool_id": "llm:gemini-3-5-flash-lite",
+    "tool": "Google Gemini Gemini 3.5 Flash-Lite",
+    "href": "/llm/gemini-3-5-flash-lite-api-pricing/",
+    "api": true,
+    "approx": false,
+    "value": 0.85,
+    "cost_id": "gemini-3-5-flash-lite",
+    "label": "Gemini 3.5 Flash-Lite API, 75% input / 25% output",
+    "source_url": "https://ai.google.dev/gemini-api/docs/pricing"
+   },
+   {
+    "tool_id": "llm:mistral-large-4",
+    "tool": "Mistral AI Mistral Large 4",
+    "href": "/llm/mistral-large-4-api-pricing/",
+    "api": true,
+    "approx": false,
+    "value": 1.05,
+    "cost_id": "mistral-large-4",
+    "label": "Mistral Large 4 API, 75% input / 25% output",
+    "source_url": "https://docs.mistral.ai/models/mistral-large-4-0"
+   },
+   {
+    "tool_id": "llm:minimax-m4",
+    "tool": "MiniMax MiniMax-M4",
+    "href": "/llm/minimax-m4-api-pricing/",
+    "api": true,
+    "approx": false,
+    "value": 1.375,
+    "cost_id": "minimax-m4",
+    "label": "MiniMax-M4 API, 75% input / 25% output",
+    "source_url": "https://platform.minimax.io/docs/guides/pricing"
+   },
+   {
+    "tool_id": "llm:gemini-3-8-flash",
+    "tool": "Google Gemini Gemini 3.8 Flash",
+    "href": "/llm/gemini-3-8-flash-api-pricing/",
+    "api": true,
+    "approx": false,
+    "value": 1.5,
+    "cost_id": "gemini-3-8-flash",
+    "label": "Gemini 3.8 Flash API, 75% input / 25% output",
+    "source_url": "https://ai.google.dev/gemini-api/docs/pricing"
+   },
+   {
+    "tool_id": "llm:grok-4-3",
+    "tool": "xAI Grok Grok 4.3",
+    "href": "/llm/grok-4-3-api-pricing/",
+    "api": true,
+    "approx": false,
+    "value": 1.5625,
+    "cost_id": "grok-4-3",
+    "label": "Grok 4.3 API, 75% input / 25% output",
+    "source_url": "https://docs.x.ai/docs/models"
+   },
+   {
+    "tool_id": "llm:gemini-live-1",
+    "tool": "Google Gemini Gemini Live 1",
+    "href": "/llm/gemini-live-1-api-pricing/",
+    "api": true,
+    "approx": false,
+    "value": 1.6875,
+    "cost_id": "gemini-live-1",
+    "label": "Gemini Live 1 API, 75% input / 25% output",
+    "source_url": "https://ai.google.dev/gemini-api/docs/pricing"
+   },
+   {
+    "tool_id": "llm:deepseek-v4-pro",
+    "tool": "DeepSeek DeepSeek V4 Pro",
+    "href": "/llm/deepseek-v4-pro-api-pricing/",
+    "api": true,
+    "approx": false,
+    "value": 1.98,
+    "cost_id": "deepseek-v4-pro",
+    "label": "DeepSeek V4 Pro API, 75% input / 25% output",
+    "source_url": "https://api-docs.deepseek.com/quick_start/pricing"
+   },
+   {
+    "tool_id": "llm:gpt-6-1-terra",
+    "tool": "OpenAI GPT-6.1 Terra",
+    "href": "/llm/gpt-6-1-terra-api-pricing/",
+    "api": true,
+    "approx": false,
+    "value": 2.0,
+    "cost_id": "gpt-6-1-terra",
+    "label": "GPT-6.1 Terra API, 75% input / 25% output",
+    "source_url": "https://platform.openai.com/docs/pricing"
+   },
+   {
+    "tool_id": "llm:muse-spark-1-3",
+    "tool": "Meta (Muse) Muse Spark 1.3",
+    "href": "/llm/muse-spark-1-3-api-pricing/",
+    "api": true,
+    "approx": false,
+    "value": 2.0,
+    "cost_id": "muse-spark-1-3",
+    "label": "Muse Spark 1.3 API, 75% input / 25% output",
+    "source_url": "https://dev.meta.ai/products/meta-model-api"
+   },
+   {
+    "tool_id": "llm:qwen4-max",
+    "tool": "Alibaba Qwen Qwen4 Max",
+    "href": "/llm/qwen4-max-api-pricing/",
+    "api": true,
+    "approx": false,
+    "value": 2.25,
+    "cost_id": "qwen4-max",
+    "label": "Qwen4 Max API, 75% input / 25% output",
+    "source_url": "https://www.alibabacloud.com/help/en/model-studio/model-pricing"
+   },
+   {
+    "tool_id": "llm:minimax-m4-highspeed",
+    "tool": "MiniMax MiniMax-M4-Highspeed",
+    "href": "/llm/minimax-m4-highspeed-api-pricing/",
+    "api": true,
+    "approx": false,
+    "value": 2.75,
+    "cost_id": "minimax-m4-highspeed",
+    "label": "MiniMax-M4-Highspeed API, 75% input / 25% output",
+    "source_url": "https://platform.minimax.io/docs/guides/pricing"
+   },
+   {
+    "tool_id": "llm:gemini-4-hydrogen",
+    "tool": "Google Gemini Gemini 4 Hydrogen",
+    "href": "/llm/gemini-4-hydrogen-api-pricing/",
+    "api": true,
+    "approx": false,
+    "value": 3.0,
+    "cost_id": "gemini-4-hydrogen",
+    "label": "Gemini 4 Hydrogen API, 75% input / 25% output",
+    "source_url": "https://ai.google.dev/gemini-api/docs/pricing"
+   },
+   {
+    "tool_id": "llm:grok-4-7",
+    "tool": "xAI Grok Grok 4.7",
+    "href": "/llm/grok-4-7-api-pricing/",
+    "api": true,
+    "approx": false,
+    "value": 3.0,
+    "cost_id": "grok-4-7",
+    "label": "Grok 4.7 API, 75% input / 25% output",
+    "source_url": "https://docs.x.ai/docs/models"
+   },
+   {
+    "tool_id": "llm:gpt-6-2-sol",
+    "tool": "OpenAI GPT-6.2 Sol",
+    "href": "/llm/gpt-6-2-sol-api-pricing/",
+    "api": true,
+    "approx": false,
+    "value": 4.0,
+    "cost_id": "gpt-6-2-sol",
+    "label": "GPT-6.2 Sol API, 75% input / 25% output",
+    "source_url": "https://platform.openai.com/docs/pricing"
+   },
+   {
+    "tool_id": "llm:claude-sonnet-5-5",
+    "tool": "Anthropic Claude Sonnet 5.5",
+    "href": "/llm/claude-sonnet-5-5-api-pricing/",
+    "api": true,
+    "approx": false,
+    "value": 4.0,
+    "cost_id": "claude-sonnet-5-5",
+    "label": "Claude Sonnet 5.5 API, 75% input / 25% output",
+    "source_url": "https://docs.anthropic.com/en/docs/about-claude/pricing"
+   },
+   {
+    "tool_id": "llm:gemini-4-neon",
+    "tool": "Google Gemini Gemini 4 Neon",
+    "href": "/llm/gemini-4-neon-api-pricing/",
+    "api": true,
+    "approx": false,
+    "value": 6.0,
+    "cost_id": "gemini-4-neon",
+    "label": "Gemini 4 Neon API, 75% input / 25% output",
+    "source_url": "https://ai.google.dev/gemini-api/docs/pricing"
+   },
+   {
+    "tool_id": "llm:claude-opus-5-5",
+    "tool": "Anthropic Claude Opus 5.5",
+    "href": "/llm/claude-opus-5-5-api-pricing/",
+    "api": true,
+    "approx": false,
+    "value": 8.0,
+    "cost_id": "claude-opus-5-5",
+    "label": "Claude Opus 5.5 API, 75% input / 25% output",
+    "source_url": "https://docs.anthropic.com/en/docs/about-claude/pricing"
+   },
+   {
+    "tool_id": "llm:gemini-4-carbon",
+    "tool": "Google Gemini Gemini 4 Carbon",
+    "href": "/llm/gemini-4-carbon-api-pricing/",
+    "api": true,
+    "approx": false,
+    "value": 8.0,
+    "cost_id": "gemini-4-carbon",
+    "label": "Gemini 4 Carbon API, 75% input / 25% output",
+    "source_url": "https://ai.google.dev/gemini-api/docs/pricing"
+   },
+   {
+    "tool_id": "llm:muse-wonder-1",
+    "tool": "Meta (Muse) Muse Wonder 1.0",
+    "href": "/llm/muse-wonder-1-api-pricing/",
+    "api": true,
+    "approx": false,
+    "value": 8.0,
+    "cost_id": "muse-wonder-1",
+    "label": "Muse Wonder 1.0 API, 75% input / 25% output",
+    "source_url": "https://dev.meta.ai/products/meta-model-api"
+   },
+   {
+    "tool_id": "llm:gpt-6-3-astra",
+    "tool": "OpenAI GPT-6.3 Astra",
+    "href": "/llm/gpt-6-3-astra-api-pricing/",
+    "api": true,
+    "approx": false,
+    "value": 16.0,
+    "cost_id": "gpt-6-3-astra",
+    "label": "GPT-6.3 Astra API, 75% input / 25% output",
+    "source_url": "https://platform.openai.com/docs/pricing"
+   },
+   {
+    "tool_id": "llm:gpt-6-2-astra",
+    "tool": "OpenAI GPT-6.2 Astra",
+    "href": "/llm/gpt-6-2-astra-api-pricing/",
+    "api": true,
+    "approx": false,
+    "value": 16.0,
+    "cost_id": "gpt-6-2-astra",
+    "label": "GPT-6.2 Astra API, 75% input / 25% output",
+    "source_url": "https://platform.openai.com/docs/pricing"
+   },
+   {
+    "tool_id": "llm:claude-fable-5-2",
+    "tool": "Anthropic Claude Fable 5.2",
+    "href": "/llm/claude-fable-5-2-api-pricing/",
+    "api": true,
+    "approx": false,
+    "value": 16.0,
+    "cost_id": "claude-fable-5-2",
+    "label": "Claude Fable 5.2 API, 75% input / 25% output",
+    "source_url": "https://docs.anthropic.com/en/docs/about-claude/pricing"
+   }
+  ]
+ }
+}

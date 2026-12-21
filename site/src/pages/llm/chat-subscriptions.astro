@@ -1,0 +1,40 @@
+---
+import Base from '../../layouts/Base.astro';
+import Faq from '../../components/Faq.astro';
+import { llmProviders, providerUrl, LLM_CHECKED, planPrice, planBilling, isBusiness, planRankable } from '../../lib/llm';
+const all = llmProviders.flatMap((p) => p.plans.map((pl) => ({ ...pl, provider: p })));
+const personal = all.filter((pl) => !isBusiness(pl));
+const business = all.filter((pl) => isBusiness(pl));
+const sortKey = (pl: any) => (pl.price === null ? 1e9 : pl.price);
+const app = (pl: any) => pl.provider.consumer || pl.provider.name;
+const paid = personal.filter(planRankable).sort((a, b) => a.price! - b.price! || app(a).localeCompare(app(b)));
+const twenty = paid.filter((pl) => pl.price! >= 14 && pl.price! <= 21);
+const top = personal.filter((pl) => !pl.under_review && pl.price !== null && pl.price >= 99).sort((a, b) => a.price! - b.price!);
+const promos = all.filter((pl) => pl.promo);
+const missing = llmProviders.filter((p) => p.browser_needed.length && p.consumer);
+const bill = (pl: any) => pl.billing === 'annual' ? ' a month billed annually' : ' a month';
+const faq = [
+  { q: 'What is the cheapest paid AI chat subscription?', a: `${app(paid[0])} ${paid[0].name} at $${paid[0].price}${bill(paid[0])}, among the plans whose price is published on the official page.` },
+  { q: 'How much do the $20-class plans cost?', a: twenty.map((pl) => `${app(pl)} ${pl.name} $${pl.price}${pl.billing === 'annual' ? ' (billed annually)' : ''}`).join('; ') + '.' },
+  { q: 'What do the top-tier plans cost?', a: top.map((pl) => `${app(pl)} ${pl.name} ${planPrice(pl)}${bill(pl)}`).join('; ') + '.' },
+  { q: 'Are the bonus credits and launch offers included in the price?', a: 'No. Limited-time extras such as bonus credits or extra usage are shown as promotions next to the plan, never as part of the base price.' },
+];
+---
+<Base title={`AI chat subscriptions compared: ChatGPT, Claude, Gemini, Grok, Perplexity, Mistral (${LLM_CHECKED.slice(0, 4)})`} description={`Monthly prices of AI chat plans from official pages: ${paid.slice(0, 4).map((pl) => `${app(pl)} ${pl.name} $${pl.price}`).join(', ')} and more, plus team plans. Checked ${LLM_CHECKED}.`} crumbs={[{ name: 'Text / LLM', href: '/llm/' }, { name: 'Chat subscriptions', href: '/llm/chat-subscriptions/' }]} ogSlug="llm" dateModified={LLM_CHECKED} jsonld={[{ '@context': 'https://schema.org', '@type': 'FAQPage', mainEntity: faq.map((f) => ({ '@type': 'Question', name: f.q, acceptedAnswer: { '@type': 'Answer', text: f.a } })) }]}>
+  <h1>AI chat subscriptions compared</h1>
+  <p class="lead">What the consumer chat apps cost per month, straight from each provider’s pricing page. Usage limits differ and are rarely given as numbers, so compare features on the provider pages before you pay.</p>
+  <h2>Personal plans</h2>
+  <div class="scroll"><table class="sortable"><thead><tr><th scope="col" data-sort>App</th><th scope="col" data-sort>Plan</th><th scope="col" data-sort class="num">Price / month</th><th scope="col">Billing</th><th scope="col">Quoted</th><th scope="col">Source</th></tr></thead><tbody>
+    {personal.sort((a, b) => sortKey(a) - sortKey(b)).map((pl) => <tr><td><a href={providerUrl(pl.provider)}>{app(pl)}</a></td><td>{pl.name}{pl.under_review && <span class="badge b-review">Under review</span>}{pl.region && <span class="sub">{pl.region}</span>}{pl.note && <span class="sub">{pl.note}</span>}{pl.promo && <span class="sub"><span class="badge b-promo" style="margin-left:0">Promo</span> {pl.promo}</span>}</td><td class="num" data-v={sortKey(pl)}>{planPrice(pl)}</td><td>{planBilling(pl)}</td><td class="mut">“{pl.evidence}”</td><td><a class="chip" href={pl.source_url} rel="nofollow noopener" target="_blank">Official page</a></td></tr>)}
+  </tbody></table></div>
+  <h2>Team and business plans</h2>
+  <div class="scroll"><table class="sortable"><thead><tr><th scope="col" data-sort>App</th><th scope="col" data-sort>Plan</th><th scope="col" data-sort class="num">Price / month</th><th scope="col">Billing</th><th scope="col">Quoted</th><th scope="col">Source</th></tr></thead><tbody>
+    {business.sort((a, b) => sortKey(a) - sortKey(b)).map((pl) => <tr><td><a href={providerUrl(pl.provider)}>{app(pl)}</a></td><td>{pl.name}{pl.note && <span class="sub">{pl.note}</span>}{pl.promo && <span class="sub"><span class="badge b-promo" style="margin-left:0">Promo</span> {pl.promo}</span>}</td><td class="num" data-v={sortKey(pl)}>{planPrice(pl)}</td><td>{planBilling(pl)}</td><td class="mut">“{pl.evidence}”</td><td><a class="chip" href={pl.source_url} rel="nofollow noopener" target="_blank">Official page</a></td></tr>)}
+  </tbody></table></div>
+  {all.filter((pl) => pl.under_review).map((pl) => <div class="note" role="note"><strong>{app(pl)} {pl.name} is under review:</strong> {pl.review_reason}</div>)}
+  {promos.length > 0 && <div class="note" role="note"><strong>Limited-time offers are not the base price.</strong> {[...new Set(promos.map((pl) => `${app(pl)}: ${pl.promo}`))].join(' ')}</div>}
+  {missing.length > 0 && <><h2>Not listed yet</h2>
+  <ul>{missing.map((p) => <li><a href={providerUrl(p)}>{p.consumer}</a>: the official page ({p.browser_needed.map((u) => u.replace(/^https:\/\//, '')).join(', ')}) does not show prices without a browser. We will add them after a manual check.</li>)}</ul></>}
+  <p class="mut">“From” means the page shows only a starting price. Prices exclude tax where the page says so (Mistral) and are US prices where the page is regional (Google). Perplexity shows only annual-billing prices, so no monthly price is listed. Need API access instead? See <a href="/llm/">LLM API pricing</a>.</p>
+  <Faq items={faq} />
+</Base>

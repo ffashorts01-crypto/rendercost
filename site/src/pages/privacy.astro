@@ -1,0 +1,25 @@
+---
+import Base from '../layouts/Base.astro';
+---
+<Base title="Privacy: what RenderCost stores — RenderCost" description="What RenderCost stores when you sign up for price-change alerts, where it is stored, who can see it and how to unsubscribe or have it deleted." ogSlug="default" dateModified="2026-12-15" crumbs={[{name:'Privacy',href:'/privacy/'}]} hideSignup={true}>
+  <h1>Privacy</h1>
+  <p class="lead">RenderCost is a price comparison site. Browsing it needs no account. The only personal data we collect is what you type into a price-alert form.</p>
+  <h2 id="alerts">Price-change alerts</h2>
+  <p>If you submit the alert form (the general one or a “Notify me when &lt;tool&gt; prices change” form on a tool page), we store:</p>
+  <ul>
+    <li>your email address;</li>
+    <li>what you asked to follow: a category and/or tool names;</li>
+    <li>the page you submitted the form from;</li>
+    <li>that you ticked the consent box, which version of the consent text applied, and the date and time;</li>
+    <li>a random token that lets you unsubscribe;</li>
+    <li>for spam protection only, a one-way hash of your IP address with a counter, kept for a short time. We do not store your IP address itself.</li>
+  </ul>
+  <h2>Where it is stored and who sees it</h2>
+  <p>The data is stored in a database on Cloudflare (D1), the same provider that hosts this site. We do not use any third-party email or newsletter service today, we do not sell or share the list, and we do not use it for anything other than the price-change alerts you asked for. Only the site owner can read it.</p>
+  <p>Alerts are not being sent yet. When we start sending, we will email you only about changes to the prices we track, and every email will carry an unsubscribe link. If we ever move to an email-sending service, this page will say which one before we send anything through it.</p>
+  <h2>Unsubscribe or delete your data</h2>
+  <p>When you sign up, the confirmation shows a personal unsubscribe link (<code>/unsubscribe/?t=…</code>). Opening it and pressing the button deletes your email address and everything stored with it. When alert emails start, each email will contain the same link, and you can also reply to any email we send you to ask for deletion. We have no separate contact mailbox on this site yet.</p>
+  <h2>Cookies and tracking</h2>
+  <p>The site stores two preferences in your browser only (localStorage): the light or dark theme and the display currency. They are never sent to us. The forms set no cookies.</p>
+  <p class="mut">Last updated 2026-12-15.</p>
+</Base>

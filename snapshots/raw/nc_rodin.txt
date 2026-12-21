@@ -1,0 +1,307 @@
+Pricing Plans for AI 3D Generation | Hyper3D Rodin 
+ChatAvatar
+Rodin
+ 0 
+ H H Hyper3D User 
+ Change Username Change Avatar Change Password Logout 
+ Free 7-Day Trial Subscribe 
+ --> Products Rodin ChatAvatar 
+ Features Image To 3D One image is enough for Rodin to generate most objects. Optional additional views can provide more visual detail when you want extra control. Text To 3D From text prompt to 3D object — instantly. WorldGen Turn images into editable 3D worlds with independent objects and realistic physical relationships. API Plug our creative AI into your app or workflow. MCP Connect Al agents to Hyper3D3D generation tools. 
+ AI Media AI Video Generator AI Image Generator 
+ OmniCraft AI Image Remix AI Image Enhancer AI Texture Generator AI HDRI Generator 3D Model Search Engine SVG to 3D Converter 3D Mesh Editor 
+ API 
+ Pricing 
+ Resources Help Center Community 
+ Story 
+ Research 
+ Blog 
+ Changelog 
+ 3d-prompts 
+ Use Cases 3D Printing 
+ Animation 
+ Game Development 
+ Automotive Design 
+ NFT Creation 
+ E-commerce 
+ VR/AR 
+ Character Design 
+ Metaverse 
+ Jewelry Design 
+ Mechanical Engineering 
+ Plug-ins Blender 
+ Unity 
+ Unreal 
+ Godot 
+ Maya 
+ 3DS Max 
+ ComfyUI 
+ Styles 21 
+ Abstract Anime Cartoon Cel-Shaded Fantasy Flat Gothic Hand-Painted Industrial Isometric Low Poly Medieval Minimalist Modern Organic Photorealistic Pixel Art Realistic Retro Stylized Voxel 
+ Products ▾ Rodin 
+ ChatAvatar 
+ Features ▾ Image To 3D 
+ Text To 3D 
+ WorldGen 
+ API 
+ MCP 
+ AI Media AI Video Generator AI Image Generator 
+ OmniCraft AI Image Remix AI Image Enhancer AI Texture Generator AI HDRI Generator 3D Model Search Engine SVG to 3D Converter 3D Mesh Editor 
+ API Pricing Resources ▾ Community Story Research Blog Changelog 3d-prompts 
+ Use Cases 3D Printing Animation Game Development Automotive Design NFT Creation E-commerce VR/AR Character Design Metaverse Jewelry Design Mechanical Engineering 
+ Plug-ins Blender Unity Unreal Godot Maya 3DS Max ComfyUI 
+ Styles Abstract Anime Cartoon Cel-Shaded Fantasy Flat Gothic Hand-Painted Industrial Isometric Low Poly Medieval Minimalist Modern Organic Photorealistic Pixel Art Realistic Retro Stylized Voxel 
+ Help Center 
+ Add On API 0 ! 
+ H H Hyper3D User 
+ Language English ▲ ▼ English 中文 Deutsch 日本語 한국어 Русский Português Français Español العربية Türkçe Italiano 
+ Change Username Change Avatar Change Password 
+ Profile Settings 
+ Email Preferences Manage Billing Info Cancel Subscriptions 
+ Manage Subscription 
+ Terms Privacy Policy 
+ User Agreements 
+ Logout 
+ Login English 中文 Deutsch 日本語 한국어 Русский Português Français Español العربية Türkçe Italiano 
+ Avatar Text/Image to 3D Avatar 
+ 3D 
+ Video Image Video Generators 
+ Texture Generator Image Enhancer Image Remix HDRI Generation Rodin Search Vector to 3D Mesh Editor Model Viewer Format Convertor 
+ --> Products Rodin ChatAvatar 
+ Features Image To 3D One image is enough for Rodin to generate most objects. Optional additional views can provide more visual detail when you want extra control. Text To 3D From text prompt to 3D object — instantly. WorldGen Turn images into editable 3D worlds with independent objects and realistic physical relationships. API Plug our creative AI into your app or workflow. MCP Connect Al agents to Hyper3D3D generation tools. 
+ AI Media AI Video Generator AI Image Generator 
+ OmniCraft AI Image Remix AI Image Enhancer AI Texture Generator AI HDRI Generator 3D Model Search Engine SVG to 3D Converter 3D Mesh Editor 
+ API 
+ Pricing 
+ Resources Help Center Community 
+ Story 
+ Research 
+ Blog 
+ Changelog 
+ 3d-prompts 
+ Use Cases 3D Printing 
+ Animation 
+ Game Development 
+ Automotive Design 
+ NFT Creation 
+ E-commerce 
+ VR/AR 
+ Character Design 
+ Metaverse 
+ Jewelry Design 
+ Mechanical Engineering 
+ Plug-ins Blender 
+ Unity 
+ Unreal 
+ Godot 
+ Maya 
+ 3DS Max 
+ ComfyUI 
+ Styles 21 
+ Abstract Anime Cartoon Cel-Shaded Fantasy Flat Gothic Hand-Painted Industrial Isometric Low Poly Medieval Minimalist Modern Organic Photorealistic Pixel Art Realistic Retro Stylized Voxel 
+ Products ▾ Rodin 
+ ChatAvatar 
+ Features ▾ Image To 3D 
+ Text To 3D 
+ WorldGen 
+ API 
+ MCP 
+ AI Media AI Video Generator AI Image Generator 
+ OmniCraft AI Image Remix AI Image Enhancer AI Texture Generator AI HDRI Generator 3D Model Search Engine SVG to 3D Converter 3D Mesh Editor 
+ API Pricing Resources ▾ Community Story Research Blog Changelog 3d-prompts 
+ Use Cases 3D Printing Animation Game Development Automotive Design NFT Creation E-commerce VR/AR Character Design Metaverse Jewelry Design Mechanical Engineering 
+ Plug-ins Blender Unity Unreal Godot Maya 3DS Max ComfyUI 
+ Styles Abstract Anime Cartoon Cel-Shaded Fantasy Flat Gothic Hand-Painted Industrial Isometric Low Poly Medieval Minimalist Modern Organic Photorealistic Pixel Art Realistic Retro Stylized Voxel 
+ Help Center 
+ Sign up for free Login Workspace 
+ Pricing
+ Simple plans for Rodin 3D generation, API access, ChatAvatar previews, OmniCraft tools, and production support.
+ TRUSTED BY CREATORS AND TEAMS BUILDING REAL 3D ASSETS
+ Monthly Yearly Save 20% 
+ Prices can’t be shown right now. Try again 
+ Free
+ Free previews for some models.
+ $0 $0 / mo / mo 
+ Direct credits cost $1.5 per credit. Direct credits cost $1.5 per credit. 
+ Rodin
+ Free previews for some models
+ Export from legacy models
+ Basic image-to-3D and text-to-3D exploration
+ Workspace
+ 10 private assets
+ Public gallery publishing
+ Pay by result workflow
+ Start free Creator
+ For artists, indie teams, and creators producing 3D assets regularly.
+ Popular 
+ $30 $24 / mo / mo 
+ Billed monthly - $30 / month. Billed yearly - $288 today. 
+ Estimated output About 60 models 
+ $30 $60 $120 $180 $240 
+ Rodin
+ Multi-image to 3D
+ Smart Low-Poly
+ HD Texture and Custom Texture
+ Baked normals from high-poly
+ Redos: Geometry x20; Material x6
+ More polycount options
+ Image & Video
+ Free Creator tier models
+ Seedream and default models
+ OmniCraft
+ Image Remix - Free
+ HDRI Generator - Free 8K
+ Texture Generator - Free downloads
+ Image Enhancer - Unlimited 2K and 4K
+ Workspace
+ Unlimited export and any use
+ Unlimited private assets
+ Choose Creator Business
+ For studios, product teams, and API workflows that need scale.
+ API access 
+ $120 $96 / mo / mo 
+ Billed monthly - $120 / month. Billed yearly - $1,152 today. 
+ Estimated output About 416 models 
+ $120 $240 $480 $720 $1200 
+ Everything in Creator
+ All Creator Rodin, Image & Video, OmniCraft, and workspace benefits
+ Rodin
+ Full API access
+ High-resolution textures and High-Poly Quads
+ Redos: Geometry x50; Material x15
+ 120 RPM on first three tiers; 240 RPM on higher tiers
+ Image & Video
+ Free featured Business tier models
+ Nano Banana 2, Veo 3.1, Seedance X30
+ ChatAvatar
+ 3D preview before purchase
+ Commercial license included
+ Choose Business Enterprise
+ For production teams that need security, deployment, and custom support.
+ Custom 
+ Let’s Talk Let’s Talk 
+ Custom usage, deployment, and support terms. Custom annual agreements available. 
+ Enterprise controls
+ Team-grade controls and administration
+ Private on-premise deployment
+ Custom LoRA and fine-tuning
+ Volume discount
+ AI+Artist support for nearly production-ready 3D assets
+ Talk to sales Education
+ For verified students, educators, classrooms, and learning programs. 
+ Verify education Compare Plans
+ Compare credits, Rodin features, API access, ChatAvatar, OmniCraft, and production controls.
+ Free $0 $0 Direct credits cost $1.5 per credit. Direct credits cost $1.5 per credit. Creator $30 $24 Billed monthly - $30 / month. Billed yearly - $288 today. Business $120 $96 Billed monthly - $120 / month. Billed yearly - $1,152 today. Enterprise Let’s Talk Let’s Talk Custom usage, deployment, and support terms. Custom annual agreements available. 
+ Free
+ Creator
+ Business
+ Enterprise
+ Rodin 3D generation 
+ Pay by result before confirm
+ Multi-image to 3D
+ Limited 
+ Smart Low-Poly
+ — 
+ HD Texture and Custom Texture
+ — 
+ Baked normals from high-poly
+ — 
+ Redos
+ Basic 
+ Redos: Geometry x20 ; Material x6 
+ Redos: Geometry x50 ; Material x15 
+ Custom 
+ API access
+ — 
+ — 
+ Full access 
+ Custom 
+ API RPM
+ — 
+ — 
+ 120 or 240 RPM 
+ Custom 
+ 3D Toolkits 
+ Basic Image / Video Models
+ — 
+ Premium Image / Video Models
+ — 
+ — 
+ OmniCraft Image Remix
+ Limited 
+ OmniCraft HDRI Generator
+ Limited 
+ 8K 
+ 8K 
+ Custom 
+ OmniCraft Image Enhancer
+ — 
+ 2K and 4K 
+ 2K and 4K 
+ Custom 
+ ChatAvatar 3D preview
+ — 
+ — 
+ ChatAvatar commercial license
+ — 
+ — 
+ Workspace and production 
+ Unlimited export and any use
+ — 
+ Unlimited private assets
+ — 
+ Team-grade controls and administration
+ — 
+ — 
+ — 
+ Private on-premise deployment
+ — 
+ — 
+ — 
+ Custom LoRA and fine-tuning
+ — 
+ — 
+ — 
+ AI+Artist production support
+ — 
+ — 
+ — 
+ Pricing FAQ
+ How does Hyper3D billing work? 
+ Hyper3D supports monthly and yearly subscriptions. Yearly plans show a monthly equivalent and renew annually. Generation is pay by result: you can preview results before confirming credit spend. 
+ What is the difference between Creator and Business? 
+ Creator supports individual production workflows, while Business adds full API access, higher Rodin redo limits, High-Poly Quad options, featured image and video models, and ChatAvatar commercial benefits. 
+ Does Education include Creator benefits? 
+ Yes. Education includes Creator tier benefits at education pricing, but it requires verification for eligible students, educators, classrooms, or learning programs. 
+ Do credits expire? 
+ Subscription credits renew each billing cycle. Direct credits cost more than subscription credits, but are designed to remain available longer for flexible usage. 
+ Which plan should API teams choose? 
+ Choose Business for standard API access and production automation. Choose Enterprise if you need custom deployment, team controls, custom fine-tuning, or volume pricing. 
+ Can I use generated assets commercially? 
+ Paid plans include broader export and usage rights. Business also includes ChatAvatar commercial license benefits. Review the current terms before using assets in regulated or high-risk contexts. 
+ Ready to Create Nearly Production-Ready 3D Assets?
+ Create with Rodin, then upgrade when you need more credits, API access, or team workflows.
+ Start free 
+ {config.brand.email}
+ )
+ } --> TRUSTPILOT
+ {config.trust.ratingText} --> 
+ Ask AI about us
+ Product
+ ChatAvatar Rodin OmniCraft Changelog 
+ Features
+ Text to 3D Image to 3D AI Video Generator AI Image Generator API 
+ Tools
+ HDRI Generator Image Enhancer Vector to 3D Image Remix Texture Generator Rodin Search Mesh Editor Model Viewer Format Converter 
+ Plug-ins
+ Blender Unreal Unity Godot OV/Isaac C4D Maya 3D Max 
+ Legal
+ Terms of Use Privacy Policy Fulfillment Policy 
+ Contact Us
+© 2026 Deemos Corporation. All rights reserved 
+ Terms of Use Privacy Policy Fulfillment Policy 
+ English English 中文 Deutsch 日本語 한국어 Русский Português Français Español العربية Türkçe Italiano 
+ Black Friday Extended: + Bonus 
+ Claim Your Deal 
+ × 
+ ; styles/consent-region.css).
+-->

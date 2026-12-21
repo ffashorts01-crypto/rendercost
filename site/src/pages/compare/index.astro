@@ -1,0 +1,36 @@
+---
+import Base from '../../layouts/Base.astro';
+import { CHECKED, tools, CAT, toolById, vsThin, VS_PAIRS, vsSlug } from '../../lib/data';
+const pop = VS_PAIRS.map(([a, b]) => [toolById(a)!, toolById(b)!] as const).filter(([A, B]) => A && B && !vsThin(A, B)).slice(0, 18);
+const faq = [
+  { q: 'How does the RenderCost compare builder work?', a: 'Pick two to four tools or API models. The table is built in your browser from the same dataset as the rest of the site: plans, cheapest paid plan, the lowest verified cost per unit (per second of video, per image, per minute of audio, per 1M tokens and so on), free plan, key limits, the check date and the vendor source link. Nothing is estimated: where a vendor does not publish a figure, the table says so.' },
+  { q: 'Can I compare tools from different categories?', a: 'Yes, but unit costs measure different things (for example per second of video versus per image), so each unit gets its own row and the numbers are not directly comparable. Comparing tools from the same category is recommended.' },
+];
+---
+<Base title="Compare AI tool pricing side by side: video, voice, image, LLM" description="Pick 2 to 4 AI tools and compare plans, cost per second, image or minute, free plans, limits and the date each price was checked. Built from official vendor pricing pages." ogSlug="default" dateModified={CHECKED} crumbs={[{ name: 'Compare', href: '/compare/' }]}
+  jsonld={[{ '@context': 'https://schema.org', '@type': 'FAQPage', mainEntity: faq.map((f) => ({ '@type': 'Question', name: f.q, acceptedAnswer: { '@type': 'Answer', text: f.a } })) }]}>
+  <h1>Compare AI tool pricing side by side</h1>
+  <p class="lead">Pick two to four tools or API models and see plans, monthly price, cost per unit, free plan, key limits and the date each number was checked, with a link to the vendor page. Same-category comparisons work best. Data checked {CHECKED}.</p>
+  <section class="cmp" id="cmp" aria-label="Compare builder">
+    <div class="cmp-top">
+      <div class="fld"><label for="cmp-q">Add a tool (2 to 4)</label>
+        <input id="cmp-q" type="search" placeholder="Search: Runway, ElevenLabs, Midjourney, Claude…" autocomplete="off" /></div>
+      <div class="cmp-actions"><button class="btn btn-ghost" type="button" id="cmp-clear" hidden>Clear</button><button class="btn" type="button" id="cmp-copy" hidden>Copy link</button></div>
+    </div>
+    <div id="cmp-chips" class="cmp-chips" aria-live="polite"></div>
+    <div id="cmp-list" class="cmp-list" role="group" aria-label="Tools by category"><p class="mut">Loading tools…</p></div>
+    <p id="cmp-note" class="cmp-note" role="status" hidden></p>
+    <div id="cmp-out" class="cmp-out"></div>
+  </section>
+  <noscript><p class="mut">The builder needs JavaScript. Without it, use the ready-made comparisons below or the <a href="/">category hubs</a>.</p></noscript>
+  <h2>Ready-made comparisons</h2>
+  <ul class="related-links">{pop.map(([A, B]) => <li><a href={`/${CAT[A.category].slug}/${vsSlug(A.id, B.id)}/`}>{A.name} vs {B.name} pricing</a></li>)}</ul>
+  <h2>How to read the table</h2>
+  <ul>
+    <li>Every figure comes from the vendor’s own pricing page or official docs; the “Checked” row shows the date and the link goes to that page. Prices are in USD; the currency switcher in the header shows approximate EUR or GBP conversions.</li>
+    <li>“Lowest cost per unit” is the lowest verified, non-promotional row we calculated for that unit. It is a data order, not a quality ranking, and affiliate links never change it.</li>
+    <li>“Not published by vendor” means the vendor’s page does not state that figure (or no public prices at all). We never fill gaps with estimates.</li>
+    <li>Details on formulas are on the <a href="/methodology/">methodology page</a>.</li>
+  </ul>
+  <script is:inline src="/js/compare.js" defer></script>
+</Base>

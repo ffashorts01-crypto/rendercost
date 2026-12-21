@@ -1,0 +1,12 @@
+---
+import Base from '../layouts/Base.astro';
+import { tools, CHECKED } from '../lib/data';
+const noAff = tools.filter((t) => !t.affiliate.allowed);
+---
+<Base title="Affiliate disclosure" description="How RenderCost makes money and why it never affects prices, rankings or calculations." ogSlug="default" dateModified={CHECKED} crumbs={[{name:'Affiliate disclosure',href:'/disclosure/'}]}>
+  <h1>Affiliate disclosure</h1>
+  <p>Some outbound links may be affiliate links: if you buy, we may earn a commission at no extra cost to you. Affiliate links are marked <code>rel="sponsored"</code>.</p>
+  <ul><li>Commissions never change a price, a calculation, the order of a table or any wording about a tool.</li><li>Tables sort by cost only. We do not hand-adjust positions.</li><li>Tools without an affiliate program are covered exactly the same way.</li></ul>
+  <p>We do not use affiliate links for: {noAff.map((t) => t.name).join(', ')}.</p>
+  <p class="mut">Prototype: no affiliate programs are active yet.</p>
+</Base>

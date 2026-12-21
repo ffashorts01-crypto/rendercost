@@ -1,0 +1,145 @@
+---
+import Base from '../../layouts/Base.astro';
+import Faq from '../../components/Faq.astro';
+import Icon from '../../components/Icon.astro';
+import { articleBySlug } from '../../lib/articles';
+import { modelById, modelUrl, providerById, providerUrl, llmModels, LLM_CHECKED, usdTok } from '../../lib/llm';
+
+/* Cost question answered from data/llm.json. Token prices come from the verified dataset (official pages, checked LLM_CHECKED);
+   the build fails if a model row disappears or goes under review.
+   Cache-write terms are not in data/: they were read on RE_CHECKED from the three official pricing pages cited below,
+   and the build asserts that the dataset's input / cached-input prices still match what those pages showed that day.
+   Correction 2026-12-15: Gemini 4 implicit caching only starts at 4,096 input tokens (ai.google.dev/gemini-api/docs/caching), more than any turn of this 1,000-token-prompt
+   conversation (largest turn 1,650), so Gemini 4 Hydrogen gets NO caching discount here and is not in the cached table. OpenAI's minimum is 1,024 tokens (GPT-5.6 and later) and
+   Anthropic's is 512 tokens for Claude Haiku 5.5 / Sonnet 5.5, both met by turn 1 (1,050 tokens). */
+const a = articleBySlug('support-chatbot-cost-per-month-gpt-claude-gemini');
+const RE_CHECKED = '2026-12-15';
+const CORRECTED = '2026-12-15';
+const need = <T,>(x: T | undefined | null, what: string): T => { if (x === undefined || x === null) throw new Error(`chatbot article: missing ${what}`); return x; };
+
+// One support conversation: 1,000-token system prompt + help-centre excerpt, 4 customer turns of 50 tokens, 4 replies of 150 tokens.
+// Every turn re-sends the whole conversation so far (that is how chat APIs bill).
+const SYS = 1000, USER = 50, REPLY = 150, TURNS = 4;
+const turns = Array.from({ length: TURNS }, (_, k) => ({ k: k + 1, input: SYS + k * (USER + REPLY) + USER, output: REPLY }));
+const IN = turns.reduce((s, t) => s + t.input, 0), OUT = TURNS * REPLY;
+// Best-case caching: turn 1 writes its whole prompt; later turns read the previous turn's prompt + reply from cache and write only the new message.
+const WRITE = turns[0].input + (TURNS - 1) * USER, READ = IN - WRITE;
+if (WRITE + READ !== IN) throw new Error('chatbot article: cache split does not add up');
+const VOL = [1000, 10000, 50000];
+// Minimum cacheable prompt lengths, read on RE_CHECKED from the official caching docs.
+const MIN_CACHE = { openai: 1024, anthropic: 512, gemini: 4096 };
+const maxTurnInput = Math.max(...turns.map((t) => t.input));
+if (turns[0].input < MIN_CACHE.openai || turns[0].input < MIN_CACHE.anthropic) throw new Error('chatbot article: first prompt is below the OpenAI/Anthropic cache minimum, rework the caching table');
+// Gemini 4 only caches prompts of at least 4,096 tokens. If the scenario ever grows past that, this article must be reworked, not silently re-enabled.
+if (maxTurnInput >= MIN_CACHE.gemini) throw new Error('chatbot article: scenario now exceeds the Gemini 4,096-token cache floor; add Gemini caching rows back');
+
+const IDS = ['gpt-6-luna', 'claude-haiku-5-5', 'gemini-3-5-flash-lite', 'gemini-3-8-flash', 'gpt-6-1-terra', 'gemini-4-hydrogen', 'claude-sonnet-5-5', 'gpt-6-2-sol'];
+const rows = IDS.map((id) => {
+  const m = need(modelById(id), id);
+  if (m.under_review) throw new Error(`chatbot article: ${id} is under review`);
+  return { m, conv: (IN * m.input + OUT * m.output) / 1e6 };
+}).sort((x, y) => x.conv - y.conv || x.m.name.localeCompare(y.m.name));
+const R = Object.fromEntries(rows.map((r) => [r.m.id, r]));
+
+// Cache terms read on RE_CHECKED. OpenAI: "30m write" column; Anthropic: "5m writes" column (1.25x base input);
+// Google Gemini 4 models are deliberately absent: their caching needs at least 4,096 input tokens and this conversation peaks at 1,650.
+const CACHE: Record<string, { write: number; hit: number; term: string; src: string }> = {
+  'gpt-6-luna': { write: 0.125, hit: 0.01, term: '30-minute write', src: 'https://developers.openai.com/api/docs/pricing' },
+  'gpt-6-1-terra': { write: 1.25, hit: 0.05, term: '30-minute write', src: 'https://developers.openai.com/api/docs/pricing' },
+  'gpt-6-2-sol': { write: 2.5, hit: 0.1, term: '30-minute write', src: 'https://developers.openai.com/api/docs/pricing' },
+  'claude-haiku-5-5': { write: 0.125, hit: 0.01, term: '5-minute write', src: 'https://platform.claude.com/docs/en/about-claude/pricing' },
+  'claude-sonnet-5-5': { write: 2.5, hit: 0.1, term: '5-minute write', src: 'https://platform.claude.com/docs/en/about-claude/pricing' },
+};
+const cached = Object.entries(CACHE).map(([id, c]) => {
+  const r = need(R[id], `row ${id}`);
+  if (r.m.cached_input !== c.hit) throw new Error(`chatbot article: ${id} cached input ${r.m.cached_input} != ${c.hit} seen on ${RE_CHECKED}`);
+  if (Math.abs(c.write - 1.25 * r.m.input) > 1e-9) throw new Error(`chatbot article: ${id} write price no longer matches input price`);
+  const conv = (WRITE * c.write + READ * c.hit + OUT * r.m.output) / 1e6;
+  return { ...r, c, cconv: conv, save: 1 - conv / r.conv };
+}).sort((x, y) => x.cconv - y.cconv || x.m.name.localeCompare(y.m.name));
+
+// Gemini 3.8 Flash list price from January 1, 2027 (on the official page and in the dataset's evidence)
+const g38 = need(R['gemini-3-8-flash'], 'g38').m;
+const G_IN_2027 = 1.5, G_OUT_2027 = 7.5;
+if (!g38.evidence.includes('$1.50 starting January 1, 2027') || !g38.evidence.includes('$7.50 starting January 1, 2027')) throw new Error('chatbot article: gemini 3.8 flash 2027 prices not in evidence');
+const g38Next = (IN * G_IN_2027 + OUT * G_OUT_2027) / 1e6;
+const hyd = R['gemini-4-hydrogen'];
+
+// whole dataset, same conversation: cheapest public model of any provider
+const all = llmModels.map((m) => ({ m, conv: (IN * m.input + OUT * m.output) / 1e6 })).sort((x, y) => x.conv - y.conv || x.m.name.localeCompare(y.m.name));
+const cheapestAll = all.filter((r) => r.conv === all[0].conv);
+const inShare = (r: { m: any; conv: number }) => Math.round((IN * r.m.input) / 1e6 / r.conv * 100);
+
+const fmt = (v: number) => '$' + (v >= 100 ? v.toLocaleString('en-US', { minimumFractionDigits: 0, maximumFractionDigits: 0 }) : v >= 1 ? v.toFixed(2) : v.toFixed(5).replace(/0+$/, '').replace(/\.(\d)$/, '.$10'));
+const n = (v: number) => v.toLocaleString('en-US');
+const luna = R['gpt-6-luna'], haiku = R['claude-haiku-5-5'], sonnet = R['claude-sonnet-5-5'], sol = R['gpt-6-2-sol'], terra = R['gpt-6-1-terra'], lite = R['gemini-3-5-flash-lite'];
+const saveLo = Math.round(Math.min(...cached.map((x) => x.save)) * 100), saveHi = Math.round(Math.max(...cached.map((x) => x.save)) * 100);
+const prov = (id: string) => need(providerById(id), id);
+
+const faq = [
+  { q: 'How much does an AI customer support chatbot cost per month?', a: `For the model tokens alone, 10,000 four-turn conversations a month cost from ${fmt(luna.conv * 10000)} (GPT-6 Luna or Claude Haiku 5.5) to ${fmt(sol.conv * 10000)} (GPT-6.2 Sol or Claude Sonnet 5.5) at list prices checked ${LLM_CHECKED}. Hosting, a helpdesk platform, retrieval and human escalation are extra.` },
+  { q: 'Is Claude or GPT cheaper for a support bot?', a: `At equivalent tiers they cost the same per conversation: GPT-6 Luna and Claude Haiku 5.5 both list ${usdTok(luna.m.input)} input / ${usdTok(luna.m.output)} output per 1M tokens, and GPT-6.2 Sol and Claude Sonnet 5.5 both list ${usdTok(sol.m.input)} / ${usdTok(sol.m.output)}. The choice comes down to answer quality and limits, not price.` },
+  { q: 'Does prompt caching really lower chatbot costs?', a: `Yes, because a chat API re-sends the whole conversation on every turn. If every repeated part of our example conversation is a cache hit, the token bill falls by about ${Math.round(cached.find((x) => x.m.id === 'claude-sonnet-5-5')!.save * 100)}% on Claude Sonnet 5.5 and GPT-6.2 Sol, even after paying the cache-write surcharge. Real hit rates are lower when customers pause longer than the cache lifetime. Gemini 4 is the exception for short prompts: it only caches prompts of at least ${n(MIN_CACHE.gemini)} tokens, so a 1,000-token support prompt gets no Gemini caching discount.` },
+];
+
+const ld = [{ '@context': 'https://schema.org', '@type': 'Article', headline: a.title, description: a.description, datePublished: a.date_published, dateModified: a.date_modified, inLanguage: 'en', author: { '@type': 'Organization', name: 'RenderCost' }, publisher: { '@type': 'Organization', name: 'RenderCost' }, mainEntityOfPage: new URL(`/articles/${a.slug}/`, Astro.site).href, citation: ['https://developers.openai.com/api/docs/pricing', 'https://platform.claude.com/docs/en/about-claude/pricing', 'https://ai.google.dev/gemini-api/docs/pricing'] },
+  { '@context': 'https://schema.org', '@type': 'FAQPage', mainEntity: faq.map((f) => ({ '@type': 'Question', name: f.q, acceptedAnswer: { '@type': 'Answer', text: f.a } })) }];
+---
+<Base title={a.title} description={a.description} crumbs={[{ name: 'Articles', href: '/articles/' }, { name: 'Support chatbot cost', href: `/articles/${a.slug}/` }]} ogSlug={`article-${a.slug}`} ogType="article" datePublished={a.date_published} dateModified={a.date_modified} jsonld={ld}>
+  <h1>{a.h1}</h1>
+  <div class="chips"><span class="chip"><Icon name="cal" size={12} />Published {a.date_published}</span><span class="chip">Token prices checked {LLM_CHECKED}</span><span class="chip">Caching terms checked {RE_CHECKED}</span><span class="chip">Cost question</span></div>
+  <p class="lead">A customer support bot is one of the most common things companies build on an LLM API, and its bill is easy to misjudge: every reply re-sends the whole conversation, so you pay mostly for input tokens you have already sent. Below we price one realistic support conversation on eight OpenAI, Anthropic and Google models, scale it to 1,000, 10,000 and 50,000 conversations a month, and show what prompt caching and Google’s January price change do to the total.</p>
+
+  <p class="note"><strong>Updated {CORRECTED}: corrected caching math.</strong> The first version applied Gemini 4 Hydrogen’s cached-input price to a conversation whose longest prompt is {n(maxTurnInput)} tokens. Google’s caching documentation says Gemini 4 models need at least {n(MIN_CACHE.gemini)} input tokens before implicit caching applies, so no turn in this example gets a discount. Gemini 4 Hydrogen is now shown at its list price ({fmt(hyd.conv * 10000)} for 10,000 conversations, no caching saving), and the range of best-case caching savings changed from 41–48% to {saveLo}–{saveHi}%. GPT and Claude figures are unchanged: their minimums ({n(MIN_CACHE.openai)} tokens at OpenAI, {n(MIN_CACHE.anthropic)} at Anthropic for these models) are met by the first turn. We re-checked all three official caching pages on {RE_CHECKED}.</p>
+
+  <h2>Short answer</h2>
+  <p>At list prices, 10,000 support conversations a month cost <strong>{fmt(luna.conv * 10000)}</strong> on the small models (GPT-6 Luna, Claude Haiku 5.5), <strong>{fmt(terra.conv * 10000)}</strong> on GPT-6.1 Terra and <strong>{fmt(sol.conv * 10000)}</strong> on the mid-range GPT-6.2 Sol or Claude Sonnet 5.5. OpenAI and Anthropic price their matching tiers identically, so the GPT-vs-Claude decision is about quality, not cost. In the best case, prompt caching cuts that by {saveLo}–{saveHi}% on GPT and Claude models, depending on the model. Gemini 4 caching does not apply to a prompt this short (it needs at least {n(MIN_CACHE.gemini)} tokens), so Gemini 4 Hydrogen stays at its list price here.</p>
+
+  <h2>The conversation we priced</h2>
+  <p>Our example is a short support chat: a fixed instruction block plus a help-centre excerpt of {n(SYS)} tokens, four customer messages of {USER} tokens and four bot replies of {REPLY} tokens. Chat APIs are stateless, so turn <em>k</em> sends the instructions plus everything said so far:</p>
+  <div class="scroll"><table><thead><tr><th scope="col">Turn</th><th scope="col" class="num">Input tokens sent</th><th scope="col" class="num">Output tokens</th></tr></thead><tbody>
+    {turns.map((t) => <tr><td>{t.k}</td><td class="num">{n(SYS)} + {n((t.k - 1) * (USER + REPLY))} history + {USER} = {n(t.input)}</td><td class="num">{t.output}</td></tr>)}
+    <tr><td><strong>Total</strong></td><td class="num"><strong>{n(IN)}</strong></td><td class="num"><strong>{n(OUT)}</strong></td></tr>
+  </tbody></table></div>
+  <p><strong>Formula:</strong> cost per conversation = ({n(IN)} × input price + {n(OUT)} × output price) ÷ 1,000,000, with prices in USD per 1M tokens. Monthly cost = cost per conversation × conversations. These token counts are our assumption, not vendor figures; if your bot uses a longer knowledge excerpt, scale the input side. The <a href="/calculators/llm-cost/">LLM cost calculator</a> takes your own numbers.</p>
+
+  <h2>Monthly cost on GPT, Claude and Gemini</h2>
+  <p>List prices from each provider’s official API pricing page, standard (non-batch) tier, no caching, no free tier, checked {LLM_CHECKED}. Sorted from cheapest.</p>
+  <div class="scroll"><table><thead><tr><th scope="col">Model</th><th scope="col" class="num">Input / output per 1M</th><th scope="col" class="num">Per conversation</th>{VOL.map((v) => <th scope="col" class="num">{n(v)} / month</th>)}</tr></thead><tbody>
+    {rows.map((r) => <tr><td><a href={modelUrl(r.m)}>{r.m.name}</a><br /><span class="mut">{r.m.provider_name}</span></td><td class="num">{usdTok(r.m.input)} / {usdTok(r.m.output)}</td><td class="num">{fmt(r.conv)}</td>{VOL.map((v) => <td class="num"><span class="val">{fmt(r.conv * v)}</span></td>)}</tr>)}
+    <tr><td><a href={modelUrl(g38)}>Gemini 3.8 Flash</a>, from Jan 1, 2027<br /><span class="mut">Google, announced</span></td><td class="num">{usdTok(G_IN_2027)} / {usdTok(G_OUT_2027)}</td><td class="num">{fmt(g38Next)}</td>{VOL.map((v) => <td class="num">{fmt(g38Next * v)}</td>)}</tr>
+  </tbody></table></div>
+  <p class="mut">Sources: <a href={prov('openai').sources[0].url} rel="nofollow noopener" target="_blank">OpenAI API pricing</a>, <a href={R['claude-sonnet-5-5'].m.source_url} rel="nofollow noopener" target="_blank">Anthropic pricing</a>, <a href={g38.source_url} rel="nofollow noopener" target="_blank">Gemini API pricing</a>. Every row with its quoted wording is on the model pages linked above.</p>
+  <p>Three things stand out:</p>
+  <ul>
+    <li><strong>Input is most of the bill.</strong> On Claude Sonnet 5.5, input is {inShare(sonnet)}% of the cost of a conversation even though output tokens are five times dearer, because the conversation history is re-sent on every turn. Shorter instructions and trimmed history save more than shorter answers.</li>
+    <li><strong>Same tier, same price.</strong> GPT-6 Luna and Claude Haiku 5.5 are both {usdTok(luna.m.input)} / {usdTok(luna.m.output)}; GPT-6.2 Sol and Claude Sonnet 5.5 are both {usdTok(sol.m.input)} / {usdTok(sol.m.output)}. See <a href="/llm/gpt-6-2-sol-vs-claude-sonnet-5-5/">GPT-6.2 Sol vs Claude Sonnet 5.5</a>.</li>
+    <li><strong>Gemini’s cheapest model is not the cheapest here.</strong> Gemini 3.5 Flash-Lite ({fmt(lite.conv * 10000)} per 10,000) costs {(lite.conv / haiku.conv).toFixed(1)}× Claude Haiku 5.5 for this job because its input price is three times higher and output five times higher. Compare them on <a href="/llm/claude-haiku-5-5-vs-gemini-3-5-flash-lite/">Claude Haiku 5.5 vs Gemini 3.5 Flash-Lite</a>.</li>
+  </ul>
+  <p>Across all {llmModels.length} models in our dataset the cheapest for this conversation is {cheapestAll.map((r) => r.m.name).join(' / ')} at {fmt(all[0].conv)} per conversation; the full ranking is on <a href="/llm/cheapest-api/">cheapest LLM APIs</a>.</p>
+
+  <h2>What prompt caching saves</h2>
+  <p>Because each turn repeats the previous one, most of those {n(IN)} input tokens can be served from a provider’s prompt cache at a fraction of the input price. In the best case, turn 1 writes its {n(turns[0].input)}-token prompt to the cache and every later turn reads the previous prompt and reply from cache and writes only the new {USER}-token message: {n(WRITE)} tokens written, {n(READ)} read.</p>
+  <p><strong>Formula:</strong> ({n(WRITE)} × cache-write price + {n(READ)} × cache-hit price + {n(OUT)} × output price) ÷ 1,000,000. Write and hit prices below are from the official pages we opened on {RE_CHECKED}. OpenAI lists a 30-minute write and Anthropic a 5-minute write at 1.25× the input price. A prompt must also be long enough to be cached at all: at least {n(MIN_CACHE.openai)} tokens at OpenAI (GPT-5.6 and later) and {n(MIN_CACHE.anthropic)} tokens at Anthropic for Claude Haiku 5.5 and Sonnet 5.5; our first turn has {n(turns[0].input)}. Gemini 4 models are not in the table, see below.</p>
+  <div class="scroll"><table><thead><tr><th scope="col">Model</th><th scope="col" class="num">Write / hit per 1M</th><th scope="col" class="num">Per conversation, cached</th><th scope="col" class="num">10,000 / month, no cache</th><th scope="col" class="num">10,000 / month, cached</th><th scope="col" class="num">Saving</th></tr></thead><tbody>
+    {cached.map((x) => <tr><td><a href={modelUrl(x.m)}>{x.m.name}</a><br /><span class="mut">{x.c.term}</span></td><td class="num">{usdTok(x.c.write)} / {usdTok(x.c.hit)}</td><td class="num">{fmt(x.cconv)}</td><td class="num">{fmt(x.conv * 10000)}</td><td class="num"><span class="val">{fmt(x.cconv * 10000)}</span></td><td class="num">{Math.round(x.save * 100)}%</td></tr>)}
+  </tbody></table></div>
+  <p class="mut">Sources, checked {RE_CHECKED}: <a href="https://developers.openai.com/api/docs/pricing" rel="nofollow noopener" target="_blank">OpenAI API pricing</a> (cached input and 30m write columns), <a href="https://platform.claude.com/docs/en/about-claude/pricing" rel="nofollow noopener" target="_blank">Anthropic pricing</a> (5m writes, hits and refreshes), <a href="https://developers.openai.com/api/docs/guides/prompt-caching" rel="nofollow noopener" target="_blank">OpenAI prompt caching guide</a> and <a href="https://platform.claude.com/docs/en/build-with-claude/prompt-caching" rel="nofollow noopener" target="_blank">Anthropic prompt caching docs</a> (minimum cacheable length), <a href="https://ai.google.dev/gemini-api/docs/caching" rel="nofollow noopener" target="_blank">Gemini API caching docs</a> (Gemini minimum).</p>
+  <h3>Why Gemini 4 Hydrogen has no caching discount in this example</h3>
+  <p>Google’s <a href="https://ai.google.dev/gemini-api/docs/caching" rel="nofollow noopener" target="_blank">caching documentation</a> lists a minimum of {n(MIN_CACHE.gemini)} input tokens for Gemini 4 Neon, Carbon, Hydrogen and Argon, and says implicit caching only activates at or above that floor. Our longest turn sends {n(maxTurnInput)} tokens, so every Gemini 4 request is billed at the normal input price: {usdTok(hyd.m.input)} per 1M, or {fmt(hyd.conv)} per conversation. Hydrogen’s listed cached-input price ({usdTok(hyd.m.cached_input)} per 1M) would only matter for a bot with a much longer fixed prefix, such as a {n(MIN_CACHE.gemini)}+ token knowledge base. For such a bot, note that <a href="/articles/gemini-4-cache-write-pricing-january-2027/">from January 12, 2027 Google bills Gemini 4 cache writes at 1.25× the input price</a>, so the saving would be smaller than the 95% read discount suggests.</p>
+  <p>This is a ceiling on savings, not a promise. A cache entry only lives for the stated window, so a customer who answers after a long pause triggers a fresh write. Gemini 3.8 Flash and 3.5 Flash-Lite are left out of this table (Gemini 3.8 Flash has the same {n(MIN_CACHE.gemini)}-token minimum): their caching line adds a storage price per 1M tokens per hour, so the cost depends on how long you keep the cache, which a per-conversation figure cannot capture.</p>
+
+  <h2>The January 1, 2027 Gemini change</h2>
+  <p>Google’s pricing page lists Gemini 3.8 Flash at {usdTok(g38.input)} input and {usdTok(g38.output)} output per 1M tokens through December 31, 2026, and {usdTok(G_IN_2027)} / {usdTok(G_OUT_2027)} from January 1, 2027. For our conversation that moves 10,000 chats a month from {fmt(R['gemini-3-8-flash'].conv * 10000)} to {fmt(g38Next * 10000)}, {g38Next === hyd.conv ? 'exactly what Gemini 4 Hydrogen costs today' : `against ${fmt(hyd.conv * 10000)} on Gemini 4 Hydrogen`}. Its context-caching hit price also doubles, from $0.075 to $0.15 per 1M tokens, but caching needs a prompt of at least {n(MIN_CACHE.gemini)} tokens, so it does not apply to our example. If you are budgeting a Gemini 3.8 Flash bot for 2027, use the new numbers, or compare it with <a href="/llm/gemini-3-8-flash-vs-gpt-6-1-terra/">GPT-6.1 Terra</a>, which costs {fmt(terra.conv * 10000)} for the same volume. More in the <a href="/articles/ai-pricing-december-2026/">December 2026 roundup</a>.</p>
+
+  <h2>What this does not include</h2>
+  <ul>
+    <li>Retrieval or embeddings for your help centre, vector storage, hosting and the helpdesk software the bot sits in.</li>
+    <li>Reasoning or “thinking” tokens. Google bills them as output (“Output price (including thinking tokens)”); a model that reasons before replying can produce far more than {REPLY} output tokens per turn.</li>
+    <li>Regional surcharges: Anthropic’s page lists a 1.1× multiplier on all token prices for US-only inference on Claude 4.6 and later models.</li>
+    <li>Free tiers, batch discounts (not usable for live chat) and taxes.</li>
+  </ul>
+  <p>For flat-fee seats instead of API billing, see <a href="/llm/chat-subscriptions/">AI chat subscriptions</a>. Provider overviews: <a href={providerUrl(prov('openai'))}>OpenAI</a>, <a href={providerUrl(prov('anthropic'))}>Anthropic</a>, <a href={providerUrl(prov('google'))}>Google Gemini</a>. Data rules: <a href="/methodology/">methodology</a>.</p>
+
+  <Faq items={faq} />
+</Base>

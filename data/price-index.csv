@@ -1,0 +1,16 @@
+date,series,unit,median_usd,n_tools,min_usd,max_usd,api_median_usd,api_n,plan_median_usd,plan_n
+2026-12-05,"AI video generators, USD per second of video",video_second,0.041,8,0.024987,0.096,0.042,5,0.041667,4
+2026-12-05,"Text to speech, USD per minute of speech",audio_minute,0.02803,3,0.0135,0.04,0.02675,2,0.104924,2
+2026-12-05,"Image generators, USD per image",image,0.0336,7,0.009,0.192,0.0318,4,0.045,3
+2026-12-06,"AI video generators, USD per second of video",video_second,0.040998,8,0.024987,0.096,0.042,5,0.034,5
+2026-12-06,"Text to speech, USD per minute of speech",audio_minute,0.034015,4,0.0135,0.1375,0.02675,2,0.1375,3
+2026-12-06,"Image generators, USD per image",image,0.0336,7,0.009,0.192,0.0318,4,0.045,3
+2026-12-06,"Text / LLM APIs, USD per 1M tokens (75% input / 25% output)",llm_1m,1.99,26,0.2,16.0,1.99,26,,0
+2026-12-14,"AI video generators, USD per second of video",video_second,0.042,9,0.024987,0.1,0.056,6,0.034,5
+2026-12-14,"Text to speech, USD per minute of speech",audio_minute,0.034015,4,0.0135,0.1375,0.02675,2,0.1375,3
+2026-12-14,"Image generators, USD per image",image,0.0336,7,0.009,0.192,0.0318,4,0.045,3
+2026-12-14,"Text / LLM APIs, USD per 1M tokens (75% input / 25% output)",llm_1m,1.99,28,0.14,16.0,1.99,28,,0
+2026-12-15,"AI video generators, USD per second of video",video_second,0.041,10,0.005,0.1712,0.056,6,0.037,6
+2026-12-15,"Text to speech, USD per minute of speech",audio_minute,0.034015,4,0.0135,0.1375,0.02675,2,0.1375,3
+2026-12-15,"Image generators, USD per image",image,0.03,8,0.009,0.064,0.0318,4,0.0275,4
+2026-12-15,"Text / LLM APIs, USD per 1M tokens (75% input / 25% output)",llm_1m,1.99,28,0.14,16.0,1.99,28,,0

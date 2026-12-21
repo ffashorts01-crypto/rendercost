@@ -1,0 +1,14 @@
+---
+import Base from '../../layouts/Base.astro';
+import CostTable from '../../components/CostTable.astro';
+import { rowsForUnit, tools, toolUrl, minPlanPrice, money, CHECKED, STATUS_LABEL, hasFree } from '../../lib/data';
+const list = tools.filter((t) => t.subtype === 'editor' && t.status !== 'missing');
+const rows = [...rowsForUnit('video_second', (t) => t.subtype === 'editor'), ...rowsForUnit('video_minute', (t) => t.subtype === 'editor')];
+---
+<Base title={`Cheapest AI video editor (${CHECKED.slice(0,4)}): official plans and unit costs`} description={`AI video editor plans and, where stated, cost per minute or per generated second, from official pricing pages. Last checked ${CHECKED}.`} crumbs={[{name:'AI Video',href:'/ai-video/'},{name:'Editors',href:'/ai-video/editors/'},{name:'Cheapest editor',href:'/ai-video/cheapest-editor/'}]} ogSlug="video" dateModified={CHECKED}>
+  <h1>Cheapest AI video editor</h1>
+  <p class="lead">Editors mix seats, credits and minutes, so this is not a single ranking. Plan prices and verified unit costs are shown separately. Last checked {CHECKED}.</p>
+  <table class="sortable"><thead><tr><th scope="col" data-sort>Tool</th><th scope="col" data-sort>Data</th><th scope="col" data-sort>Free</th><th scope="col" data-sort class="num">Lowest paid / mo</th></tr></thead>
+  <tbody>{list.map((t) => { const mp=minPlanPrice(t); return <tr><td><a href={toolUrl(t)}>{t.name}</a></td><td><span class={`badge b-${t.status}`}>{STATUS_LABEL[t.status]}</span></td><td>{hasFree(t)?'Yes':'No'}</td><td class="num" data-v={mp??''}>{mp?money(mp)+'/mo':'—'}</td></tr> })}</tbody></table>
+  {rows.length>0 && <><h2>Verified unit costs</h2>{['video_second','video_minute'].map((u)=> { const r=rows.filter(c=>c.unit===u); return r.length? <CostTable rows={r} unit={u} /> : null; })}</>}
+</Base>

@@ -1,0 +1,23 @@
+---
+import Base from '../../layouts/Base.astro';
+import Faq from '../../components/Faq.astro';
+import { USE_CASES, ucUrl, ucRows, ucThin, ucChecked, usd2 } from '../../lib/usecases';
+import { faqLd, monthYear } from '../../lib/seo';
+const list = USE_CASES.filter((u) => !ucThin(u)).map((u) => ({ u, top: ucRows(u)[0], checked: ucChecked(u) }));
+const checked = list.map((x) => x.checked).sort().pop() || '2026-12-15';
+const faq = [
+  { q: 'How are these "cheapest AI for" figures calculated?', a: 'Each page fixes a monthly volume for one job (for example 40 minutes of voiceover) and multiplies it by every official unit rate we have verified. Subscription rows never go below the plan price. The volume is our stated assumption; the rates come from vendor pricing pages with check dates.' },
+  { q: 'Do affiliate links change the ranking?', a: 'No. Rows are sorted by the computed monthly cost only.' },
+];
+---
+<Base title={'Cheapest AI for Every Use Case (' + monthYear(checked) + '): Monthly Costs'} description={'The cheapest AI tool for ' + list.length + ' common jobs, from voiceovers to support chatbots, with the monthly cost computed from official prices. Checked ' + checked + '.'} crumbs={[{ name: 'Cheapest AI for…', href: '/cheapest-ai-for/' }]} ogSlug="calculator" dateModified={checked} jsonld={[faqLd(faq)]}>
+  <h1>Cheapest AI for your use case</h1>
+  <p class="lead">Pick a job. Each page states its volume assumption, then prices it on every tool with a verified unit rate.</p>
+  <div class="scroll"><table>
+    <thead><tr><th scope="col">Use case</th><th scope="col">Volume we price</th><th scope="col">Cheapest today</th><th scope="col" class="num">From / month</th></tr></thead>
+    <tbody>{list.map(({ u, top }) => <tr><td><a href={ucUrl(u)}>{u.h1.replace(/^Cheapest /, 'Cheapest ')}</a></td><td class="mut">{u.volumeText}</td><td>{top.tool}<div class="mut">{top.label}</div></td><td class="num">{usd2(top.bill)}</td></tr>)}</tbody>
+  </table></div>
+  <p class="mut">Ranked by cost only, from official pricing pages. Volumes are assumptions shown on each page.</p>
+  <p><a href="/calculators/">Adjustable calculators</a> · <a href="/methodology/">Methodology</a></p>
+  <Faq items={faq} />
+</Base>

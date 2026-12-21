@@ -1,0 +1,47 @@
+---
+import Base from '../../layouts/Base.astro';
+import CostTable from '../../components/CostTable.astro';
+import Faq from '../../components/Faq.astro';
+import { videoRows, rowsForUnit, toolById, toolUrl, tools, money, CHECKED, UNIT_LABEL } from '../../lib/data';
+import { monthYear, fit, usdShort, faqLd, ART_ROUNDUP } from '../../lib/seo';
+const all = videoRows();
+const api = all.filter((c) => c.method.startsWith('api')).sort((a, b) => a.value - b.value);
+const plans = all.filter((c) => !c.method.startsWith('api')).sort((a, b) => a.value - b.value);
+const best = api[0]; const bestPlan = plans[0];
+const my = monthYear(CHECKED);
+const nm = (r: any) => toolById(r.tool_id)?.name;
+const cell = (r: any) => `${r.approx ? '~' : ''}${money(r.value, r.currency)}`;
+const min = (r: any) => `${r.approx ? '~' : ''}${money(r.per_minute ?? r.value * 60, r.currency)}`;
+const apiTools = [...new Set(api.map((r) => r.tool_id))];
+const top3 = api.slice(0, 3);
+const reviewApiTools = tools.filter((t) => t.under_review && apiTools.includes(t.id));
+const title = fit(60, `Cheapest AI Video API (${my}): from ${usdShort(best.value)}/sec`, `Cheapest AI Video API (${my})`);
+const description = fit(155, `Cheapest AI video API, ${my}: ${top3.map((r) => `${nm(r)} ${cell(r)}`).join(', ')} per second, from official API pricing. Sources and dates.`, `Cheapest AI video API per second, ranked from official API pricing pages. Checked ${CHECKED}.`);
+const faq = [
+  { q: 'What is the cheapest AI video API?', a: `${nm(best)} (${best.label}) at ${cell(best)} per second, about ${min(best)} per minute of output, per its official API pricing page checked ${best.checked_at}. Next: ${top3.slice(1).map((r) => `${nm(r)} ${r.label} ${cell(r)}`).join('; ')}.` },
+  { q: 'How much does AI video API output cost per minute?', a: `Across the ${api.length} API rates we track, a minute of output costs between ${min(api[0])} and ${min(api[api.length - 1])} (${cell(api[0])} to ${cell(api[api.length - 1])} per second, ×60). Resolution, audio and model version change the rate, so compare rows of the same resolution.` },
+  ...(bestPlan ? [{ q: 'Is a video API cheaper than a subscription?', a: `Not always. The cheapest API row is ${cell(best)} per second (${nm(best)}); the cheapest subscription row we can compute is ${cell(bestPlan)} per second (${nm(bestPlan)}, ${bestPlan.label}). Use the plan vs API calculator to compare them at your own volume.` }] : []),
+  { q: 'Which AI video APIs are included?', a: `We list pay-as-you-go rates published on official API pricing pages for ${apiTools.map((id) => toolById(id).name).join(', ')}. APIs whose price pages we could not read automatically, such as HeyGen's API pricing page, are not listed until we can verify them.` },
+  ...(reviewApiTools.length ? [{ q: 'Are all of these prices fully verified?', a: `The API rates come from each vendor's API documentation. Separately, the consumer plan prices of ${reviewApiTools.map((t) => t.name).join(' and ')} are under review (ambiguous billing on the plan page), and they are not used on this page.` }] : []),
+];
+---
+<Base title={title} description={description} crumbs={[{name:'AI Video',href:'/ai-video/'},{name:'Cheapest AI video API',href:'/ai-video/cheapest-api/'}]} ogSlug="video" dateModified={CHECKED} jsonld={[faqLd(faq), {'@context':'https://schema.org','@type':'ItemList',name:'Cheapest AI video API: price per second',numberOfItems:api.length}]}>
+  <h1>Cheapest AI video API ({my})</h1>
+  <p class="answer"><strong>Quick answer:</strong> the cheapest AI video API we track is <a href={toolUrl(toolById(best.tool_id))}>{nm(best)}</a> at {cell(best)} per second (≈ {min(best)} per minute): {best.label}. Next come {top3.slice(1).map((r, i) => <>{i ? ' and ' : ''}<a href={toolUrl(toolById(r.tool_id))}>{nm(r)}</a> at {cell(r)}</>)} per second. <span class="mut">Checked {best.checked_at} on the vendors' API pricing pages (<a href={best.source_url} rel="nofollow noopener" target="_blank">{nm(best)} source</a>).</span></p>
+  <p class="lead">Only official pay-as-you-go rates, sorted by price per second of generated video. Resolution, audio and input-video surcharges differ by row, so compare like for like. Last checked {CHECKED}.</p>
+  {reviewApiTools.length > 0 && <div class="note" role="note"><strong>Under review:</strong> consumer plan prices for {reviewApiTools.map((t, i) => <>{i ? ' and ' : ''}<a href={toolUrl(t)}>{t.name}</a></>)} are ambiguous on their plan pages and are not used here. The API rates below come from API documentation.</div>}
+  <CostTable rows={api} unit="video_second" />
+  <Faq items={faq} />
+  <h2>Related pricing pages</h2>
+  <ul class="related-links">
+    <li><a href="/ai-video/cheapest/">Cheapest AI video generator</a></li>
+    <li><a href="/ai-video/api-price-per-second/">AI video API price per second</a></li>
+    <li><a href="/ai-video/cost-per-second/">AI video cost per second</a></li>
+    <li><a href="/calculators/plan-vs-api/">Plan vs API: which is cheaper?</a></li>
+    <li><a href="/calculators/video-cost/">AI video cost calculator</a></li>
+    <li><a href="/ai-image/cheapest-api/">Cheapest AI image API</a></li>
+    <li><a href="/llm/cheapest-api/">Cheapest LLM API</a></li>
+    {apiTools.map((id) => <li><a href={toolUrl(toolById(id))}>{toolById(id).name} pricing</a></li>)}
+    <li><a href={ART_ROUNDUP.href}>{ART_ROUNDUP.name}</a></li>
+  </ul>
+</Base>

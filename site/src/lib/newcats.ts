@@ -1,0 +1,33 @@
+// Copy for the category hubs added on 2026-12-11. Text only: every number on these pages comes from data/*.json.
+export type HubCopy = { title: string; titleTail: string; h1: string; desc: string; lead: string; og: string; plural: string; singular: string;
+  q1: string; qHow: string; aHow: string; qSubApi: string; cheapestLink: string; cheapTitle: string; cheapTail: string; cheapH1: string; cheapDesc: string; related: { href: string; name: string }[] };
+export const HUB_COPY: Record<string, HubCopy> = {
+  music: { title: 'AI Music Generator Pricing', titleTail: 'Cost per Song', h1: 'AI music generator pricing: cost per song', og: 'music', plural: 'AI music generators', singular: 'AI music generator',
+    desc: 'Suno, Udio, Stable Audio, Mubert and the Eleven Music API: plan prices, download limits and the real cost per song or track.',
+    lead: 'Music tools sell credits, generations or downloads, and APIs charge per minute. We turn each vendor’s own numbers into a cost per song or track and show the basis (per download, per generation) on every row, because they are not the same thing.',
+    q1: 'What is the cheapest AI music generator?', qHow: 'How do you calculate the cost per song?', aHow: 'Plan price divided by the songs, tracks or downloads the vendor says the plan includes per month. Suno is per downloadable song (its page caps downloads), Stable Audio uses its own “about N full-mix generations” estimate, Mubert uses track generations. APIs are per minute of music.',
+    qSubApi: 'Subscription or API: which is cheaper for music?', cheapestLink: 'Cheapest AI music generator', cheapTitle: 'Cheapest AI Music Generator', cheapTail: ': Cost per Song', cheapH1: 'Cheapest AI music generator',
+    cheapDesc: 'Which AI music generator is cheapest per song? Suno, Stable Audio, Mubert and more, ranked from official pricing pages.',
+    related: [{ href: '/ai-voice/cheapest/', name: 'Cheapest text to speech tool' }, { href: '/ai-voice/', name: 'AI voice pricing' }, { href: '/speech-to-text/', name: 'Speech-to-text pricing' }] },
+  stt: { title: 'Speech-to-Text API Pricing', titleTail: 'Cost per Hour', h1: 'Speech-to-text pricing: cost per hour of audio', og: 'stt', plural: 'speech-to-text tools', singular: 'speech-to-text tool',
+    desc: 'OpenAI, Deepgram, AssemblyAI, Google, ElevenLabs Scribe, Rev AI and Otter: transcription prices per hour of audio from official pages.',
+    lead: 'Transcription APIs quote per minute or per hour; apps like Otter sell monthly minutes per user. We convert everything to dollars per hour of audio and keep the vendor’s exact wording next to each figure.',
+    q1: 'What is the cheapest speech-to-text API?', qHow: 'How do you calculate cost per hour?', aHow: 'Per-minute API prices are multiplied by 60. For apps, the monthly price per user is divided by the transcription hours included (for example 1,200 minutes = 20 hours), assuming you use the whole allowance. Add-ons such as diarization cost extra.',
+    qSubApi: 'App subscription or API: which is cheaper for transcription?', cheapestLink: 'Cheapest speech-to-text API', cheapTitle: 'Cheapest Speech-to-Text API', cheapTail: ': Price per Hour', cheapH1: 'Cheapest speech-to-text API per hour',
+    cheapDesc: 'Cheapest transcription API per hour of audio: AssemblyAI, Deepgram, OpenAI, Google, ElevenLabs and Rev AI ranked from official prices.',
+    related: [{ href: '/ai-voice/', name: 'Text to speech pricing' }, { href: '/ai-voice/api-price-per-1k-characters/', name: 'Text-to-speech API price per 1,000 characters' }, { href: '/llm/cheapest-api/', name: 'Cheapest LLM API' }] },
+  coding: { title: 'AI Coding Assistant Pricing', titleTail: 'Plans Compared', h1: 'AI coding assistant pricing: price per seat per month', og: 'coding', plural: 'AI coding assistants', singular: 'AI coding assistant',
+    desc: 'Cursor (Grok Build), GitHub Copilot, Claude Code, Windsurf (Devin), Replit and Bolt: plan prices per seat and usage rules.',
+    lead: 'Coding assistants are sold per seat per month, but what you get for the money is a usage allowance that differs by plan. We list the official seat prices and the usage rules that decide how far they go.',
+    q1: 'What is the cheapest AI coding assistant?', qHow: 'Why compare price per seat?', aHow: 'Every tool here sells a monthly subscription per user. The seat price is the number vendors publish; included usage (credits, pools, tokens) differs, so read the “watch out for” notes before comparing plans with the same price.',
+    qSubApi: 'Plan or API usage: which is cheaper?', cheapestLink: 'Cheapest AI coding assistant', cheapTitle: 'Cheapest AI Coding Assistant', cheapTail: ': Plans Ranked', cheapH1: 'Cheapest AI coding assistant',
+    cheapDesc: 'Cheapest AI coding assistant per seat: Cursor, GitHub Copilot, Claude Code, Windsurf, Replit and Bolt plans ranked.',
+    related: [{ href: '/llm/cheapest-api/', name: 'Cheapest LLM API per 1M tokens' }, { href: '/llm/chat-subscriptions/', name: 'AI chat subscriptions compared' }, { href: '/llm/', name: 'LLM API pricing' }] },
+  '3d': { title: 'AI 3D Model Generator Pricing', titleTail: 'Cost per Model', h1: 'AI 3D model generator pricing: cost per model', og: '3d', plural: 'AI 3D generators', singular: 'AI 3D generator',
+    desc: 'Tripo, Hyper3D Rodin and Meshy: plan prices, API prices and the real cost per generated 3D model from official pages.',
+    lead: '3D generators charge credits per model, and add-ons such as HD textures or quad meshes cost extra. We show pay-as-you-go API prices and plan estimates per model, each with its source.',
+    q1: 'What is the cheapest AI 3D model generator?', qHow: 'How do you calculate cost per 3D model?', aHow: 'API rows are the vendor’s price per generated model. Plan rows divide the plan price by the number of models the vendor says the plan produces (for example “about 60 models”), so they are approximate.',
+    qSubApi: 'Plan or API: which is cheaper for 3D models?', cheapestLink: 'Cheapest AI 3D model generator', cheapTitle: 'Cheapest AI 3D Model Generator', cheapTail: '', cheapH1: 'Cheapest AI 3D model generator',
+    cheapDesc: 'Which AI 3D model generator is cheapest per model? Tripo API, Hyper3D Rodin and Meshy compared from official prices.',
+    related: [{ href: '/ai-image/cheapest/', name: 'Cheapest AI image generator' }, { href: '/ai-image/cheapest-api/', name: 'Cheapest AI image API' }, { href: '/ai-video/cheapest/', name: 'Cheapest AI video generator' }] },
+};

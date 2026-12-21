@@ -1,0 +1,906 @@
+Plans & Pricing | Luma 
+ New: Brand Kit & Character Library → 
+ It’s here! Luma is now in Claude and ChatGPT → 
+ Product 
+ Apps 
+ Pricing API Enterprise MCP News Join us 
+ Sign In 
+ Plans & Pricing
+ Save up to 20% with yearly
+ Monthly Yearly 
+ Individual plans
+ Plus
+ $30 /month 
+ $300 billed yearly
+ Start Now 
+ 10,000 credits 
+ Luma and third-party image and video models 
+ Edit access for guest collaborators 
+ Commercial use 
+ Pro
+ $90 /month 
+ $900 billed yearly
+ Start Now 
+ Everything in Plus, with:
+ 40,000 credits 
+ 4x usage with the Luma Agents 
+ Ultra
+ $300 /month 
+ $3,000 billed yearly
+ Start Now 
+ Everything in Pro, with:
+ 150,000 credits 
+ 15x usage with the Luma Agents 
+ Business plans
+ Team
+ Contact us
+ Get in touch 
+ Everything in our regular plans, plus:
+ Manage and add team members 
+ Projects, team organization, and team-wide sharing 
+ Usage analytics 
+ Shared team credits 
+ SSO 
+ Enterprise
+ Contact us
+ Get in touch 
+ Everything in our Team plan, plus
+ Enterprise commitments 
+ Dedicated education and training 
+ Custom fine-tuning 
+ The fastest creative teams in the world make here.
+ Cost Per Video Generation
+ Model
+ Action
+ Resolution
+ Audio
+ Cost
+ Ray3.2 SDR (base)
+HDR (2×)
+HDR+EXR (3×)
+No keyframes: plus 30 credits 
+ Text-to-Video
+Image-to-Video
+ 360p
+ -
+ 20 credits/5 sec
+60 credits/10 sec
+ 540p
+ -
+ 50 credits/5 sec
+150 credits/10 sec
+ 720p
+ -
+ 100 credits/5 sec
+300 credits/10 sec
+ 1080p
+ -
+ 400 credits/5 sec
+1200 credits/10 sec
+ Video-to-Video
+ 360p
+ -
+ 36 credits/sec
+ 540p
+ -
+ 48 credits/sec
+ 720p
+ -
+ 72 credits/sec
+ 1080p
+ -
+ 144 credits/sec
+ Reframe (SDR)
+ 360p
+ -
+ 10 credits/sec
+ 540p
+ -
+ 20 credits/sec
+ 720p
+ -
+ 40 credits/sec
+ 1080p
+ -
+ 120 credits/sec
+ Ray3.14 SDR (base)
+HDR (2×)
+HDR: 5 sec, 720p–1080p
+10 sec: text-to-video only 
+ Text-to-Video
+Image-to-Video
+ 360p
+ -
+ 20 credits/5 sec
+60 credits/10 sec
+ 540p
+ -
+ 50 credits/5 sec
+150 credits/10 sec
+ 720p
+ -
+ 100 credits/5 sec
+300 credits/10 sec
+ 1080p
+ -
+ 400 credits/5 sec
+1200 credits/10 sec
+ Video-to-Video
+ 360p
+ -
+ 36 credits/sec
+ 540p
+ -
+ 48 credits/sec
+ 720p
+ -
+ 72 credits/sec
+ 1080p
+ -
+ 144 credits/sec
+ Extend Video (SDR)
+ 360p
+ -
+ 20 credits/5 sec
+ 540p
+ -
+ 50 credits/5 sec
+ 720p
+ -
+ 100 credits/5 sec
+ 1080p
+ -
+ 400 credits/5 sec
+ Veo 3.1
+ Text-to-Video
+Image-to-Video
+ 720p
+ Yes
+ 140 credits/sec
+ 1080p
+ Yes
+ 140 credits/sec
+ Gemini Omni Flash 3–10 sec videos 
+ Text-to-Video
+Image-to-Video
+ 720p
+ -
+ Up to 370 credits
+ Modify
+ 720p
+ -
+ 39 credits/sec
+ Gemini Omni 1.2 Flash 3–15 sec videos
+With a Start Frame: up to 10 sec 
+ Text-to-Video
+Image-to-Video
+ 360p
+ -
+ Up to 151 credits
+ 720p
+ -
+ Up to 383 credits
+ 1080p
+ -
+ Up to 556 credits
+ 4K
+ -
+ Up to 1078 credits
+ Extend Video
+ 360p
+ -
+ Up to 119 credits
+ 720p
+ -
+ Up to 274 credits
+ 1080p
+ -
+ Up to 389 credits
+ 4K
+ -
+ Up to 737 credits
+ Kling 4.5 Preview
+ Text-to-Video
+Image-to-Video
+ 480p
+ Yes
+ 22 credits/sec
+ 1080p
+ Yes
+ 82 credits/sec
+ Kling 4.0
+ Text-to-Video
+Image-to-Video
+ 720p
+ Yes
+ 53 credits/sec
+ 1080p
+ Yes
+ 79 credits/sec
+ Kling 4.0 Flash
+ Text-to-Video
+Image-to-Video
+ 720p
+ Yes
+ 32 credits/sec
+ Kling 4.0 Omni
+ Text-to-Video
+Image-to-Video
+ 720p
+ Yes
+ 53 credits/sec
+ 1080p
+ Yes
+ 79 credits/sec
+ Video-to-Video
+ 720p
+ Yes
+ 32 credits/sec of generated + reference video
+ 1080p
+ Yes
+ 47 credits/sec of generated + reference video
+ Kling 4.0 Flash Omni
+ Text-to-Video
+Image-to-Video
+ 720p
+ Yes
+ 32 credits/sec
+ Video-to-Video
+ 720p
+ Yes
+ 21 credits/sec of generated + reference video
+ Kling 3.0
+ Text-to-Video
+Image-to-Video
+ 720p
+ -
+ 30 credits/sec
+ 720p
+ Yes
+ 40 credits/sec
+ 1080p
+ -
+ 40 credits/sec
+ 1080p
+ Yes
+ 49 credits/sec
+ 2160p (4K)
+ -
+ 147 credits/sec
+ 2160p (4K)
+ Yes
+ 147 credits/sec
+ Motion Control
+ 720p
+ -
+ 45 credits/sec
+ 1080p
+ -
+ 59 credits/sec
+ Kling 3.0 Turbo
+ Text-to-Video
+Image-to-Video
+ 720p
+ Yes
+ 40 credits/sec
+ 1080p
+ Yes
+ 49 credits/sec
+ Kling 3.0 Omni
+ Text-to-Video
+Image-to-Video
+ 720p
+ -
+ 30 credits/sec
+ 720p
+ Yes
+ 40 credits/sec
+ 1080p
+ -
+ 40 credits/sec
+ 1080p
+ Yes
+ 49 credits/sec
+ 2160p (4K)
+ -
+ 147 credits/sec
+ 2160p (4K)
+ Yes
+ 147 credits/sec
+ Video-to-Video
+ 720p
+ -
+ 45 credits/sec
+ 1080p
+ -
+ 59 credits/sec
+ Seedance 2.6
+ Text-to-Video
+Image-to-Video
+ 720p
+ Yes
+ 82 credits/sec
+ 1080p
+ Yes
+ 203 credits/sec
+ 4K
+ Yes
+ 327 credits/sec
+ Video-to-Video
+ 720p
+ Yes
+ 50 credits/sec of generated + reference video
+ 1080p
+ Yes
+ 121 credits/sec of generated + reference video
+ 4K
+ Yes
+ 203 credits/sec of generated + reference video
+ Modify
+ 720p
+ Yes
+ 100 credits/sec
+ 1080p
+ Yes
+ 242 credits/sec
+ 4K
+ Yes
+ 406 credits/sec
+ Seedance 2.5
+ Text-to-Video
+Image-to-Video
+ Draft (480p)
+ Yes
+ 36 credits/sec
+ 480p
+ Yes
+ 36 credits/sec
+ 720p
+ Yes
+ 78 credits/sec
+ 1080p
+ Yes
+ 191 credits/sec
+ 4K
+ Yes
+ 307 credits/sec
+ Video-to-Video
+ 480p
+ Yes
+ 22 credits/sec of generated + reference video
+ 720p
+ Yes
+ 47 credits/sec of generated + reference video
+ 1080p
+ Yes
+ 115 credits/sec of generated + reference video
+ 4K
+ Yes
+ 190 credits/sec of generated + reference video
+ Modify
+ 480p
+ Yes
+ 44 credits/sec
+ 720p
+ Yes
+ 94 credits/sec
+ 1080p
+ Yes
+ 230 credits/sec
+ 4K
+ Yes
+ 380 credits/sec
+ Seedance 2.5 Flash
+ Text-to-Video
+Image-to-Video
+ 480p
+ Yes
+ 24 credits/sec
+ 720p
+ Yes
+ 51 credits/sec
+ Video-to-Video
+ 480p
+ Yes
+ 15 credits/sec of generated + reference video
+ 720p
+ Yes
+ 32 credits/sec of generated + reference video
+ Seedance 2.0
+ Text-to-Video
+Image-to-Video
+ 480p
+ Yes
+ 24 credits/sec
+ 720p
+ Yes
+ 51 credits/sec
+ 1080p
+ Yes
+ 126 credits/sec
+ 4K
+ Yes
+ 261 credits/sec
+ Video-to-Video
+ 480p
+ Yes
+ 15 credits/sec of generated + reference video
+ 720p
+ Yes
+ 32 credits/sec of generated + reference video
+ 1080p
+ Yes
+ 77 credits/sec of generated + reference video
+ 4K
+ Yes
+ 157 credits/sec of generated + reference video
+ Seedance 2.0 Mini
+ Text-to-Video
+Image-to-Video
+ 480p
+ Yes
+ 12 credits/sec
+ 720p
+ Yes
+ 26 credits/sec
+ Video-to-Video
+ 480p
+ Yes
+ 8 credits/sec of generated + reference video
+ 720p
+ Yes
+ 16 credits/sec of generated + reference video
+ MiniMax H3 Reference images: first 5 free, then 14 credits each 
+ Text-to-Video
+Image-to-Video
+ 768p
+ Yes
+ 28 credits/sec
+ 2K (1440p)
+ Yes
+ 46 credits/sec
+ Video-to-Video
+ 768p
+ Yes
+ 28 credits/sec of generated + reference video
+ 2K (1440p)
+ Yes
+ 46 credits/sec of generated + reference video
+ MiniMax H3 Max Reference images: 2–4 free, then 7–18 credits each 
+ Text-to-Video
+Image-to-Video
+ 480p
+ Yes
+ 18 credits/sec
+ 768p
+ Yes
+ 28 credits/sec
+ 1080p
+ Yes
+ 56 credits/sec
+ Video-to-Video
+ 480p
+ Yes
+ 35 credits/sec
+ 768p
+ Yes
+ 82 credits/sec
+ 1080p
+ Yes
+ 110 credits/sec
+ Flux 3
+ Text-to-Video
+Image-to-Video
+ 720p
+ Yes
+ 50 credits/sec
+ 1080p
+ Yes
+ 80 credits/sec
+ Video-to-Video
+ 720p
+ Yes
+ 70 credits/sec
+ 1080p
+ Yes
+ 90 credits/sec
+ Sync Lipsync 2
+ Lip Sync
+ -
+ -
+ 4 credits/sec
+ Sync Lipsync 2 Pro
+ Lip Sync
+ -
+ -
+ 6 credits/sec
+ Sync Lipsync 3
+ Lip Sync
+ -
+ -
+ 45 credits/sec
+ Cost Per Image Generation
+ Model
+ Action
+ Quality
+ Cost per image
+ Uni-1.1
+ Create/Modify
+ -
+ 30 credits
+ Gemini Nano Banana 3
+ Create/Modify
+ Minimal-1K
+ 13 credits
+ Minimal-2K
+ 19 credits
+ Minimal-4K
+ 40 credits
+ Minimal-8K
+ 116 credits
+ Medium-1K
+ 15 credits
+ Medium-2K
+ 21 credits
+ Medium-4K
+ 42 credits
+ Medium-8K
+ 118 credits
+ High-1K
+ 18 credits
+ High-2K
+ 24 credits
+ High-4K
+ 45 credits
+ High-8K
+ 121 credits
+ SVG
+ 30 credits
+ Modify with a mask, source up to 1024×1024
+ Minimal
+ 16 credits
+ Medium
+ 17 credits
+ High
+ 18 credits
+ Modify with a mask, larger source
+ -
+ 28 credits
+ Upscale
+ 2K
+ 18 credits
+ 4K
+ 39 credits
+ 8K
+ 114 credits
+ Nano Banana 2.1
+ Create/Modify
+ Minimal-1K
+ 12 credits
+ Minimal-2K
+ 19 credits
+ Minimal-4K
+ 39 credits
+ High-1K
+ 15 credits
+ High-2K
+ 22 credits
+ High-4K
+ 42 credits
+ Nano Banana 2
+ Create/Modify
+ 512
+ 15 credits
+ 1K
+ 23 credits
+ 2K
+ 34 credits
+ 4K
+ 51 credits
+ Nano Banana 2 Lite
+ Create/Modify
+ 1K
+ 12 credits
+ Nano Banana Pro
+ Create/Modify
+ 1K
+ 23 credits
+ 2K
+ 35 credits
+ 4K
+ 53 credits
+ GPT Image 2.6 Flare & GPT Image 2.6 Sunburst
+ Create
+ Low-1K
+ 9 credits
+ Low-2K
+ 18 credits
+ Low-4K
+ 29 credits
+ Medium-1K
+ 15 credits
+ Medium-2K
+ 30 credits
+ Medium-4K
+ 50 credits
+ High-1K
+ 18 credits
+ High-2K
+ 37 credits
+ High-4K
+ 61 credits
+ XHigh-1K
+ 32 credits
+ XHigh-2K
+ 65 credits
+ XHigh-4K
+ 108 credits
+ Max-1K
+ 72 credits
+ Max-2K
+ 146 credits
+ Max-4K
+ 241 credits
+ Modify
+ Low-1K
+ 18 credits
+ Low-2K
+ 27 credits
+ Low-4K
+ 38 credits
+ Medium-1K
+ 24 credits
+ Medium-2K
+ 39 credits
+ Medium-4K
+ 59 credits
+ High-1K
+ 27 credits
+ High-2K
+ 46 credits
+ High-4K
+ 70 credits
+ XHigh-1K
+ 41 credits
+ XHigh-2K
+ 74 credits
+ XHigh-4K
+ 117 credits
+ Max-1K
+ 81 credits
+ Max-2K
+ 155 credits
+ Max-4K
+ 250 credits
+ GPT Image 2
+ Create/Modify
+ Low-1K
+ 3 credits
+ Low-2K
+ 5 credits
+ Low-4K
+ 8 credits
+ Medium-1K
+ 19 credits
+ Medium-2K
+ 39 credits
+ Medium-4K
+ 64 credits
+ High-1K
+ 74 credits
+ High-2K
+ 153 credits
+ High-4K
+ 255 credits
+ Seedream 5.5
+ Create
+ 1K–1.5K
+ 7–34 credits
+depending on reference images
+ 2K
+ 12–39 credits
+depending on reference images
+ Modify
+ 1K–1.5K
+ 10–34 credits
+depending on reference images
+ 2K
+ 15–39 credits
+depending on reference images
+ Seedream 5.0 Pro
+ Create
+ 1K
+ 24–38 credits
+depending on reference images
+ 2K
+ 48–62 credits
+depending on reference images
+ Modify
+ 1K
+ 24–38 credits
+depending on reference images
+ 2K
+ 48–62 credits
+depending on reference images
+ Seedream 5.0 Flash
+ Create
+ 1K–2K
+ 6 credits
+ Modify
+ 1K–2K
+ 6 credits
+ Seedream 4.0
+ Create
+ 1K
+ 1 credit
+ 2K
+ 2 credits
+ 4K
+ 3 credits
+ Modify
+ -
+ 2 credits
+ Ideogram Vector
+ Create
+ Low
+ 44 credits
+ Medium
+ 54 credits
+ High
+ 67 credits
+ With reference images
+ Low
+ 44 credits
+ Medium
+ 54 credits
+ High
+ 107 credits
+ Convert
+ -
+ 34 credits
+ Ideogram 4.6 1K, 2K and Auto sizes bill at 2K
+Modify bills by the source image: 4K above 2048×2048 pixels 
+ Create
+ Very low-2K
+ 3 credits
+ Low-2K
+ 10 credits
+ Low-4K
+ 20 credits
+ Medium-2K
+ 20 credits
+ Medium-4K
+ 40 credits
+67 credits with reference images
+ High-2K
+ 34 credits
+74 credits with reference images
+ High-4K
+ 67 credits
+200 credits with reference images
+ Modify
+ Very low
+ 3 credits
+ Low-2K
+ 10 credits
+ Low-4K
+ 20 credits
+ Medium-2K
+ 20 credits
+ Medium-4K
+ 67 credits
+ High-2K
+ 74 credits
+ High-4K
+ 200 credits
+ Ideogram 4.5
+ Create
+ Low
+ 10 credits
+ Medium
+ 20 credits
+ High
+ 67 credits
+ Modify
+ Very low
+ 3 credits
+ Low
+ 10 credits
+ Medium
+ 20 credits
+ High
+ 74 credits
+ SeedVR2
+ Upscale
+ 1K
+ 2 credits
+ 2K
+ 3 credits
+ 4K
+ 10 credits
+ 8K
+ 25 credits
+ Cost Per Audio Generation
+ Model
+ Type
+ Cost
+ ElevenLabs v4
+ text-to-speech
+ 21 credits/1000 characters
+ ElevenLabs SFX v2
+ sound effects
+ 25 credits/min
+ ElevenLabs Music v2.5
+ music generation
+ 98 credits/min
+ ElevenLabs Audio Isolation
+ vocal separation
+ 4 credits/min
+ ElevenLabs Stem Separation
+ stem separation
+ 4 credits/min
+ Whisper v3
+ transcription
+ 1 credit/min
+ Seed Audio 1.0
+ text-to-speech
+ 66 credits/min of generated audio
+ Utilities
+ Tool
+ Cost
+ Remove background
+ 1 credit/image
+ Blend image
+ 1 credit per output image
+ Reframe image
+ 15 / 23 / 34 / 51 credits
+(512 / 1K / 2K / 4K)
+ Upscale video with Luma to 1080p
+ 10 credits/sec
+ Upscale video with Luma to 2K
+ 15 credits/sec
+ Upscale video with Luma to 4K
+ 25 credits/sec
+ Upscale video with Topaz to 1080p
+ 10 credits/sec
+ Upscale video with Topaz to 4K
+ 17 credits/sec
+ Upscale video with Flux 3 (Precise)
+ 12 credits/sec per output megapixel
+1080p ≈ 2 MP, 4K ≈ 8 MP
+ Upscale video with Flux 3 (Creative)
+ 17 credits/sec per output megapixel
+1080p ≈ 2 MP, 4K ≈ 8 MP
+ Convert to HDR (source up to 1440p)
+ 10 credits/sec
+ Convert to HDR (4K source)
+ 34 credits/sec
+ Layers in 1K
+ 75 credits/image
+ Layers in 2K
+ 105 credits/image
+ Layers in 4K
+ 175 credits/image
+ Depth map (video)
+ 14 credits/sec
+ Luma 
+ Apps 
+ Product 
+ Pricing 
+ Ray 
+ UNI-1 
+ API 
+ AI Video Generator 
+ AI Video Generator from Image 
+ About Luma 
+ Enterprise 
+ Join Us 
+ Case Studies 
+ Creative Partner Program 
+ Education Program 
+ Learning Center 
+ Media kit 
+ Terms of Service 
+ Privacy Policy 
+ Cookie Policy 
+ Subprocessors

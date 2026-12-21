@@ -1,0 +1,662 @@
+Pricing - Azure Speech in Foundry Tools | Microsoft Azure 
+ This browser is no longer supported.
+ Upgrade to Microsoft Edge to take advantage of the latest features, security updates, and technical support.
+ Download Microsoft Edge
+ More information
+ Skip to main content 
+ Azure 
+ Get to know Azure 
+ Microsoft as Customer Zero 
+ View all products (200+) 
+ Microsoft Foundry 
+ Azure Copilot 
+ GitHub Copilot 
+ Azure Kubernetes Service (AKS) 
+ Azure Cosmos DB 
+ Azure Database for PostgreSQL 
+ Azure Arc 
+ Microsoft Fabric 
+ Linux virtual machines in Azure 
+ Foundry Models 
+ Foundry Agent Service 
+ Foundry IQ 
+ Foundry Tools 
+ Foundry Control Plane 
+ Observability in Foundry Control Plane 
+ Azure OpenAI in Foundry Models 
+ Azure Speech in Foundry Tools 
+ Azure Machine Learning 
+ View all databases 
+ Azure Cosmos DB 
+ Azure DocumentDB 
+ Azure SQL 
+ Azure Database for PostgreSQL 
+ Azure Managed Redis 
+ Microsoft Fabric 
+ Azure Databricks 
+ Linux virtual machines in Azure 
+ Windows Server on Azure 
+ Azure Functions 
+ Azure Virtual Machine Scale Sets 
+ Azure API Management 
+ Azure Container Apps 
+ Azure Kubernetes Service (AKS) 
+ Azure Kubernetes Fleet Manager 
+ Azure Container Registry 
+ Azure Red Hat OpenShift 
+ Azure Container Instances 
+ Azure Container Storage 
+ Azure Arc 
+ Azure Local 
+ Microsoft Defender for Cloud 
+ Azure Monitor 
+ Microsoft Sentinel 
+ Azure Catalyst 
+ View all solutions (40+) 
+ Cloud solutions for small and medium businesses 
+ Cloud migration and modernization center 
+ Data analytics for AI 
+ Azure Databases 
+ AI apps and agents 
+ Microsoft Marketplace 
+ Microsoft Sovereign Cloud 
+ AI apps and agents 
+ Responsible AI with Azure 
+ AI Infrastructure 
+ Data analytics for AI 
+ Machine learning operations (MLOps) 
+ Low-code application development on Azure 
+ Integration Services 
+ Serverless computing 
+ DevOps 
+ Migration and modernization center 
+ .NET apps migration 
+ Databases on Azure 
+ Linux on Azure 
+ Oracle on Azure 
+ SAP on the Microsoft Cloud 
+ Adaptive cloud 
+ High-performance computing (HPC) 
+ Infrastructure as a service (IaaS) 
+ Resiliency 
+ Azure Essentials 
+ Frontier Accelerate for Azure 
+ FinOps on Azure 
+ Microsoft Marketplace 
+ Azure pricing overview 
+ Create an Azure account 
+ Free Azure services 
+ Flexible purchase options 
+ Pricing calculator 
+ FinOps on Azure 
+ Maximize ROI from AI 
+ Azure savings plans 
+ Azure reservations 
+ Azure Hybrid Benefit 
+ Virtual Machines 
+ Azure SQL 
+ Microsoft Foundry 
+ Microsoft Fabric 
+ Azure Kubernetes Service (AKS) 
+ Microsoft Defender for Cloud 
+ View more 
+ Software Development Companies 
+ Microsoft Marketplace 
+ Find a partner 
+ Resources for Azure partners 
+ Get started with Azure 
+ Customer stories 
+ Analyst reports, white papers, and e-books 
+ Videos 
+ Learn more about cloud computing 
+ Documentation 
+ Explore Azure portal 
+ Developer resources 
+ Quickstart templates 
+ Resources for startups 
+ Developer community 
+ Students 
+ Azure for partners 
+ Blog 
+ Events and Webinars 
+ Learn 
+ Support 
+ Contact Sales 
+ Get started with Azure 
+ Sign in 
+ Home 
+ Azure pricing 
+ Azure Speech in Foundry Tools pricing 
+ Azure Speech in Foundry Tools pricing
+ Request a pricing quote 
+ Try Azure for free 
+ Overview
+ Pricing table
+ Purchase options
+ Resources
+ FAQ
+ Azure Speech in Foundry Tools
+ More
+ Free account
+ Enterprise-grade voice intelligence you can trust at global scale
+ The unified Speech services provide a wide range of speech recognition and generation capabilities including speech transcription, text-to-speech and speech translation.
+ Explore pricing options
+ Apply filters to customize pricing options to your needs.
+ Prices are estimates only and are not intended as actual price quotes. Actual pricing may vary depending on the type of agreement entered with Microsoft, date of purchase, and the currency exchange rate. Prices are calculated based on US dollars and converted using London closing spot rates that are captured in the two business days prior to the last business day of the previous month end. If the two business days prior to the end of the month fall on a bank holiday in major markets, the rate setting day is generally the day immediately preceding the two business days. This rate applies to all transactions during the upcoming month. Sign in to the Azure pricing calculator to see pricing based on your current program/offer with Microsoft. Contact an Azure sales specialist for more information on pricing or to request a price quote. See frequently asked questions about Azure pricing.
+ Region: 
+ Central US 
+ East US 
+ East US 2 
+ North Central US 
+ South Central US 
+ West Central US 
+ West US 
+ West US 2 
+ West US 3 
+ UK South 
+ UK West 
+ UAE Central 
+ UAE North 
+ Taiwan North 
+ Switzerland North 
+ Switzerland West 
+ Sweden Central 
+ Sweden South 
+ Spain Central 
+ Qatar Central 
+ Poland Central 
+ Norway East 
+ Norway West 
+ New Zealand North 
+ Mexico Central 
+ Malaysia West 
+ Korea Central 
+ Korea South 
+ Japan East 
+ Japan West 
+ Italy North 
+ Israel Central 
+ Indonesia Central 
+ Central India 
+ India South Central 
+ South India 
+ West India 
+ Germany North 
+ Germany West Central 
+ France Central 
+ France South 
+ North Europe 
+ West Europe 
+ Denmark East 
+ Chile Central 
+ Canada Central 
+ Canada East 
+ Brazil South 
+ Brazil Southeast 
+ Belgium Central 
+ US Gov Arizona 
+ US Gov Texas 
+ US Gov Virginia 
+ Austria East 
+ Australia Central 
+ Australia Central 2 
+ Australia East 
+ Australia Southeast 
+ East Asia 
+ Southeast Asia 
+ South Africa North 
+ South Africa West 
+ Currency: 
+ United States – Dollar ($) USD 
+ Australia – Dollar ($) AUD 
+ Brazil – Real (R$) BRL 
+ Canada – Dollar ($) CAD 
+ Denmark – Krone (kr) DKK 
+ Euro Zone – Euro (€) EUR 
+ India – Rupee (₹) INR 
+ Japan – Yen (¥) JPY 
+ Korea – Won (₩) KRW 
+ New Zealand – Dollar ($) NZD 
+ Norway – Krone (kr) NOK 
+ Russia – Ruble (руб) RUB 
+ Sweden – Krona (kr) SEK 
+ Switzerland – Franc (chf) CHF 
+ Taiwan – Dollar (NT$) TWD 
+ United Kingdom – Pound (£) GBP 
+ US government entities are eligible to purchase Azure Government services from a licensing solution provider with no upfront financial commitment, or directly through a pay-as-you-go online subscription.
+ Learn more 
+ Important—The price in R$ is merely a reference; this is an international transaction and the final price is subject to exchange rates and the inclusion of IOF taxes. An eNF will not be issued.
+ US government entities are eligible to purchase Azure Government services from a licensing solution provider with no upfront financial commitment, or directly through a pay-as-you-go online subscription.
+ Learn more 
+ Important—The price in R$ is merely a reference; this is an international transaction and the final price is subject to exchange rates and the inclusion of IOF taxes. An eNF will not be issued.
+ Free (F0)
+ Category
+ Features
+ Price
+ Speech to Text
+(per second billing)
+ Standard
+ Real-time Transcription: 5 audio hours free per month 2 
+ Custom
+ Real-time Transcription: 5 audio hours free per month 2 
+ Endpoint hosting: 1 model free per month 1 
+ Text to Speech
+(per character billing)
+ Neural
+ 0.5 million characters free per month 
+ Speech Translation
+(per second billing)
+ Standard
+ 5 audio hours free per month 
+ Speech services quotas and limits by tier (Free F0) 
+ See the documentation for information on quotas, limits and instructions on how to increase concurrent requests.
+ 1 Unused models will be automatically decommissioned after 7 days.
+ 2 Free audio hours for speech to text is shared between Standard and Custom, Batch is not supported.
+ Pay as You Go: pay only for what you use
+ Voice Live API and voice agents Prices
+ Voice Live and voice agents support multiple AI models. For the latest list of supported models, see the documentation .
+ Category
+ Features
+ Price
+ Voice Live Pro (per m token billing) VL1 
+ Text
+ Input: $- 
+ Cached Input: $- 
+ Output 1 (gpt-realtime,  gpt-4o,  gpt-4.1,  gpt-5,  gpt-5-chat): $- 
+ Output 2 (gpt-realtime-2, gpt-realtime-2.1): $- 
+ Audio - Standard
+ Input: $- 
+ Cached Input: $- 
+ Output: $- 
+ Audio - Custom VL2 
+ Input: $- 
+ Cached Input: $- 
+ Output: $- 
+ Native audio with speech-to-speech real-time model
+ Input: $- 
+ Cached Input: $- 
+ Output: $- 
+ Image
+ Input: $- 
+ Cached Input: $- 
+ Voice Live Standard (per m token billing) VL1 
+ Text
+ Input: $- 
+ Cached Input: $- 
+ Output: $- 
+ Audio - Standard
+ Input: $- 
+ Cached Input: $- 
+ Output: $- 
+ Audio - Custom VL2 
+ Input: $- 
+ Cached Input: $- 
+ Output: $- 
+ Native audio with speech-to-speech real-time model
+ Input: $- 
+ Cached Input: $- 
+ Output: $- 
+ Voice Live Lite (per m token billing) VL1 
+ Text
+ Input: $- 
+ Cached Input: $- 
+ Output: $- 
+ Audio - Standard
+ Input: $- 
+ Cached Input: $- 
+ Output: $- 
+ Audio - Custom VL2 
+ Cached Input: $- 
+ Output: $- 
+ Native audio with speech-to-speech real-time model
+ Input: $- 
+ Cached Input: $- 
+ Output: $- 
+ Voice Live BYO (per m token billing) VL1 
+ Audio - Standard
+ Input: $- 
+ Output: $- 
+ Audio - Custom VL2 
+ Input: $- 
+ Output: $- 
+ Voice Live Avatar (per minute billing)
+ Avatar output with Voice Live
+ Charged through Text to Speech Avatar ‘interactive avatar (real-time)’. See below Text to Speech pricing table for details.
+ VL1 Voice Live pricing tiers are determined by the LLM models selected by developers. Models within each tier may be updated or retired as new options become available. To learn more about how Voice Live API pricing works, click here .
+ VL2 You will be charged separately for custom speech and custom voice model training and hosting. Refer to the ‘Speech to Text – Custom Transcription’ and ‘Text to Speech – Custom Voice – Professional’ pricing for details. Custom voice is a limited access feature. Learn more about how to create custom voices .When using MAI-Transcribe, Standard-Audio pricing applies.
+ Speech Model Prices
+ Category
+ Features
+ Price
+ Speech to Text
+(per second billing)
+ Standard Transcription
+ Real-time Transcription: $- per hour 
+ Fast Transcription: $- per hour 8 
+ MAI Transcribe-2: $- per hour 10 
+ MAI Transcribe-1.5: $- per hour 
+ Batch Transcription: $- per hour 1 
+ LLM Speech Transcription
+ $- per hour 
+ Custom Transcription
+ Real-time Transcription: $- per hour 
+ Batch Transcription: $- per hour 1 
+ Endpoint hosting: $- per model per hour 
+ Custom Speech Training 5 : $- per compute hour 
+ Enhanced add-on features:
+ Continuous Language identification
+ Diarization
+ Pronunciation Assessment (prosody)
+ Real-time: $- per hour per feature 
+ Speech Translation
+(per second billing)
+ Real-time Speech Translation (Standard)
+ $- per audio hour 3 
+ Realtime Speech Translation (Live Interpreter)
+ Input audio: $- per audio hour 
+ Output text: $- per 1M characters 
+ Output audio (Standard voice): $- per audio hour LI 
+ Output audio (Custom voice): $- per audio hour LI 
+ LLM Speech Translation
+ $- per hour 
+ Video Translation
+ Input video: $- per hour 
+ Output video (Standard voice): $- per hour 
+ Output video (Personal voice): $- per hour 
+ Text to Speech 7 
+ Standard Voice
+ Neural/Neural HD Flash (real-time and batch): $- per 1M characters 
+ Neural HD (real-time, partner voices and batch) 4 : $- per 1M characters 
+ MAI-Voice: $- per 1M characters 
+ Custom Voice
+ Professional Voice:
+ Synthesis (real-time and batch): $- per 1M characters 
+ Synthesis (neural HD real-time and batch): $- per 1M characters 
+ Voice model training: $- per compute hour , up to $- per training 
+ Endpoint hosting: $- per model per hour 
+ Personal Voice 6 :
+ Synthesis (real-time and batch): $- per 1M characters 
+ Voice creation: Free 
+ Voice profile storage: $- per 1,000 voice profiles per month 
+ Text to Speech Add-on feature: Avatar
+ Standard Avatar
+ Real-time (Interactive): $- per minute 
+ Batch: $- per minute 
+ Custom Avatar
+ Photo Avatar: 
+ Real-time (Interactive): $- per minute 
+ Batch: $- per minute 
+ Photo Avatar Creation: $- per avatar 
+ Video Avatar: 
+ Real-time (Interactive): $- per minute 
+ Batch: $- per minute 
+ Interactive 4K avatar (real-time): $- per minute 
+ 4K avatar video (batch): $- per minute 
+ Avatar model training: $- per compute hour 
+ Endpoint hosting: $- per model per hour 
+ See the documentation for information on quotas, limits and instructions on how to increase concurrent requests.
+ Speech to text hours are measured as the hours of audio sent to the service, billed in second increments.
+ 1 To take advantage of this new Batch Transcription pricing you need to use Speech to text REST API V3.2 or later versions. See Speech to text REST API for information.
+ 2 This reflects public preview pricing.
+ 3 This price includes 1 audio input and output, up to 2 text translation language using standard or custom Speech to Text and standard Translation. For custom Translation or 3+ translation languages, please reference the Azure Translator in Foundry Tools Text Translation pricing page .
+ 4 Selected text to speech voices are available via two model variants: Neural and NeuralHD. Learn more here .
+ 5 Custom Speech Training applies when customizing any base model released on or after October 1, 2023.
+ 6 Personal Voice is a limited access feature restricted to certain pre-approved use cases only , with a need to applying for access . To learn more about the service, check the document .
+ 7 Text to Speech: speech synthesis usage is billed per character. Avatar is billed per second. Training and model hosting is billed per second.
+ 8 To use Fast Transcription you need to use Speech to text REST API 2024-11-15 or later versions. See Speech to text REST API for information.
+ 9 LLM Speech is currently sharing the same price and SKU ID with Fast Transcription.
+ 10 Limited-time promotional offer till 12/31/2026
+ LI This price includes text output
+ Commitment Tiers – Standard
+ Category
+ Features
+ Price (per month)
+ Overage
+ Speech to Text
+ Standard
+ $- for 2,000 hours
+ $- per hour 
+ $- for 10,000 hours
+ $- per hour 
+ $- for 50,000 hours
+ $- per hour 
+ Custom
+ $- for 2,000 hours
+ $- per hour 
+ $- for 10,000 hours
+ $- per hour 
+ $- for 50,000 hours
+ $- per hour 
+ Enhanced add-on features: 2 
+ Continuous Language identification
+ Diarization
+ Pronunciation Assessment (prosody)
+ $- for 2,000 hours
+ $- per hour 
+ $- for 10,000 hours
+ $- per hour 
+ $- for 50,000 hours
+ $- per hour 
+ Text to Speech
+ Neural 1 
+ $- for 80M characters
+ $- per 1M characters 
+ $- for 400M characters
+ $- per 1M characters 
+ $- for 2,000M characters
+ $- per 1M characters 
+ 1 This includes both real-time synthesis and batch synthesis with prebuilt non-HD and non-AOAI neural voices. HD voices, AOAI voices, Custom Neural Voice and Personal Voice are not included.
+ 2 Real-time speech to text only, Continuous Language Identification and Diarization add-on features included with batch speech to text.
+ Commitment Tiers – Connected container
+ Category
+ Features
+ Price (per month)
+ Overage
+ Speech to Text 2 
+ Standard
+ $- for 2,000 hours
+ $- per hour 
+ $- for 10,000 hours
+ $- per hour 
+ $- for 50,000 hours
+ $- per hour 
+ Custom
+ $- for 2,000 hours
+ $- per hour 
+ $- for 10,000 hours
+ $- per hour 
+ $- for 50,000 hours
+ $- per hour 
+ Enhanced add-on features: 2 
+ Language identification
+ Diarization
+ $- for 2,000 hours
+ $- per hour 
+ $- for 10,000 hours
+ $- per hour 
+ $- for 50,000 hours
+ $- per hour 
+ Text to Speech
+ Neural 1 
+ $- for 80M characters
+ $- per 1M characters 
+ $- for 400M characters
+ $- per 1M characters 
+ $- for 2,000M characters
+ $- per 1M characters 
+ 1 This includes real-time synthesis with prebuilt non-HD and non-AOAI neural voices. HD voices, AOAI voices, and custom voices (both professional and personal voices) are not included. Batch synthesis is not included.
+ 2 Pricing applies to real-time and batch use cases. There is no separate batch pricing for containers.
+ See the documentation for information on Commitment tiers.
+ Commitment Tiers – Disconnected container
+ Sign up to access speech in disconnected containers, or learn more 
+ Category
+ Features
+ Price (per year)
+ Max usage (per year)
+ Projected usage (per month)
+ Speech to Text 2 
+ Standard: Realtime & Batch
+ $- 
+ $- 
+ Sign up to get access 
+ Learn more 
+ 120,000 hours
+ 600,000 hours
+ 10,000 hours
+ 50,000 hours
+ Standard: Fast Transcription
+ $- 
+ Sign up to get access 
+ Learn more 
+ 120,000 hours
+ 10,000 hours
+ Custom: Realtime & Batch
+ $- 
+ $- 
+ Sign up to get access 
+ Learn more 
+ 120,000 hours
+ 600,000 hours
+ 10,000 hours
+ 50,000 hours
+ Enhanced add-on features:
+ Language identification
+ Diarization
+ $- 
+ $- 
+ 120,000 hours
+ 600,000 hours
+ 10,000 hours
+ 50,000 hours
+ Text to Speech
+ Neural 1 
+ $- 
+ $- 
+ Sign up to get access 
+ Learn more 
+ 4.8B characters
+ 24B characters
+ 400M characters
+ 2,000M characters
+ 1 This includes real-time synthesis with prebuilt non-HD and non-AOAI neural voices. HD voices, AOAI voices, and custom voices (both professional and personal voices) are not included. Batch synthesis is not included.
+ 2 Pricing applies to real-time and batch use cases. There is no separate batch pricing for containers.
+ Deprecated
+ These features are being deprecated and only available for existing customers to use. Check details and learn how to migrate to new features .
+ Instance
+ Category
+ Features
+ Price
+ Free - Web/Container
+1 concurrent request
+ Text to Speech
+ Standard
+ 5 million characters free per month 
+ Custom
+ 5 million characters free per month 
+ Endpoint hosting: 1 model free per month 
+ Standard - Web/Container
+100 concurrent requests for Base model
+20 concurrent requests for Custom model
+ Text to Speech
+ Standard
+ $- per 1M characters 
+ Custom
+ $- per 1M characters 
+ Endpoint hosting: $- per model per hour 
+ Azure pricing and purchasing options
+ Connect with us directly
+ Get a walkthrough of Azure pricing. Understand pricing for your cloud solution, learn about cost optimization and request a custom proposal.
+ Talk to a sales specialist 
+ See ways to purchase
+ Purchase Azure services through the Azure website, a Microsoft representative, or an Azure partner.
+ Explore your options 
+ Additional resources
+ Azure Speech in Foundry Tools 
+ Learn more about Azure Speech in Foundry Tools features and capabilities.
+ Pricing calculator 
+ Estimate your expected monthly costs for using any combination of Azure products.
+ Documentation 
+ Review technical tutorials, videos, and more Azure Speech in Foundry Tools resources.
+ Frequently asked questions
+ Frequently asked questions about Azure pricing 
+ How does billing work?
+ For Speech to Text and Speech Translation, usage is billed in one-second increments.
+ For Text to Speech: usage is billed per character. Check the definition of character in the pricing note .
+ For custom neural voice hosting: usage is billed per endpoint per second. Check details in the pricing note .
+ For personal voice profile storage: usage is billed per voice profile per day. Check details in the pricing note .
+ For Text to Speech Avatar, usage is billed per second.
+ For Speech to Text and Text to Speech (including Avatar), endpoint hosting for custom models is billed per second per model.
+ What is a “Custom Speech Model”?
+ The Speech service enables users to adapt baseline models based on their own acoustic and language data, leading to custom speech models that can be used against both Speech to Text and Speech Translation.
+ What is a language model and why customize it?
+ The language model is a probability distribution over sequences of words. The language model helps the system decide among sequences of words that sound similar, based on the likelihood of the word sequences themselves. For example, “recognize speech” and “wreck a nice beach” sound alike but the first hypothesis is far more likely to occur, and therefore will be assigned a higher score by the language model. If you expect voice queries to your application to contain particular vocabulary items, such as product names or jargon that rarely occur in typical speech, it is likely that you can obtain improved performance by customizing the language model. For example, if you were building an app to search MSDN by voice, it’s likely that terms like “object-oriented” or “namespace” or “dot net” will appear more frequently than in typical voice applications. Customizing the language model will enable the system to learn this.
+ What is an acoustic model and why customize it?
+ The acoustic model is a classifier that labels short fragments of audio into one of several phonemes, or sound units, in each language. These phonemes can then be stitched together to form words. For example, the word “speech” is comprised of four phonemes “s p iy ch”. These classifications are made on the order of 100 times per second. Customizing the acoustic model can enable the system to learn to do a better job recognizing speech in atypical environments. For example, if you have an app designed to be used by workers in a warehouse or factory, a customized acoustic model can more accurately recognize speech in the presence of the noises found in these environments.
+ What is a “Custom Neural Voice”?
+ Speech service offers a wide range of text-to-speech (TTS) voice fonts, however custom neural voice allows you to build your own custom voice that suits your needs and your brand. Read the blog for more information.
+ What is language identification?
+ Language identification allows you to identify a switch in spoken language and transcribe speech accordingly. This can be applied in scenarios where the audio language is unknown, or when speaker(s) may speak multiple languages. Single Language Identification is available at no additional cost. Continuous Language Identification is an enhanced add-on feature. Visit docs to learn more.
+ What is pronunciation assessment?
+Pronunciation assessment evaluates speech pronunciation and gives speakers feedback on the accuracy and fluency of spoken audio. With pronunciation assessment, language learners can practice, get instant feedback, and improve their pronunciation so that they can speak and present with confidence. Educators can use the capability to evaluate pronunciation of multiple speakers in real time. Visit docs to learn more.
+ It is charged as standard Speech to Text, example:
+For evaluation of 8 seconds of speech, you will be charged around $- 
+ Talk to a sales specialist for a walk-through of Azure pricing. Understand pricing for your cloud solution.
+ Request a pricing quote 
+ Get free cloud services and a $200 credit to explore Azure for 30 days.
+ Try Azure for free 
+ Added to estimate.
+ Press 'v' to view on calculator 
+ View on calculator 
+ Chat with Sales 
+ ;
+ Can we help you?
+ Chat Now
+ No thanks
+ What is Azure? 
+ Get started with Azure 
+ Global infrastructure 
+ Datacenter regions 
+ Trust your cloud 
+ Azure Essentials 
+ Customer stories 
+ Products 
+ Azure pricing 
+ Free Azure services 
+ Flexible purchase options 
+ FinOps on Azure 
+ Maximize ROI from AI 
+ Solutions 
+ Resources for accelerating growth 
+ Solution architectures 
+ Support 
+ Azure demo and live Q&A 
+ Software Development Companies 
+ Microsoft Marketplace 
+ Find a partner 
+ Documentation 
+ Blog 
+ Developer resources 
+ Students 
+ Events and Webinars 
+ Analyst reports, white papers, and e-books 
+ Videos 
+ What is cloud computing? 
+ What is multicloud? 
+ What is machine learning? 
+ What is deep learning? 
+ What is AIaaS? 
+ What are LLMs? 
+ What is a container? 
+ What is RAG? 
+ English (United States) 
+ Your Privacy Choices 
+ Consumer Health Privacy 
+ Sitemap 
+ Contact Microsoft 
+ Privacy 
+ Manage cookies 
+ Terms of use 
+ Trademarks 
+ Safety & eco 
+ Recycling 
+ About our ads

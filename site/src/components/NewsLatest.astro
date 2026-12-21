@@ -1,0 +1,11 @@
+---
+import { newsFor, newsItemUrl, CATEGORY_LABEL } from '../lib/newsroom';
+interface Props { ids: string[]; limit?: number }
+const { ids, limit = 3 } = Astro.props;
+const posts = newsFor(ids, limit);
+---
+{posts.length > 0 && <>
+  <h2>Latest news</h2>
+  <ul class="news-latest">{posts.map((p) => <li><a href={newsItemUrl(p)}>{p.headline}</a> <span class="mut">{p.date} · {CATEGORY_LABEL[p.category]}</span></li>)}</ul>
+  <p><a href="/news/">All AI pricing news →</a></p>
+</>}

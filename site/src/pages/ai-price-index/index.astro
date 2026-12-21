@@ -1,0 +1,82 @@
+---
+import Base from '../../layouts/Base.astro';
+import Faq from '../../components/Faq.astro';
+import Icon from '../../components/Icon.astro';
+import { indexCurrent, indexPoints, money, toolById, toolUrl } from '../../lib/data';
+import { priceIndexDatasets, indexLastDate } from '../../lib/datasets';
+const defs = [
+  { unit: 'video_second', name: 'AI video generators', unitText: 'per second of video', digits: 4 },
+  { unit: 'audio_minute', name: 'Text to speech', unitText: 'per minute of speech', digits: 4 },
+  { unit: 'image', name: 'Image generators', unitText: 'per image', digits: 4 },
+  { unit: 'llm_1m', name: 'LLM APIs', unitText: 'per 1M tokens (3:1 input/output)', digits: 4 },
+];
+const cur = indexCurrent.series;
+const first = indexPoints[0]?.date;
+const faq = [
+  { q: 'What is the RenderCost AI Price Index?', a: 'The median of each tool’s lowest verified list rate: USD per second of AI video from video generators, USD per minute of speech from text-to-speech tools and USD per image from image generators. Since December 6, 2026 it also tracks LLM APIs: the median model price per 1M tokens at 75% input and 25% output. Every input is an official price with a source and a check date.' },
+  { q: 'Why a median?', a: 'A few very cheap or very expensive tools would drag an average. The median shows what a typical tool in the group charges for its cheapest verified option.' },
+  { q: 'What is left out?', a: 'Promotional first-month prices, rows marked under review, non-USD prices, free tiers and tools without a verified unit cost. Approximate rows (where the vendor states a minute or credit conversion) are included and counted.' },
+  { q: 'How often is it updated?', a: `A point is added whenever the verified dataset is updated. The first point is ${first}; the latest is ${indexCurrent.date}. Prices are checked by an automated collector every day, but only human-confirmed changes enter the index.` },
+];
+const ld = [
+  ...priceIndexDatasets(Astro.site),
+  { '@context': 'https://schema.org', '@type': 'FAQPage', mainEntity: faq.map((f) => ({ '@type': 'Question', name: f.q, acceptedAnswer: { '@type': 'Answer', text: f.a } })) },
+];
+// simple SVG sparkline per series when there are at least two points
+function spark(unit: string) {
+  const pts = indexPoints.filter((p) => p.series[unit]?.median != null).map((p) => ({ d: p.date, v: p.series[unit].median as number }));
+  if (pts.length < 2) return null;
+  const W = 260, H = 60, min = Math.min(...pts.map((p) => p.v)), max = Math.max(...pts.map((p) => p.v)); const span = max - min || 1;
+  const xy = pts.map((p, i) => [8 + (i * (W - 16)) / (pts.length - 1), H - 8 - ((p.v - min) / span) * (H - 16)]);
+  return { W, H, d: xy.map((q, i) => `${i ? 'L' : 'M'}${q[0].toFixed(1)} ${q[1].toFixed(1)}`).join(' '), last: xy[xy.length - 1] };
+}
+---
+<Base title="RenderCost AI Price Index: median cost of AI video, voice and images" description={`The median verified price per second of AI video, per minute of AI speech and per AI image, from official pricing pages. Latest data ${indexCurrent.date}; method and CSV included.`} crumbs={[{ name: 'RenderCost Price Index', href: '/ai-price-index/' }]} ogSlug="price-index" dateModified={indexLastDate()} jsonld={ld}>
+  <span class="eyebrow" style="margin-top:24px"><Icon name="shield" size={16} /> Open data · CC BY 4.0</span>
+  <h1 style="margin-top:8px">RenderCost AI Price Index</h1>
+  <p class="lead">What does a typical AI tool charge for one second of video, one minute of speech or one image? The index is the median of each tool’s lowest verified list rate, calculated from official pricing pages and updated whenever our verified dataset changes. Latest data: {indexCurrent.date}.</p>
+  <div class="stats" style="grid-template-columns:repeat(auto-fit,minmax(240px,1fr))">
+    {defs.map((d) => { const s = cur[d.unit]; const ok = s && s.median != null && (s.published ?? true); const sp = spark(d.unit); return (
+      <div class="stat">
+        <span class="k">{d.name}</span>
+        {ok ? <span class="v">{money(s.median!)} <small>{d.unitText}</small></span> : <span class="v">n/a <small>not enough verified tools</small></span>}
+        <span class="s">{s ? `${s.n} tools · range ${s.min != null ? money(s.min) : '—'} to ${s.max != null ? money(s.max) : '—'}` : ''}</span>
+        {sp && <svg width={sp.W} height={sp.H} viewBox={`0 0 ${sp.W} ${sp.H}`} role="img" aria-label={`${d.name} median over time`}><path d={sp.d} fill="none" stroke="var(--acc)" stroke-width="2" /><circle cx={sp.last[0]} cy={sp.last[1]} r="3.5" fill="var(--acc)" /></svg>}
+      </div>); })}
+  </div>
+  {indexPoints.length < 2 && <p class="note" style="margin-top:16px">The series starts on <strong>{first}</strong>. Charts appear after the second data update, so there is no trend line yet. We do not back-fill history we did not record.</p>}
+
+  <h2>Breakdown</h2>
+  <div class="scroll"><table><thead><tr><th scope="col">Series</th><th scope="col" class="num">Median (all)</th><th scope="col" class="num">Tools</th><th scope="col" class="num">Median, API rows</th><th scope="col" class="num">Median, plan rows</th><th scope="col" class="num">~ approximate</th></tr></thead>
+    <tbody>{defs.map((d) => { const s = cur[d.unit]; return <tr><td>{d.name}<span class="sub">{d.unitText}</span></td><td class="num"><span class="val">{s?.median != null ? money(s.median) : '—'}</span></td><td class="num">{s?.n ?? 0}</td><td class="num">{s?.api_median != null ? money(s.api_median) : '—'}<span class="sub">{s?.api_n ?? 0} rows</span></td><td class="num">{s?.plan_median != null ? money(s.plan_median) : '—'}<span class="sub">{s?.plan_n ?? 0} rows</span></td><td class="num">{s?.n_approx ?? 0}</td></tr>; })}</tbody></table></div>
+
+  <p class="note" style="margin-top:16px"><strong>Note:</strong> on December 15, 2026 the set of tools and plans in the index changed: Udio and Meshy plans and Hedra API prices were added, and 82 more unit-cost rows were computed. The change in the index on that date reflects this wider coverage, not price changes by vendors.</p>
+
+  <p class="note" id="composition-2026-12-15" style="margin-top:12px"><strong>Composition change:</strong> From 2026-12-15 the video series excludes avatar-only APIs (Hedra), since they are not general text/image-to-video; the 2026-12-15 video value was recomputed (median $0.040 with Hedra, $0.041 without; 11 tools became 10). Earlier points (December 5, 6 and 14) predate Hedra\u2019s addition and are unchanged.</p>
+  <p class="note" id="composition-2026-12-17" style="margin-top:12px"><strong>Coverage change, 2026-12-17:</strong> Meta Muse Video 2 (Meta Model API, $0.08 per second) was added to the video series and Gemini Live 1 to the LLM series. The current video median moved from $0.041 (10 tools) to $0.042 (11 tools) and the LLM median from $1.99 (28 models) to $1.98 (29 models) because of these additions, not because vendors changed prices. Recorded history points are unchanged.</p>
+  <p class="note" id="composition-2026-12-18" style="margin-top:12px"><strong>Coverage change, 2026-12-18:</strong> Meta Muse Image (Meta Model API, $0.01 per image) was added to the image series, and MiniMax was added to the LLM series with three models (MiniMax-M3.1-Flash, MiniMax-M4 and MiniMax-M4-Highspeed, at standard rates). The current image median moved from $0.0275 (8 tools) to $0.025 (9 tools) and the LLM median from $1.6875 (31 models) to $1.625 (34 models) because of these additions, not because vendors changed prices. Recorded history points are unchanged.</p>
+
+  <h2>History</h2>
+  <div class="scroll"><table><thead><tr><th scope="col">Date</th>{defs.map((d) => <th scope="col" class="num">{d.name}</th>)}</tr></thead>
+    <tbody>{[...indexPoints].reverse().map((p) => <tr><td>{p.date}</td>{defs.map((d) => <td class="num">{p.series[d.unit]?.median != null ? money(p.series[d.unit].median!) : '—'}<span class="sub">n = {p.series[d.unit]?.n ?? 0}</span></td>)}</tr>)}</tbody></table></div>
+  <p><a class="btn btn-ghost" href="/data/price-index.csv">Download index CSV</a> <a class="btn btn-ghost" href="/data/prices.csv">Download all prices CSV</a> <a class="btn btn-ghost" href="/ai-price-index/monthly/">Monthly reports</a></p>
+
+  <h2>What goes into each number</h2>
+  {defs.map((d) => <>
+    <h3>{d.name}</h3>
+    <div class="scroll"><table><thead><tr><th scope="col">Tool</th><th scope="col">Lowest verified rate used</th><th scope="col" class="num">USD {d.unitText}</th><th scope="col">Source</th></tr></thead>
+      <tbody>{(indexCurrent.tools[d.unit] || []).map((r) => { const t = toolById(r.tool_id); return <tr><td>{t ? <a href={toolUrl(t)}>{r.tool}</a> : (r as any).href ? <a href={(r as any).href}>{r.tool}</a> : r.tool}</td><td>{r.label}<br /><span class={`badge ${r.api ? 'b-api' : 'b-plan'}`}>{r.api ? 'API' : 'Plan'}</span>{r.approx && <span class="badge b-promo">~ vendor-stated</span>}</td><td class="num"><span class="val">{money(r.value)}</span></td><td><a class="chip" href={r.source_url} rel="nofollow noopener" target="_blank">Vendor page <Icon name="ext" size={12} /></a></td></tr>; })}</tbody></table></div>
+  </>)}
+
+  <h2>Methodology</h2>
+  <ol>
+    <li>For each tool we take the lowest verified list rate in USD for the unit of the series (video generators only for the video series).</li>
+    <li>Promotional first-month prices, rows under review, non-USD prices and free tiers are excluded. Rows built on a vendor-stated conversion are included and marked ~.</li>
+    <li>The index is the median of those per-tool values. A series needs at least three tools to be published.</li>
+    <li>LLM APIs are counted per model, not per provider: each model’s value is 0.75 × input + 0.25 × output price per 1M tokens. Models under review are excluded.</li>
+    <li>Composition rule from December 15, 2026: the video series covers general text/image-to-video generators only. Avatar-only APIs (Hedra) are excluded, because they price a talking avatar made from an image and audio, not general video. The rule is applied on every rebuild.</li>
+    <li>Every point is stored with its date; we never revise an old point and never back-fill.</li>
+  </ol>
+  <p class="mut">Plan rows reflect a subscription’s price divided by its credits or stated minutes and assume you use the whole allowance. See the <a href="/methodology/">full methodology</a>. Reuse the data with a link back to this page.</p>
+  <Faq items={faq} />
+</Base>

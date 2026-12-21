@@ -1,0 +1,31 @@
+---
+import Base from '../../layouts/Base.astro';
+import { costs, toolById, toolUrl, CHECKED } from '../../lib/data';
+const rows = costs.filter((c) => c.unit === 'image' && c.currency === 'USD').map((c) => {
+  const t = toolById(c.tool_id)!;
+  return { tool: t.name, url: toolUrl(t), label: c.label, per: c.value, approx: c.approx };
+});
+function calc(rows, q) {
+  const out = rows.map((x) => ({ ...x, cost: x.per * q })).sort((a, b) => a.cost - b.cost);
+  const top = out[0];
+  const result = top ? '<div class="stat"><span class="k">Lowest cost at published rates for your volume</span><span class="v">$' + top.cost.toFixed(2) + ' <small>/ month</small></span><span class="s">' + top.tool + ' · ' + top.label + '</span></div>' : '';
+  const body = out.map((x) => '<tr class="' + (x === top ? 'best' : '') + '"><td><a href="' + x.url + '">' + x.tool + '</a></td><td>' + x.label + '</td><td class="num">' + (x.approx ? '~' : '') + '$' + x.per.toFixed(4) + '</td><td class="num"><span class="val">$' + x.cost.toFixed(2) + '</span></td></tr>').join('');
+  return { result, body };
+}
+const init = calc(rows, 100);
+---
+<Base title="AI image cost calculator: monthly cost for your image volume" description={`Enter how many images you generate per month and compare official per-image costs. Data checked ${CHECKED}.`} crumbs={[{name:'Calculators',href:'/calculators/video-cost/'},{name:'Image cost',href:'/calculators/image-cost/'}]} ogSlug="calculator" dateModified={CHECKED}>
+  <h1>AI image cost calculator</h1>
+  <p class="lead">Uses verified per-image costs from official pages (checked {CHECKED}). Quality and size change some API prices; each row is a specific official rate.</p>
+  <div class="calc-panel" role="group" aria-label="Calculator inputs">
+    <div class="field"><div class="field-top"><label for="n">Images per month</label><input id="n" type="number" min="1" value="100" /></div><input type="range" min="10" max="5000" step="10" value="100" data-for="n" aria-label="Images slider" /></div>
+  </div>
+  <div class="result" aria-live="polite" id="result" style="min-height:150px" set:html={init.result}></div>
+  <div class="scroll"><table id="calc"><thead><tr><th scope="col">Tool</th><th scope="col">Model / plan</th><th scope="col" class="num">Per image</th><th scope="col" class="num">Monthly cost</th></tr></thead><tbody set:html={init.body}></tbody></table></div>
+  <script is:inline set:html={`(function(){const rows=${JSON.stringify(rows)};const calc=${calc.toString()};
+    const n=document.getElementById('n');
+    function render(){const o=calc(rows,+n.value||0);document.getElementById('result').innerHTML=o.result;document.querySelector('#calc tbody').innerHTML=o.body;}
+    n.addEventListener('input',render);
+  })();`}></script>
+  <p><a href="/ai-image/cost-per-image/">Cost per image hub</a> · <a href="/ai-image/cheapest-api/">cheapest image APIs</a></p>
+</Base>

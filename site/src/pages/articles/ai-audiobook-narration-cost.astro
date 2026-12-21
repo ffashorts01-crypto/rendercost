@@ -1,0 +1,142 @@
+---
+import Base from '../../layouts/Base.astro';
+import Faq from '../../components/Faq.astro';
+import Icon from '../../components/Icon.astro';
+import { articleBySlug } from '../../lib/articles';
+import { toolById, toolUrl, type Tool } from '../../lib/data';
+
+/* Cost question answered from data/tools.json (official pages, checked on each row's checked_at).
+   The build fails if a rate or plan disappears, changes value, or its tool goes under review / partial.
+   Free allowances, Google Studio voices, Cartesia overage pricing, ElevenLabs credit rules and AWS's own
+   characters-to-duration examples are not in data/: they were read on RE_CHECKED from the official pages cited below. */
+const a = articleBySlug('ai-audiobook-narration-cost');
+const RE_CHECKED = '2026-12-11';
+const need = <T,>(x: T | undefined | null, what: string): T => { if (x === undefined || x === null) throw new Error(`audiobook article: missing ${what}`); return x; };
+const tool = (id: string): Tool => {
+  const t = need(toolById(id), id);
+  if (t.under_review || t.status !== 'verified') throw new Error(`audiobook article: ${id} is ${t.under_review ? 'under review' : t.status}`);
+  return t;
+};
+const rate = (tid: string, rid: string, money: number, per: string) => {
+  const r = need(tool(tid).rates.find((x) => x.id === rid), `${tid}/${rid}`);
+  if (r.money !== money || r.per !== per) throw new Error(`audiobook article: ${tid}/${rid} is ${r.money}/${r.per}, page showed ${money}/${per} on ${RE_CHECKED}`);
+  return r;
+};
+const plan = (tid: string, pid: string, price: number, credits: number) => {
+  const p = need(tool(tid).plans.find((x) => x.id === pid), `${tid}/${pid}`);
+  if (p.under_review || p.price !== price || p.credits_per_month !== credits) throw new Error(`audiobook article: plan ${tid}/${pid} changed`);
+  return p;
+};
+
+// The example book: AWS's own pricing example "Adventures of Huckleberry Finn", ~600k characters, ~13 hours 50 min of speech.
+const BOOK = 600_000;
+const AWS_MIN = 13 * 60 + 50;
+const polly = tool('amazon-polly'), gtts = tool('google-tts'), el = tool('elevenlabs'), cart = tool('cartesia');
+const POLLY = 'https://aws.amazon.com/polly/pricing/', GCLOUD = 'https://cloud.google.com/text-to-speech/pricing', GEMINI = 'https://ai.google.dev/gemini-api/docs/pricing';
+const EL = 'https://elevenlabs.io/pricing', ELAPI = 'https://elevenlabs.io/pricing/api', CART = 'https://www.cartesia.ai/pricing';
+
+type Row = { name: string; t: Tool; per1m: number; cost: number; free: string; note: string; src: string; checked: string; approx?: boolean };
+const perChar = (t: Tool, rid: string, money: number, name: string, free: string, note: string): Row => {
+  const r = rate(t.id, rid, money, '1k_chars');
+  return { name, t, per1m: money * 1000, cost: (BOOK / 1000) * money, free, note, src: r.source_url, checked: r.checked_at };
+};
+// Google Studio voices: not in data/, read on RE_CHECKED (US$160 per 1M characters, first 1M characters a month free).
+const STUDIO_PER_1M = 160;
+const rows: Row[] = [
+  perChar(polly, 'standard', 0.004, 'Amazon Polly Standard', '5M chars / month', ''),
+  perChar(gtts, 'standard', 0.004, 'Google Cloud Standard / WaveNet', '4M chars / month', 'Listed under Google’s legacy TTS models'),
+  perChar(polly, 'neural', 0.016, 'Amazon Polly Neural', '1M / month, first 12 months', ''),
+  perChar(gtts, 'neural2', 0.016, 'Google Cloud Neural2', '1M chars / month', ''),
+  perChar(polly, 'generative', 0.03, 'Amazon Polly Generative', '100K / month, first 12 months', ''),
+  perChar(gtts, 'chirp3hd', 0.03, 'Google Cloud Chirp 3: HD', '1M chars / month', 'Listed under Google’s latest TTS models'),
+  perChar(el, 'api_flash', 0.04, 'ElevenLabs API, Flash / Turbo', 'none', 'Pay as you go'),
+  perChar(el, 'api_v4', 0.08, 'ElevenLabs API, Eleven v4', 'none', 'Pay as you go; v2 Multilingual is the same price'),
+  perChar(polly, 'longform', 0.1, 'Amazon Polly Long-Form', '500K / month, first 12 months', ''),
+  { name: 'Google Cloud Studio voices', t: gtts, per1m: STUDIO_PER_1M, cost: (BOOK / 1e6) * STUDIO_PER_1M, free: '1M chars / month', note: 'Listed under Google’s legacy TTS models', src: GCLOUD, checked: RE_CHECKED },
+].sort((x, y) => x.cost - y.cost || x.name.localeCompare(y.name));
+
+// Gemini 3.8 Flash TTS bills per second of audio, not per character.
+const gem = rate('google-tts', 'gem38tts', 0.00225, '10s');
+const GEM_2027 = 0.0045;
+if (!gem.evidence.includes('$0.0045 per 10s starting January 1, 2027')) throw new Error('audiobook article: Gemini TTS 2027 price not in evidence');
+const gemHour = (3600 / 10) * gem.money!, gemHour27 = (3600 / 10) * GEM_2027;
+const gemBook = (AWS_MIN * 60 / 10) * gem.money!, gemBook27 = (AWS_MIN * 60 / 10) * GEM_2027;
+
+// Subscriptions (1 credit = 1 character of TTS on both vendors' pages, read on RE_CHECKED).
+const elPro = plan('elevenlabs', 'pro_m', 99, 600000), elCreator = plan('elevenlabs', 'creator_m', 22, 121000);
+const cPro = plan('cartesia', 'pro', 5, 100000), cStartup = plan('cartesia', 'startup', 49, 1250000);
+const CART_PRO_OVERAGE_1M = 65; // "Pro: $65 per 1M credits" (overages, paid plans)
+const cartProBook = cPro.price! + ((BOOK - cPro.credits_per_month!) / 1e6) * CART_PRO_OVERAGE_1M;
+const elCreatorMonths = Math.ceil(BOOK / elCreator.credits_per_month!);
+
+const fmt = (v: number) => (v === 0 ? '$0' : '$' + (v >= 100 ? v.toLocaleString('en-US', { maximumFractionDigits: 0 }) : v.toFixed(2)));
+const n = (v: number) => v.toLocaleString('en-US');
+const cheapest = rows[0], dearest = rows[rows.length - 1];
+const chirp = need(rows.find((r) => r.name.includes('Chirp')), 'chirp'), longform = need(rows.find((r) => r.name.includes('Long-Form')), 'longform'), v4 = need(rows.find((r) => r.name.includes('v4')), 'v4');
+const dates = [...new Set([...rows.map((r) => r.checked), gem.checked_at, elPro.checked_at, cPro.checked_at])].sort();
+
+const faq = [
+  { q: 'How much does it cost to make an audiobook with AI?', a: `For a 600,000-character book (about 13 hours 50 minutes of speech by AWS’s own estimate), the speech generation alone costs from ${fmt(cheapest.cost)} on Amazon Polly or Google Standard voices to ${fmt(v4.cost)} on the ElevenLabs Eleven v4 API and ${fmt(longform.cost)} on Polly Long-Form, at list prices before free allowances. Editing, mastering and retakes are extra.` },
+  { q: 'Can I narrate a book with AI for free?', a: `Google Cloud lists the first 1 million characters a month of Chirp 3: HD voices as free (checked ${RE_CHECKED}), which covers one 600,000-character book if it is your only usage that month. ElevenLabs’ Free plan (10,000 credits) has no commercial license, and Cartesia says commercial use needs a paid plan.` },
+  { q: 'Is ElevenLabs worth the price for audiobooks?', a: `It costs more per character: ${fmt(v4.cost)} for our example book on the Eleven v4 API, versus ${fmt(chirp.cost)} on Google Chirp 3: HD or Amazon Polly Generative. Whether the voice quality justifies the difference is a listening decision; the price gap is ${(v4.cost / chirp.cost).toFixed(1)}×.` },
+];
+
+const ld = [{ '@context': 'https://schema.org', '@type': 'Article', headline: a.title, description: a.description, datePublished: a.date_published, dateModified: a.date_modified, inLanguage: 'en', author: { '@type': 'Organization', name: 'RenderCost' }, publisher: { '@type': 'Organization', name: 'RenderCost' }, mainEntityOfPage: new URL(`/articles/${a.slug}/`, Astro.site).href, citation: [POLLY, GCLOUD, GEMINI, EL, ELAPI, CART] },
+  { '@context': 'https://schema.org', '@type': 'FAQPage', mainEntity: faq.map((f) => ({ '@type': 'Question', name: f.q, acceptedAnswer: { '@type': 'Answer', text: f.a } })) }];
+const ext = { rel: 'nofollow noopener', target: '_blank' };
+---
+<Base title={a.title} description={a.description} crumbs={[{ name: 'Articles', href: '/articles/' }, { name: 'AI audiobook narration cost', href: `/articles/${a.slug}/` }]} ogSlug={`article-${a.slug}`} ogType="article" datePublished={a.date_published} dateModified={a.date_modified} jsonld={ld}>
+  <h1>{a.h1}</h1>
+  <div class="chips"><span class="chip"><Icon name="cal" size={12} />Published {a.date_published}</span><span class="chip">Prices checked {dates.join(', ')}</span><span class="chip">Free tiers checked {RE_CHECKED}</span><span class="chip">Cost question</span></div>
+  <p class="lead">Text-to-speech APIs bill a book by its character count, so the cost of an AI-narrated audiobook is easy to work out before you generate a single minute. Below we price one full-length book on the voices of Amazon Polly, Google Cloud, Gemini, ElevenLabs and Cartesia, using only prices from their official pricing pages, and show where free monthly allowances and subscription limits change the answer.</p>
+
+  <h2>Short answer</h2>
+  <p>A 600,000-character book costs <strong>{fmt(cheapest.cost)}</strong> to synthesize with the cheapest legacy voices, <strong>{fmt(chirp.cost)}</strong> with Google Chirp 3: HD or Amazon Polly Generative, <strong>{fmt(v4.cost)}</strong> on the ElevenLabs Eleven v4 API and <strong>{fmt(longform.cost)}</strong> with Amazon Polly’s Long-Form voices, before any free allowance. Google’s free tier covers the first 1 million Chirp 3: HD characters each month, so a single book can cost nothing. Subscriptions are only cheaper if you finish within the month: one month of ElevenLabs Pro ({fmt(elPro.price!)}) holds exactly {n(elPro.credits_per_month!)} characters.</p>
+
+  <h2>The book we priced and the formula</h2>
+  <p>We use Amazon’s own pricing example: <em>Adventures of Huckleberry Finn</em>, about <strong>{n(BOOK)} characters</strong> (224 pages), which AWS says runs to about <strong>13 hours 50 minutes</strong> of speech. To price your own manuscript, take the character count <em>with spaces</em> from your word processor: Google states that spaces, newlines and SSML tags all count as billable characters.</p>
+  <p><strong>Formula:</strong> cost = characters ÷ 1,000,000 × price per 1M characters. For a {n(BOOK)}-character book that is simply 0.6 × the per-million price. Assumptions: one generation pass with no retakes, standard (non-GovCloud) regions, no taxes. Every retake adds the characters you regenerate, so a chapter generated twice costs twice.</p>
+
+  <h2>Cost of one audiobook by voice</h2>
+  <p>Pay-as-you-go list prices from each vendor’s official page, sorted from cheapest. The free allowance column is what the pricing page listed on {RE_CHECKED}; the cost column ignores it.</p>
+  <div class="scroll"><table><thead><tr><th scope="col">Voice / model</th><th scope="col" class="num">Price per 1M characters</th><th scope="col" class="num">{n(BOOK)}-character book</th><th scope="col">Free allowance</th></tr></thead><tbody>
+    {rows.map((r) => <tr><td><a href={toolUrl(r.t)}>{r.name}</a>{r.note && <><br /><span class="mut">{r.note}</span></>}</td><td class="num">{fmt(r.per1m)}</td><td class="num"><span class="val">{fmt(r.cost)}</span></td><td>{r.free}</td></tr>)}
+    <tr><td><a href={toolUrl(gtts)}>Gemini 3.8 Flash TTS</a><br /><span class="mut">Billed per second of audio, see below</span></td><td class="num">{fmt(gemHour)} per hour of audio</td><td class="num">~{fmt(gemBook)}</td><td>none listed</td></tr>
+  </tbody></table></div>
+  <p class="mut">Sources: <a href={POLLY} {...ext}>Amazon Polly pricing</a>, <a href={GCLOUD} {...ext}>Google Cloud Text-to-Speech pricing</a>, <a href={ELAPI} {...ext}>ElevenLabs API pricing</a>, <a href={GEMINI} {...ext}>Gemini API pricing</a>. Per-character prices are from our dataset (checked {dates.join(', ')}) and matched the official pages again on {RE_CHECKED}; the Google Studio price and all free allowances were read on {RE_CHECKED}.</p>
+  <p>Three things matter more than the cheapest number:</p>
+  <ul>
+    <li><strong>Equal tiers cost the same at AWS and Google.</strong> Standard voices are {fmt(4)} per 1M characters at both, Polly Neural and Google Neural2 {fmt(16)}, and Polly Generative and Google Chirp 3: HD {fmt(30)}. Compare the two clouds on <a href="/ai-voice/amazon-polly-vs-google-tts/">Amazon Polly vs Google TTS</a>.</li>
+    <li><strong>Long-form voices carry a premium.</strong> Polly’s Long-Form voices cost {(longform.per1m / chirp.per1m).toFixed(1)}× its Generative voices; Google’s Studio voices cost {fmt(STUDIO_PER_1M)} per 1M, the highest list price in the table, but come with 1M free characters a month.</li>
+    <li><strong>Free tiers reset monthly.</strong> Splitting generation across calendar months keeps more of it inside Google’s or AWS’s allowance. AWS’s Neural, Long-Form and Generative allowances apply for the first 12 months only, and AWS separately says new customers since July 15, 2025 receive up to $200 in Free Tier credits, so check which applies to your account.</li>
+  </ul>
+
+  <h2>Gemini TTS: priced by length of audio</h2>
+  <p>Gemini 3.8 Flash TTS charges for the audio it outputs. Google’s Gemini API pricing page lists it at <strong>$0.00225 per 10 seconds</strong> of audio through December 31, 2026, which is {fmt(gemHour)} per hour. Google Cloud lists the same model at $9.00 per 1M audio tokens with 25 tokens per second of audio, the same rate, plus $0.50 per 1M text input tokens, which we do not include. If your book runs as long as AWS’s 13 h 50 min estimate (AWS’s figure for its own voices, not Google’s), the audio costs about {fmt(gemBook)}.</p>
+  <p><strong>On January 1, 2027 the price doubles</strong> to $0.0045 per 10 seconds ({fmt(gemHour27)} per hour, about {fmt(gemBook27)} for the same book), and text input goes from $0.50 to $1.00 per 1M tokens. If you plan to use Gemini TTS for a long project, generating it in December saves half. More price changes are in the <a href="/articles/ai-pricing-december-2026/">December 2026 roundup</a>.</p>
+
+  <h2>Subscriptions: ElevenLabs and Cartesia</h2>
+  <p>Both sell monthly credit plans where one text-to-speech character uses one credit (ElevenLabs’ website charges 1 credit per character on every model; Cartesia’s Sonic uses 1 credit per character, “about 750 to 800 credits per minute of audio”). For a {n(BOOK)}-character book:</p>
+  <div class="scroll"><table><thead><tr><th scope="col">Plan</th><th scope="col" class="num">Price</th><th scope="col" class="num">Characters per month</th><th scope="col" class="num">Cost of the book</th></tr></thead><tbody>
+    <tr><td><a href={toolUrl(cart)}>Cartesia Pro + overages</a><br /><span class="mut">{n(BOOK - cPro.credits_per_month!)} extra credits at ${CART_PRO_OVERAGE_1M} per 1M</span></td><td class="num">{fmt(cPro.price!)}/mo</td><td class="num">{n(cPro.credits_per_month!)}</td><td class="num"><span class="val">{fmt(cartProBook)}</span></td></tr>
+    <tr><td><a href={toolUrl(cart)}>Cartesia Startup</a></td><td class="num">{fmt(cStartup.price!)}/mo</td><td class="num">{n(cStartup.credits_per_month!)}</td><td class="num"><span class="val">{fmt(cStartup.price!)}</span></td></tr>
+    <tr><td><a href={toolUrl(el)}>ElevenLabs Pro</a> (website)</td><td class="num">{fmt(elPro.price!)}/mo</td><td class="num">{n(elPro.credits_per_month!)}</td><td class="num"><span class="val">{fmt(elPro.price!)}</span></td></tr>
+    <tr><td><a href={toolUrl(el)}>ElevenLabs Creator</a> (website)<br /><span class="mut">{elCreatorMonths} months of credits</span></td><td class="num">{fmt(elCreator.price!)}/mo</td><td class="num">{n(elCreator.credits_per_month!)}</td><td class="num"><span class="val">{fmt(elCreator.price! * elCreatorMonths)}</span></td></tr>
+  </tbody></table></div>
+  <p class="mut">Sources: <a href={EL} {...ext}>ElevenLabs pricing</a> and <a href={CART} {...ext}>Cartesia pricing</a>; plan prices and credits checked {elPro.checked_at} and again on {RE_CHECKED}, overage rate and credit rules read on {RE_CHECKED}.</p>
+  <ul>
+    <li><strong>ElevenLabs Pro has no slack.</strong> {n(elPro.credits_per_month!)} credits is exactly the book, so any retake pushes you into a second month. On the website you get 2 free regenerations within 2 hours if text, voice and model stay the same; this does not apply to the API. Unused credits roll over for up to two months on paid plans.</li>
+    <li><strong>Pay-as-you-go can be cheaper than the plan.</strong> The same book on the ElevenLabs API costs {fmt(v4.cost)} with Eleven v4 or {fmt(rows.find((r) => r.name.includes('Flash'))!.cost)} with Flash / Turbo, below one month of Pro. See <a href="/ai-voice/cartesia-vs-elevenlabs/">Cartesia vs ElevenLabs</a>.</li>
+    <li><strong>Commercial rights.</strong> ElevenLabs lists the Commercial License from Starter upward, not on Free; Cartesia says commercial use needs a paid plan. Audiobook retailers also have their own rules for AI-narrated titles, so check them before you generate.</li>
+  </ul>
+
+  <h2>What this does not include</h2>
+  <ul>
+    <li>Retakes, pronunciation fixes and proofreading passes, which add characters at the same rates.</li>
+    <li>Editing, mastering to a retailer’s audio spec, and distribution fees.</li>
+    <li>Voice cloning surcharges (Google lists Instant custom voice at $60 per 1M characters) and taxes.</li>
+  </ul>
+  <p>To price shorter jobs, use the <a href="/calculators/voice-cost/">voice cost calculator</a> or <a href="/calculators/1-hour-voiceover/">cost of 1 hour of voiceover</a>. Full tables: <a href="/ai-voice/api-price-per-1k-characters/">TTS API price per 1,000 characters</a>, <a href="/ai-voice/cost-per-minute/">AI voice cost per minute</a>, <a href="/ai-voice/free/">free text to speech</a> and <a href="/ai-voice/cheapest/">cheapest text to speech</a>. Vendor pages: <a href={toolUrl(polly)}>Amazon Polly</a>, <a href={toolUrl(gtts)}>Google Cloud TTS</a>, <a href={toolUrl(el)}>ElevenLabs</a>, <a href={toolUrl(cart)}>Cartesia</a>. Data rules: <a href="/methodology/">methodology</a>.</p>
+
+  <Faq items={faq} />
+</Base>

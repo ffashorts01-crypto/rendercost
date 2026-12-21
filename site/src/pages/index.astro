@@ -1,0 +1,116 @@
+---
+import Base from '../layouts/Base.astro';
+import CostTable from '../components/CostTable.astro';
+import Icon from '../components/Icon.astro';
+import { newsItems, newsItemUrl, CATEGORY_LABEL } from '../lib/newsroom';
+import { llmModels, modelUrl, usdTok } from '../lib/llm';
+import { tools, CHECKED, videoRows, rowsForUnit, history, discontinued, events, historyLink, toolById, toolUrl, money, costs } from '../lib/data';
+const n = { video: tools.filter(t=>t.categories.includes('video')).length, voice: tools.filter(t=>t.categories.includes('voice')).length, image: tools.filter(t=>t.categories.includes('image')).length };
+const nc = { music: tools.filter(t=>t.categories.includes('music')).length, stt: tools.filter(t=>t.categories.includes('stt')).length, coding: tools.filter(t=>t.categories.includes('coding')).length, d3: tools.filter(t=>t.categories.includes('3d')).length };
+const cheapVid = videoRows((t) => t.subtype === 'generator').sort((a,b)=>a.value-b.value).slice(0,5);
+const upcoming = history.filter((h) => h.change !== 'first_seen').sort((a,b)=>a.date.localeCompare(b.date));
+const pick = (unit: string, f: (t: any) => boolean = () => true) => rowsForUnit(unit, f).filter((c) => c.currency === 'USD' && !c.promo).sort((a, b) => a.value - b.value)[0];
+const strip = [
+  { k: 'Lowest cost per second of video', unit: '/ sec', c: pick('video_second', (t) => t.subtype === 'generator') },
+  { k: 'Lowest cost per minute of speech', unit: '/ min', c: pick('audio_minute') },
+  { k: 'Lowest cost per image', unit: '/ image', c: pick('image') },
+].filter((x) => x.c);
+const srcCount = tools.reduce((n, t) => n + t.sources.length, 0);
+const eventsShown = events.slice(0, 6);
+---
+<Base title="RenderCost: the real cost of AI video, voice and image tools" description={`Compare what AI tools really cost per second of video, minute of audio and image. ${tools.length} tools, prices from official pages, checked ${CHECKED}.`} ogSlug="default" dateModified={CHECKED}>
+  <section class="hero">
+    <span class="eyebrow"><Icon name="shield" size={16} /> Official prices only · every number sourced</span>
+    <h1>What AI tools really cost per second, minute and image</h1>
+    <p class="lead">Plans say “$30/month”. What you need to know is what one second of video, one minute of voice or one image costs. We read each vendor’s own pricing page, keep the exact wording with the date we checked it, and do the math in the open.</p>
+    <div class="hero-cta">
+      <a class="cta" href="/ai-video/">Compare video costs <Icon name="arrow" size={18} /></a>
+      <a class="btn btn-ghost" href="/calculators/video-cost/">Open calculator</a>
+    </div>
+    <div class="stats" aria-label="Lowest published costs right now">
+      {strip.map((x) => { const c = x.c; const t = toolById(c.tool_id); return (
+        <div class="stat">
+          <span class="k">{x.k}</span>
+          <span class="v">{c.approx ? '~' : ''}{money(c.value, c.currency)} <small>{x.unit}</small></span>
+          <span class="s"><a href={toolUrl(t)}>{t.name}</a> <span class={`badge ${c.method.startsWith('api') ? 'b-api' : 'b-plan'}`}>{c.method.startsWith('api') ? 'API' : 'Plan'}</span> <a class="chip" href={c.source_url} rel="nofollow noopener" target="_blank">Source <Icon name="ext" size={11} /></a></span>
+        </div>); })}
+      <div class="stat">
+        <span class="k">Coverage</span>
+        <span class="v">{tools.length} <small>tools</small></span>
+        <span class="s"><span class="chip"><Icon name="cal" size={12} />Checked {CHECKED}</span><span class="mut">{srcCount} sources</span></span>
+      </div>
+    </div>
+    <p class="mut" style="margin-top:10px">Lowest verified list rate in USD for each unit, excluding promo offers and rows we mark “under review”. Different tools bill differently, so always read the tool page before you buy.</p>
+  </section>
+
+  <h2>Browse by category</h2>
+  <div class="cat-grid">
+    <a class="cat" href="/ai-video/"><span class="ic"><Icon name="video" size={24} /></span><strong>AI video</strong><span class="cnt">{n.video} tools · cost per second</span><p>Generators, avatar video and AI editors, converted from credits to dollars.</p><span class="go">Compare video tools →</span></a>
+    <a class="cat" href="/ai-voice/"><span class="ic"><Icon name="voice" size={24} /></span><strong>AI voice</strong><span class="cnt">{n.voice} tools · cost per minute</span><p>Text to speech and voice cloning, per minute or per 1,000 characters.</p><span class="go">Compare voice tools →</span></a>
+    <a class="cat" href="/ai-image/"><span class="ic"><Icon name="image" size={24} /></span><strong>AI image</strong><span class="cnt">{n.image} tools · cost per image</span><p>Subscription and API prices turned into a price per image.</p><span class="go">Compare image tools →</span></a>
+    <a class="cat" href="/llm/"><span class="ic"><Icon name="text" size={24} /></span><strong>Text / LLM</strong><span class="cnt">{llmModels.length} models · cost per 1M tokens</span><p>GPT, Claude, Gemini, Grok, DeepSeek and more: API prices per token and per 1,000 words, plus chat plans.</p><span class="go">Compare LLM prices →</span></a>
+    <a class="cat" href="/ai-music/"><span class="ic"><Icon name="voice" size={24} /></span><strong>AI music</strong><span class="cnt">{nc.music} tools · cost per song</span><p>Suno, Stable Audio, Mubert and music APIs, per song or per minute.</p><span class="go">Compare →</span></a>
+    <a class="cat" href="/speech-to-text/"><span class="ic"><Icon name="text" size={24} /></span><strong>Speech to text</strong><span class="cnt">{nc.stt} tools · cost per hour</span><p>Transcription APIs and apps, converted to dollars per hour of audio.</p><span class="go">Compare →</span></a>
+    <a class="cat" href="/ai-coding/"><span class="ic"><Icon name="calc" size={24} /></span><strong>AI coding</strong><span class="cnt">{nc.coding} tools · price per seat</span><p>Cursor, GitHub Copilot, Claude Code, Windsurf and more: plans and usage rules.</p><span class="go">Compare →</span></a>
+    <a class="cat" href="/ai-3d/"><span class="ic"><Icon name="image" size={24} /></span><strong>AI 3D</strong><span class="cnt">{nc.d3} tools · cost per model</span><p>Text and image to 3D: API prices and plan estimates per model.</p><span class="go">Compare →</span></a>
+  </div>
+
+  <h2>Lowest cost per second among AI video generators</h2>
+  <p class="mut" style="margin-top:-6px">Checked {CHECKED}. Top five by published rate; rows marked Promo are limited offers.</p>
+  <CostTable rows={cheapVid} unit="video_second" />
+  <p style="margin-top:14px"><a class="btn btn-ghost" href="/ai-video/cheapest/">See the full cheapest AI video generator list <Icon name="arrow" size={16} /></a></p>
+
+  <h2>Popular pricing pages</h2>
+  <ul class="cols-list" style="columns:2;column-gap:32px;padding-left:20px">
+    <li><a href="/ai-video/cheapest/">Cheapest AI video generator</a></li>
+    <li><a href="/ai-video/cheapest-api/">Cheapest AI video API</a></li>
+    <li><a href="/ai-video/heygen/pricing/">HeyGen pricing</a></li>
+    <li><a href="/ai-video/higgsfield/pricing/">Higgsfield pricing</a></li>
+    <li><a href="/ai-voice/elevenlabs/pricing/">ElevenLabs pricing</a></li>
+    <li><a href="/ai-image/leonardo/pricing/">Leonardo AI pricing</a></li>
+    <li><a href="/llm/claude-fable-5-2-api-pricing/">Claude Fable 5.2 API pricing</a></li>
+    <li><a href="/llm/perplexity/pricing/">Perplexity API pricing</a></li>
+    <li><a href="/llm/google/pricing/">Google Gemini cost</a></li>
+    <li><a href="/llm/cheapest-api/">Cheapest LLM API</a></li>
+    <li><a href="/ai-music/suno/pricing/">Suno pricing</a></li>
+    <li><a href="/speech-to-text/cheapest/">Cheapest speech-to-text API</a></li>
+    <li><a href="/ai-coding/cursor-vs-github-copilot/">Cursor vs GitHub Copilot pricing</a></li>
+    <li><a href="/ai-3d/cheapest/">Cheapest AI 3D model generator</a></li>
+  </ul>
+
+  <div class="band">
+    <div><h2>Estimate your monthly bill</h2><p>Enter your volume and see what each tool would really cost, plan or API.</p></div>
+    <div style="display:flex;gap:10px;flex-wrap:wrap"><a class="cta" href="/calculators/video-cost/"><Icon name="calc" size={18} /> Video calculator</a><a class="btn btn-ghost" href="/calculators/voice-cost/">Voice</a><a class="btn btn-ghost" href="/calculators/image-cost/">Image</a></div>
+  </div>
+
+  <h2>Latest AI pricing news</h2>
+  <ul class="news-latest">{newsItems.slice(0, 5).map((x) => <li><a href={newsItemUrl(x)}>{x.headline}</a> <span class="mut">{x.date} · {CATEGORY_LABEL[x.category]}</span></li>)}</ul>
+  <p><a href="/news/">All AI pricing news →</a> <span class="mut">(<a href="/news/feed.xml">Atom feed</a>)</span></p>
+
+  <h2>New: data you can use</h2>
+  <ul>
+    <li><a href="/llm/">LLM API pricing</a>: {llmModels.length} text models from GPT to DeepSeek, priced per 1M tokens and per 1,000 words. Cheapest right now: <a href={modelUrl([...llmModels].sort((a, b) => a.blended_1m - b.blended_1m)[0])}>{[...llmModels].sort((a, b) => a.blended_1m - b.blended_1m)[0].name}</a> at {usdTok([...llmModels].sort((a, b) => a.blended_1m - b.blended_1m)[0].blended_1m)} per 1M tokens.</li>
+    <li><a href="/ai-price-index/">RenderCost AI Price Index</a>: the median verified price per second of AI video, per minute of speech and per image.</li>
+    <li><a href="/changes/weekly/">Weekly price change reports</a> built from verified changes only (<a href="/changes/feed.xml">Atom feed</a>).</li>
+    <li><a href="/cheapest-ai-for/">Cheapest AI by use case</a>: YouTube voiceover, podcast transcription, thumbnails, ad videos, support chatbots and more, priced from official rates.</li>
+    <li><a href="/calculators/">Task calculators</a>: 30 Shorts a month, one hour of voiceover, 100 product images.</li>
+    <li><a href="/embed/">Embed our prices</a> on your own site with a free widget.</li>
+    <li><a href="/deals/">AI tool deals and promo deadlines</a>: promos that end and price changes with exact dates and sources.</li>
+    <li>Free plans compared: <a href="/ai-video/free/">AI video</a>, <a href="/ai-voice/free/">text to speech</a>, <a href="/ai-image/free/">AI image</a> and <a href="/llm/free/">AI chat and LLM APIs</a>, with limits, watermark and commercial-use terms.</li>
+  </ul>
+
+  <h2>Shut downs and cutbacks</h2>
+  <ul class="events">{eventsShown.map((e) => <li><span class="d">{e.date_modified}</span><span class="t"><a href={e.url}>{e.title}</a> <span class="mut">{e.type_labels.join(' · ')}</span></span></li>)}</ul>
+  <p><a href="/shutdowns/">All shut downs and cutbacks →</a></p>
+
+  <h2>Upcoming and recent price events</h2>
+  <ul class="events">{upcoming.map((h) => { const link = historyLink(h); return <li><span class="d">{h.date}</span><span class="t">{link ? <a href={link.href}>{link.name}</a> : <strong>{h.tool_id}</strong>}: {h.note} <a class="chip" href={h.source_url} rel="nofollow noopener">source</a></span></li>; })}
+  {discontinued.map((d) => <li><span class="d">Discontinued</span><span class="t"><strong>{d.name}</strong>: {d.note}</span></li>)}</ul>
+
+  <h2>How we keep it honest</h2>
+  <div class="feat-grid">
+    <div class="feat"><span class="ic"><Icon name="link" size={24} /></span><strong>Every number has a source</strong><p>Each figure links to the vendor page it came from, with the date we checked it.</p></div>
+    <div class="feat"><span class="ic"><Icon name="alert" size={24} /></span><strong>No guesses</strong><p>If a page is unclear or unreadable we say “under review” or “not captured” and leave it out of rankings.</p></div>
+    <div class="feat"><span class="ic"><Icon name="shield" size={24} /></span><strong>Affiliate links never rank</strong><p>Commissions never change prices, order or scores. <a href="/disclosure/">Disclosure</a> · <a href="/methodology/">Methodology</a></p></div>
+  </div>
+</Base>

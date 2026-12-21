@@ -1,0 +1,23 @@
+---
+import Base from '../../layouts/Base.astro';
+import CostTable from '../../components/CostTable.astro';
+import Faq from '../../components/Faq.astro';
+import { rowsForUnit, toolById, money, CHECKED, UNIT_LABEL } from '../../lib/data';
+const rows = rowsForUnit('per_1k_chars').sort((a, b) => a.value - b.value);
+const best = rows[0]; const worst = rows[rows.length - 1];
+const faq = [
+  { q: 'What is the cheapest text-to-speech API per 1,000 characters?', a: best ? `In our verified data (checked ${CHECKED}) the lowest is ${toolById(best.tool_id)?.name}, ${best.label}, at ${money(best.value, best.currency)} ${UNIT_LABEL[best.unit]}. Voice quality, languages and limits differ, so listen before you commit.` : 'No verified rows yet.' },
+  { q: 'How many characters is one minute of speech?', a: 'It depends on the voice and speaking speed. We only treat 1,000 characters as about one minute where the vendor says so itself; those rows appear on the cost per minute page, not here.' },
+  { q: 'Why are some prices per million characters?', a: 'Cloud providers quote per million characters. We divide by 1,000 so every row uses the same unit; the formula column shows the original wording.' },
+];
+---
+<Base title={`TTS API price per 1,000 characters (${CHECKED.slice(0,4)}): official rates compared`} description={`Text-to-speech API prices per 1,000 characters from official pricing pages, sorted lowest first, with formulas and check dates (data updated ${CHECKED}).`} crumbs={[{ name: 'AI Voice', href: '/ai-voice/' }, { name: 'TTS API price', href: '/ai-voice/api-price-per-1k-characters/' }]} ogSlug="voice" dateModified={CHECKED}
+  jsonld={[{ '@context': 'https://schema.org', '@type': 'FAQPage', mainEntity: faq.map((f) => ({ '@type': 'Question', name: f.q, acceptedAnswer: { '@type': 'Answer', text: f.a } })) }, { '@context': 'https://schema.org', '@type': 'ItemList', name: 'TTS API price per 1,000 characters', numberOfItems: rows.length }]}>
+  <h1>Text-to-speech API price per 1,000 characters</h1>
+  <p class="lead">API pricing for speech is usually quoted per character. This page lists every verified per-character rate in one unit, lowest first. Rates range from {best ? money(best.value, best.currency) : '—'} to {worst ? money(worst.value, worst.currency) : '—'} per 1,000 characters across {rows.length} rows (checked {CHECKED}).</p>
+  <CostTable rows={rows} unit="per_1k_chars" />
+  <p class="mut">Rows are specific voice tiers (for example standard versus studio-quality), so a lower price is not automatically a like-for-like saving. Free monthly allowances are noted on each tool page, not netted out here.</p>
+  <h2>Related</h2>
+  <ul><li><a href="/ai-voice/cost-per-minute/">AI voice cost per minute</a></li><li><a href="/ai-voice/cheapest/">Cheapest text to speech</a></li><li><a href="/calculators/1-hour-voiceover/">Cost of 1 hour of AI voiceover</a></li><li><a href="/calculators/voice-cost/">Voice cost calculator</a></li></ul>
+  <Faq items={faq} />
+</Base>

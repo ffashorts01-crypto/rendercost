@@ -1,0 +1,27 @@
+---
+import Base from '../../layouts/Base.astro';
+import Faq from '../../components/Faq.astro';
+import Icon from '../../components/Icon.astro';
+import { newsPosts, type NewsPost } from '../../lib/news';
+import { CAT, toolUrl } from '../../lib/data';
+export function getStaticPaths() { return newsPosts.map((p) => ({ params: { slug: p.slug }, props: { p } })); }
+const { p } = Astro.props as { p: NewsPost };
+const cat = CAT[p.tool.category];
+const ld = [
+  { '@context': 'https://schema.org', '@type': 'NewsArticle', headline: p.h1, description: p.desc, datePublished: p.datePublished, dateModified: p.dateModified, inLanguage: 'en', author: { '@type': 'Organization', name: 'RenderCost' }, publisher: { '@type': 'Organization', name: 'RenderCost' }, mainEntityOfPage: new URL(`/changes/${p.slug}/`, Astro.site).href, about: { '@type': 'Organization', name: p.tool.name, url: p.tool.website }, citation: p.facts.map((f) => f.src).filter(Boolean) },
+  { '@context': 'https://schema.org', '@type': 'FAQPage', mainEntity: p.faq.map((f) => ({ '@type': 'Question', name: f.q, acceptedAnswer: { '@type': 'Answer', text: f.a } })) },
+];
+---
+<Base title={p.title} description={p.desc} crumbs={[{ name: 'Price changes', href: '/changes/' }, { name: p.tool.name, href: `/changes/${p.slug}/` }]} ogSlug="changes" ogType="article" datePublished={p.datePublished} dateModified={p.dateModified} jsonld={ld}>
+  <h1>{p.h1}</h1>
+  <div class="chips"><span class="chip"><Icon name="cal" size={12} />Published {p.datePublished}</span><span class="chip">Checked {p.dateModified}</span><a class="chip" href={toolUrl(p.tool)}>{p.tool.name} pricing</a><span class="chip">{cat.name}</span></div>
+  <p class="lead">{p.lead}</p>
+  {p.slug === 'elevenlabs-1-dollar-first-month-offer-ends-dec-15' && <p class="note" id="update-2026-12-17"><strong>Update (Dec 17, 2026):</strong> ElevenLabs extended this “first month for $1” offer through December 29, 2026. <a href="/news/elevenlabs-first-month-dollar-extended-december-2026/">See our December 17 update</a>.</p>}
+  <h2 style="margin-top:32px">The numbers</h2>
+  <div class="scroll"><table><thead><tr><th scope="col">Item</th><th scope="col">Value</th><th scope="col">Source</th></tr></thead>
+    <tbody>{p.facts.map((f) => <tr><td>{f.label}</td><td class="val">{f.value}</td><td>{f.src ? <a class="chip" href={f.src} rel="nofollow noopener" target="_blank">Vendor page <Icon name="ext" size={12} /></a> : <span class="mut">calculated</span>}</td></tr>)}</tbody></table></div>
+  {p.sections.map((s) => <><h2>{s.h}</h2>{s.p.map((x) => <p>{x}</p>)}</>)}
+  <h2>Keep reading</h2>
+  <ul>{p.also.map((a) => <li><a href={a.href}>{a.name}</a></li>)}<li><a href="/changes/">All price changes</a></li><li><a href="/changes/weekly/">Weekly price change reports</a></li></ul>
+  <Faq items={p.faq} />
+</Base>

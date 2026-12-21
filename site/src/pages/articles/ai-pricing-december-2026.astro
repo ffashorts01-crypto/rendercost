@@ -1,0 +1,146 @@
+---
+import Base from '../../layouts/Base.astro';
+import Faq from '../../components/Faq.astro';
+import Icon from '../../components/Icon.astro';
+import { articleBySlug } from '../../lib/articles';
+import { indexPoints, indexCurrent, toolById, toolUrl, costsFor, money, history, events, eventUrl } from '../../lib/data';
+import { modelById, modelUrl, llmModels, llmProviders } from '../../lib/llm';
+import { newsPosts, newsUrl } from '../../lib/news';
+
+/* Monthly roundup. Every figure is read from data/*.json at build time; the build fails if a row it relies on disappears,
+   so the article can never silently show a number that is no longer in the verified dataset.
+   The only figures not in data/ are re-checks of official pages made on RE_CHECKED (cited inline). */
+const a = articleBySlug('ai-pricing-december-2026');
+const RE_CHECKED = '2026-12-07';
+const need = <T,>(x: T | undefined | null, what: string): T => { if (x === undefined || x === null) throw new Error(`december-2026 article: missing ${what}`); return x; };
+const p5 = need(indexPoints.find((p) => p.date === '2026-12-05'), 'index point 2026-12-05');
+const p6 = need(indexPoints.find((p) => p.date === '2026-12-06'), 'index point 2026-12-06');
+const S = [
+  { unit: 'video_second', name: 'AI video generators', per: 'per second of video', href: '/ai-video/cost-per-second/' },
+  { unit: 'audio_minute', name: 'Text to speech', per: 'per minute of speech', href: '/ai-voice/cost-per-minute/' },
+  { unit: 'image', name: 'Image generators', per: 'per image', href: '/ai-image/cost-per-image/' },
+  { unit: 'llm_1m', name: 'LLM APIs', per: 'per 1M tokens (75% input / 25% output)', href: '/llm/cheapest-api/' },
+].map((s) => {
+  const rows = need(indexCurrent.tools[s.unit], `index tools ${s.unit}`).slice().sort((x, y) => x.value - y.value);
+  const lows = rows.filter((r) => r.value === rows[0].value), highs = rows.filter((r) => r.value === rows[rows.length - 1].value);
+  return { ...s, cur: need(indexCurrent.series[s.unit], `series ${s.unit}`), d5: p5.series[s.unit], d6: need(p6.series[s.unit], `p6 ${s.unit}`), rows, lows, highs };
+});
+const [V, A, I, L] = S;
+// precise USD: 2 decimals from $1, otherwise 4 significant digits (never fewer than 2), so $0.00225 is not shown as $0.0022
+const fmt = (v: number) => '$' + (v >= 1 ? v.toFixed(2) : (+v.toPrecision(4)).toFixed(6).replace(/0+$/, '').replace(/\.(\d)$/, '.$10'));
+const names = (rs: { tool: string }[]) => rs.map((r) => r.tool).join(', ');
+
+// tools whose first price rows were recorded on Dec 6 (coverage additions, not price changes)
+const addedDec6 = [...new Set(history.filter((h) => h.change === 'first_seen' && h.date === '2026-12-06').map((h) => h.tool_id))];
+const priceChanges = history.filter((h) => h.date >= '2026-12-01' && h.date <= '2026-12-31' && ['changed', 'price_change', 'increase', 'decrease'].includes(h.change));
+const hailuoPlan = need(V.rows.find((r) => r.tool_id === 'hailuo'), 'hailuo index row');
+const murf = need(A.rows.find((r) => r.tool_id === 'murf'), 'murf index row');
+
+// dated items
+const el = need(toolById('elevenlabs'), 'elevenlabs'); const elStarter = need(el.plans.find((p) => p.id === 'starter_m'), 'el starter');
+const elMin = need(costsFor('elevenlabs').find((c) => c.id === 'starter_m_min'), 'el starter min'); const elMins = Math.round(elStarter.price! / elMin.value);
+const elFlash = need(costsFor('elevenlabs').find((c) => c.id === 'api_flash_min'), 'el flash');
+const bfl = need(toolById('flux-bfl'), 'flux'); const fFast = need(bfl.rates.find((r) => r.id === 'f31fast_1k'), 'f31fast'); const fQ = need(bfl.rates.find((r) => r.id === 'f31q_1k'), 'f31q'); const fK = need(bfl.rates.find((r) => r.id === 'f3klein_1k'), 'klein');
+const fluxPromo = need(history.find((h) => h.tool_id === 'flux-bfl' && h.change === 'promo_ends'), 'flux promo');
+const gtts = need(toolById('google-tts'), 'google-tts'); const gRate = need(gtts.rates.find((r) => r.id === 'gem38tts'), 'gem38tts');
+const gAnn = need(history.find((h) => h.tool_id === 'google-tts' && h.item === 'gem38tts' && h.change === 'announced'), 'gem38 announced');
+const cartScale = need(costsFor('cartesia').find((c) => c.id === 'scale_min'), 'cartesia scale');
+const veo = need(events.find((e) => e.id === 'veo-3-1-fast-quality-retired'), 'veo event');
+const veoLite = need(costsFor('google-flow').find((c) => c.id === 'veo31lite_pro'), 'veo lite');
+const flow = need(toolById('google-flow'), 'flow');
+
+// LLM workload: 10M input + 2M output tokens a month
+const IN = 10, OUT = 2;
+const g38 = need(modelById('gemini-3-8-flash'), 'gemini-3-8-flash');
+const G_IN_2027 = 1.5, G_OUT_2027 = 7.5; // from g38.evidence, asserted below
+if (!g38.evidence.includes('$1.50 starting January 1, 2027') || !g38.evidence.includes('$7.50 starting January 1, 2027')) throw new Error('gemini 3.8 flash 2027 prices not in evidence');
+const wl = (i: number, o: number) => IN * i + OUT * o;
+const cmpIds = ['gemini-3-5-flash-lite', 'deepseek-flash', 'claude-haiku-5-5', 'grok-4-3', 'gpt-6-1-terra'];
+const cmp = cmpIds.map((id) => need(modelById(id), id)).map((m) => ({ m, cost: wl(m.input, m.output) }));
+const gNow = wl(g38.input, g38.output), gNext = wl(G_IN_2027, G_OUT_2027);
+const blendNow = 0.75 * g38.input + 0.25 * g38.output, blendNext = 0.75 * G_IN_2027 + 0.25 * G_OUT_2027;
+const sameBlend = llmModels.filter((m) => m.id !== g38.id && 0.75 * m.input + 0.25 * m.output === blendNext);
+const ttsNowH = gRate.money! * 6 * 60, ttsNextH = gAnn.new * 6 * 60;
+
+// horizontal bar chart (one per series), values straight from index_current.json
+function bars(rows: { tool: string; value: number; approx: boolean; api: boolean }[]) {
+  const W = 640, rowH = 26, left = 210, right = 80, max = Math.max(...rows.map((r) => r.value));
+  return { W, H: rows.length * rowH + 8, rowH, left, items: rows.map((r, i) => ({ ...r, y: 4 + i * rowH, w: Math.max(2, ((W - left - right) * r.value) / max) })) };
+}
+const charts = [V, A, I].map((s) => ({ s, c: bars(s.rows) }));
+const geminiNews = newsPosts.find((p) => p.slug.startsWith('gemini-3-8-flash-tts'));
+const elNews = newsPosts.find((p) => p.slug.startsWith('elevenlabs-1-dollar'));
+const fluxNews = newsPosts.find((p) => p.slug.startsWith('flux-3-1-fast'));
+
+const faq = [
+  { q: 'Did any AI tool raise its list price in early December 2026?', a: `Not in our verified data. Between the first two index points (December 5 and 6) no tracked vendor changed a list price; every move in the index came from tools and plans we added. The increases on the calendar are Google’s: Gemini 3.8 Flash and Gemini 3.8 Flash TTS double on January 1, 2027, per the official Gemini API pricing page we re-checked on ${RE_CHECKED}.` },
+  { q: 'Which AI promotions end in December 2026?', a: `ElevenLabs’ $1 first month on Starter ends December 15 and Black Forest Labs’ 50% discount on FLUX 3.1 Image Fast and Quality ends December 17. Both were still shown on the official pricing pages on ${RE_CHECKED}. Update, December 17, 2026: the ElevenLabs banner now says the $1 first month ends December 29, and FLUX 3.1 Image Fast and Quality are listed at 25% off until December 31 instead of 50% off.` },
+];
+const ld = [{ '@context': 'https://schema.org', '@type': 'Article', headline: a.title, description: a.description, datePublished: a.date_published, dateModified: a.date_modified, inLanguage: 'en', author: { '@type': 'Organization', name: 'RenderCost' }, publisher: { '@type': 'Organization', name: 'RenderCost' }, mainEntityOfPage: new URL(`/articles/${a.slug}/`, Astro.site).href, citation: ['https://ai.google.dev/gemini-api/docs/pricing', 'https://bfl.ai/pricing', 'https://elevenlabs.io/pricing', 'https://support.google.com/flow/answer/16526234?hl=en'] },
+  { '@context': 'https://schema.org', '@type': 'FAQPage', mainEntity: faq.map((f) => ({ '@type': 'Question', name: f.q, acceptedAnswer: { '@type': 'Answer', text: f.a } })) }];
+---
+<Base title={a.title} description={a.description} crumbs={[{ name: 'Articles', href: '/articles/' }, { name: 'December 2026', href: `/articles/${a.slug}/` }]} ogSlug={`article-${a.slug}`} ogType="article" datePublished={a.date_published} dateModified={a.date_modified} jsonld={ld}>
+  <h1>{a.h1}</h1>
+  <div class="chips"><span class="chip"><Icon name="cal" size={12} />Published {a.date_published}</span><span class="chip">Index data as of {indexCurrent.date}</span><span class="chip">Vendor pages re-checked {RE_CHECKED}</span><span class="chip">Monthly roundup</span></div>
+  <p class="lead">December is a quiet month for list prices and a busy one for deadlines. No tool in our verified data changed a list price in the first week, but two promotions end mid-month and Google has published a doubling of several Gemini API prices for January 1, 2027. Here is where typical prices stand, why the index moved, and which dates matter for your bill.</p>
+
+  <h2>December at a glance</h2>
+  <p>The <a href="/ai-price-index/">RenderCost AI Price Index</a> is the median of each tool’s lowest verified list rate. Promotions, rows under review and non-USD prices are left out.</p>
+  <div class="scroll"><table><thead><tr><th scope="col">Series</th><th scope="col" class="num">Median, {indexCurrent.date}</th><th scope="col" class="num">Tools / models</th><th scope="col">Lowest</th><th scope="col">Highest</th></tr></thead>
+  <tbody>{S.map((s) => <tr><td><a href={s.href}>{s.name}</a><br /><span class="mut">{s.per}</span></td><td class="num"><span class="val">{fmt(s.cur.median!)}</span></td><td class="num">{s.cur.n}</td><td>{fmt(s.lows[0].value)}<br /><span class="mut">{names(s.lows)}</span></td><td>{fmt(s.highs[0].value)}<br /><span class="mut">{names(s.highs)}</span></td></tr>)}</tbody></table></div>
+
+  <p class="note" style="margin-top:12px"><strong>Update, December 15, 2026:</strong> From 2026-12-15 the video series excludes avatar-only APIs (Hedra), since they are not general text/image-to-video; the 2026-12-15 video value was recomputed (median $0.040 with Hedra, $0.041 without; 11 tools became 10). Earlier points (December 5, 6 and 14) predate Hedra\u2019s addition and are unchanged. The video median in the table above is read from the current index, so it shows the recomputed value.</p>
+  <p class="note" id="composition-2026-12-17" style="margin-top:12px"><strong>Update, December 17, 2026:</strong> Meta Muse Video 2 (Meta Model API, $0.08 per second) was added to the video series and Gemini Live 1 to the LLM series. The current video median moved from $0.041 (10 tools) to $0.042 (11 tools) and the LLM median from $1.99 (28 models) to $1.98 (29 models) because of these additions, not because vendors changed prices. Recorded history points are unchanged.</p>
+
+  <h2>Why the index moved between December 5 and 6</h2>
+  <p>The index has two points so far: {p5.date} and {p6.date}. Some medians moved, but {priceChanges.length === 0 ? 'none of that came from a vendor changing a price' : 'see the change log for the price changes behind it'}. On December 6 we added price rows for {addedDec6.length} tools ({addedDec6.map((id) => toolById(id)?.name || id).join(', ')}) and launched the LLM series. Adding a tool changes which value sits in the middle:</p>
+  <ul>
+    <li><strong>Video:</strong> the overall median stayed at about {fmt(V.d6.median!)} per second, but the subscription-only median fell from {fmt(V.d5!.plan_median!)} to {fmt(V.d6.plan_median!)}, because Hailuo’s {hailuoPlan.label} entered at {fmt(hailuoPlan.value)} per second.</li>
+    <li><strong>Voice:</strong> the median rose from {fmt(A.d5!.median!)} to {fmt(A.d6.median!)} per minute because Murf’s plan rows were added ({murf.label}, about {fmt(murf.value)} per minute, a vendor-stated conversion). Murf did not get more expensive; it simply joined the sample.</li>
+    <li><strong>Images:</strong> unchanged at {fmt(I.d6.median!)} per image across {I.d6.n} tools.</li>
+    <li><strong>LLM APIs:</strong> new on December 6 with {L.cur.n} models from {llmProviders.length} providers and a median of {fmt(L.cur.median!)} per 1M tokens.</li>
+  </ul>
+  <p>We do not back-fill or revise index points, so read early movements as coverage, not market trends. The <a href="/changes/weekly/">weekly reports</a> list each addition.</p>
+
+  <h2>Where each series stands</h2>
+  <p>Each bar is one tool’s lowest verified list rate. “Plan” rows assume you use a subscription’s full allowance; “~” marks rates built on a minute or credit conversion stated by the vendor.</p>
+  {charts.map(({ s, c }) => <>
+    <h3>{s.name}, USD {s.per}</h3>
+    <div class="scroll"><svg width={c.W} height={c.H} viewBox={`0 0 ${c.W} ${c.H}`} role="img" aria-label={`${s.name}: lowest verified rate per tool, ${s.per}`} style="max-width:100%;height:auto">
+      {c.items.map((r) => <g><text x={c.left - 8} y={r.y + 17} text-anchor="end" font-size="13" fill="currentColor">{r.tool}</text><rect x={c.left} y={r.y + 4} width={r.w} height={c.rowH - 9} rx="3" fill="var(--acc)" opacity={r.api ? 1 : 0.6} /><text x={c.left + r.w + 6} y={r.y + 17} font-size="13" fill="currentColor">{(r.approx ? '~' : '') + fmt(r.value)}</text></g>)}
+    </svg></div>
+    <p class="mut">Solid bars: API prices. Lighter bars: subscription plans. Median {fmt(s.cur.median!)}. <a href={s.href}>Full table with every plan and source</a>.</p>
+  </>)}
+  <p>For text models the spread is far wider: from {fmt(L.lows[0].value)} per 1M blended tokens ({names(L.lows)}) to {fmt(L.highs[0].value)} ({names(L.highs)}), an {Math.round(L.highs[0].value / L.lows[0].value)}× gap. See the <a href="/llm/cheapest-api/">cheapest LLM APIs</a>.</p>
+
+  <h2>Dates that change what you pay</h2>
+  <div class="scroll"><table><thead><tr><th scope="col">Date</th><th scope="col">What happens</th><th scope="col">Before → after</th><th scope="col">Source</th></tr></thead><tbody>
+    <tr><td class="nw">{veo.dates[0].date}</td><td><a href={eventUrl(veo)}>Veo 3.1 Fast, Veo 3.1 Quality and Omni Flash 1.1 retired in Google Flow</a></td><td>Google points users to Omni Flash 1.2 or Veo 3.1 Lite</td><td><a href={veo.dates[0].source_url} rel="nofollow noopener" target="_blank">Google Flow help</a>, checked {veo.dates[0].checked_at}</td></tr>
+    <tr><td class="nw">{elStarter.promo_ends}</td><td>{elNews ? <a href={newsUrl(elNews)}>ElevenLabs “first month for $1” on Starter ends</a> : 'ElevenLabs “first month for $1” on Starter ends'}</td><td>{fmt(elStarter.promo_price!)} first month → {fmt(elStarter.price!)} / month</td><td><a href={elStarter.source_url} rel="nofollow noopener" target="_blank">elevenlabs.io/pricing</a>, re-checked {RE_CHECKED}</td></tr>
+    <tr><td class="nw">2026-12-17</td><td>{fluxNews ? <a href={newsUrl(fluxNews)}>FLUX 3.1 Image Fast and Quality 50% discount ends</a> : 'FLUX 3.1 Image Fast and Quality 50% discount ends'} (replaced on December 17 by 25% off until {fluxPromo.date}: Fast 1K {fmt(fluxPromo.old)}, Quality 1K {fmt(fQ.money! * 0.75)})</td><td>Fast 1K $0.0075 → {fmt(fFast.money!)}; Quality 1K $0.015 → {fmt(fQ.money!)}</td><td><a href={fFast.source_url} rel="nofollow noopener" target="_blank">bfl.ai/pricing</a>, re-checked {RE_CHECKED}</td></tr>
+    <tr><td class="nw">{gAnn.date}</td><td>{geminiNews ? <a href={newsUrl(geminiNews)}>Gemini 3.8 Flash TTS audio output doubles</a> : 'Gemini 3.8 Flash TTS audio output doubles'}</td><td>{fmt(gAnn.old)} → {fmt(gAnn.new)} per 10 s of audio</td><td><a href={gRate.source_url} rel="nofollow noopener" target="_blank">Gemini API pricing</a>, re-checked {RE_CHECKED}</td></tr>
+    <tr><td class="nw">{gAnn.date}</td><td><a href={modelUrl(g38)}>Gemini 3.8 Flash API</a> input and output double</td><td>{fmt(g38.input)} / {fmt(g38.output)} → {fmt(G_IN_2027)} / {fmt(G_OUT_2027)} per 1M tokens</td><td><a href={g38.source_url} rel="nofollow noopener" target="_blank">Gemini API pricing</a>, re-checked {RE_CHECKED}</td></tr>
+  </tbody></table></div>
+  <p>On {RE_CHECKED} the same Google page also listed a January 1, 2027 doubling for Gemini 3.6 Flash ($0.75 → $1.50 input, $3.75 → $7.50 output per 1M tokens) and for Gemini 3.8 Flash-Lite TTS audio output ($6.00 → $12.00 per 1M tokens). Those two models are not in our comparison tables yet.</p>
+
+  <h2>What the January Gemini increase does to a real bill</h2>
+  <p><strong>Text.</strong> Take an app that sends 10M input tokens and receives 2M output tokens a month. Cost = 10 × input price + 2 × output price (prices per 1M tokens; no caching, batch or free tier). On Gemini 3.8 Flash that is 10 × {fmt(g38.input)} + 2 × {fmt(g38.output)} = <strong>{fmt(gNow)}</strong> today and 10 × {fmt(G_IN_2027)} + 2 × {fmt(G_OUT_2027)} = <strong>{fmt(gNext)}</strong> from January 1. Its blended index value goes from {fmt(blendNow)} to {fmt(blendNext)} per 1M tokens{sameBlend.length ? `, the same as ${sameBlend.map((m) => m.name).join(' and ')}` : ''}.</p>
+  <div class="scroll"><table><thead><tr><th scope="col">Model</th><th scope="col" class="num">Input / output per 1M</th><th scope="col" class="num">10M in + 2M out per month</th></tr></thead><tbody>
+    <tr><td><a href={modelUrl(g38)}>Gemini 3.8 Flash</a>, until Dec 31</td><td class="num">{fmt(g38.input)} / {fmt(g38.output)}</td><td class="num"><span class="val">{fmt(gNow)}</span></td></tr>
+    <tr><td><a href={modelUrl(g38)}>Gemini 3.8 Flash</a>, from Jan 1, 2027</td><td class="num">{fmt(G_IN_2027)} / {fmt(G_OUT_2027)}</td><td class="num"><span class="val">{fmt(gNext)}</span></td></tr>
+    {cmp.map(({ m, cost }) => <tr><td><a href={modelUrl(m)}>{m.name}</a> ({m.provider_name})</td><td class="num">{fmt(m.input)} / {fmt(m.output)}</td><td class="num"><span class="val">{fmt(cost)}</span></td></tr>)}
+  </tbody></table></div>
+  <p>At this mix the new Gemini 3.8 Flash price is above {cmp.filter((x) => x.cost < gNext).map((x) => x.m.name).join(', ')} on price alone. Models differ in quality, context and limits, so test before switching; the <a href="/llm/gemini-3-8-flash-vs-gpt-6-1-terra/">Gemini 3.8 Flash vs GPT-6.1 Terra</a> page and the <a href="/calculators/llm-cost/">LLM cost calculator</a> let you plug in your own token counts.</p>
+  <p><strong>Voice.</strong> One hour of Gemini 3.8 Flash TTS audio output is {fmt(gAnn.old)} × 6 × 60 = <strong>{fmt(ttsNowH)}</strong> until December 31 and <strong>{fmt(ttsNextH)}</strong> after. Even doubled, that is below Cartesia’s Scale plan at about {fmt(cartScale.value * 60)} per hour (if you use the full allowance) and ElevenLabs’ API Flash/Turbo at about {fmt(elFlash.value * 60)} per hour. Input text tokens are billed separately and not included. Compare all voices on <a href="/ai-voice/cost-per-minute/">AI voice cost per minute</a> or price a project with the <a href="/calculators/1-hour-voiceover/">1-hour voiceover calculator</a>.</p>
+
+  <h2>Using the two December promos</h2>
+  <p><strong>ElevenLabs Starter.</strong> The vendor states about {elMins} minutes of text to speech on Starter. For the promotional month that is {fmt(elStarter.promo_price!)} / {elMins} ≈ {fmt(elStarter.promo_price! / elMins)} per minute; from month two it is {fmt(elStarter.price!)} / {elMins} = {fmt(elMin.value)} per minute. Useful for a one-off test, not a reason to choose the plan. <a href={toolUrl(el)}>ElevenLabs pricing</a>.</p>
+  <p><strong>FLUX 3.1.</strong> 1,000 FLUX 3.1 Image Fast images at 1K cost $7.50 until December 17 and {fmt(fFast.money! * 1000)} after. For comparison, FLUX 3 Image Klein lists at {fmt(fK.money!)} per 1K image ({fmt(fK.money! * 1000)} per 1,000), so Fast is only cheaper than Klein while the discount runs. Batch work you were going to do anyway is worth scheduling before the 17th. Update, December 17, 2026: from December 17 FLUX 3.1 Image Fast and Quality are listed at 25% off until December 31, so 1,000 Fast 1K images cost {fmt(need(bfl.promos?.find((x) => x.rate === 'f31fast_1k'), 'flux promo now').promo_money * 1000)} until then. <a href={toolUrl(bfl)}>FLUX pricing</a> · <a href="/calculators/100-product-images/">100 product images calculator</a>.</p>
+  <p><strong>Google Flow.</strong> With Veo 3.1 Fast and Quality gone from Flow, the lowest Flow rate in our data is {veoLite.label} at {fmt(veoLite.value)} per second ({veoLite.formula}), which is also the lowest video rate in the index. <a href={toolUrl(flow)}>Google Flow pricing</a>.</p>
+
+  <h2>How this roundup was made</h2>
+  <p>Index values, rates and plans come from our verified dataset (<a href="/data/price-index.csv">price-index.csv</a>, <a href="/data/prices.csv">prices.csv</a>), where every row keeps the vendor’s wording, source URL and check date. On {RE_CHECKED} we re-opened the official ElevenLabs, Black Forest Labs and Gemini API pricing pages to confirm the deadlines above were still listed. Promotional prices are shown here for planning only; rankings use list prices. Full rules: <a href="/methodology/">methodology</a>.</p>
+
+  <Faq items={faq} />
+</Base>
+<style>.nw { white-space: nowrap; }</style>

@@ -1,0 +1,64 @@
+---
+import Base from '../../../layouts/Base.astro';
+import Icon from '../../../components/Icon.astro';
+import Faq from '../../../components/Faq.astro';
+import { weeks, weekUrl, eventForChange, type WeekPost } from '../../../lib/weekly';
+import { toolById, toolUrl, money, CHECKED, historyLink, events } from '../../../lib/data';
+export function getStaticPaths() { return weeks.map((w) => ({ params: { week: w.key }, props: { w } })); }
+const { w } = Astro.props as { w: WeekPost };
+const nTools = new Set(w.added.flatMap((a) => a.tools.map((t) => t.id))).size;
+const fmt = (h: any) => {
+  const v = (x: any) => typeof x === 'number' ? money(x, h.currency || 'USD') : null;
+  const o = v(h.old), n = v(h.new);
+  if (o && n) return { old: o, neu: n };
+  if (o && h.change === 'promo_ends') return { old: o, neu: 'promo ends' };
+  return { old: '', neu: '' };
+};
+const delta = (h: any) => { const f = fmt(h); return f.old ? `${f.old} → ${f.neu}` : '—'; };
+const idx = w.index;
+const lines = [
+  `${w.changes.length} dated change${w.changes.length === 1 ? '' : 's'} in the week`,
+  w.announced.length ? `${w.announced.length} announced change${w.announced.length === 1 ? '' : 's'} with a future date` : null,
+  w.addedTotal ? `${w.addedTotal} new price points across ${nTools} tools added to the dataset` : null,
+].filter(Boolean);
+const faq = [
+  { q: `What changed in AI tool pricing in week ${w.week} of ${w.year}?`, a: `${lines.join('; ')}. The full list with sources is on this page (${w.start} to ${w.end}).${w.changes.length ? ' Changes: ' + w.changes.map((h) => h.note).join('; ') + '.' : ''}` },
+  { q: 'How do you decide what appears in a weekly report?', a: 'Only changes a person has confirmed on the vendor’s own page and merged into our dataset. Automated detections that have not been reviewed are not published.' },
+];
+const ld = [
+  { '@context': 'https://schema.org', '@type': 'Article', headline: `AI price changes, week ${w.week} ${w.year}`, datePublished: w.published, dateModified: CHECKED, inLanguage: 'en', author: { '@type': 'Organization', name: 'RenderCost' }, publisher: { '@type': 'Organization', name: 'RenderCost' }, mainEntityOfPage: new URL(weekUrl(w.key), Astro.site).href },
+  { '@context': 'https://schema.org', '@type': 'FAQPage', mainEntity: faq.map((f) => ({ '@type': 'Question', name: f.q, acceptedAnswer: { '@type': 'Answer', text: f.a } })) },
+];
+---
+<Base title={`AI price changes, week ${w.week} of ${w.year} (${w.start} to ${w.end})`} description={`Verified AI video, voice and image price changes for ${w.start} to ${w.end}: ${lines.join(', ')}. Sources and check dates included.`} crumbs={[{ name: 'Price changes', href: '/changes/' }, { name: 'Weekly reports', href: '/changes/weekly/' }, { name: w.key, href: weekUrl(w.key) }]} ogSlug="changes" ogType="article" datePublished={w.published} dateModified={CHECKED} noindex={w.thin} jsonld={ld}>
+  <h1>AI price changes: week {w.week}, {w.year}</h1>
+  <div class="chips"><span class="chip"><Icon name="cal" size={12} />{w.start} to {w.end}</span><span class="chip">Data checked {CHECKED}</span></div>
+  <p class="lead">{lines.join('. ')}. Only changes confirmed on the vendor’s page and merged into our dataset are listed.</p>
+  {w.changes.length > 0 && <>
+    <h2>Changes this week</h2>
+    <div class="scroll"><table><thead><tr><th scope="col">Date</th><th scope="col">Tool</th><th scope="col">What changed</th><th scope="col">Old → new</th><th scope="col">Source</th></tr></thead>
+      <tbody>{w.changes.map((h) => { const l = historyLink(h); return <tr><td>{h.date}</td><td>{l ? <a href={l.href}>{l.name}</a> : h.tool_id}</td><td>{h.note} <span class="badge">{h.change.replace(/_/g, ' ')}</span></td><td class="num">{delta(h)}</td><td><a class="chip" href={h.source_url} rel="nofollow noopener" target="_blank">Source <Icon name="ext" size={12} /></a></td></tr>; })}</tbody></table></div>
+  </>}
+  {w.announced.length > 0 && <>
+    <h2>Announced and ending soon</h2>
+    <p>Dated in the future, spotted this week on the vendors’ pages.</p>
+    <ul class="events">{w.announced.map((h) => { const l = historyLink(h); return <li><span class="d">{h.date}</span><span class="t">{l ? <a href={l.href}>{l.name}</a> : h.tool_id}: {h.note} {fmt(h).old && <span class="mut">({delta(h)})</span>} <a class="chip" href={h.source_url} rel="nofollow noopener" target="_blank">Source</a></span></li>; })}</ul>
+  </>}
+  {w.added.length > 0 && <>
+    <h2>New in the dataset</h2>
+    <p>Price points and plans added when we first verified a tool, or re-verified it in a browser. These are additions, not price changes.</p>
+    <ul>{w.added.map((a) => <li><strong>{a.date}</strong>: {a.tools.reduce((n, t) => n + t.n, 0)} price points for {a.tools.length} tools ({a.tools.slice(0, 12).map((t, i) => { const tl = toolById(t.id); return <>{i ? ', ' : ''}{tl ? <a href={toolUrl(tl)}>{t.name}</a> : t.name}</>; })}{a.tools.length > 12 ? '…' : ''})</li>)}</ul>
+  </>}
+  {idx && <>
+    <h2>Price index at the end of the week</h2>
+    <p>The <a href="/ai-price-index/">RenderCost AI Price Index</a> on {idx.date}:</p>
+    <ul>
+      {idx.series.video_second?.median != null && <li>AI video generators: median {money(idx.series.video_second.median)} per second ({idx.series.video_second.n} tools)</li>}
+      {idx.series.audio_minute?.median != null && idx.series.audio_minute.published && <li>Text to speech: median {money(idx.series.audio_minute.median)} per minute ({idx.series.audio_minute.n} tools)</li>}
+      {idx.series.image?.median != null && <li>Image generators: median {money(idx.series.image.median)} per image ({idx.series.image.n} tools)</li>}
+      {idx.series.llm_1m?.median != null && <li>LLM APIs: median {money(idx.series.llm_1m.median)} per 1M tokens at a 3:1 input/output mix ({idx.series.llm_1m.n} models)</li>}
+    </ul>
+  </>}
+  <p style="margin-top:24px">{w.prev ? <a href={weekUrl(w.prev)}>← Week {w.prev}</a> : ''}{w.prev && w.next ? ' · ' : ''}{w.next ? <a href={weekUrl(w.next)}>Week {w.next} →</a> : ''}{w.prev || w.next ? ' · ' : ''}<a href="/changes/weekly/">All weekly reports</a> · <a href="/changes/feed.xml">Atom feed</a></p>
+  <Faq items={faq} />
+</Base>

@@ -1,0 +1,77 @@
+HeyGen - AI Spokesperson Video Creator 
+ deliberately. This replaced a static
+ , which the preload scanner issues immediately regardless
+ of parser state; a classic inline script instead blocks on any stylesheet
+ earlier in the document, so sitting below critical.css would start the /home
+ LCP fetch a same-origin round trip later than the tag it replaces. -->
+ . URL must match the one in
+ SAHome.tsx exactly — both reference the same ImageKit cache key.
+ Pathname-gated like the /apps block below: as a static this
+ fetched at fetchpriority=high on every route, and the ORB renders on
+ only a few. The gate covers every surface that mounts it:
+ /home SAHome (and its lazy SADesignAMore child)
+ /home/real-estate home-real-estate/index.tsx renders the same URL
+ /video-agent VAHome returns on the va-super-agent arm
+ /apps/video-agent VideoAgent -> HomeAgentPage -> VAHome -> SAHome on
+ the home-v3-video-creation-flow arm; off-arm it
+ redirects to /home, which renders SAHome anyway
+ / LoginRedirectWrapper client-side navigates an
+ authed visitor to /home in this same document, so
+ the preload still warms that render.
+ Trailing slashes are stripped first — React Router matches /home/ and
+ /video-agent/ to the same routes, so an exact-equality gate would miss
+ them. A leading /guest is stripped for the same reason: helpers/utils.ts
+ pathWithVisitor() builds every guest URL as '/guest' + path, and master
+ preloaded this ORB from an ungated static tag, so gating without the
+ strip would lose the preload on /guest/home against shipped behaviour. -->
+ element for the failed stylesheet. JS retry is handled by the
+ retryDynamicImportsPlugin Vite plugin (viteplugin/retry-dynamic-imports.ts). -->
+ counts as contentful content per the paint-timing spec, so
+ FCP fires on the first frame.
+ Spinner CSS replicates @pacific/heygen-design's exactly:
+ - hv-rotate (1.4s linear) on the SVG element
+ - hv-dash (1.4s ease-in-out) on the stroke-dasharray
+ - color rgba(0,196,255,1), thickness 13% of size
+ Sibling of #root so React's createRoot().render() doesn't nuke it.
+ Removed via MutationObserver on mount; opacity-only fade. -->
+ .json after main.app has
+ downloaded and run. That ~500 KB file then downloads on its own in front of the
+ lobby's first render. Preload it here so it loads while main.app is still being
+ evaluated.
+ The language must be the one i18next will detect (i18n.ts detection order:
+ ?lang=, i18next cookie, localStorage, sessionStorage, navigator, each normalized as
+ normalizeDetectedLanguage does, en-US when none is supported), or the file
+ downloads twice; when it can't be sure, this skips the preload. The URL and
+ crossorigin match BundledBackend's fetch() so it reuses this response. In ,
+ after the head's boot chunks, so it queues behind vendor and main.app instead of
+ in front of them.
+ Maintenance: DEFAULT_LANGS mirrors i18n.ts; pinned by index-html-locale-preload.test.ts. -->
+ = HERO_MIN_SIZE px²) settles
+ after LCP_SETTLE_MS = 500ms without a newer one. A smaller entry (a
+ route whose largest paint is text, e.g. mobile /home) waits
+ SMALL_SETTLE_PACE × the time from app start to that paint (at least
+ SMALL_SETTLE_MIN_MS): a slow load's next section can take as long
+ as everything before it (throttled /home: lobby text 7.8 s after
+ app start, its hero section 8.1 s later; fast loads: 0.3 s later).
+ After settle: yield once (rAF / setTimeout), then schedule on idle
+ CPU.
+ 2. First tap / key / scroll before a hero entry — the browser stops
+ reporting LCP there, so there is nothing left to wait for. Listened
+ for from parse; a tap before app start flushes at app start.
+ 3. Upper bound — only fires if no hero entry was seen. Counted from
+ __HV_armLcpObserver() (ARMED_CAP_MS, or ARMED_CAP_NO_LCP_MS where the
+ browser has no LCP entries), so a slow boot can't fire it before the
+ app has painted; UNARMED_CAP_MS from parse covers an app entry that
+ never runs (CDN failure). If this wins often in RUM
+ (window.__HV_LCP_TRIGGER === 'timeout'), debug LCP on those routes.
+ 4. visibilitychange:hidden / pagehide — best-effort flush for the
+ engaged-bouncer cohort. Without this, their pageview is LOST.
+ Each path tags both `window.__HV_LCP_TRIGGER` and a `performance.mark`
+ (`hv-analytics-flush- `); analytics-gate-rum-instrumentation.ts
+ reports both to DD RUM as the `hv_analytics_gate` action.
+ Globals exported by this block:
+ - window.__HV_onLCP(cb) (fire immediately after LCP)
+ - window.__HV_onLCP(cb, {delay}) (fire delay ms after LCP)
+ - window.__HV_armLcpObserver() (called from main.app.tsx to start observing)
+ - window.__HV_flushAnalytics() (dev-tool: force-flush; QA only)
+ - window.__HV_LCP_TRIGGER ('lcp' | 'lcp-small' | 'input' | 'timeout' | 'pagehide' | 'manual') -->

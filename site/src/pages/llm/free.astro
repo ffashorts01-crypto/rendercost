@@ -1,0 +1,35 @@
+---
+import Base from '../../layouts/Base.astro';
+import FreeHub from '../../components/FreeHub.astro';
+import Faq from '../../components/Faq.astro';
+import { freeFor, freeStats, hubFaq, list, FREE_CHECKED } from '../../lib/free';
+import { monthYear, faqLd, fit } from '../../lib/seo';
+const all = freeFor('llm');
+const s = freeStats(all);
+const my = monthYear(FREE_CHECKED);
+const title = fit(60, `Free AI Chat Plans & Free LLM APIs (${my})`, `Free AI Chat & LLM API Tiers (${my})`);
+const faq = hubFaq('AI chat plans and LLM APIs', 'AI chat', all, FREE_CHECKED);
+const nm = (e: any) => e.name;
+const answer = `${s.ver.length} of the ${all.length} AI chat plans and LLM APIs below list a free plan or free tier on their official pricing page (checked ${FREE_CHECKED}).` + (s.noWm.length ? ` Stated as no watermark: ${list(s.noWm.map(nm))}.` : '') + (s.wm.length ? ` Watermarked, or watermark removal is a paid feature: ${list(s.wm.map(nm))}.` : '') + (s.comNo.length ? ` No commercial use on the free plan: ${list(s.comNo.map(nm))}.` : '') + ' Where a page does not state a limit we show “Not stated”.';
+const description = fit(155, `Free AI chat plans and free LLM API tiers, ${my}: what ChatGPT, Claude, Gemini and others include for $0, from official pages. Sources and dates.`, `Free AI chat plans and free LLM API tiers compared from official pages. Checked ${FREE_CHECKED}.`);
+---
+<Base title={title} description={description} crumbs={[{ name: 'LLM', href: '/llm/' }, { name: 'Free plans', href: '/llm/free/' }]} ogSlug="llm" dateModified={FREE_CHECKED} jsonld={[faqLd(faq), { '@context': 'https://schema.org', '@type': 'ItemList', name: 'Free AI chat plans and free LLM API tiers', numberOfItems: s.ver.length }]}>
+  <h1>Free AI chat plans and free LLM API tiers</h1>
+  <p class="answer"><strong>Quick answer:</strong> {answer}</p>
+  <p class="lead">Free consumer chat plans (ChatGPT, Claude, Gemini, Mistral, Grok) and free API tiers, with only the limits the official pages state. Last checked {FREE_CHECKED}. Every row links to the official page it came from.</p>
+  <FreeHub heading="Free chat plans" entries={all.filter((e) => e.subgroup === 'consumer')} />
+  <FreeHub heading="Free API tiers" entries={all.filter((e) => e.subgroup === 'api')} />
+  <p class="mut">A free plan is not the same as “no watermark” or “commercial use allowed.” We copy only what the vendor states. See our <a href="/methodology/">methodology</a> and <a href="/disclosure/">affiliate disclosure</a>; no free-plan row is ranked or changed for commission.</p>
+  <Faq items={faq} />
+  <h2>Related pages</h2>
+  <ul class="related-links">
+    <li><a href="/llm/chat-subscriptions/">AI chat subscription prices</a></li>
+    <li><a href="/llm/cheapest-api/">Cheapest LLM API</a></li>
+    <li><a href="/llm/">LLM API pricing compared</a></li>
+    <li><a href="/calculators/llm-cost/">LLM API cost calculator</a></li>
+    <li><a href="/ai-video/free/">Free AI video generators</a></li>
+    <li><a href="/ai-voice/free/">Free text to speech and AI voice generators</a></li>
+    <li><a href="/ai-image/free/">Free AI image generators</a></li>
+    <li><a href="/deals/">AI tool deals and promo deadlines</a></li>
+  </ul>
+</Base>

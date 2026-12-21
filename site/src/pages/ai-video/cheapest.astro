@@ -1,0 +1,56 @@
+---
+import Base from '../../layouts/Base.astro';
+import CostTable from '../../components/CostTable.astro';
+import Faq from '../../components/Faq.astro';
+import EmbedThis from '../../components/EmbedThis.astro';
+import { videoRows, rowsForUnit, toolById, toolUrl, tools, money, CHECKED, UNIT_LABEL } from '../../lib/data';
+import { monthYear, fit, usdShort, faqLd, ART_ROUNDUP } from '../../lib/seo';
+const rows = videoRows((t) => t.subtype==='generator').sort((a, b) => a.value - b.value);
+const sub = rows.filter((r) => r.method !== 'api_direct' && !r.method.startsWith('api'));
+const api = rows.filter((r) => r.method.startsWith('api'));
+const best = rows[0]; const bestSub = sub[0]; const bestApi = api[0];
+const my = monthYear(CHECKED);
+const nm = (r: any) => toolById(r.tool_id)?.name;
+const cell = (r: any) => `${r.approx ? '~' : ''}${money(r.value, r.currency)}`;
+const top3 = rows.filter((r, i, a) => a.findIndex((x) => x.tool_id === r.tool_id) === i).slice(0, 3);
+const reviewTools = tools.filter((t) => t.under_review && t.category === 'video' && t.subtype === 'generator');
+const title = fit(60, `Cheapest AI Video Generator (${my}): from ${usdShort(best.value)}/sec`, `Cheapest AI Video Generator (${my})`);
+const description = fit(155, `Cheapest AI video generator, ${my}: ${top3.map((r) => `${nm(r)} ${cell(r)}`).join(', ')} per second. Official prices.`, `Cheapest AI video generator, ${my}: ${nm(top3[0])} ${cell(top3[0])} per second, then ${nm(top3[1])} ${cell(top3[1])}. Official prices.`, `Cheapest AI video generator by cost per second, ranked from official pricing pages. Checked ${CHECKED}.`);
+const faq = [
+  { q: 'What is the cheapest AI video generator right now?', a: best ? `By our like-for-like math (checked ${CHECKED}), ${nm(best)} (${best.label}) is lowest at ${cell(best)} ${UNIT_LABEL[best.unit]}. Next are ${top3.slice(1).map((r) => `${nm(r)} ${cell(r)}`).join(' and ')}. Quality, resolution and limits differ, so check the details.` : 'No verified data yet.' },
+  ...(bestSub ? [{ q: 'What is the cheapest AI video generator on a subscription?', a: `${nm(bestSub)}, ${bestSub.label}: ${cell(bestSub)} ${UNIT_LABEL[bestSub.unit]}. Formula: ${bestSub.formula}.` }] : []),
+  ...(bestApi ? [{ q: 'What is the cheapest AI video API?', a: `${nm(bestApi)}, ${bestApi.label}: ${cell(bestApi)} ${UNIT_LABEL[bestApi.unit]} (checked ${bestApi.checked_at}). See the full ranking on our cheapest AI video API page.` }] : []),
+  { q: 'Why can a cheap AI video plan be expensive?', a: 'Credits often expire monthly, re-generations cost the same as the first try, and higher resolution can multiply the price. See each tool page for its hidden gotchas.' },
+  ...(reviewTools.length ? [{ q: 'Which video tools are left out of the ranking?', a: `Prices for ${reviewTools.map((t) => t.name).join(', ')} are partly under review because the vendor page is ambiguous (for example unclear monthly versus yearly billing). Only the rows that are not under review are ranked; the review reason is on each tool page.` }] : []),
+];
+---
+<Base
+  title={title}
+  description={description}
+  crumbs={[{name:'AI Video',href:'/ai-video/'},{name:'Cheapest',href:'/ai-video/cheapest/'}]}
+  ogSlug="video"
+  dateModified={CHECKED}
+  jsonld={[faqLd(faq)]}
+>
+  <h1>Cheapest AI video generator ({my})</h1>
+  {best && <p class="answer"><strong>Quick answer:</strong> the cheapest AI video generator in our data is <a href={toolUrl(toolById(best.tool_id))}>{nm(best)}</a> at {cell(best)} {UNIT_LABEL[best.unit]} ({best.label}), followed by {top3.slice(1).map((r, i) => <>{i ? ' and ' : ''}<a href={toolUrl(toolById(r.tool_id))}>{nm(r)}</a> at {cell(r)}</>)}. {bestApi && <>The cheapest pay-as-you-go API is <a href={toolUrl(toolById(bestApi.tool_id))}>{nm(bestApi)}</a> at {cell(bestApi)} {UNIT_LABEL[bestApi.unit]}. </>}<span class="mut">Checked {CHECKED}; every row links to the vendor's pricing page.</span></p>}
+  <p class="lead">Sorted by cost {UNIT_LABEL['video_second']}, computed only from numbers on each vendor's own pricing page (checked {CHECKED}). Subscriptions and pay-as-you-go APIs are shown separately because they suit different users.</p>
+  {reviewTools.length > 0 && <div class="note" role="note"><strong>Under review:</strong> some plan prices for {reviewTools.map((t, i) => <>{i ? ', ' : ''}<a href={toolUrl(t)}>{t.name}</a></>)} are ambiguous on the vendor pages. Those figures are labelled on each tool page and are not ranked here.</div>}
+  {sub.length > 0 && <><h2>Subscriptions</h2><CostTable rows={sub} unit="video_second" /></>}
+  {api.length > 0 && <><h2>Pay-as-you-go APIs</h2><CostTable rows={api} unit="video_second" /></>}
+  <EmbedThis kind="category" id="video" href="/ai-video/cheapest/" anchor="Cheapest AI video tools" label="AI video cheapest-tools" />
+  <Faq items={faq} />
+  <h2>Related pricing pages</h2>
+  <ul class="related-links">
+    <li><a href="/ai-video/cheapest-api/">Cheapest AI video API (price per second)</a></li>
+    <li><a href="/ai-video/cost-per-second/">AI video cost per second</a></li>
+    <li><a href="/ai-video/free/">Free AI video generators</a></li>
+    <li><a href="/ai-video/cheapest-avatar/">Cheapest AI avatar video tool</a></li>
+    <li><a href="/ai-video/cheapest-editor/">Cheapest AI video editor</a></li>
+    <li><a href="/calculators/video-cost/">AI video cost calculator</a></li>
+    <li><a href="/calculators/plan-vs-api/">Plan vs API: which is cheaper?</a></li>
+    <li><a href={toolUrl(toolById('heygen'))}>HeyGen pricing</a></li>
+    <li><a href={toolUrl(toolById('higgsfield'))}>Higgsfield pricing</a></li>
+    <li><a href={ART_ROUNDUP.href}>{ART_ROUNDUP.name}</a></li>
+  </ul>
+</Base>

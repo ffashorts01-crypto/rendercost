@@ -1,0 +1,31 @@
+---
+import Base from '../../layouts/Base.astro';
+import CostTable from '../../components/CostTable.astro';
+import Faq from '../../components/Faq.astro';
+import EmbedThis from '../../components/EmbedThis.astro';
+import { rowsForUnit, toolById, money, CHECKED, UNIT_LABEL } from '../../lib/data';
+const rows = rowsForUnit('audio_minute', (t) => true).sort((a, b) => a.value - b.value);
+const sub = rows.filter((r) => r.method !== 'api_direct' && !r.method.startsWith('api'));
+const api = rows.filter((r) => r.method.startsWith('api'));
+const best = rows[0]; const bestSub = sub[0];
+const faq = [
+  { q: 'What is the cheapest text to speech tool right now?', a: best ? `By our like-for-like math (checked ${CHECKED}), ${toolById(best.tool_id)?.name} — ${best.label} — is lowest at ${money(best.value, best.currency)} ${UNIT_LABEL[best.unit]}. Quality, resolution and limits differ, so check the details.` : 'No verified data yet.' },
+  ...(bestSub ? [{ q: 'Cheapest option on a subscription (no API)?', a: `${toolById(bestSub.tool_id)?.name}, ${bestSub.label}: ${money(bestSub.value, bestSub.currency)} ${UNIT_LABEL[bestSub.unit]}. Formula: ${bestSub.formula}.` }] : []),
+  { q: 'Why can a cheap plan be expensive?', a: 'Credits often expire monthly, re-generations cost the same as the first try, and higher resolution can multiply the price. See each tool page for its hidden gotchas.' },
+];
+---
+<Base
+  title={`Cheapest text to speech tool (${CHECKED.slice(0,4)}): real cost compared`}
+  description={`Which text to speech tool is cheapest per unit? Ranked by cost calculated from official pricing pages, with formulas and check dates.`}
+  crumbs={[{name:'AI Voice',href:'/ai-voice/'},{name:'Cheapest',href:'/ai-voice/cheapest/'}]}
+  ogSlug="voice"
+  dateModified={CHECKED}
+  jsonld={[{ '@context':'https://schema.org','@type':'FAQPage', mainEntity: faq.map((f) => ({ '@type':'Question', name: f.q, acceptedAnswer: { '@type':'Answer', text: f.a } })) }]}
+>
+  <h1>Cheapest text to speech tool</h1>
+  <p class="lead">Sorted by cost {UNIT_LABEL['audio_minute']}, computed only from numbers on each vendor's own pricing page (checked {CHECKED}). Subscriptions and pay-as-you-go APIs are shown separately because they suit different users.</p>
+  {sub.length > 0 && <><h2>Subscriptions</h2><CostTable rows={sub} unit="audio_minute" /></>}
+  {api.length > 0 && <><h2>Pay-as-you-go APIs</h2><CostTable rows={api} unit="audio_minute" /></>}
+  <EmbedThis kind="category" id="voice" href="/ai-voice/cheapest/" anchor="Cheapest AI voice tools" label="AI voice cheapest-tools" />
+  <Faq items={faq} />
+</Base>

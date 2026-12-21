@@ -1,0 +1,33 @@
+---
+import { toolById, toolUrl, money, UNIT_LABEL, type Cost } from '../lib/data';
+import Icon from './Icon.astro';
+const { rows, showTool = true, unit } = Astro.props as { rows: Cost[]; showTool?: boolean; unit?: string };
+const sorted = [...rows].sort((a, b) => a.value - b.value);
+const isVid = unit === 'video_second';
+const best = sorted.length > 1 ? sorted[0] : null;
+---
+<div class={`scroll${sorted.length > 14 ? ' tall' : ''}`}>
+<table class="sortable">
+  <thead><tr>
+    {showTool && <th scope="col" data-sort>Tool</th>}
+    <th scope="col" data-sort>Model / plan</th>
+    <th scope="col" data-sort class="num">Cost {UNIT_LABEL[unit || sorted[0]?.unit] || ''}</th>
+    {isVid && <th scope="col" data-sort class="num">≈ per minute</th>}
+    <th scope="col">How it’s calculated</th>
+    <th scope="col" data-sort>Checked</th>
+    <th scope="col">Source</th>
+  </tr></thead>
+  <tbody>
+  {sorted.map((c) => { const t = toolById(c.tool_id); const api = c.method.startsWith('api'); return (
+    <tr class={best === c ? 'best' : undefined}>
+      {showTool && <td><a href={toolUrl(t)}>{t.name}</a></td>}
+      <td>{c.label}<br/><span class={`badge ${api ? 'b-api' : 'b-plan'}`}>{api ? 'API' : 'Plan'}</span>{c.promo && <span class="badge b-promo">Promo</span>}{best === c && <span class="badge b-best">Lowest</span>}</td>
+      <td class="num" data-v={c.value}><span class="val" data-usd={c.currency === 'USD' ? c.value : undefined}>{c.approx ? '~' : ''}{money(c.value, c.currency)}</span></td>
+      {isVid && <td class="num" data-v={c.per_minute ?? ''}>{c.approx ? '~' : ''}{money(c.per_minute, c.currency)}</td>}
+      <td class="mut">{c.formula}{c.assumptions && <span class="sub">{c.assumptions}</span>}</td>
+      <td data-v={c.checked_at}><span class="chip"><Icon name="cal" size={12} />{c.checked_at}</span></td>
+      <td><a class="chip" href={c.source_url} rel="nofollow noopener" target="_blank">Vendor page <Icon name="ext" size={12} /></a></td>
+    </tr>); })}
+  </tbody>
+</table>
+</div>

@@ -1,0 +1,284 @@
+{
+ "points": [
+  {
+   "date": "2026-12-05",
+   "series": {
+    "video_second": {
+     "median": 0.041,
+     "n": 8,
+     "min": 0.024987,
+     "max": 0.096,
+     "n_approx": 0,
+     "published": true,
+     "api_median": 0.042,
+     "api_n": 5,
+     "plan_median": 0.041667,
+     "plan_n": 4
+    },
+    "audio_minute": {
+     "median": 0.02803,
+     "n": 3,
+     "min": 0.0135,
+     "max": 0.04,
+     "n_approx": 2,
+     "published": true,
+     "api_median": 0.02675,
+     "api_n": 2,
+     "plan_median": 0.104924,
+     "plan_n": 2
+    },
+    "image": {
+     "median": 0.0336,
+     "n": 7,
+     "min": 0.009,
+     "max": 0.192,
+     "n_approx": 2,
+     "published": true,
+     "api_median": 0.0318,
+     "api_n": 4,
+     "plan_median": 0.045,
+     "plan_n": 3
+    }
+   }
+  },
+  {
+   "date": "2026-12-06",
+   "series": {
+    "video_second": {
+     "median": 0.040998,
+     "n": 8,
+     "min": 0.024987,
+     "max": 0.096,
+     "n_approx": 0,
+     "published": true,
+     "api_median": 0.042,
+     "api_n": 5,
+     "plan_median": 0.034,
+     "plan_n": 5
+    },
+    "audio_minute": {
+     "median": 0.034015,
+     "n": 4,
+     "min": 0.0135,
+     "max": 0.1375,
+     "n_approx": 3,
+     "published": true,
+     "api_median": 0.02675,
+     "api_n": 2,
+     "plan_median": 0.1375,
+     "plan_n": 3
+    },
+    "image": {
+     "median": 0.0336,
+     "n": 7,
+     "min": 0.009,
+     "max": 0.192,
+     "n_approx": 2,
+     "published": true,
+     "api_median": 0.0318,
+     "api_n": 4,
+     "plan_median": 0.045,
+     "plan_n": 3
+    },
+    "llm_1m": {
+     "median": 1.99,
+     "n": 26,
+     "min": 0.2,
+     "max": 16.0,
+     "n_approx": 0,
+     "published": true,
+     "api_median": 1.99,
+     "api_n": 26,
+     "plan_median": null,
+     "plan_n": 0
+    }
+   }
+  },
+  {
+   "date": "2026-12-14",
+   "series": {
+    "video_second": {
+     "median": 0.042,
+     "n": 9,
+     "min": 0.024987,
+     "max": 0.1,
+     "n_approx": 0,
+     "published": true,
+     "api_median": 0.056,
+     "api_n": 6,
+     "plan_median": 0.034,
+     "plan_n": 5
+    },
+    "audio_minute": {
+     "median": 0.034015,
+     "n": 4,
+     "min": 0.0135,
+     "max": 0.1375,
+     "n_approx": 3,
+     "published": true,
+     "api_median": 0.02675,
+     "api_n": 2,
+     "plan_median": 0.1375,
+     "plan_n": 3
+    },
+    "image": {
+     "median": 0.0336,
+     "n": 7,
+     "min": 0.009,
+     "max": 0.192,
+     "n_approx": 2,
+     "published": true,
+     "api_median": 0.0318,
+     "api_n": 4,
+     "plan_median": 0.045,
+     "plan_n": 3
+    },
+    "llm_1m": {
+     "median": 1.99,
+     "n": 28,
+     "min": 0.14,
+     "max": 16.0,
+     "n_approx": 0,
+     "published": true,
+     "api_median": 1.99,
+     "api_n": 28,
+     "plan_median": null,
+     "plan_n": 0
+    }
+   }
+  },
+  {
+   "date": "2026-12-15",
+   "series": {
+    "video_second": {
+     "median": 0.041,
+     "n": 10,
+     "min": 0.005,
+     "max": 0.1712,
+     "n_approx": 1,
+     "published": true,
+     "api_median": 0.056,
+     "api_n": 6,
+     "plan_median": 0.037,
+     "plan_n": 6,
+     "cheapest": [
+      {
+       "tool": "Google Flow / Veo / Gemini Omni",
+       "value": 0.005,
+       "label": "Veo 3.1 Lite 8s 720p in Flow, Google AI Ultra ($199.99)",
+       "source_url": "https://support.google.com/flow/answer/16526234?hl=en"
+      },
+      {
+       "tool": "Pika",
+       "value": 0.033333,
+       "label": "Pika H3 Flex 768p, Starter (monthly)",
+       "source_url": "https://pika.art/pricing"
+      },
+      {
+       "tool": "Hailuo (MiniMax)",
+       "value": 0.034,
+       "label": "MiniMax H3 Max 480p, Standard plan (yearly billing)",
+       "source_url": "https://hailuoai.video/subscribe"
+      }
+     ]
+    },
+    "audio_minute": {
+     "median": 0.034015,
+     "n": 4,
+     "min": 0.0135,
+     "max": 0.1375,
+     "n_approx": 3,
+     "published": true,
+     "api_median": 0.02675,
+     "api_n": 2,
+     "plan_median": 0.1375,
+     "plan_n": 3,
+     "cheapest": [
+      {
+       "tool": "Google Cloud TTS / Gemini TTS",
+       "value": 0.0135,
+       "label": "Gemini 3.8 Flash TTS (output audio only)",
+       "source_url": "https://ai.google.dev/gemini-api/docs/pricing"
+      },
+      {
+       "tool": "Cartesia",
+       "value": 0.02803,
+       "label": "Sonic TTS, Scale",
+       "source_url": "https://www.cartesia.ai/pricing"
+      },
+      {
+       "tool": "ElevenLabs",
+       "value": 0.04,
+       "label": "API Flash/Turbo",
+       "source_url": "https://elevenlabs.io/pricing/api"
+      }
+     ]
+    },
+    "image": {
+     "median": 0.03,
+     "n": 8,
+     "min": 0.009,
+     "max": 0.064,
+     "n_approx": 2,
+     "published": true,
+     "api_median": 0.0318,
+     "api_n": 4,
+     "plan_median": 0.0275,
+     "plan_n": 4,
+     "cheapest": [
+      {
+       "tool": "FLUX (Black Forest Labs)",
+       "value": 0.009,
+       "label": "FLUX 3 Klein 1K",
+       "source_url": "https://bfl.ai/pricing"
+      },
+      {
+       "tool": "Adobe Firefly",
+       "value": 0.019999,
+       "label": "Credit-based image, Firefly Premium",
+       "source_url": "https://www.adobe.com/products/firefly/plans.html"
+      },
+      {
+       "tool": "Krea",
+       "value": 0.025,
+       "label": "Nano Banana 2.1 image, Basic (annual)",
+       "source_url": "https://www.krea.ai/pricing"
+      }
+     ]
+    },
+    "llm_1m": {
+     "median": 1.99,
+     "n": 28,
+     "min": 0.14,
+     "max": 16.0,
+     "n_approx": 0,
+     "published": true,
+     "api_median": 1.99,
+     "api_n": 28,
+     "plan_median": null,
+     "plan_n": 0,
+     "cheapest": [
+      {
+       "tool": "Meta (Muse) Muse Ember 1.1",
+       "value": 0.14,
+       "label": "Muse Ember 1.1 API, 75% input / 25% output",
+       "source_url": "https://dev.meta.ai/products/meta-model-api"
+      },
+      {
+       "tool": "OpenAI GPT-6 Luna",
+       "value": 0.2,
+       "label": "GPT-6 Luna API, 75% input / 25% output",
+       "source_url": "https://platform.openai.com/docs/pricing"
+      },
+      {
+       "tool": "Anthropic Claude Haiku 5.5",
+       "value": 0.2,
+       "label": "Claude Haiku 5.5 API, 75% input / 25% output",
+       "source_url": "https://docs.anthropic.com/en/docs/about-claude/pricing"
+      }
+     ]
+    }
+   }
+  }
+ ]
+}

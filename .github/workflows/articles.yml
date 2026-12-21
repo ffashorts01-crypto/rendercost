@@ -1,0 +1,111 @@
+name: articles
+# Mon/Wed/Fri article written by Qwen from the verified data in data/*.json.
+# The article is validated deterministically (no literal prices, links must exist, word count),
+# then the site is built and scripts/check_site.py must report 0 errors / 0 warnings.
+# Only then is the article committed to main, which triggers deploy.yml (+ IndexNow).
+# dry_run=true generates and checks the article, uploads a preview artifact and never pushes.
+on:
+  schedule:
+    - cron: "0 10 * * 1,3,5"   # 10:00 UTC = 11:00 Berlin (CET)
+  workflow_dispatch:
+    inputs:
+      dry_run:
+        description: "Generate and check only, upload preview, do not publish"
+        type: boolean
+        default: false
+      topic:
+        description: "Optional topic for the article"
+        type: string
+        default: ""
+      force:
+        description: "Generate even if an article is already published today"
+        type: boolean
+        default: false
+concurrency:
+  group: articles
+  cancel-in-progress: false
+permissions:
+  contents: write
+jobs:
+  article:
+    runs-on: ubuntu-latest
+    timeout-minutes: 40
+    env:
+      RENDERCOST_QWEN_API_KEY: ${{ secrets.RENDERCOST_QWEN_API_KEY }}
+      DRY_RUN: ${{ github.event_name == 'workflow_dispatch' && inputs.dry_run || false }}
+      FORCE: ${{ github.event_name == 'workflow_dispatch' && inputs.force || false }}
+      TOPIC: ${{ github.event_name == 'workflow_dispatch' && inputs.topic || '' }}
+      # qwen-max rejects inputs over 30,720 tokens; the article data pack is ~49k tokens, qwen3.5-plus accepts it.
+      QWEN_MODEL: qwen3.5-plus
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+          cache-dependency-path: site/package-lock.json
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Launch settings
+        run: grep -E '^[A-Z_]+=' launch.env >> "$GITHUB_ENV"
+      - name: Python deps (Pillow for OG images) and fonts
+        run: |
+          python3 -m pip install --quiet pillow
+          test -f /usr/share/fonts/truetype/dejavu/DejaVuSans-Bold.ttf || sudo apt-get install -y --no-install-recommends fonts-dejavu-core
+      - name: Install site dependencies
+        run: npm ci
+        working-directory: site
+      - name: Generate article with Qwen (validated; build + check_site.py inside)
+        id: gen
+        shell: bash
+        run: |
+          set -o pipefail
+          args=(--out-dir "$RUNNER_TEMP/qwen-article-preview")
+          [ "$DRY_RUN" = "true" ] && args+=(--dry-run)
+          [ "$FORCE" = "true" ] && args+=(--force)
+          [ -n "$TOPIC" ] && args+=(--topic "$TOPIC")
+          echo "dry_run=$DRY_RUN force=$FORCE topic=$TOPIC"
+          python3 scripts/qwen_article.py "${args[@]}" 2>&1 | tee "$RUNNER_TEMP/qwen-article.log"
+      - name: Build and check the site
+        run: |
+          bash scripts/prepare_site.sh
+          (cd site && npm run build)
+          PUBLIC_INDEXABLE=true python3 scripts/check_site.py
+      - name: Upload preview / log
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: qwen-article-preview
+          path: |
+            ${{ runner.temp }}/qwen-article-preview/
+            ${{ runner.temp }}/qwen-article.log
+          if-no-files-found: ignore
+          retention-days: 30
+      - name: Commit the new article and push to main
+        if: env.DRY_RUN != 'true'
+        run: |
+          set -euo pipefail
+          slug="${{ steps.gen.outputs.slug }}"
+          if [ -z "$slug" ]; then echo "no new article (already published today); nothing to commit"; exit 0; fi
+          astro="site/src/pages/articles/$slug.astro"
+          test -f "$astro" || { echo "article file $astro missing"; exit 1; }
+          git add -- "$astro" data/articles.json
+          og="site/public/og/article-$slug.png"
+          [ -f "$og" ] && git add -- "$og"
+          # other derived files (OG variants, public data) that changed only because of this article
+          while IFS= read -r f; do
+            [ -n "$f" ] && git add -- "$f"
+          done < <(git status --porcelain -- site/public/og site/public/data | awk '{print $2}' | grep -F "$slug" || true)
+          if git diff --cached --quiet; then echo "nothing staged"; exit 1; fi
+          echo "Files to commit:"; git diff --cached --name-only
+          echo "Left uncommitted (build churn):"; git status --porcelain | grep -v '^[MADR]  ' || true
+          git config user.name "rendercost-articles[bot]"
+          git config user.email "rendercost-articles[bot]@users.noreply.github.com"
+          git commit -q -m "Article (Qwen, automated): $(python3 -c "import json,sys;print(next(a['title'] for a in json.load(open('data/articles.json'))['articles'] if a['slug']==sys.argv[1]))" "$slug")"
+          # drop unrelated build churn (generated_at, fx.json, ...) before rebasing
+          git checkout -- .
+          git pull --rebase origin main
+          git push origin HEAD:main

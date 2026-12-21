@@ -1,0 +1,32 @@
+---
+import Base from '../../layouts/Base.astro';
+import { costs, toolById, toolUrl, CHECKED } from '../../lib/data';
+const rows = costs.filter((c) => (c.unit === 'audio_minute' || c.unit === 'per_1k_chars') && c.currency === 'USD').map((c) => {
+  const t = toolById(c.tool_id)!;
+  return { tool: t.name, url: toolUrl(t), label: c.label, unit: c.unit, per: c.value, approx: c.approx, api: c.method.startsWith('api') };
+});
+function calc(rows, m, ch) {
+  const out = rows.map((x) => { let qty = x.unit === 'audio_minute' ? (m || (ch ? ch / 1000 : 0)) : (ch || (m ? m * 1000 : 0)); if (x.unit === 'per_1k_chars') qty = qty / 1000; return { ...x, cost: x.per * qty }; }).filter((x) => x.cost > 0).sort((a, b) => a.cost - b.cost);
+  const top = out[0];
+  const result = top ? '<div class="stat"><span class="k">Lowest cost at published rates for your volume</span><span class="v">$' + top.cost.toFixed(2) + ' <small>/ month</small></span><span class="s">' + top.tool + ' · ' + top.label + '</span></div>' : '';
+  const body = out.map((x) => '<tr class="' + (x === top ? 'best' : '') + '"><td><a href="' + x.url + '">' + x.tool + '</a></td><td>' + x.label + (x.api ? '<br><span class="badge b-api">API</span>' : '<br><span class="badge b-plan">Plan</span>') + '</td><td class="num">' + (x.approx ? '~' : '') + '$' + x.per.toFixed(4) + '</td><td class="num"><span class="val">$' + x.cost.toFixed(2) + '</span></td></tr>').join('');
+  return { result, body };
+}
+const init = calc(rows, 60, 0);
+---
+<Base title="AI voice cost calculator: monthly cost for your minutes or characters" description={`Enter minutes of speech or characters per month and compare official TTS unit costs. Data checked ${CHECKED}.`} crumbs={[{name:'Calculators',href:'/calculators/video-cost/'},{name:'Voice cost',href:'/calculators/voice-cost/'}]} ogSlug="calculator" dateModified={CHECKED}>
+  <h1>AI voice cost calculator</h1>
+  <p class="lead">Uses verified per-minute or per-1,000-character costs from official pages (checked {CHECKED}). 1,000 characters is only treated as one minute when the vendor itself said so (those rows are marked approximate).</p>
+  <div class="calc-panel" role="group" aria-label="Calculator inputs">
+    <div class="field"><div class="field-top"><label for="mins">Minutes of speech / month</label><input id="mins" type="number" min="0" value="60" /></div><input type="range" min="0" max="2000" step="10" value="60" data-for="mins" aria-label="Minutes slider" /></div>
+    <div class="field"><div class="field-top"><label for="chars">Or characters / month</label><input id="chars" type="number" min="0" value="0" /></div><input type="range" min="0" max="2000000" step="10000" value="0" data-for="chars" aria-label="Characters slider" /></div>
+  </div>
+  <div class="result" aria-live="polite" id="result" style="min-height:150px" set:html={init.result}></div>
+  <div class="scroll"><table id="calc"><thead><tr><th scope="col">Tool</th><th scope="col">Model / plan</th><th scope="col" class="num">Unit cost</th><th scope="col" class="num">Monthly cost</th></tr></thead><tbody set:html={init.body}></tbody></table></div>
+  <script is:inline set:html={`(function(){const rows=${JSON.stringify(rows)};const calc=${calc.toString()};
+    const mins=document.getElementById('mins'),chars=document.getElementById('chars');
+    function render(){const o=calc(rows,+mins.value||0,+chars.value||0);document.getElementById('result').innerHTML=o.result;document.querySelector('#calc tbody').innerHTML=o.body;}
+    mins.addEventListener('input',render);chars.addEventListener('input',render);
+  })();`}></script>
+  <p>See also: <a href="/ai-voice/cost-per-minute/">cost per minute hub</a> · <a href="/calculators/plan-vs-api/">plan vs API</a></p>
+</Base>

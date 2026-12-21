@@ -1,0 +1,44 @@
+name: health
+# Weekly live check of rendercost.com key pages and security headers. Opens/updates an Issue on failure.
+on:
+  schedule:
+    - cron: "30 6 * * 1"
+  workflow_dispatch: {}
+permissions:
+  contents: read
+  issues: write
+jobs:
+  health:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    env:
+      GH_TOKEN: ${{ github.token }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Launch settings
+        env:
+          VAR_INDEXABLE: ${{ vars.PUBLIC_INDEXABLE }}
+        run: |
+          grep -E '^[A-Z_]+=' launch.env >> "$GITHUB_ENV"
+          [ -z "$VAR_INDEXABLE" ] || echo "PUBLIC_INDEXABLE=$VAR_INDEXABLE" >> "$GITHUB_ENV"
+      - name: Health check
+        id: h
+        continue-on-error: true
+        env:
+          REQUIRE_HTTP_REDIRECT: "1"
+        run: python3 scripts/health.py "$SITE_URL"
+      - name: Open or update the site-health issue on failure
+        if: steps.h.outcome == 'failure'
+        env:
+          HASH: ${{ github.run_id }}
+        run: |
+          bash scripts/ci_issue.sh site-health 'RenderCost live check failed' health_report.md
+      - name: Close the issue when healthy again
+        if: steps.h.outcome == 'success'
+        run: bash scripts/ci_issue.sh --close site-health
+      - name: Fail the run if unhealthy
+        if: steps.h.outcome == 'failure'
+        run: exit 1

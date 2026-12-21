@@ -1,0 +1,68 @@
+---
+import Base from '../../layouts/Base.astro';
+import Faq from '../../components/Faq.astro';
+import Icon from '../../components/Icon.astro';
+import LlmTable from '../../components/LlmTable.astro';
+import { llmModels, llmAllModels, llmProviders, providerUrl, modelUrl, modelById, LLM_CHECKED, LLM_VS, llmVsSlug, llmVsThin, usdTok, usdAmt, providerThin, KIND_LABEL, planPrice, planBilling, isBusiness } from '../../lib/llm';
+import { indexCurrent } from '../../lib/data';
+import { llmPriceDataset } from '../../lib/datasets';
+const byBlend = [...llmModels].sort((a, b) => a.blended_1m - b.blended_1m);
+const cheapest = byBlend[0];
+const idx = indexCurrent.series.llm_1m;
+const flag = byBlend.filter((m) => m.kind === 'flagship');
+const plans = llmProviders.flatMap((p) => p.plans.map((pl) => ({ ...pl, provider: p }))).filter((pl) => pl.price !== null && pl.price > 0 && !isBusiness(pl)).sort((a, b) => (a.price as number) - (b.price as number));
+const vs = LLM_VS.map(([a, b]) => [modelById(a)!, modelById(b)!] as const).filter(([A, B]) => A && B && !llmVsThin(A, B));
+const chat = [...llmModels].sort((a, b) => a.cost_chatbot_10k - b.cost_chatbot_10k);
+const faq = [
+  { q: 'What is the cheapest LLM API right now?', a: `On a 1M-token workload with 75% input and 25% output, ${cheapest.provider_name} ${cheapest.name} is lowest in our data at ${usdTok(cheapest.blended_1m)} (input ${usdTok(cheapest.input)}, output ${usdTok(cheapest.output)} per 1M tokens, checked ${cheapest.checked_at}).` },
+  { q: 'What does a typical LLM API cost per million tokens?', a: idx ? `The median across the ${idx.n} models we track is ${usdTok(idx.median)} per 1M tokens at a 3:1 input-to-output mix, from ${usdTok(idx.min)} to ${usdTok(idx.max)}.` : '' },
+  { q: 'How many words is a token?', a: 'OpenAI’s rule of thumb is about 0.75 words per token (100 tokens ≈ 75 words). Anthropic says 1M tokens is roughly 555,000 words on its current Claude tokenizer, so the same text uses more tokens on Claude. We use each provider’s own figure where it publishes one.' },
+  { q: 'Why is output more expensive than input?', a: 'Every provider here charges more for generated tokens than for prompt tokens, typically 3x to 8x. A chatbot that reads long histories is input-heavy; a writing tool is output-heavy, so the cheapest model depends on your mix.' },
+  { q: 'Are the consumer chat plans included?', a: 'Yes, below: ChatGPT, Claude, Google AI, Grok (X), Perplexity and Mistral personal plans as listed on their pages (ChatGPT and Perplexity checked in a browser). Team and business plans are on the chat subscriptions page.' },
+];
+const ld = [
+  llmPriceDataset(Astro.site),
+  { '@context': 'https://schema.org', '@type': 'FAQPage', mainEntity: faq.map((f) => ({ '@type': 'Question', name: f.q, acceptedAnswer: { '@type': 'Answer', text: f.a } })) },
+  { '@context': 'https://schema.org', '@type': 'ItemList', name: 'LLM API prices per 1M tokens', itemListElement: byBlend.map((m, i) => ({ '@type': 'ListItem', position: i + 1, name: `${m.provider_name} ${m.name}`, url: new URL(modelUrl(m), Astro.site).href })) },
+];
+---
+<Base title={`LLM API pricing ${LLM_CHECKED.slice(0, 4)}: GPT, Claude, Gemini, Grok, DeepSeek compared`} description={`Official per-token prices for ${llmModels.length} text models from ${llmProviders.length} providers, turned into cost per 1,000 words and per 1M-token workload. Plus ChatGPT-style chat plans. Checked ${LLM_CHECKED}.`} crumbs={[{ name: 'Text / LLM', href: '/llm/' }]} ogSlug="llm" dateModified={LLM_CHECKED} jsonld={ld}>
+  <h1>LLM API pricing compared</h1>
+  <p class="lead">Input, output and cached-input prices per 1M tokens for {llmAllModels.length} current models, copied from each provider’s own pricing page and turned into the cost of real jobs: a 1,000-word article, a 1M-token workload, a busy chatbot. Every row links to its source and shows the check date.</p>
+  <div class="stats" style="grid-template-columns:repeat(auto-fit,minmax(220px,1fr))">
+    <div class="stat"><span class="k">Cheapest, 1M tokens at 3:1</span><span class="v">{usdTok(cheapest.blended_1m)}</span><span class="s">{cheapest.provider_name} {cheapest.name}</span></div>
+    {idx && <div class="stat"><span class="k">Median model</span><span class="v">{usdTok(idx.median)} <small>per 1M tokens</small></span><span class="s">{idx.n} models · <a href="/ai-price-index/">RenderCost Price Index</a></span></div>}
+    <div class="stat"><span class="k">Cheapest flagship</span><span class="v">{usdTok(flag[0].blended_1m)}</span><span class="s">{flag[0].provider_name} {flag[0].name}</span></div>
+  </div>
+  <p style="margin-top:16px"><a class="btn btn-ghost" href="/calculators/budget/?cat=llm">Budget picker</a> <a class="cta" href="/calculators/llm-cost/"><Icon name="calc" size={18} /> LLM cost calculator</a> <a class="btn btn-ghost" href="/llm/cheapest-api/">Cheapest LLM API</a> <a class="btn btn-ghost" href="/cheapest-ai-for/customer-support-chatbot/">Cheapest LLM for a support chatbot</a> <a class="btn btn-ghost" href="/llm/free/">Free chat plans and free APIs</a> <a class="btn btn-ghost" href="/llm/chat-subscriptions/">Chat subscriptions</a> <a class="btn btn-ghost" href="/data/llm-prices.csv">CSV</a></p>
+
+  <h2>All models: price per 1M tokens</h2>
+  <LlmTable rows={llmAllModels} />
+
+  <h2>What common jobs cost</h2>
+  <div class="scroll"><table><thead><tr><th scope="col">Job</th><th scope="col">Cheapest</th><th scope="col" class="num">Cost</th><th scope="col">Cheapest flagship</th><th scope="col" class="num">Cost</th></tr></thead><tbody>
+    {[{ k: 'cost_1k_words', n: 'Write 1,000 words from a 200-word brief' }, { k: 'blended_1m', n: '1M tokens (750K in, 250K out)' }, { k: 'cost_chatbot_10k', n: 'Chatbot: 10,000 messages a month (1,500 in + 300 out tokens each)' }].map((j) => { const s = [...llmModels].sort((a: any, b: any) => a[j.k] - b[j.k]); const f = s.filter((m) => m.kind === 'flagship'); return (
+      <tr><td>{j.n}</td><td><a href={modelUrl(s[0])}>{s[0].name}</a><span class="sub">{s[0].provider_name}</span></td><td class="num"><span class="val">{usdAmt((s[0] as any)[j.k])}</span></td><td><a href={modelUrl(f[0])}>{f[0].name}</a><span class="sub">{f[0].provider_name}</span></td><td class="num">{usdAmt((f[0] as any)[j.k])}</td></tr>); })}
+  </tbody></table></div>
+  <p class="mut">Chatbot = 10,000 × (1,500 × input + 300 × output) ÷ 1,000,000. No caching or batch discounts applied; both can cut these numbers a lot (see each model page).</p>
+
+  <h2>Chat subscriptions</h2>
+  <div class="scroll"><table class="sortable"><thead><tr><th scope="col" data-sort>Plan</th><th scope="col" data-sort class="num">Price</th><th scope="col">Billing</th><th scope="col">Source</th></tr></thead><tbody>
+    {plans.map((pl) => <tr><td><a href={providerUrl(pl.provider)}>{pl.provider.consumer || pl.provider.name}</a> {pl.name}{pl.under_review && <span class="badge b-review">Under review</span>}{pl.region && <span class="sub">{pl.region} price</span>}{pl.promo && <span class="sub">Promo: {pl.promo}</span>}</td><td class="num" data-v={pl.price}>{planPrice(pl)}</td><td>{planBilling(pl)}</td><td><a class="chip" href={pl.source_url} rel="nofollow noopener" target="_blank">Official page</a></td></tr>)}
+  </tbody></table></div>
+  <p class="mut">“From” = the page shows only a starting price. Promotions are listed separately and never counted in the price. Team and business plans (ChatGPT Business, Mistral Team) are on <a href="/llm/chat-subscriptions/">chat subscriptions</a>.</p>
+
+  <h2>By provider</h2>
+  <ul class="cols-list" style="columns:2;column-gap:32px;padding-left:20px">{llmProviders.map((p) => <li><a href={providerUrl(p)}>{p.name} pricing</a> <span class="mut">({p.model_ids.length} model{p.model_ids.length === 1 ? '' : 's'}{p.plans.length ? `, ${p.plans.length} plans` : ''})</span></li>)}</ul>
+
+  {vs.length > 0 && <><h2>Head-to-head</h2><ul class="cols-list" style="columns:2;column-gap:32px;padding-left:20px">{vs.map(([A, B]) => <li><a href={`/llm/${llmVsSlug(A.id, B.id)}/`}>{A.name} vs {B.name}</a></li>)}</ul></>}
+
+  <h2>How we calculate</h2>
+  <ul>
+    <li>Prices are the standard (non-batch, non-promotional) list price per 1M tokens in USD, at the lowest context tier where a provider has tiers. Tiers are named on each row.</li>
+    <li>DeepSeek charges half price off-peak; we rank on the peak price and show off-peak on the model page.</li>
+    <li>Words per token: 0.75 (OpenAI: “100 tokens are approximately 75 words”), except Claude at 0.555 (Anthropic: “1M tokens is roughly 555k words”). Other languages and code use more tokens.</li>
+    <li>Figures we could not confirm on the official page, or where two official pages disagree, are marked under review and left out of rankings, the CSV and the index.</li>
+  </ul>
+  <Faq items={faq} />
+</Base>

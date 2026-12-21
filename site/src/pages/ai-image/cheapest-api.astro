@@ -1,0 +1,11 @@
+---
+import Base from '../../layouts/Base.astro';
+import CostTable from '../../components/CostTable.astro';
+import { rowsForUnit, CHECKED } from '../../lib/data';
+const api = rowsForUnit('image').filter((c) => c.method.startsWith('api'));
+---
+<Base title={`Cheapest AI image API (${CHECKED.slice(0,4)}): official price per image`} description={`Pay-as-you-go AI image API prices per image from official pricing pages. Last checked ${CHECKED}.`} crumbs={[{name:'AI Image',href:'/ai-image/'},{name:'Cheapest image API',href:'/ai-image/cheapest-api/'}]} ogSlug="image" dateModified={CHECKED} jsonld={[{'@context':'https://schema.org','@type':'ItemList',name:'Cheapest AI image API',numberOfItems:api.length}]}>
+  <h1>Cheapest AI image API</h1>
+  <p class="lead">Official per-image API list prices only (for example FLUX, Ideogram, Recraft, Gemini Image). Last checked {CHECKED}.</p>
+  <CostTable rows={api} unit="image" />
+</Base>

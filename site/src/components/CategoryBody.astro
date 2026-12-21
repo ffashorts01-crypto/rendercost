@@ -1,0 +1,51 @@
+---
+import CostTable from './CostTable.astro';
+import Icon from './Icon.astro';
+import { TASKS, taskRows } from '../lib/tasks';
+import { ucForCat, ucUrl } from '../lib/usecases';
+import { hasFreePlan } from '../lib/free';
+import { CAT_UNITS, type CatKey, VS_PAIRS, vsSlug, vsThin, altThin, ALT_IDS, altUrl, toolById, CAT, tools, toolUrl, headline, costsFor, money, minPlanPrice, hasFree, STATUS_LABEL, UNIT_LABEL, SUB, rowsForUnit, videoRows, avatarApiRows, type Tool } from '../lib/data';
+const { cat, subtype } = Astro.props as { cat: CatKey; subtype?: string };
+const list = tools.filter((t) => t.categories.includes(cat) && (!subtype || t.subtype === subtype));
+const f = (t: Tool) => list.includes(t);
+const units = CAT_UNITS[cat];
+const unitTitle: Record<string, string> = { video_second: 'Cost per second of generated video', video_minute: 'Cost per minute of finished video (avatars & editors)', audio_minute: 'Cost per minute of speech', per_1k_chars: 'Cost per 1,000 characters (API)', image: 'Cost per image', song: 'Cost per song or track', music_minute: 'Cost per minute of music (API)', audio_hour: 'Cost per hour of audio transcribed', seat_month: 'Price per seat per month', model_3d: 'Cost per 3D model' };
+const vs = VS_PAIRS.map(([a, b]) => [toolById(a), toolById(b)] as const).filter(([A, B]) => A && B && A!.categories.includes(cat) && B!.categories.includes(cat) && f(A!) && f(B!) && !vsThin(A!, B!));
+const alts = ALT_IDS.map((id) => toolById(id)).filter((t) => t && t.categories.includes(cat) && f(t) && !altThin(t!));
+const unitOf: Record<string, string> = { video: 'video_second', voice: 'audio_minute', image: 'image', music: 'song', stt: 'audio_hour', coding: 'seat_month', '3d': 'model_3d' };
+const ucs = ucForCat(cat).filter((u) => !subtype || !u.subtypes || u.subtypes.includes(subtype));
+const tasks = TASKS.filter((t) => t.unit === unitOf[cat] && taskRows(t).length >= 3);
+---
+<h2 style="margin-top:36px">All tools at a glance</h2>
+<div class={`scroll${list.length > 14 ? ' tall' : ''}`}><table class="sortable">
+  <thead><tr><th data-sort>Tool</th><th data-sort>Type</th><th data-sort>Data</th><th data-sort>Free plan</th><th data-sort class="num">Lowest paid price / mo</th><th data-sort class="num">Headline unit cost</th><th data-sort>Checked</th></tr></thead>
+  <tbody>{list.map((t) => { const hAll = headline(t.id); const catUnit = unitOf[cat]; const h = (hAll && catUnit && hAll.unit !== catUnit) ? (costsFor(t.id).filter((c) => c.unit === catUnit).sort((a, b) => a.value - b.value)[0] || hAll) : hAll; const mp = minPlanPrice(t); return (
+    <tr><td><a href={toolUrl(t)}>{t.name}</a></td><td>{SUB[t.subtype]}</td><td><span class={`badge b-${t.status}`}>{STATUS_LABEL[t.status]}</span>{t.under_review && <span class="badge b-review">Under review</span>}</td>
+    <td>{hasFreePlan(t) ? 'Yes' : t.plans.length ? 'No' : '?'}</td>
+    <td class="num" data-v={mp ?? ''}>{mp ? <span class="val">{money(mp)}<small class="mut">/mo</small></span> : '—'}</td>
+    <td class="num" data-v={h ? h.value : ''}>{h ? `${h.approx ? '~' : ''}${money(h.value, h.currency)} ${UNIT_LABEL[h.unit]}` : '—'}</td>
+    <td data-v={t.sources[0]?.checked_at}><span class="chip"><Icon name="cal" size={12} />{t.sources[0]?.checked_at}</span></td></tr>); })}</tbody>
+</table></div>
+<p class="mut">Unit costs use different units for different tools, so this table is not a ranking. Use the like-for-like tables below.</p>
+{units.map((u) => { const rows = u === 'video_second' ? videoRows(f) : u === 'video_minute' && cat === 'video' && subtype !== 'editor' ? [...rowsForUnit(u, (t) => f(t) && t.subtype !== 'lipsync'), ...(subtype === 'avatar' || !subtype ? avatarApiRows() : [])] : rowsForUnit(u, f); return rows.length ? <><h2>{unitTitle[u]}</h2><CostTable rows={rows} unit={u} /></> : null; })}
+{ucs.length > 0 && <>
+  <h2>Cheapest {CAT[cat].name.replace(/^AI /, 'AI ').toLowerCase().replace(/^ai/, 'AI')} by use case</h2>
+  <ul class="related-links">{ucs.map((u) => <li><a href={ucUrl(u)}>{u.h1}</a> <span class="mut">({u.volumeText})</span></li>)}<li><a href="/cheapest-ai-for/">All use cases</a></li></ul>
+</>}
+{(vs.length > 0 || alts.length > 0 || tasks.length > 0) && <>
+  <h2>Comparisons, alternatives and calculators</h2>
+  <ul class="cols-list" style="columns:2;column-gap:32px;padding-left:20px">
+    {vs.map(([A, B]) => <li><a href={`/${CAT[A!.category].slug}/${vsSlug(A!.id, B!.id)}/`}>{A!.name} vs {B!.name}</a></li>)}
+    {alts.map((t) => <li><a href={altUrl(t!)}>{t!.name} alternatives</a></li>)}
+    {tasks.map((t) => <li><a href={`/calculators/${t.slug}/`}>{t.h1}</a></li>)}
+  </ul>
+</>}
+<p><a class="btn btn-ghost" href={'/calculators/budget/?cat=' + (subtype === 'avatar' ? 'avatar' : cat)}>What fits your monthly budget? Open the budget picker →</a></p>
+<h2>Pricing pages</h2>
+<ul class="related-links">
+  {list.map((t) => <li><a href={toolUrl(t)}>{t.name} pricing</a></li>)}
+  {cat === 'video' && <li><a href="/ai-video/cheapest/">Cheapest AI video generator</a></li>}
+  {cat === 'video' && <li><a href="/ai-video/cheapest-api/">Cheapest AI video API</a></li>}
+  <li><a href={cat === 'video' ? '/ai-video/free/' : cat === 'voice' ? '/ai-voice/free/' : '/ai-image/free/'}>{cat === 'voice' ? 'Free text to speech and AI voice generators' : cat === 'video' ? 'Free AI video generators' : 'Free AI image generators'}</a></li>
+  <li><a href="/deals/">AI tool deals and promo deadlines</a></li>
+</ul>

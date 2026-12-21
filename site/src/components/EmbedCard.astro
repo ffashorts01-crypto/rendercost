@@ -1,0 +1,42 @@
+---
+import type { EmbedRow } from '../lib/embed';
+const { title, href, rows, checked, origin, showName = true } = Astro.props as { title: string; href: string; rows: EmbedRow[]; checked: string; origin: string; showName?: boolean };
+---
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width,initial-scale=1" />
+<meta name="robots" content="noindex, nofollow" />
+<meta name="color-scheme" content="light dark" />
+<title>{title} | RenderCost</title>
+<link rel="canonical" href={new URL(href, origin).href} />
+<style is:inline>
+:root{--bg:#fff;--fg:#0b0d12;--mut:#586172;--line:#e5e7ec;--acc:#4338ca}
+@media (prefers-color-scheme:dark){:root{--bg:#10131a;--fg:#eef0f4;--mut:#99a2b3;--line:#222733;--acc:#a5a8ff}}
+@media (prefers-color-scheme:light){:root[data-theme=dark]{--bg:#10131a;--fg:#eef0f4;--mut:#99a2b3;--line:#222733;--acc:#a5a8ff}}
+:root[data-theme=light]{--bg:#fff;--fg:#0b0d12;--mut:#586172;--line:#e5e7ec;--acc:#4338ca}
+:root[data-theme=dark]{--bg:#10131a;--fg:#eef0f4;--mut:#99a2b3;--line:#222733;--acc:#a5a8ff}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--fg);font:14px/1.45 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif}
+.w{padding:14px 16px;border:1px solid var(--line);border-radius:12px}
+h1{font-size:15px;margin:0 0 8px;font-weight:650}
+ul{list-style:none;margin:0;padding:0}li{display:flex;justify-content:space-between;gap:12px;padding:7px 0;border-top:1px solid var(--line)}
+li small{display:block;color:var(--mut);font-size:12px}
+b{font-variant-numeric:tabular-nums;white-space:nowrap;text-align:right}
+a{color:var(--acc)}
+.f{margin-top:8px;font-size:12px;color:var(--mut)}
+</style>
+</head>
+<body>
+<script is:inline>try{var t=new URLSearchParams(location.search).get("theme");if(t==="light"||t==="dark")document.documentElement.setAttribute("data-theme",t)}catch(e){}</script>
+<div class="w" id="w">
+  <h1>{title}</h1>
+  <ul>{rows.map((r) => <li><span>{showName ? <a href={new URL(r.href, origin).href} target="_blank" rel="noopener">{r.name}</a> : <span>{r.label}</span>}<small>{showName ? r.label + (r.approx ? " (approx.)" : "") + " · " : (r.approx ? "approx. · " : "")}checked {r.checked}</small></span><b>{r.value} {r.unit}{r.per_min && <small>{r.per_min} per min</small>}</b></li>)}</ul>
+  <p class="f">Official prices, dataset updated {checked}. Data: <a href={new URL(href, origin).href} target="_blank" rel="noopener">rendercost.com</a></p>
+</div>
+<script is:inline>
+(function(){function s(){try{parent.postMessage({rendercost:'height',h:document.getElementById('w').offsetHeight+2},'*')}catch(e){}}
+s();addEventListener('load',s);addEventListener('resize',s)})();
+</script>
+</body>
+</html>

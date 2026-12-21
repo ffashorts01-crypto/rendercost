@@ -1,0 +1,12 @@
+---
+import Base from '../../layouts/Base.astro';
+import CostTable from '../../components/CostTable.astro';
+import { rowsForUnit, CHECKED } from '../../lib/data';
+const all = rowsForUnit('image');
+---
+<Base title={`AI image cost per image (${CHECKED.slice(0,4)}): official API and plan prices`} description={`Cost per AI image from official pricing pages, including API list prices and subscription conversions the vendor stated. Last checked ${CHECKED}.`} crumbs={[{name:'AI Image',href:'/ai-image/'},{name:'Cost per image',href:'/ai-image/cost-per-image/'}]} ogSlug="image" dateModified={CHECKED} jsonld={[{'@context':'https://schema.org','@type':'ItemList',name:'AI image cost per image',numberOfItems:all.length}]}>
+  <h1>AI image: cost per image</h1>
+  <p class="lead">Rows are only shown where the vendor published a per-image price or a credit-to-image conversion. Midjourney sells GPU time, not a stated per-image price, so it is not in this table. Last checked {CHECKED}.</p>
+  <CostTable rows={all} unit="image" />
+  <p>See also: <a href="/ai-image/cheapest/">cheapest images</a> · <a href="/ai-image/cheapest-api/">cheapest image APIs</a> · <a href="/calculators/image-cost/">calculator</a></p>
+</Base>

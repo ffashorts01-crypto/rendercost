@@ -1,0 +1,1709 @@
+Plans and Pricing - Tavus 
+ Coming Soon Griffin: 48% thought it was a real person, the first model to pass the real-time video Turing test. Learn more. 
+ Products
+ build with charlie
+ PAL Maker
+ No-code way to build and deploy a PAL
+ explore cvi
+ Developer API
+ Build and deploy PALs with the API 
+ human computing, in person
+ PAL Portal
+ The AI kiosk where you talk to a PAL face to face
+ Enterprise
+ Enterprise 
+ Book Demo
+ By Use Case
+ AI SDR
+ Healthcare Agents
+ Interview Agents
+ L&D Agents
+ Custom Agents
+ API PLatform
+ API PLatform 
+ Get Started
+ Developer API
+ Docs
+ API Reference
+ Pricing
+ Features
+ Overview
+ Magic Canvas
+ Presentation
+ Components
+ Internet Search
+ ‍Google Meet
+ Memory
+ Knowledge Base
+ Research
+ Research 
+ Explore
+ Research Overview
+ Knowledge Navigator
+ Content Verification
+ Models
+ Phoenix-4.5
+ Raven-2
+ Sparrow-2
+ Griffin (Coming soon)
+ Vision
+ pricing
+ Login Get Started get started
+ Login Get Started 
+ Select an Account Type
+ Choose how you want to experience Tavus. Whether you’re building with our APIs or meeting a PAL, you can switch anytime.
+ Developer Account
+ Build real-time, human-like AI experiences using Tavus APIs and tools.
+ Best for developers, founders, and teams integrating Tavus into a product.
+ NEW DEVELOPER ACCOUNT
+ PALs Account
+ Meet your personal AI companions who listen, remember, and are always present.
+ Best for individuals looking to talk, explore, and connect with a friend.
+ NEW PALS ACCOUNT
+ Pricing
+ PALs
+ Developer
+ PALs: AI humans for you
+ Flexible plans for every kind of conversation
+ Free
+ For the curious and the naturally chatty
+ $0/mo
+ No upfront payment
+ Get Access
+ Unlimited messaging
+ 15 minutes of voice & video calls
+ Support for 30+ languages 
+ Plus
+ For those who text their PAL goodnight
+ $20/mo
+ Monthly access fee
+ Get Access
+ Unlimited messaging
+ 150 minutes of voice & video calls
+ Support for 30+ languages 
+ MCP Early Access
+ Max
+ For the ones who never log off
+ $50/mo
+ Monthly access fee 
+ Get Access
+ Unlimited messaging
+ 500 minutes of voice & video calls
+ Support for 30+ languages 
+ MCP Early Access
+ Developers: Build conversations that scale
+ Flexible plans for every kind of conversation
+ Basic
+ For product development individuals that want to quickly test
+ Free
+ No upfront payment
+ get started
+ Whitelabeled APIs
+ 25 minutes of AI conversational video
+ 5 minutes of AI Video Generation
+ Access to 25 stock replicas
+ Support for 30+ languages
+ Starter
+ For individuals, startups, & businesses that need flexibility
+ $59/mo
+ Monthly access fee + pay as you go
+ get started
+ Everything in free plus:
+ 3 Custom Replica trainings per Month
+ 100 minutes of AI conversational video
+ 10 mins of AI Video Generation
+ Pay as you go with no overage limit
+ Up to 3 concurrent streams
+ Growth
+ For teams building and productionizing AI conversations
+ $397/mo
+ Monthly access fee + pay as you go
+ get started
+ Everything in starter plus:
+ 7 Custom Replica trainings per Month
+ 1250 minutes of AI conversational video
+ 100 mins of AI Video Generation
+ Access to 100+ stock replicas
+ Conversation recordings
+ Up to 10 concurrent streams
+ Enterprise
+ For businesses with high volume and enterprise needs
+ Custom
+ Volume discounts
+ Learn More
+ Everything in growth plus:
+ 100% white-labeled experience
+ Scaling Discounts
+ Custom concurrency limits
+ Top tier technical support
+ Enterprise grade security and compliance
+ Guaranteed SLAs for speed and compute
+ Faster boot times across all devices
+ Compare Plans
+ Basic
+ Free
+ get started
+ Starter
+ $59/mo
+ get started
+ Growth
+ $397/mo
+ get started
+ Enterprise
+ Custom
+ Learn More
+ Free
+ Pay as you go
+ Growth
+ Enterprise
+ General Features
+ API access
+ Full access to our suite of developer APIs, as well as no-code portal
+ Full access to our suite of developer APIs, as well as no-code portal
+ End-to-end Conversational Video pipeline
+ Out of the box optimized AI pipeline with best-in-class vision, turn-taking, and rendering models, including TTS, LLM, STT, ASR, and WebRTC
+ Out of the box optimized AI pipeline with best-in-class vision, turn-taking, and rendering models, including TTS, LLM, STT, ASR, and WebRTC
+ No-code platform to create conversations
+ No watermark
+ Generate videos without a Tavus watermark
+ Generate videos without a Tavus watermark
+ Replica API
+ Stock Replica library access
+ Access a diverse library of 100+ high-quality stock replicas for quick testing or usage
+ Access a diverse library of 100+ high-quality stock replicas for quick testing or usage
+ 25 Replicas
+ 25 Replicas
+ 100+ Replicas
+ 100+ Replicas 
+(including custom)
+ Included custom Replica trainings
+ Generate hyperrealistic AI replicas of real-life humans from just a one minute video (includes custom voice model)
+ Generate hyperrealistic AI replicas of real-life humans from just a one minute video (includes custom voice model)
+ 3 Free Replica trainings per Month
+ 7 Free Replica trainings per Month
+ Pay-as-you-go Replica training overage
+ One-time flat fee per additional custom replica created beyond your monthly quota
+ One-time flat fee per additional custom replica created beyond your monthly quota
+ $65 per Replica
+ $40 per Replica
+ Volume discounts
+ White-labeled Replica consent
+ 100% white-labeled experience, replace Tavus branding with your own company name in the replica consent script workflow
+ 100% white-labeled experience, replace Tavus branding with your own company name in the replica consent script workflow
+ Professionally optimized CVI Replicas
+ Fine-tuned Replicas specifically optimized for the most natural CVI experience
+ 100% white-labeled experience, replace Tavus branding with your own company name in the replica consent script workflow
+ Conversational Video Interface (CVI)
+ Included Conversational Video minutes
+ Allocated minutes for real-time AI-driven conversations, with additional usage billed separately. Each conversation incurs a 30-second minimum charge
+ Allocated minutes for real-time AI-driven conversations, with additional usage billed separately. Each conversation incurs a 30-second minimum charge
+ 25 mins per Month
+ 100 mins per Month
+ 1250 mins per Month
+ Scaling discounts
+ Pay-as-you-go CVI overage
+ Pay per additional minute of streamed AI conversations, rounded to the nearest 6 seconds
+ Pay per additional minute of streamed AI conversations, rounded to the nearest 6 seconds
+ $0.37/min
+ $0.32/min
+ Scaling discounts
+ Maximum concurrent streams
+ The maximum number of concurrent CVI streams that can run at the same time
+ The maximum number of concurrent CVI streams that can run at the same time
+ 1
+ 3
+ 10
+ Custom
+ High resolution video
+ Delivers the highest possible fidelity via WebRTC with ultra-low latency and seamless responsiveness
+ Delivers the highest possible fidelity via WebRTC with ultra-low latency and seamless responsiveness
+ 1080p
+ 1080p
+ 1080p
+ 1080p
+ Full face generation (Phoenix-4)
+ Every pixel is generated, ensuring maximum naturalness
+ Every pixel is generated, ensuring maximum naturalness
+ Perception + Vision (Raven-1)
+ Advanced vision allowing the replica to see and respond to visual cues
+ Advanced vision allowing the replica to see and respond to visual cues
+ Intelligent turn-taking (Sparrow-1)
+ Context aware turn taking to power truly natural conversations
+ default text value
+ Context aware turn taking to power truly natural conversations
+ default text value
+ Highest fidelity audio
+ Crisp and clean audio fidelity 
+ 24kHz
+ 24kHz
+ 24kHz
+ 24kHz
+ Knowledge Base (RAG)
+ Give conversations context by uploading CSVs, PDFs, TXTs, PPTXs, PNGs, JPGs, or websites. Replica responses will use these for accurate responses.
+ Give conversations context by uploading CSVs, PDFs, TXTs, PPTXs, PNGs, JPGs, or websites. Replica responses will use these for accurate responses.
+ Memories
+ Persistent memory across conversations, ensuring progress and continuity over time
+ Persistent memory across conversations, ensuring progress and continuity over time
+ Objectives and Guardrails
+ Set clear objectives for conversations like measurable completion criteria, and implement guardrails (e.g. branching logic) to ensure conversations stay focused and on track.
+ Set clear objectives for conversations like measurable completion criteria, and implement guardrails (e.g. branching logic) to ensure conversations stay focused and on track.
+ Function calling
+ Make conversations useful with tools for the LLM to perform tasks beyond just text generation. Useful to integrate external APIs or services into the LLM.
+ Make conversations useful with tools for the LLM to perform tasks beyond just text generation. Useful to integrate external APIs or services into the LLM.
+ Bring your own LLM
+ Easily integrate your own LLM, or modify the LLM used by the Tavus system
+ Easily integrate your own LLM, or modify the LLM used by the Tavus system
+ Conversation transcripts
+ Automatically and instantly save a text transcription of every conversation
+ Automatically and instantly save a text transcription of every conversation
+ Conversation recordings
+ Capture and store video recordings of conversations
+ Capture and store video recordings of conversations
+ $0.03/min
+ Scaling discounts
+ 30+ Languages
+ Create seamless AI experiences in 30+ languages 
+ Create seamless AI experiences in 30+ languages
+ Alpha channel video
+ Human cutout with a transparent background
+ Human cutout with a transparent background
+ Video Generation
+ Included video generation minutes
+ Allocated video generation minutes per month, with additional usage billed separately. Each conversation incurs a 30-second minimum charge
+ Allocated video generation minutes per month, with additional usage billed separately. Each conversation incurs a 30-second minimum charge
+ 5 mins per Month
+ 10 mins per Month
+ 100 mins per Month
+ Scaling discounts
+ Pay-as-you-go video generation overage
+ Pay per additional minute of generated video, rounded to the nearest 6-second increment
+ Pay per additional minute of generated video, rounded to the nearest 6-second increment
+ $1 per minute
+ $0.90/min
+ Scaling discounts
+ Support and Services
+ Support
+ Responsive human support with resolutions, and creative solutions
+ Responsive human support with resolutions, and creative solutions
+ Best-effort response times
+ Standard support
+ Priority support
+ Dedicated priority support
+ Dedicated technical support and private Slack channel
+ Hands on, use-case tailored support. Includes Private Slack Channel support
+ Hands on, use-case tailored support. Includes Private Slack Channel support
+ SOC 2 and HIPAA compliance
+ Meet enterprise compliance requirements with access to SOC2, HIPPA, and compliance reports
+ Bespoke development and integration
+ Custom demos and solutions built with you, from development to deployment
+ Custom demos and solutions built with you, from development to deployment
+ Get Started For Free Today
+ sign up for free
+ company
+ Pricing Vision Enterprise Careers 
+ Resources
+ Blog Perspectives Brand kit (download) Press kit Info for AIs 
+ developers
+ Docs API reference PAL Maker Quickstart llms.txt 
+ research
+ Phoenix-4.5 (Rendering) Raven-2 (Perception) Sparrow-2 (Turntaking) Griffin (Coming soon) See all research 
+ socials
+ LinkedIn X Discord 
+ legal
+ ADA Privacy policy Terms of service Website terms of service Acceptable use policy 
+ Support
+ Discord Email support@tavus.io Support center Trust center Content verification 
+ explore with ai:
+ © 2026 Tavus | THE HUMAN COMPUTING COMPANY | All Rights Reserved
+ Coming Soon Griffin: 48% thought it was a real person, the first model to pass the real-time video Turing test. Learn more. 
+ Products
+ build with charlie
+ PAL Maker
+ No-code way to build and deploy a PAL
+ explore cvi
+ Developer API
+ Build and deploy PALs with the API 
+ human computing, in person
+ PAL Portal
+ The AI kiosk where you talk to a PAL face to face
+ Enterprise
+ Enterprise 
+ Book Demo
+ By Use Case
+ AI SDR
+ Healthcare Agents
+ Interview Agents
+ L&D Agents
+ Custom Agents
+ API PLatform
+ API PLatform 
+ Get Started
+ Developer API
+ Docs
+ API Reference
+ Pricing
+ Features
+ Overview
+ Magic Canvas
+ Presentation
+ Components
+ Internet Search
+ ‍Google Meet
+ Memory
+ Knowledge Base
+ Research
+ Research 
+ Explore
+ Research Overview
+ Knowledge Navigator
+ Content Verification
+ Models
+ Phoenix-4.5
+ Raven-2
+ Sparrow-2
+ Griffin (Coming soon)
+ Vision
+ pricing
+ Login Get Started get started
+ Login Get Started 
+ Select an Account Type
+ Choose how you want to experience Tavus. Whether you’re building with our APIs or meeting a PAL, you can switch anytime.
+ Developer Account
+ Build real-time, human-like AI experiences using Tavus APIs and tools.
+ Best for developers, founders, and teams integrating Tavus into a product.
+ NEW DEVELOPER ACCOUNT
+ PALs Account
+ Meet your personal AI companions who listen, remember, and are always present.
+ Best for individuals looking to talk, explore, and connect with a friend.
+ NEW PALS ACCOUNT
+ Pricing
+ Pricing Built to Scale 
+ Start building human-AI interactive experiences for free, with flexible pricing as you grow
+ Free
+ For users that want to get their feet wet
+ Free
+ No upfront payment
+ get started
+ What's included: 
+ Whitelabeled APIs + no-code platform
+ 20 free minutes of Conversational Video
+ Access to 16 stock faces
+ Support for 42+ languages
+ Developer docs + community
+ 1 team seat 
+ Starter
+ For builders starting to craft human-AI experiences
+ $22/mo
+ No pay as you go overage
+ Choose Starter
+ Everything in Free plus: 
+ 60 minutes of Conversational Video
+ 1 custom Face slot
+ 1 Google Meet/Microsoft Teams/Zoom configuration
+ Full visibility into conversation transcripts
+ 1 concurrent session
+ No watermark
+ Most Popular
+ Builder
+ For individuals, startups, & businesses that build to test
+ $59/mo
+ + pay as you go overage
+ choose builder
+ Everything in previous plans plus: 
+ 175 minutes of Conversational Video
+ 3 Custom Face slots
+ Up to 3 concurrent sessions
+ 3 Google Meet/Microsoft Teams/Zoom configurations
+ Pay as you go usage
+ Access to 30 stock faces
+ No watermark
+ Growth
+ For teams productionizing AI conversation experiences
+ $397/mo
+ + pay as you go overage
+ Choose Growth
+ Everything in previous plans plus: 
+ 1,300 minutes of Conversational Video
+ 7 Custom Face slots
+ Up to 10 concurrent sessions
+ 7 Google Meet/Microsoft Teams/Zoom configurations
+ Access to 100+ Stock Faces
+ Conversation recordings
+ 60-minute maximum conversation duration
+ 5 team seats 
+ No watermark
+ Business
+ For companies who are starting to scale, or want direct support
+ $975/mo
+ + pay as you go overage
+ Choose business
+ Everything in growth plus: 
+ 4,000 minutes of Conversational Video
+ 15 Custom Face slots
+ Up to 15 concurrent sessions
+ 15 Google Meet/Microsoft Teams/Zoom configurations
+ Access to 100+ Stock Faces
+ Priority support and 1:1 onboarding call
+ 10 team seats 
+ No watermark
+ Enterprise
+ For businesses with high volume and enterprise needs
+ Custom
+ Volume discounts
+ contact us
+ Everything in Business plus: 
+ 100% whitelabeled experience
+ Access to dedicated Stock Faces
+ Whitelabeled Meet/Zoom/Teams configurations
+ Significant scaling discounts 
+ Custom concurrency limits 
+ Top tier technical support 
+ Enterprise-grade security and compliance
+ SLAs for speed and compute
+ Faster boot times
+ Bespoke solutions and forward deployed
+ Dedicated slack channel
+ Zero data retention
+ Unlimited team seats 
+ Trusted by the world's most innovative companies
+ 2B+ 
+ Interactions powered
+ 42+
+ Languages supported
+ 150,000+
+ Users building
+ Compare Plans
+ Free
+ Free
+ get started
+ Starter
+ $22/mo
+ Get started
+ Builder
+ $59/mo
+ get started
+ Growth
+ $397/mo
+ get started
+ Business
+ $975/mo
+ get started
+ Enterprise
+ Custom
+ contact us
+ Free
+ Pay as you go
+ Growth
+ Enterprise
+ General Features
+ API access
+ Full access to our suite of developer APIs, as well as no-code portal
+ Full access to our suite of developer APIs for video and audio conversational AI. Every Tavus feature is available via API
+ End-to-end Conversational Video pipeline
+ Out of the box optimized AI pipeline with best-in-class models, including TTS, LLM, STT, ASR, and WebRTC.
+ State of the Art Model Access
+ Out of the box optimized AI pipeline with best-in-class vision, turn-taking, and rendering models, including TTS, LLM, STT, ASR, and WebRTC
+ Best-in-class perception, conversation flow, and generation models
+ Deployment ready prebuilt components
+ Out of the box optimized AI pipeline with best-in-class vision, turn-taking, and rendering models, including TTS, LLM, STT, ASR, and WebRTC
+ No-code platform to create conversations
+ No watermark
+ Generate videos without a Tavus watermark
+ Generate conversations and videos without a Tavus watermark
+ -
+ -
+ Face API
+ Stock Face library access
+ Access a diverse library of 100+ high-quality stock faces for quick testing or usage
+ Access a diverse library of high-quality stock faces for any use case. It's always growing
+ 16 Faces
+ 16 Faces
+ 30 Faces
+ 75+ Faces
+ 75+ Faces
+ 75+ Faces (including custom shoots)
+ Custom Faces
+ Generate hyperrealistic AI faces of real-life humans from just a one minute video (includes custom voice model)
+ Create your own custom faces to match your brand and use case
+ -
+ Image to Face access
+ Generate hyperrealistic AI faces of real-life humans from just a one minute video (includes custom voice model)
+ -
+ Included Custom Face slots
+ Generate hyperrealistic AI faces of real-life humans from just a one minute video (includes custom voice model)
+ -
+ 1
+ 3
+ 7
+ 15
+ Unlimited
+ White-labeled Face consent
+ 100% white-labeled experience, replace Tavus branding with your own company name in the face consent script workflow
+ 100% whitelabeled experience for users training faces through your platform with your own company name in the face consent script workflow
+ -
+ -
+ -
+ -
+ -
+ Professionally optimized CVI Faces
+ Fine-tuned Faces specifically optimized for the most natural CVI experience
+ Hands on support and finetuned Faces specifically optimized for the most natural CVI experience
+ -
+ -
+ -
+ -
+ Dedicated support
+ Conversational Video Interface (CVI)
+ Usage & Scale
+ Maximum concurrent sessions
+ The maximum number of concurrent CVI streams that can run at the same time
+ The maximum number of concurrent CVI streams that can run at the same time
+ 1
+ 1
+ 3
+ 10
+ 15
+ Custom
+ Included Conversational Video minutes
+ Allocated minutes for real-time AI-driven conversations, with additional usage billed separately. Each conversation incurs a 30-second minimum charge
+ Allocated minutes for real-time AI-driven conversations, with additional usage billed separately. Each conversation incurs a 30-second minimum charge
+ 20 min / month
+ 60 min / month
+ 175 min / month
+ 1,300 min / month
+ 4,000 min / month
+ Custom
+ Pay-as-you-go extra minutes
+ Pay per additional minute of streamed AI conversations, rounded to the nearest 6 seconds
+ Pay per additional minute of streamed AI conversations. Each conversation incurs a 30-second minimum charge, rounded to the nearest 6 seconds
+ -
+ -
+ $0.35 per minute
+ $0.31 per minute
+ $0.26 per minute
+ Significant scaling discounts
+ Maximum conversation duration
+ Delivers the highest possible fidelity via WebRTC with ultra-low latency and seamless responsiveness
+ The total duration a single conversation can last
+ 5 min
+ 10 min
+ 15 min
+ 60 min
+ 60 min
+ Custom
+ Prioritized call starts
+ Every pixel is generated, ensuring maximum naturalness
+ Fastest call start times with prioritized traffic on faster machines
+ -
+ -
+ -
+ -
+ Dedicated
+ Pipeline & Models
+ Pipeline modes available
+ CVI can be used for audio only experiences or video + audio experiences
+ Audio only, audio + video
+ Audio only, audio + video
+ Audio only, audio + video
+ Audio only, audio + video
+ Audio only, audio + video
+ Audio only, audio + video
+ High resolution
+ Delivers the highest possible fidelity via WebRTC with ultra-low latency and seamless responsiveness
+ 1080p
+ 1080p
+ 1080p
+ 1080p
+ 1080p
+ 1080p
+ Highest fidelity audio
+ Crisp and clean audio fidelity 
+ 24kHz
+ 24kHz
+ 24kHz
+ 24kHz
+ 24kHz
+ 24kHz
+ 42+ Languages
+ Create seamless AI experiences in 30+ languages 
+ Create seamless AI experiences in any language, with adapted ASR and VAD as well 
+ Full face generation (Phoenix-4.5)
+ Advanced vision allowing the PAL to see and respond to visual cues
+ Only model with emotional intelligence and every pixel generated, ensuring maximum naturalness
+ Emotion control (Phoenix-4.5)
+ Persistent memory across conversations, ensuring progress and continuity over time
+ Explicit and implicit emotion control
+ Perception + Vision (Raven-2)
+ Make conversations useful with tools for the LLM to perform tasks beyond just text generation. Useful to integrate external APIs or services into the LLM.
+ Advanced perception allowing the PAL to see, understand and respond to both audio and visual cues (like shouting or facial cues)
+ Intelligent turn-taking (Sparrow-2)
+ Context aware turn taking to power truly natural conversations
+ default text value
+ Context aware turn taking to power truly natural conversations
+ Dynamic audio generation
+ Automatically and instantly save a text transcription of every conversation
+ Automatically generate realtime, high quality audio 
+ Finetuned LLM or bring your own
+ Easily integrate your own LLM, or modify the LLM used by the Tavus system
+ Easily integrate your own LLM, or select the LLM from Tavus finetuned options
+ Features
+ Knowledge Base (RAG)
+ Give conversations context by uploading CSVs, PDFs, TXTs, PPTXs, PNGs, JPGs, or websites. PAL responses will use these for accurate responses.
+ Give conversations context by uploading CSVs, PDFs, TXTs, PPTXs, PNGs, JPGs, or websites. PAL responses will use these for accurate responses.
+ Memories
+ Human cutout with a transparent background
+ Controllable, persistent and evolving memory across conversations, ensuring progress and continuity over time.
+ Objectives and Guardrails
+ Set clear objectives for conversations like measurable completion criteria, and implement guardrails (e.g. branching logic) to ensure conversations stay focused and on track.
+ Set clear objectives for conversations like measurable completion criteria, and implement guardrails (e.g. branching logic) to ensure conversations stay focused and on track.
+ Function Calling + Tools
+ Set clear objectives for conversations like measurable completion criteria, and implement guardrails (e.g. branching logic) to ensure conversations stay focused and on track.
+ Make conversations useful with tools for the LLM to perform tasks beyond just text generation. Useful to integrate external APIs or services into the LLM.
+ Pronunciation Dictionary
+ Set clear objectives for conversations like measurable completion criteria, and implement guardrails (e.g. branching logic) to ensure conversations stay focused and on track.
+ Properly pronounce tricky words accurately each time, such as company names.
+ Noise cancellation and speaker isolation
+ Set clear objectives for conversations like measurable completion criteria, and implement guardrails (e.g. branching logic) to ensure conversations stay focused and on track.
+ Top tier performance significantly improves conversational quality as the input audio is more accurate
+ Google Meet, Zoom & Teams Integration
+ Set clear objectives for conversations like measurable completion criteria, and implement guardrails (e.g. branching logic) to ensure conversations stay focused and on track.
+ Use CVI within Google Meet & Zoom with ease.
+ -
+ Conversation transcripts
+ Set clear objectives for conversations like measurable completion criteria, and implement guardrails (e.g. branching logic) to ensure conversations stay focused and on track.
+ Automatically and instantly save a text transcription of every conversation, or stream in realtime
+ Conversation recordings
+ Capture and store video recordings of conversations
+ Capture and store video recordings of conversations.
+ $0.03/min
+ $0.03/min
+ Scaling discounts
+ 3rd party integration
+ Set clear objectives for conversations like measurable completion criteria, and implement guardrails (e.g. branching logic) to ensure conversations stay focused and on track.
+ Use Tavus with Pipecat and Livekit.
+ Alpha channel video
+ Human cutout with a transparent background
+ Stream a human cutout with a transparent background.
+ Support and Services
+ Support
+ Responsive human support with resolutions, and creative solutions
+ Responsive human support with resolutions and creative solutions
+ Best-effort response times
+ Best-effort response times
+ Standard support
+ Priority support
+ Priority support + onboarding call
+ Dedicated Priority Support
+ Dedicated technical support, named account team, and private Slack
+ Hands on, use-case tailored support. Includes Private Slack Channel support
+ Hands on, use-case tailored support 24/7. Includes dedicated team and private Slack channel
+ -
+ -
+ -
+ -
+ -
+ -
+ -
+ -
+ Hands on implementaton support
+ Hands on, use-case tailored support. Includes Private Slack Channel support
+ Dedicated developer support and calls for integration
+ -
+ -
+ -
+ -
+ -
+ SOC 2 and HIPAA compliance
+ Hands on, use-case tailored support. Includes Private Slack Channel support
+ Meet enterprise compliance requirements with access to SOC2, HIPAA, BAAs, and compliance reports.
+ -
+ -
+ -
+ -
+ -
+ Zero Data Retention
+ Hands on, use-case tailored support. Includes Private Slack Channel support
+ In addition to not training on your data, you can enable ZDR for your conversations.
+ -
+ -
+ -
+ -
+ -
+ Performance SLAs
+ Hands on, use-case tailored support. Includes Private Slack Channel support
+ Uptime and performance SLAs.
+ -
+ -
+ -
+ -
+ -
+ SOC 2 and HIPAA compliance
+ Meet enterprise compliance requirements with access to SOC2, HIPPA, and compliance reports
+ Forward deployed development & integration
+ Custom demos and solutions built with you, from development to deployment
+ Custom solutions for you, from development to deployment.
+ -
+ -
+ -
+ -
+ -
+ Async Video Generation
+ Included video generation minutes
+ Responsive human support with resolutions, and creative solutions
+ Separate from CVI. Allocated video generation minutes, with additional usage billed separately. Each video incurs a 30-second minimum charge.
+ -
+ 5 minutes per month
+ 15 minutes per month
+ 50 minutes per month
+ 250 minutes per month
+ Custom
+ Pay-as-you-go Video Generation overage
+ Responsive human support with resolutions, and creative solutions
+ Pay per additional minute of generated video, rounded to the nearest 6-second increment. Each video incurs a 30-second minimum charge.
+ -
+ Standard support
+ -
+ $1 per minute
+ $0.90 per minute
+ $0.80 per minute
+ Custom
+ Compare Plans
+ General Features
+ API access
+ Full access to our suite of developer APIs, as well as no-code portal
+ Full access to our suite of developer APIs, as well as no-code portal
+ End-to-end Conversational Video pipeline
+ Full access to our suite of developer APIs, as well as no-code portal
+ Full access to our suite of developer APIs, as well as no-code portal
+ No-code platform to create conversations
+ Full access to our suite of developer APIs, as well as no-code portal
+ No watermark
+ Full access to our suite of developer APIs, as well as no-code portal
+ Full access to our suite of developer APIs, as well as no-code portal
+ Replica API
+ Stock Replica library access
+ Access a diverse library of 100+ high-quality stock replicas for quick testing or usage
+ Access a diverse library of 100+ high-quality stock replicas for quick testing or usage
+ Included custom Replica trainings
+ Generate hyperrealistic AI replicas of real-life humans from just a one minute video (includes custom voice model)
+ Generate hyperrealistic AI replicas of real-life humans from just a one minute video (includes custom voice model)
+ Pay-as-you-go Replica training overage
+ One-time flat fee per additional custom replica created beyond your monthly quota
+ One-time flat fee per additional custom replica created beyond your monthly quota
+ White-labeled Replica 
+ 100% white-labeled experience, replace Tavus branding with your own company name in the replica consent script workflow
+ 100% white-labeled experience, replace Tavus branding with your own company name in the replica workflow
+ Professionally optimized CVI Replicas
+ Fine-tuned Replicas specifically optimized for the most natural CVI experience
+ 100% white-labeled experience, replace Tavus branding with your own company name in the replica consent script workflow
+ Conversational Video Interface (CVI)
+ Included Conversational Video minutes
+ Allocated minutes for real-time AI-driven conversations, with additional usage billed separately. Each conversation incurs a 30-second minimum charge
+ Allocated minutes for real-time AI-driven conversations, with additional usage billed separately. Each conversation incurs a 30-second minimum charge
+ Pay-as-you-go CVI overage
+ Pay per additional minute of streamed AI conversations, rounded to the nearest 6 seconds
+ Pay per additional minute of streamed AI conversations, rounded to the nearest 6 seconds
+ Maximum concurrent streams
+ The maximum number of concurrent CVI streams that can run at the same time
+ The maximum number of concurrent CVI streams that can run at the same time
+ High resolution video
+ Delivers the highest possible fidelity via WebRTC with ultra-low latency and seamless responsiveness
+ Delivers the highest possible fidelity via WebRTC with ultra-low latency and seamless responsiveness
+ Full face generation (Phoenix-3)
+ Every pixel is generated, ensuring maximum naturalness
+ Every pixel is generated, ensuring maximum naturalness
+ Perception + Vision (Raven-0)
+ Advanced vision allowing the replica to see and respond to visual cues
+ Advanced vision allowing the replica to see and respond to visual cues
+ Intelligent turn-taking (Sparrow-0)
+ Context aware turn taking to power truly natural conversations
+ default text value
+ Context aware turn taking to power truly natural conversations
+ default text value
+ Highest fidelity audio
+ Crisp and clean audio fidelity 
+ Knowledge Base (RAG)
+ Give conversations context by uploading CSVs, PDFs, TXTs, PPTXs, PNGs, JPGs, or websites. Replica responses will use these for accurate responses.
+ Give conversations context by uploading CSVs, PDFs, TXTs, PPTXs, PNGs, JPGs, or websites. Replica responses will use these for accurate responses.
+ Memories
+ Persistent memory across conversations, ensuring progress and continuity over time
+ Persistent memory across conversations, ensuring progress and continuity over time
+ Objectives and Guardrails
+ Set clear objectives for conversations like measurable completion criteria, and implement guardrails (e.g. branching logic) to ensure conversations stay focused and on track.
+ Set clear objectives for conversations like measurable completion criteria, and implement guardrails (e.g. branching logic) to ensure conversations stay focused and on track.
+ Function calling
+ Make conversations useful with tools for the LLM to perform tasks beyond just text generation. Useful to integrate external APIs or services into the LLM.
+ Make conversations useful with tools for the LLM to perform tasks beyond just text generation. Useful to integrate external APIs or services into the LLM.
+ Bring your own LLM
+ Easily integrate your own LLM, or modify the LLM used by the Tavus system
+ Easily integrate your own LLM, or modify the LLM used by the Tavus system
+ Conversation transcripts
+ Automatically and instantly save a text transcription of every conversation
+ Automatically and instantly save a text transcription of every conversation
+ Conversation recordings
+ Capture and store video recordings of conversations
+ Capture and store video recordings of conversations
+ 30+ Languages
+ Create seamless AI experiences in 30+ languages 
+ Create seamless AI experiences in 30+ languages
+ Alpha channel video
+ Human cutout with a transparent background
+ Human cutout with a transparent background
+ Video Generation
+ Included video generation minutes
+ Allocated video generation minutes per month, with additional usage billed separately. Each conversation incurs a 30-second minimum charge
+ Allocated video generation minutes per month, with additional usage billed separately. Each conversation incurs a 30-second minimum charge
+ Pay-as-you-go video generation overage
+ Pay per additional minute of generated video, rounded to the nearest 6-second increment
+ Pay per additional minute of generated video, rounded to the nearest 6-second increment
+ Support and Services
+ Support
+ Responsive human support with resolutions, and creative solutions
+ Responsive human support with resolutions, and creative solutions
+ Dedicated technical support and private Slack channel
+ Hands on, use-case tailored support. Includes Private Slack Channel support
+ Hands on, use-case tailored support. Includes Private Slack Channel support
+ SOC 2 and HIPAA compliance
+ Meet enterprise compliance requirements with access to SOC2, HIPPA, and compliance reports
+ Bespoke development and integration
+ Custom demos and solutions built with you, from development to deployment
+ Custom demos and solutions built with you, from development to deployment
+ previous slide
+ next slide
+ Basic
+ Free
+ get started
+ 25 Replicas
+ 25 mins per Month
+ 1
+ 1080p
+ 24kHz
+ 5 mins per Month
+ Best-effort response times
+ Starter
+ $59/mo
+ get started
+ 25 Replicas
+ 3 Free Replica trainings per Month
+ $65 per Replica
+ 100 mins per Month
+ $0.37/min
+ 3
+ 1080p
+ 24kHz
+ 10 mins per Month
+ $1 per minute
+ Standard support
+ Growth
+ $397/mo
+ get started
+ 100+ Replicas
+ 7 Free Replica trainings per Month
+ $40 per Replica
+ 1250 mins per Month
+ $0.37/min
+ 10
+ 1080p
+ 24kHz
+ $0.03/min
+ 100 mins per Month
+ $0.90/min
+ Priority support
+ Starter
+ $59/mo
+ get started
+ 100+ Replicas 
+(including custom)
+ Volume discounts
+ Scaling discounts
+ Scaling discounts
+ Custom
+ 1080p
+ 24kHz
+ Scaling discounts
+ Scaling discounts
+ Scaling discounts
+ Dedicated priority support
+ PALs
+ Developer
+ PALs: AI humans for you
+ Flexible plans for every kind of conversation
+ Free
+ For the curious and the naturally chatty
+ $0/mo
+ No upfront payment
+ Get Access
+ Unlimited messaging
+ 15 minutes of voice & video calls
+ Support for 30+ languages 
+ Plus
+ For those who text their PAL goodnight
+ $20/mo
+ Monthly access fee
+ Get Access
+ Unlimited messaging
+ 150 minutes of voice & video calls
+ Support for 30+ languages 
+ MCP Early Access
+ Max
+ For the ones who never log off
+ $50/mo
+ Monthly access fee 
+ Get Access
+ Unlimited messaging
+ 500 minutes of voice & video calls
+ Support for 30+ languages 
+ MCP Early Access
+ Build AI humans that feel real 
+ Start free and scale as your conversations grow. Every plan includes full access to the CVI — Tavus's conversational video interface for real-time AI humans.
+ Basic
+ For product development individuals that want to quickly test
+ Free
+ No upfront payment
+ get started
+ Whitelabeled APIs
+ 25 minutes of AI conversational video
+ 5 minutes of AI Video Generation
+ Access to 25 stock replicas
+ Support for 30+ languages
+ Starter
+ For individuals, startups, & businesses that need flexibility
+ $59/mo
+ Monthly access fee + pay as you go
+ get started
+ Everything in free plus:
+ 3 Custom Replica trainings per Month
+ 100 minutes of AI conversational video
+ 10 mins of AI Video Generation
+ Pay as you go with no overage limit
+ Up to 3 concurrent streams
+ Growth
+ For teams building and productionizing AI conversations
+ $397/mo
+ Monthly access fee + pay as you go
+ get started
+ Everything in starter plus:
+ 7 Custom Replica trainings per Month
+ 1250 minutes of AI conversational video
+ 100 mins of AI Video Generation
+ Access to 100+ stock replicas
+ Conversation recordings
+ Up to 10 concurrent streams
+ Enterprise
+ For businesses with high volume and enterprise needs
+ Custom
+ Volume discounts
+ Learn More
+ Everything in growth plus:
+ 100% white-labeled experience
+ Scaling Discounts
+ Custom concurrency limits
+ Top tier technical support
+ Enterprise grade security and compliance
+ Guaranteed SLAs for speed and compute
+ Faster boot times across all devices
+ Compare Plans
+ Basic
+ Free
+ get started
+ Starter
+ $59/mo
+ get started
+ Growth
+ $397/mo
+ get started
+ Enterprise
+ Custom
+ get started
+ Free
+ Pay as you go
+ Growth
+ Enterprise
+ General Features
+ API access
+ Full access to our suite of developer APIs, as well as no-code portal
+ Full access to our suite of developer APIs, as well as no-code portal
+ End-to-end Conversational Video pipeline
+ Out of the box optimized AI pipeline with best-in-class vision, turn-taking, and rendering models, including TTS, LLM, STT, ASR, and WebRTC
+ Out of the box optimized AI pipeline with best-in-class vision, turn-taking, and rendering models, including TTS, LLM, STT, ASR, and WebRTC
+ No-code platform to create conversations
+ No watermark
+ Generate videos without a Tavus watermark
+ Generate videos without a Tavus watermark
+ Replica API
+ Stock Replica library access
+ Access a diverse library of 100+ high-quality stock replicas for quick testing or usage
+ Access a diverse library of 100+ high-quality stock replicas for quick testing or usage
+ 25 Replicas
+ 25 Replicas
+ 100+ Replicas
+ 100+ Replicas 
+(including custom)
+ Included custom Replica trainings
+ Generate hyperrealistic AI replicas of real-life humans from just a one minute video (includes custom voice model)
+ Generate hyperrealistic AI replicas of real-life humans from just a one minute video (includes custom voice model)
+ 3 Free Replica trainings per Month
+ 7 Free Replica trainings per Month
+ Pay-as-you-go Replica training overage
+ One-time flat fee per additional custom replica created beyond your monthly quota
+ One-time flat fee per additional custom replica created beyond your monthly quota
+ $65 per Replica
+ $40 per Replica
+ Volume discounts
+ White-labeled Replica consent
+ 100% white-labeled experience, replace Tavus branding with your own company name in the replica consent script workflow
+ 100% white-labeled experience, replace Tavus branding with your own company name in the replica consent script workflow
+ Professionally optimized CVI Replicas
+ Fine-tuned Replicas specifically optimized for the most natural CVI experience
+ 100% white-labeled experience, replace Tavus branding with your own company name in the replica consent script workflow
+ Conversational Video Interface (CVI)
+ Included Conversational Video minutes
+ Allocated minutes for real-time AI-driven conversations, with additional usage billed separately. Each conversation incurs a 30-second minimum charge
+ Allocated minutes for real-time AI-driven conversations, with additional usage billed separately. Each conversation incurs a 30-second minimum charge
+ 25 mins per Month
+ 100 mins per Month
+ 1250 mins per Month
+ Scaling discounts
+ Pay-as-you-go CVI overage
+ Pay per additional minute of streamed AI conversations, rounded to the nearest 6 seconds
+ Pay per additional minute of streamed AI conversations, rounded to the nearest 6 seconds
+ $0.37/min
+ $0.32/min
+ Scaling discounts
+ Maximum concurrent streams
+ The maximum number of concurrent CVI streams that can run at the same time
+ The maximum number of concurrent CVI streams that can run at the same time
+ 1
+ 3
+ 15
+ Custom
+ High resolution video
+ Delivers the highest possible fidelity via WebRTC with ultra-low latency and seamless responsiveness
+ Delivers the highest possible fidelity via WebRTC with ultra-low latency and seamless responsiveness
+ 1080p
+ 1080p
+ 1080p
+ 1080p
+ Full face generation (Phoenix-3)
+ Every pixel is generated, ensuring maximum naturalness
+ Every pixel is generated, ensuring maximum naturalness
+ Perception + Vision (Raven-0)
+ Advanced vision allowing the replica to see and respond to visual cues
+ Advanced vision allowing the replica to see and respond to visual cues
+ Intelligent turn-taking (Sparrow-0)
+ Context aware turn taking to power truly natural conversations
+ default text value
+ Context aware turn taking to power truly natural conversations
+ default text value
+ Highest fidelity audio
+ Crisp and clean audio fidelity 
+ 24kHz
+ 24kHz
+ 24kHz
+ 24kHz
+ Knowledge Base (RAG)
+ Give conversations context by uploading CSVs, PDFs, TXTs, PPTXs, PNGs, JPGs, or websites. Replica responses will use these for accurate responses.
+ Give conversations context by uploading CSVs, PDFs, TXTs, PPTXs, PNGs, JPGs, or websites. Replica responses will use these for accurate responses.
+ Memories
+ Persistent memory across conversations, ensuring progress and continuity over time
+ Persistent memory across conversations, ensuring progress and continuity over time
+ Objectives and Guardrails
+ Set clear objectives for conversations like measurable completion criteria, and implement guardrails (e.g. branching logic) to ensure conversations stay focused and on track.
+ Set clear objectives for conversations like measurable completion criteria, and implement guardrails (e.g. branching logic) to ensure conversations stay focused and on track.
+ Function calling
+ Make conversations useful with tools for the LLM to perform tasks beyond just text generation. Useful to integrate external APIs or services into the LLM.
+ Make conversations useful with tools for the LLM to perform tasks beyond just text generation. Useful to integrate external APIs or services into the LLM.
+ Bring your own LLM
+ Easily integrate your own LLM, or modify the LLM used by the Tavus system
+ Easily integrate your own LLM, or modify the LLM used by the Tavus system
+ Conversation transcripts
+ Automatically and instantly save a text transcription of every conversation
+ Automatically and instantly save a text transcription of every conversation
+ Conversation recordings
+ Capture and store video recordings of conversations
+ Capture and store video recordings of conversations
+ $0.03/min
+ Scaling discounts
+ 30+ Languages
+ Create seamless AI experiences in 30+ languages 
+ Create seamless AI experiences in 30+ languages
+ Alpha channel video
+ Human cutout with a transparent background
+ Human cutout with a transparent background
+ Video Generation
+ Included video generation minutes
+ Allocated video generation minutes per month, with additional usage billed separately. Each conversation incurs a 30-second minimum charge
+ Allocated video generation minutes per month, with additional usage billed separately. Each conversation incurs a 30-second minimum charge
+ 5 mins per Month
+ 10 mins per Month
+ 100 mins per Month
+ Scaling discounts
+ Pay-as-you-go video generation overage
+ Pay per additional minute of generated video, rounded to the nearest 6-second increment
+ Pay per additional minute of generated video, rounded to the nearest 6-second increment
+ $1 per minute
+ $0.90/min
+ Scaling discounts
+ Support and Services
+ Support
+ Responsive human support with resolutions, and creative solutions
+ Responsive human support with resolutions, and creative solutions
+ Best-effort response times
+ Standard support
+ Priority support
+ Dedicated priority support
+ Dedicated technical support and private Slack channel
+ Hands on, use-case tailored support. Includes Private Slack Channel support
+ Hands on, use-case tailored support. Includes Private Slack Channel support
+ SOC 2 and HIPAA compliance
+ Meet enterprise compliance requirements with access to SOC2, HIPPA, and compliance reports
+ Bespoke development and integration
+ Custom demos and solutions built with you, from development to deployment
+ Custom demos and solutions built with you, from development to deployment
+ The full Conversational AI stack
+ Everything you need to build an exceptional experience — from Free to Enterprise.
+ Included
+ General Features
+ API access
+ End-to-end Conversational Video and Audio pipeline
+ State of Art Models
+ Deployment-ready prebuilt components
+ Custom face creation
+ Best in class support
+ Conversational Video Interface
+ All steps — LLM, TTS, WebRTC — included in price
+ Lowest market latency
+ 1080p resolution, 24kHz fidelity
+ Audio only and video pipeline modes
+ Intelligent conversation flow
+ Explicit and implicit emotion control
+ Audio and visual perception
+ Optimized Knowledge Base (RAG)
+ Dynamic Memories
+ Objectives and Guardrails
+ Function Calling + Tools
+ Custom Pronunciation Dictionary
+ Advanced noise cancellation and speaker isolation
+ Conversation transcripts and recordings
+ Google Meet, Zoom & Teams integration
+ Pipecat and Livekit integrations
+ FAQs
+ Got questions?
+ How do conversation minutes work?
+ Conversation minutes measure live CVI usage — the time an AI human is actively in a session with a user, from the API call connect to disconnect. Each conversation is rounded to the nearest 6-second increment, and incurs a 30-second minimum charge regardless of duration.
+ ‍
+ What's included in CVI? Are there additional services needed? 
+ A conversation through CVI includes everything you need, from LLM to Audio to WebRTC. There are no additional services or charges required to run an end to end conversation.
+ ‍
+ It also includes all Tavus models: perception (Raven-2), conversation flow (Sparrow-2), and rendering (Phoenix-4.5).
+ How to minimize CVI usage while testing?
+ When a conversation creation request is sent, a conversation is initiated and billed, regardless of if a participant joins. As a safeguard in case a conversation isn’t properly closed, a conversation automatically closes after 5 minutes if a participant isn’t present, however these limits can be modified by setting the properties when creating a conversation.
+ You can also enable test_mode = ‘TRUE’ to test the conversation creation process without incurring any costs.
+ What happens if I go over my plan minutes?
+ Most paid plans include the ability to have pay-as-you-go usage with no overage cap so you can use extra minutes. You’re billed only for what you use beyond your monthly allowance — never paused, never throttled. Additional usage is paid at the stated rate.
+ What are concurrent sessions / streams?
+ Concurrent sessions are the number of live CVI conversations that can run at the same time across your account. If you’re on a 3-session plan and a 4th user tries to start a conversation, they’ll need to wait for an active one to end. These limits are to ensure GPU availability for all users.
+ There are many ways to gracefully handle concurrency limits such as waiting states or audio only modes.
+ We often refer to this interchangeably between concurrency, streams, and sessions.
+ Enterprise plans have custom limits — reach out if you need more capacity.
+ What is async/video generation, and how is it different from CVI?
+ CVI is Tavus’s primary product, and is a realtime conversational AI interface.
+ Tavus also has video generation models available, which some customers use to additionally render MP4 videos as static assets (for ex: avatar video generation).
+ ‍
+ What's the difference between audio-only and audio+video pipeline modes?
+ Tavus CVI can be deployed with the same pipeline to either audio only use cases or audio + video use cases. Customers often use both pipelines. Pricing is the same, although discounts for audio only will be introduced shortly.
+ What's a custom PAL face?
+ Custom faces are built from a single image or one minutes of training video. You can use a personal likeness, a character, or a brand-built persona. Faces live in your library and can be deployed across any number of conversations.
+You have a certain number of custom faces available depending on your plan.
+ The interface for The Human Computing era .
+ Spin up your first PAL in under 5 minutes. No credit card required.
+ Start building free
+ Contact us
+ Pricing
+ Build AI humans that feel real 
+ Start free and scale as your conversations grow. Every plan includes full access to the CVI — Tavus's conversational video interface for real-time AI humans.
+ Basic
+ Explore the API and start building today.
+ Free
+ No upfront payment
+ get started
+ What's included: 
+ 25 minutes of AI conversation — full CVI (video) or voice-only, included
+ Access to 25 stock AI humans
+ Whitelabeled API access
+ Support for 30+ languages
+ Developer docs + community
+ Why upgrade Ready to go live? Upgrade to Starter for custom AI humans and higher conversation limits.
+ Starter
+ For individuals, startups, and small teams going to production.
+ $59/mo
+ Monthly access fee + pay as you go
+ get started
+ Everything in basic plus: 
+ 100 minutes of AI conversation (CVI)
+ 3 custom AI humans using Image-to-Replica or train from a 1-min video recording
+ Up to 3 concurrent conversations
+ Full visibility into conversation transcripts
+ Pay-as-you-go with no overage cap
+ Why upgrade Need more conversations or replicas? Growth gives you 10× the minutes and your own replica library.
+ Growth
+ For teams productionizing AI humans at scale.
+ $397/mo
+ Monthly access fee + pay as you go
+ get started
+ Most popular
+ Everything in starter plus: 
+ 1250 minutes of AI conversational video
+ 7 custom AI humans using Image-to-Replica or train from a 1-min video — build a library of branded personas
+ Access to 100+ stock replicas
+ Up to 10 concurrent streams
+ Conversation recordings with full transcripts
+ Advanced persona controls — memory, guardrails, custom objectives
+ Why upgrade Hitting scale? Enterprise gives you custom concurrency, guaranteed SLAs, and a dedicated team.
+ Enterprise
+ For businesses with high volume and enterprise needs
+ Custom
+ Volume discounts
+ Learn More
+ Everything in growth plus: 
+ Unlimited custom replicas — your AI humans, your brand
+ 100% white-labeled experience
+ Custom concurrency limits
+ Guaranteed SLAs — instant boot times and uptime
+ Enterprise-grade security and compliance
+ Early access to new models and features before public launch
+ Compare Plans
+ Basic
+ Free
+ get started
+ Starter
+ $59/mo
+ get started
+ Growth
+ $397/mo
+ get started
+ Enterprise
+ Custom
+ Learn More
+ Free
+ Pay as you go
+ Growth
+ Enterprise
+ General Features
+ API access
+ Full access to our suite of developer APIs, as well as no-code portal
+ Full access to our suite of developer APIs, as well as no-code portal
+ End-to-end Conversational Video pipeline
+ Out of the box optimized AI pipeline with best-in-class vision, turn-taking, and rendering models, including TTS, LLM, STT, ASR, and WebRTC
+ Out of the box optimized AI pipeline with best-in-class vision, turn-taking, and rendering models, including TTS, LLM, STT, ASR, and WebRTC
+ No-code platform to create conversations
+ No watermark
+ Generate videos without a Tavus watermark
+ Generate videos without a Tavus watermark
+ Replica API
+ Stock Replica library access
+ Access a diverse library of 100+ high-quality stock replicas for quick testing or usage
+ Access a diverse library of 100+ high-quality stock replicas for quick testing or usage
+ 25 Replicas
+ 25 Replicas
+ 100+ Replicas
+ 100+ Replicas 
+(including custom)
+ Included custom Replica trainings
+ Generate hyperrealistic AI replicas of real-life humans from just a one minute video (includes custom voice model)
+ Generate hyperrealistic AI replicas of real-life humans from just a one minute video (includes custom voice model)
+ 3 Free Replica trainings per Month
+ 7 Free Replica trainings per Month
+ Pay-as-you-go Replica training overage
+ One-time flat fee per additional custom replica created beyond your monthly quota
+ One-time flat fee per additional custom replica created beyond your monthly quota
+ $65 per Replica
+ $40 per Replica
+ Volume discounts
+ White-labeled Replica 
+ 100% white-labeled experience, replace Tavus branding with your own company name in the replica consent script workflow
+ 100% white-labeled experience, replace Tavus branding with your own company name in the replica workflow
+ Professionally optimized CVI Replicas
+ Fine-tuned Replicas specifically optimized for the most natural CVI experience
+ 100% white-labeled experience, replace Tavus branding with your own company name in the replica consent script workflow
+ Conversational Video Interface (CVI)
+ Included Conversational Video minutes
+ Allocated minutes for real-time AI-driven conversations, with additional usage billed separately. Each conversation incurs a 30-second minimum charge
+ Allocated minutes for real-time AI-driven conversations, with additional usage billed separately. Each conversation incurs a 30-second minimum charge
+ 25 mins per Month
+ 100 mins per Month
+ 1250 mins per Month
+ Scaling discounts
+ Pay-as-you-go CVI overage
+ Pay per additional minute of streamed AI conversations, rounded to the nearest 6 seconds
+ Pay per additional minute of streamed AI conversations, rounded to the nearest 6 seconds
+ $0.37/min
+ $0.32/min
+ Scaling discounts
+ Maximum concurrent streams
+ The maximum number of concurrent CVI streams that can run at the same time
+ The maximum number of concurrent CVI streams that can run at the same time
+ 1
+ 3
+ 10
+ Custom
+ High resolution video
+ Delivers the highest possible fidelity via WebRTC with ultra-low latency and seamless responsiveness
+ Delivers the highest possible fidelity via WebRTC with ultra-low latency and seamless responsiveness
+ 1080p
+ 1080p
+ 1080p
+ 1080p
+ Full face generation (Phoenix-3)
+ Every pixel is generated, ensuring maximum naturalness
+ Every pixel is generated, ensuring maximum naturalness
+ Perception + Vision (Raven-0)
+ Advanced vision allowing the replica to see and respond to visual cues
+ Advanced vision allowing the replica to see and respond to visual cues
+ Intelligent turn-taking (Sparrow-0)
+ Context aware turn taking to power truly natural conversations
+ default text value
+ Context aware turn taking to power truly natural conversations
+ default text value
+ Highest fidelity audio
+ Crisp and clean audio fidelity 
+ 24kHz
+ 24kHz
+ 24kHz
+ 24kHz
+ Knowledge Base (RAG)
+ Give conversations context by uploading CSVs, PDFs, TXTs, PPTXs, PNGs, JPGs, or websites. Replica responses will use these for accurate responses.
+ Give conversations context by uploading CSVs, PDFs, TXTs, PPTXs, PNGs, JPGs, or websites. Replica responses will use these for accurate responses.
+ Memories
+ Persistent memory across conversations, ensuring progress and continuity over time
+ Persistent memory across conversations, ensuring progress and continuity over time
+ Objectives and Guardrails
+ Set clear objectives for conversations like measurable completion criteria, and implement guardrails (e.g. branching logic) to ensure conversations stay focused and on track.
+ Set clear objectives for conversations like measurable completion criteria, and implement guardrails (e.g. branching logic) to ensure conversations stay focused and on track.
+ Function calling
+ Make conversations useful with tools for the LLM to perform tasks beyond just text generation. Useful to integrate external APIs or services into the LLM.
+ Make conversations useful with tools for the LLM to perform tasks beyond just text generation. Useful to integrate external APIs or services into the LLM.
+ Bring your own LLM
+ Easily integrate your own LLM, or modify the LLM used by the Tavus system
+ Easily integrate your own LLM, or modify the LLM used by the Tavus system
+ Conversation transcripts
+ Automatically and instantly save a text transcription of every conversation
+ Automatically and instantly save a text transcription of every conversation
+ Conversation recordings
+ Capture and store video recordings of conversations
+ Capture and store video recordings of conversations
+ $0.03/min
+ Scaling discounts
+ 30+ Languages
+ Create seamless AI experiences in 30+ languages 
+ Create seamless AI experiences in 30+ languages
+ Alpha channel video
+ Human cutout with a transparent background
+ Human cutout with a transparent background
+ Video Generation
+ Included video generation minutes
+ Allocated video generation minutes per month, with additional usage billed separately. Each conversation incurs a 30-second minimum charge
+ Allocated video generation minutes per month, with additional usage billed separately. Each conversation incurs a 30-second minimum charge
+ 5 mins per Month
+ 10 mins per Month
+ 100 mins per Month
+ Scaling discounts
+ Pay-as-you-go video generation overage
+ Pay per additional minute of generated video, rounded to the nearest 6-second increment
+ Pay per additional minute of generated video, rounded to the nearest 6-second increment
+ $1 per minute
+ $0.90/min
+ Scaling discounts
+ Support and Services
+ Support
+ Responsive human support with resolutions, and creative solutions
+ Responsive human support with resolutions, and creative solutions
+ Best-effort response times
+ Standard support
+ Priority support
+ Dedicated priority support
+ Dedicated technical support and private Slack channel
+ Hands on, use-case tailored support. Includes Private Slack Channel support
+ Hands on, use-case tailored support. Includes Private Slack Channel support
+ SOC 2 and HIPAA compliance
+ Meet enterprise compliance requirements with access to SOC2, HIPPA, and compliance reports
+ Bespoke development and integration
+ Custom demos and solutions built with you, from development to deployment
+ Custom demos and solutions built with you, from development to deployment
+ PALs
+ Developer
+ PALs: AI humans for you
+ Flexible plans for every kind of conversation
+ Free
+ For the curious and the naturally chatty
+ $0/mo
+ No upfront payment
+ Get Access
+ Unlimited messaging
+ 15 minutes of voice & video calls
+ Support for 30+ languages 
+ Plus
+ For those who text their PAL goodnight
+ $20/mo
+ Monthly access fee
+ Get Access
+ Unlimited messaging
+ 150 minutes of voice & video calls
+ Support for 30+ languages 
+ MCP Early Access
+ Max
+ For the ones who never log off
+ $50/mo
+ Monthly access fee 
+ Get Access
+ Unlimited messaging
+ 500 minutes of voice & video calls
+ Support for 30+ languages 
+ MCP Early Access
+ Build AI humans that feel real 
+ Start free and scale as your conversations grow. Every plan includes full access to the CVI — Tavus's conversational video interface for real-time AI humans.
+ Basic
+ For product development individuals that want to quickly test
+ Free
+ No upfront payment
+ get started
+ Whitelabeled APIs
+ 25 minutes of AI conversational video
+ 5 minutes of AI Video Generation
+ Access to 25 stock replicas
+ Support for 30+ languages
+ Starter
+ For individuals, startups, & businesses that need flexibility
+ $59/mo
+ Monthly access fee + pay as you go
+ get started
+ Everything in free plus:
+ 3 Custom Replica trainings per Month
+ 100 minutes of AI conversational video
+ 10 mins of AI Video Generation
+ Pay as you go with no overage limit
+ Up to 3 concurrent streams
+ Growth
+ For teams building and productionizing AI conversations
+ $397/mo
+ Monthly access fee + pay as you go
+ get started
+ Everything in starter plus:
+ 7 Custom Replica trainings per Month
+ 1250 minutes of AI conversational video
+ 100 mins of AI Video Generation
+ Access to 100+ stock replicas
+ Conversation recordings
+ Up to 10 concurrent streams
+ Enterprise
+ For businesses with high volume and enterprise needs
+ Custom
+ Volume discounts
+ Learn More
+ Everything in growth plus:
+ 100% white-labeled experience
+ Scaling Discounts
+ Custom concurrency limits
+ Top tier technical support
+ Enterprise grade security and compliance
+ Guaranteed SLAs for speed and compute
+ Faster boot times across all devices
+ Compare Plans
+ Basic
+ Free
+ get started
+ Starter
+ $59/mo
+ get started
+ Growth
+ $397/mo
+ get started
+ Enterprise
+ Custom
+ get started
+ Free
+ Pay as you go
+ Growth
+ Enterprise
+ General Features
+ API access
+ Full access to our suite of developer APIs, as well as no-code portal
+ Full access to our suite of developer APIs, as well as no-code portal
+ End-to-end Conversational Video pipeline
+ Out of the box optimized AI pipeline with best-in-class vision, turn-taking, and rendering models, including TTS, LLM, STT, ASR, and WebRTC
+ Out of the box optimized AI pipeline with best-in-class vision, turn-taking, and rendering models, including TTS, LLM, STT, ASR, and WebRTC
+ No-code platform to create conversations
+ No watermark
+ Generate videos without a Tavus watermark
+ Generate videos without a Tavus watermark
+ Replica API
+ Stock Replica library access
+ Access a diverse library of 100+ high-quality stock replicas for quick testing or usage
+ Access a diverse library of 100+ high-quality stock replicas for quick testing or usage
+ 25 Replicas
+ 25 Replicas
+ 100+ Replicas
+ 100+ Replicas 
+(including custom)
+ Included custom Replica trainings
+ Generate hyperrealistic AI replicas of real-life humans from just a one minute video (includes custom voice model)
+ Generate hyperrealistic AI replicas of real-life humans from just a one minute video (includes custom voice model)
+ 3 Free Replica trainings per Month
+ 7 Free Replica trainings per Month
+ Pay-as-you-go Replica training overage
+ One-time flat fee per additional custom replica created beyond your monthly quota
+ One-time flat fee per additional custom replica created beyond your monthly quota
+ $65 per Replica
+ $40 per Replica
+ Volume discounts
+ White-labeled Replica consent
+ 100% white-labeled experience, replace Tavus branding with your own company name in the replica consent script workflow
+ 100% white-labeled experience, replace Tavus branding with your own company name in the replica consent script workflow
+ Professionally optimized CVI Replicas
+ Fine-tuned Replicas specifically optimized for the most natural CVI experience
+ 100% white-labeled experience, replace Tavus branding with your own company name in the replica consent script workflow
+ Conversational Video Interface (CVI)
+ Included Conversational Video minutes
+ Allocated minutes for real-time AI-driven conversations, with additional usage billed separately. Each conversation incurs a 30-second minimum charge
+ Allocated minutes for real-time AI-driven conversations, with additional usage billed separately. Each conversation incurs a 30-second minimum charge
+ 25 mins per Month
+ 100 mins per Month
+ 1250 mins per Month
+ Scaling discounts
+ Pay-as-you-go CVI overage
+ Pay per additional minute of streamed AI conversations, rounded to the nearest 6 seconds
+ Pay per additional minute of streamed AI conversations, rounded to the nearest 6 seconds
+ $0.37/min
+ $0.32/min
+ Scaling discounts
+ Maximum concurrent streams
+ The maximum number of concurrent CVI streams that can run at the same time
+ The maximum number of concurrent CVI streams that can run at the same time
+ 1
+ 3
+ 15
+ Custom
+ High resolution video
+ Delivers the highest possible fidelity via WebRTC with ultra-low latency and seamless responsiveness
+ Delivers the highest possible fidelity via WebRTC with ultra-low latency and seamless responsiveness
+ 1080p
+ 1080p
+ 1080p
+ 1080p
+ Full face generation (Phoenix-3)
+ Every pixel is generated, ensuring maximum naturalness
+ Every pixel is generated, ensuring maximum naturalness
+ Perception + Vision (Raven-0)
+ Advanced vision allowing the replica to see and respond to visual cues
+ Advanced vision allowing the replica to see and respond to visual cues
+ Intelligent turn-taking (Sparrow-0)
+ Context aware turn taking to power truly natural conversations
+ default text value
+ Context aware turn taking to power truly natural conversations
+ default text value
+ Highest fidelity audio
+ Crisp and clean audio fidelity 
+ 24kHz
+ 24kHz
+ 24kHz
+ 24kHz
+ Knowledge Base (RAG)
+ Give conversations context by uploading CSVs, PDFs, TXTs, PPTXs, PNGs, JPGs, or websites. Replica responses will use these for accurate responses.
+ Give conversations context by uploading CSVs, PDFs, TXTs, PPTXs, PNGs, JPGs, or websites. Replica responses will use these for accurate responses.
+ Memories
+ Persistent memory across conversations, ensuring progress and continuity over time
+ Persistent memory across conversations, ensuring progress and continuity over time
+ Objectives and Guardrails
+ Set clear objectives for conversations like measurable completion criteria, and implement guardrails (e.g. branching logic) to ensure conversations stay focused and on track.
+ Set clear objectives for conversations like measurable completion criteria, and implement guardrails (e.g. branching logic) to ensure conversations stay focused and on track.
+ Function calling
+ Make conversations useful with tools for the LLM to perform tasks beyond just text generation. Useful to integrate external APIs or services into the LLM.
+ Make conversations useful with tools for the LLM to perform tasks beyond just text generation. Useful to integrate external APIs or services into the LLM.
+ Bring your own LLM
+ Easily integrate your own LLM, or modify the LLM used by the Tavus system
+ Easily integrate your own LLM, or modify the LLM used by the Tavus system
+ Conversation transcripts
+ Automatically and instantly save a text transcription of every conversation
+ Automatically and instantly save a text transcription of every conversation
+ Conversation recordings
+ Capture and store video recordings of conversations
+ Capture and store video recordings of conversations
+ $0.03/min
+ Scaling discounts
+ 30+ Languages
+ Create seamless AI experiences in 30+ languages 
+ Create seamless AI experiences in 30+ languages
+ Alpha channel video
+ Human cutout with a transparent background
+ Human cutout with a transparent background
+ Video Generation
+ Included video generation minutes
+ Allocated video generation minutes per month, with additional usage billed separately. Each conversation incurs a 30-second minimum charge
+ Allocated video generation minutes per month, with additional usage billed separately. Each conversation incurs a 30-second minimum charge
+ 5 mins per Month
+ 10 mins per Month
+ 100 mins per Month
+ Scaling discounts
+ Pay-as-you-go video generation overage
+ Pay per additional minute of generated video, rounded to the nearest 6-second increment
+ Pay per additional minute of generated video, rounded to the nearest 6-second increment
+ $1 per minute
+ $0.90/min
+ Scaling discounts
+ Support and Services
+ Support
+ Responsive human support with resolutions, and creative solutions
+ Responsive human support with resolutions, and creative solutions
+ Best-effort response times
+ Standard support
+ Priority support
+ Dedicated priority support
+ Dedicated technical support and private Slack channel
+ Hands on, use-case tailored support. Includes Private Slack Channel support
+ Hands on, use-case tailored support. Includes Private Slack Channel support
+ SOC 2 and HIPAA compliance
+ Meet enterprise compliance requirements with access to SOC2, HIPPA, and compliance reports
+ Bespoke development and integration
+ Custom demos and solutions built with you, from development to deployment
+ Custom demos and solutions built with you, from development to deployment
+ FAQs
+ Got questions?
+ What plan is best for me? 
+ Starter is built for developers to quickly start building with the Tavus product and APIs.
+‍
+Growth is for developers and teams that are starting to scale, need additional features, and productionization matters.
+Enterprise is for teams seeking partnership level support, volume discounts, full white labeling, and more. Talk to our sales team to learn more.
+ What counts as a conversation minute?
+ Conversation minutes measure live CVI usage — the time an AI human is actively in a session with a user, from connect to disconnect. They cover the full pipeline: perception (Raven-1), conversation flow (Sparrow-1), and rendering (Phoenix-4).
+ What's a custom AI human replica?
+ A replica is your own AI human — built from a single image or One minutes of training video. You can use a personal likeness or a brand-built persona. Replicas live in your library and can be deployed across any number of conversations.
+ What happens if I go over my plan minutes?
+ All paid plans include pay-as-you-go usage with no overage cap. You're billed only for what you use beyond your monthly allowance — never paused, never throttled.
+ How does pay-as-you-go work?
+ All Tavus plans include a certain amount of usage included, and additional usage is paid at the stated rate.
+ Can I switch between plans? 
+ Yes. You can upgrade, downgrade, or cancel any time. Annual plans get a 20% discount and lock your rate in for the term.
+ Do you offer a startup or research discount?
+ Navigate to your billing page within the Tavus developer portal, and easily select the desired plan.
+ Do you offer custom pricing or plans? 
+ Yes. We offer dedicated programs for early-stage startups and academic research. Reach out via the Talk to us link in the Enterprise tier and we'll get you set up.
+ The interface for The Human Computing era .
+ Spin up your first AI human in under 5 minutes. No credit card required.
+ Start building free
+ Talk to us
+ company
+ Pricing Vision Enterprise Careers 
+ Resources
+ Blog Perspectives Brand kit (download) Press kit Info for AIs 
+ developers
+ Docs API reference PAL Maker Quickstart llms.txt 
+ research
+ Phoenix-4.5 (Rendering) Raven-2 (Perception) Sparrow-2 (Turntaking) Griffin (Coming soon) See all research 
+ socials
+ LinkedIn X Discord 
+ legal
+ ADA Privacy policy Terms of service Website terms of service Acceptable use policy 
+ Support
+ Discord Email support@tavus.io Support center Trust center Content verification 
+ explore with ai:
+ © 2026 Tavus | THE HUMAN COMPUTING COMPANY | All Rights Reserved

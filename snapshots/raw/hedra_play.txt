@@ -1,0 +1,101 @@
+Hedra Play | Create Video, Images and Audio 
+ Play Create with Play
+ Brief Play, and it plans, generates, and edits across video, image and audio models with your team on one shared canvas.
+ Open Play 
+ 01 Collaborative Spaces 
+ One canvas.
+The whole team.
+ Create anything with your agent, your teammates, and even your teammates’ agents.
+ Maya 
+ Sam 
+ Devon 
+ 02 The Agent 
+ Extend your agent with superpowers
+ Make the agent your own. Bring your brand, your voice, your data, and your ideas. You’ll be surprised by how much it can do.
+ Skills
+ Turn the prompts and workflows your team repeats into reusable Skills your agent can run again — and share them across your workspace.
+ Define · Share · Reuse
+ Elements
+ Save characters, products, and visual references as Elements so your agent can keep generations recognizable and on-brand.
+ Characters · Products · Brand
+ MCP Connectors
+ Connect your agent to the tools and data your team already uses, so every brief starts with the right context and every output fits the way you work.
+ Connect · Ground · Act
+ 03 Omni-modal · Omni-model 
+ Any modality. Any model.
+ Video 4K · Motion 
+ Image Stills · Boards 
+ Speech Voice · Dialogue 
+ Music Coming soon 
+ Kling V3 Pro Video 
+ Veo 3.1 Video 
+ Seedance 2.0 Video 
+ Hailuo 2.3 Video 
+ GPT Image 2 High Image 
+ Flux 1.1 Ultra Image 
+ ElevenLabs Audio 
+ What will you create?
+ Open Play 
+ Build with Hedra
+ Talk to an engineer Read the research 
+ Research expertise and GPU infrastructure for models you own.
+ © 2026 Hedra
+ Products
+ Inference 
+ Model training 
+ GPU Sandboxes 
+ World Model Runtime 
+ Pricing 
+ Deployment
+ Deployment options 
+ Sovereign deployment 
+ Model Factory
+ Overview 
+ Forward Deployed Researchers 
+ Enterprise 
+ Research
+ Overview 
+ Recursive self-improvement 
+ Mechanistic interpretability 
+ Post-training 
+ Inference 
+ Blog 
+ Applications
+ Physical AI 
+ Defense 
+ Media generation 
+ Developers
+ Platform onboarding 
+ SDKs & integrations 
+ Documentation 
+ Model APIs 
+ MCP & CLI 
+ Changelog 
+ Company
+ About Hedra 
+ Manifesto 
+ Careers 
+ Contact 
+ Play help 
+ Status 
+ LinkedIn 
+ X 
+ GitHub 
+ Discord 
+ Privacy Policy 
+ Terms of Use 
+ Acceptable Use 
+ Cookie Policy 
+ Biometric Data Policy 
+ Security 
+ Hedra Products 
+ Model Factory 
+ Research 
+ Developers 
+ Pricing 
+ Company 
+ Docs Sign in 
+ Get started 
+ Open Hedra 
+ Hedra Get started 
+ Open Hedra

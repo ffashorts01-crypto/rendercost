@@ -1,0 +1,1 @@
+# Path redirects only. www → apex is handled by functions/_middleware.js (Pages cannot match on hostname here).

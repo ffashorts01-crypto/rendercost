@@ -1,0 +1,422 @@
+Pricing | Meshy Docs 
+ Docs
+ Overview Webapp API Plugins 3D Printing Search docs... K 
+ Cookbook 
+ Blog 
+ Open Developer Platform Open Web App 
+ Overview Webapp API Plugins 3D Printing 
+ API version
+ v2 Current v1 Legacy 
+ API Getting Started
+ Migrate from v1 
+ Migration reference 
+ Quickstart 
+ Models 
+ Developer Platform 
+ Authentication 
+ Tasks 
+ Errors 
+ Pricing Credit calculator 
+ API pricing 
+ Creative Lab 
+ Rate Limits 
+ Asset Retention 
+ Deprecations 
+ Webhooks 
+ Metadata 
+ Changelog 
+ AI Integration
+ Introduction 
+ Meshy CLI 
+ Remote MCP Server 
+ Local MCP Server 
+ API Endpoints
+ Text to 3D 
+ Image to 3D 
+ Multi Image to 3D 
+ Remesh 
+ Convert 
+ Resize 
+ UV Unwrap 
+ Model Edit 
+ Rigging 
+ Rigging Check 
+ Animation 
+ Text to Motion 
+ Video to Motion 
+ Retexture 
+ Text to Image 
+ Image to Image 
+ Multi-Color Print 
+ Analyze Printability 
+ Repair Printability 
+ Auto Split 
+ Relief 
+ Balance 
+ Usage 
+ Creative Lab APIs
+ Keychain 
+ Fridge Magnet 
+ Figure 
+ Vinyl Figure 
+ Brick Figure 
+ Lamp 
+ Keycap 
+ Collapsible Fidget 
+ Fidget Pixel 
+ Open Web App 
+ lowpoly retires Oct 30, 2026. meshy-7 for 3D generation retires Dec 31, 2026; as a texture model it stays available. Please switch models before these dates to avoid request errors. See all deprecations 
+ Docs 
+ ›
+ API 
+ ›
+ Pricing 
+ Copy page 
+ Pricing
+ Check how many credits each Meshy API request costs.
+ The Meshy API needs a Pro plan or higher. Your plan's monthly credits pay for API requests. When you need more, buy a credit pack in your subscription settings . For volume pricing or a custom contract, contact sales .
+ Credit calculator 
+ To estimate the credit cost of one request, select an API and set its options. The following pricing tables list every price.
+ API endpoint Text to 3D Image to 3D Multi Image to 3D Retexture Text to Image Image to Image Rigging Rigging Check Animation Text to Motion Video to Motion Remesh UV Unwrap Model Edit Convert Resize Analyze Printability Multi-Color Print Repair Printability Auto Split Relief Keychain Fridge Magnet Figure Vinyl Figure Brick Figure Fidget Pixel Keycap Lamp Collapsible Fidget AI model latest (meshy-7.5) meshy-7.5 meshy-7.1 meshy-6 meshy-6-lite meshy-t2 meshy-t2.5 meshy-t3-preview Geometry resolution Standard 2K · Ultra (+5 credits) 4K · Ultra (+5 credits) Texture model meshy-7 meshy-n1 meshy-6-lite Texture resolution 2K 4K 8K None · mesh only Low-poly model None add_low_poly: true (+10 credits) 
+ View API reference → 
+ Estimated cost
+ 30 credits 
+ per request
+ Mesh generation 20 
+ Texture generation 10 
+ API pricing 
+ Prices are in credits per request, unless a row says otherwise. Not supported means the API doesn't offer that option. For how long each configuration usually takes, see Processing times .
+ 3D generation
+ The following prices include the texture option you select, with texture_model: "meshy-7" . When you use Ultra geometry or a low-poly model, add its surcharge.
+ API
+ Configuration
+ meshy-7.5 ( latest ) or meshy-7.1 
+ meshy-6 
+ meshy-6-lite 
+ meshy-t2 
+ meshy-t2.5 
+ meshy-t3-preview 
+ Text to 3D 
+ Mesh only
+ 20
+ 20
+ 5
+ 5
+ 5
+ 10
+ Mesh with 2K textures
+ 30
+ 30
+ 15
+ 15
+ 15
+ 20
+ Mesh with 4K textures
+ 30
+ 30
+ 15
+ 15
+ 15
+ 20
+ Mesh with 8K textures
+ 35
+ 35
+ 20
+ 20
+ 20
+ 25
+ Image to 3D 
+ Mesh only
+ 20
+ 20
+ 5
+ 5
+ 5
+ 10
+ Mesh with 2K textures
+ 30
+ 30
+ 15
+ 15
+ 15
+ 20
+ Mesh with 4K textures
+ 30
+ 30
+ 15
+ 15
+ 15
+ 20
+ Mesh with 8K textures
+ 35
+ 35
+ 20
+ 20
+ 20
+ 25
+ Multi-Image to 3D 
+ Mesh only
+ 20
+ 20
+ 5
+ Not supported
+ Not supported
+ Not supported
+ Mesh with 2K textures
+ 30
+ 30
+ 15
+ Not supported
+ Not supported
+ Not supported
+ Mesh with 4K textures
+ 30
+ 30
+ 15
+ Not supported
+ Not supported
+ Not supported
+ Mesh with 8K textures
+ 35
+ 35
+ 20
+ Not supported
+ Not supported
+ Not supported
+ Ultra geometry surcharge
+ geometry_resolution: "2k" or "4k" 
+ +5
+ Not supported
+ Not supported
+ Not supported
+ Not supported
+ Not supported
+ Low-poly model surcharge
+ add_low_poly: true 
+ +10, meshy-7.5 ( latest ) only
+ Not supported
+ Not supported
+ Not supported
+ Not supported
+ Not supported
+ Legacy models: meshy-7 costs the same as meshy-7.1 . 
+ On Multi-Image to 3D, 4k needs meshy-7.5 or latest .
+ A low-poly model needs meshy-7.5 or latest . A textured request with it can't use the meshy-n1 or meshy-6-lite texture model. If Meshy can't make the low-poly model, the task still succeeds, and Meshy refunds the surcharge.
+ Texture models
+ With a texture model other than the one the 3D generation prices use, a task costs the mesh-only price plus the Retexture price at its texture resolution. When you use Ultra geometry, add the Ultra geometry surcharge. The following table shows the price of each pair.
+ API
+ ai_model 
+ texture_model 
+ 2K textures
+ 4K textures
+ 8K textures
+ Text to 3D 
+ meshy-7.5 ( latest ), meshy-7.1 , or meshy-6 
+ meshy-n1 
+ 30
+ Not supported
+ Not supported
+ meshy-6-lite 
+ 30
+ Not supported
+ Not supported
+ meshy-6-lite , meshy-t2 , or meshy-t2.5 
+ meshy-n1 
+ 15
+ Not supported
+ Not supported
+ meshy-6-lite 
+ 15
+ Not supported
+ Not supported
+ meshy-t3-preview 
+ meshy-n1 , with topology: "triangle" 
+ 20
+ Not supported
+ Not supported
+ meshy-6-lite 
+ 20
+ Not supported
+ Not supported
+ Image to 3D 
+ meshy-7.5 ( latest ) or meshy-7.1 
+ meshy-n1 
+ 30
+ Not supported
+ Not supported
+ meshy-6-lite 
+ 30
+ Not supported
+ Not supported
+ meshy-6 
+ meshy-n1 
+ 30
+ Not supported
+ Not supported
+ meshy-6-lite 
+ 30
+ Not supported
+ Not supported
+ meshy-6-lite 
+ meshy-n1 
+ 15
+ Not supported
+ Not supported
+ meshy-6-lite 
+ 15
+ Not supported
+ Not supported
+ meshy-t2 or meshy-t2.5 
+ meshy-n1 
+ 15
+ Not supported
+ Not supported
+ meshy-6-lite 
+ 15
+ Not supported
+ Not supported
+ meshy-t3-preview 
+ meshy-n1 , with topology: "triangle" 
+ 20
+ Not supported
+ Not supported
+ meshy-6-lite 
+ 20
+ Not supported
+ Not supported
+ Multi-Image to 3D 
+ meshy-7.5 ( latest ) or meshy-7.1 
+ meshy-n1 
+ 30
+ Not supported
+ Not supported
+ meshy-6 
+ meshy-n1 
+ 30
+ Not supported
+ Not supported
+ meshy-6-lite 
+ meshy-n1 
+ 15
+ Not supported
+ Not supported
+ Texturing
+ The price of Retexture depends on the texture resolution:
+ API
+ Texture resolution
+ Credits per request
+ Retexture 
+ 2K / 4K
+ 10
+ 8K
+ 15
+ Image generation
+ The price of Text to Image and Image to Image depends on the image model:
+ API
+ nano-banana 
+ nano-banana-2 
+ nano-banana-2-lite 
+ nano-banana-2-1 
+ nano-banana-pro 
+ GPT Image models
+ Text to Image 
+ 3
+ 6
+ 3
+ 4
+ 9
+ 9
+ Image to Image 
+ 3
+ 6
+ 3
+ 4
+ 9
+ 12
+ Rigging and animation
+ Animation is billed per action, Video to Motion per second of video, and the other APIs per request:
+ API
+ Configuration
+ Credits
+ Rigging 
+ Automatic rigging
+ 5 per request
+ Rigging Check 
+ Check whether a model can be rigged
+ 1 per request
+ Animation 
+ Up to 10 actions per request
+ 3 per action
+ Text to Motion 
+ prime mode
+ 10 per request
+ swift mode
+ 3 per request
+ Video to Motion 
+ Videos of 2 to 60 seconds
+ 5 per second
+ A Video to Motion task costs 5 credits for each second of video, rounded to the nearest credit. For example, a 2.5-second video costs 13 credits.
+ Post-processing
+ Each post-processing request has a fixed price:
+ API
+ Credits per request
+ Remesh 
+ 5
+ UV Unwrap 
+ 5
+ Model Edit 
+ 20
+ Convert 
+ 1
+ Resize 
+ 1
+ 3D printing
+ Each 3D printing request has a fixed price:
+ API
+ Credits per request
+ Analyze Printability 
+ Free
+ Multi-Color Print 
+ 10
+ Repair Printability 
+ 10
+ Auto Split 
+ 10
+ Relief 
+ 20
+ Creative Lab 
+ APIs with separate Prototype and Build stages bill each stage separately. Prices are in credits per request. Not supported in the Prototype column means the API has a single stage.
+ API
+ Prototype
+ Build
+ Keychain 
+ 6
+ 30
+ Fridge Magnet 
+ 6
+ 30
+ Figure 
+ 6
+ 30
+ Vinyl Figure 
+ 6
+ 30
+ Brick Figure 
+ 6
+ 30
+ Fidget Pixel 
+ 6
+ 30
+ Keycap 
+ 12
+ 50
+ Lamp 
+ 30
+ 6
+ Collapsible Fidget 
+ Not supported
+ 6 (single-stage generation)
+ Previous Errors 
+ Next Rate Limits 
+ © 2026 Meshy LLC. All rights reserved.
+ Join our Discord server Follow us on Twitter Subscribe on YouTube Follow us on Instagram Follow us on TikTok Follow us on LinkedIn

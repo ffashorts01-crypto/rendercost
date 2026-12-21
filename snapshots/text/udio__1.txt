@@ -1,0 +1,53 @@
+Credits and credit limits | Udio Help Center Skip to main content 
+ Update subscription or account See what's new Check Udio site status 
+ Update subscription or account See what's new Check Udio site status 
+ Search for articles... 
+ All Collections 
+ Subscriptions, credits, and billing 
+ Credits and credit limits
+ Credits and credit limits
+ October 29, 2025 
+ Table of contents
+ Udio credits enable you to create songs on Udio.
+​
+ Spending credits
+ Every time you click "Create", "Extend", "Remix", "Inpaint" or "Edit," two new songs are created.
+ Trimming a song does not cost any credits.
+ Each set of two 32-second songs costs two credits (one credit for each song)
+ Each set of two 130-second songs costs four credits (two credits for each song)
+​
+NOTE: When on a free account, you can only create three 130-second songs per day, regardless of how many credits you have.
+​
+ Receiving credits
+ Free accounts
+ You have an allotment of 10 daily credits.
+ When you've exhausted those credits, you can pull from an additional monthly limit of 100 credits.
+ These are credit limits ; credits do not roll over. At the start of your second month, you'll again have a 10-daily limit and 100-monthly limit.
+ Example: 
+ You create 3 sets of two 32-second songs, which uses 6 credits.
+ Later in the week, you again have a credit limit of 10, and you create 5 sets of two 32-second songs, which uses up your daily 10-credit limit.
+ However, since you also have a monthly 100-credit limit, you can still create more songs that day!
+ Accounts with subscriptions ("Paid accounts")
+ With our Standard subscription, you can use up to 2400 credits per month. 
+ With our Pro subscription, you can use up to 6000 credits per month.
+​
+ Important notes
+ Subscriptions come with credit limits 
+The credits don't rollover from month to month, and if your subscription ends (due to cancelation or failed payment), your account will revert to the free-account credit limits. 
+​
+ Our trials have two key limitations until/unless converted into a subscription 
+ Trials do not come with increased credit limits; accounts on subscription trials still have the free-tier credit limits
+ Subscription trials do not include unlimited "u-130" (~2 minute song) creations, but -- like free-tier accounts -- are capped at creating 3 u-130 songs per day
+ You may convert a trial immediately to a paid subscription at any time at udio.com/pricing 
+ All accounts
+ Credits are available for purchase a la carte at udio.com/pricing . These credits never expire. 
+ Related Articles
+ Deleting your Udio account 
+ Understanding & reporting bugs 
+ iOS app 
+ Style Library 
+ The subscription trial 
+ Did this answer your question? Disappointed Reaction 😞 Neutral Reaction 😐 Smiley Reaction 😃 
+ Table of contents
+ Udio Help Center 
+ We run on Intercom

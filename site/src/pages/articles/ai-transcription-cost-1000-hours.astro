@@ -1,0 +1,173 @@
+---
+import Base from '../../layouts/Base.astro';
+import Faq from '../../components/Faq.astro';
+import Icon from '../../components/Icon.astro';
+import { articleBySlug } from '../../lib/articles';
+import { toolById, toolUrl, type Tool } from '../../lib/data';
+
+/* Cost question answered from data/tools.json (official pages, checked on each row's checked_at).
+   The build fails if a rate disappears, changes value, or its tool goes under review / partial.
+   Every rate below matched the official page again on RE_CHECKED. Figures not in data/ (Google V2 volume tiers,
+   Google V1 free minutes, Deepgram Growth terms and free credit, Rev free credits and rounding, AssemblyAI add-ons,
+   OpenAI's diarize model, Gemini Transcribe features, channel billing) were read on RE_CHECKED from the pages cited below;
+   page captures are in notes/article-2026-12-16/. */
+const a = articleBySlug('ai-transcription-cost-1000-hours');
+const RE_CHECKED = '2026-12-16';
+const need = <T,>(x: T | undefined | null, what: string): T => { if (x === undefined || x === null) throw new Error(`transcription article: missing ${what}`); return x; };
+const tool = (id: string): Tool => {
+  const t = need(toolById(id), id);
+  if (t.under_review || t.status !== 'verified') throw new Error(`transcription article: ${id} is ${t.under_review ? 'under review' : t.status}`);
+  return t;
+};
+const rate = (tid: string, rid: string, money: number, per: 'minute' | 'hour') => {
+  const r = need(tool(tid).rates.find((x) => x.id === rid), `${tid}/${rid}`);
+  if (r.money !== money || r.per !== per) throw new Error(`transcription article: ${tid}/${rid} is ${r.money}/${r.per}, page showed ${money}/${per} on ${RE_CHECKED}`);
+  return r;
+};
+
+const oai = tool('openai-whisper'), dg = tool('deepgram'), aai = tool('assemblyai'), gstt = tool('google-stt'), el = tool('elevenlabs-scribe'), rev = tool('rev-ai'), gem = tool('gemini-transcribe');
+const OAI = 'https://platform.openai.com/docs/pricing', DG = 'https://deepgram.com/pricing', AAI = 'https://www.assemblyai.com/pricing', GSTT = 'https://cloud.google.com/speech-to-text/pricing';
+const ELAPI = 'https://elevenlabs.io/pricing/api', REV = 'https://www.rev.ai/pricing', GEM = 'https://ai.google.dev/gemini-api/docs/pricing';
+
+type Row = { name: string; t: Tool; hour: number; note: string; checked: string; approx?: boolean; human?: boolean };
+const row = (t: Tool, rid: string, money: number, per: 'minute' | 'hour', name: string, note = '', extra: Partial<Row> = {}): Row => {
+  const r = rate(t.id, rid, money, per);
+  return { name, t, hour: per === 'minute' ? money * 60 : money, note, checked: r.checked_at, approx: r.approx, ...extra };
+};
+// Recorded (batch / pre-recorded) audio, pay-as-you-go list prices.
+const rows: Row[] = [
+  row(aai, 'universal2', 0.15, 'hour', 'AssemblyAI Universal-2', '99 languages'),
+  row(gstt, 'v2_batch', 0.003, 'minute', 'Google Speech-to-Text V2, dynamic batch', 'Processed “at a lower level of urgency”'),
+  row(oai, 'gpt4o_mini_tr', 0.003, 'minute', 'OpenAI gpt-4o-mini-transcribe', 'Marked deprecated'),
+  row(gem, 'tr1', 0.19, 'hour', 'Gemini Transcribe 1', 'Google’s own blended estimate; billed per token'),
+  row(el, 'scribe_batch', 0.2, 'hour', 'ElevenLabs Scribe v3 / v2', ''),
+  row(rev, 'reverb', 0.2, 'hour', 'Rev AI Reverb (English)', '15-second minimum'),
+  row(aai, 'stt37', 0.21, 'hour', 'AssemblyAI-STT-3.7', '32 languages'),
+  row(dg, 'nova3_pre', 0.0043, 'minute', 'Deepgram Nova-3 Monolingual', ''),
+  row(oai, 'gpt_transcribe', 0.0045, 'minute', 'OpenAI gpt-transcribe', ''),
+  row(dg, 'whisper_pre', 0.0048, 'minute', 'Deepgram Whisper Large (hosted)', ''),
+  row(rev, 'whisper_l', 0.005, 'minute', 'Rev AI Whisper Large', 'English'),
+  row(rev, 'reverb_foreign', 0.3, 'hour', 'Rev AI Reverb Foreign Language', 'Spanish, French, Chinese, Portuguese and 53 more'),
+  row(dg, 'nova3_multi_pre', 0.0052, 'minute', 'Deepgram Nova-3 Multilingual', ''),
+  row(oai, 'whisper1', 0.006, 'minute', 'OpenAI whisper-1', 'Marked deprecated'),
+  row(gstt, 'v2_std', 0.016, 'minute', 'Google Speech-to-Text V2, standard', 'First 500,000 minutes a month'),
+  row(rev, 'human', 1.99, 'minute', 'Rev human transcription', 'People, not a model', { human: true }),
+].sort((x, y) => x.hour - y.hour || x.name.localeCompare(y.name));
+if (rows.length !== 16) throw new Error('transcription article: description says 16 options');
+const ai = rows.filter((r) => !r.human);
+const cheapest = ai[0], dearest = ai[ai.length - 1], human = need(rows.find((r) => r.human), 'human');
+
+// Real-time (streaming) rows, for the comparison section.
+const live = [
+  row(el, 'scribe_rt', 0.22, 'hour', 'ElevenLabs Scribe v3 Live'),
+  row(dg, 'nova3_stream', 0.0048, 'minute', 'Deepgram Nova-3 Monolingual, streaming', 'Promo price on the page, was $0.0077 / min'),
+  row(gem, 'tr1_live', 0.38, 'hour', 'Gemini Transcribe Live 1', 'Google’s blended estimate'),
+  row(oai, 'live_tr', 0.017, 'minute', 'OpenAI gpt-live-transcribe'),
+].sort((x, y) => x.hour - y.hour);
+
+// Deepgram Growth: Nova-3 pre-recorded $0.0036/min, from $4,000 a year in pre-paid credits (read on RE_CHECKED; also in the rate's evidence).
+const dgNova = need(rows.find((r) => r.t.id === 'deepgram' && r.name.includes('Monolingual')), 'nova3');
+if (!rate('deepgram', 'nova3_pre', 0.0043, 'minute').evidence.includes('$0.0036 Growth')) throw new Error('transcription article: Deepgram Growth rate not in evidence');
+const DG_GROWTH_MIN = 0.0036, DG_GROWTH_YEAR = 4000;
+const dgGrowthHour = DG_GROWTH_MIN * 60;
+const dgBreakEvenMonth = DG_GROWTH_YEAR / dgGrowthHour / 12;
+// AssemblyAI speaker diarization add-on: $0.02 per hour on both models (in data, re-read on RE_CHECKED).
+const DIAR = rate('assemblyai', 'diar', 0.02, 'hour').money!;
+// OpenAI gpt-4o-transcribe-diarize: $0.006/min, marked deprecated (read on RE_CHECKED, not in data/).
+const OAI_DIARIZE_MIN = 0.006;
+// Google V2 standard tiers (read on RE_CHECKED): 0-500k min $0.016, 500k-1M min $0.01.
+const G_T1 = 0.016, G_T2 = 0.01;
+const gArchiveMin = 10_000 * 60;
+const gArchive = 500_000 * G_T1 + (gArchiveMin - 500_000) * G_T2;
+
+const VOLS = [10, 100, 1000];
+const fmt = (v: number, approx = false) => (approx ? '~' : '') + (v === 0 ? '$0' : '$' + (v >= 100 ? v.toLocaleString('en-US', { maximumFractionDigits: 0 }) : v.toFixed(2)));
+const fmtH = (v: number) => '$' + (v >= 10 ? v.toFixed(2) : v.toFixed(3).replace(/0$/, ''));
+const n = (v: number) => v.toLocaleString('en-US');
+const dates = [...new Set([...rows, ...live].map((r) => r.checked))].sort();
+const gemRow = need(rows.find((r) => r.t.id === 'gemini-transcribe'), 'gemini');
+const gpt = need(rows.find((r) => r.name === 'OpenAI gpt-transcribe'), 'gpt-transcribe');
+const gStd = need(rows.find((r) => r.name.endsWith('standard')), 'google std'), gBatch = need(rows.find((r) => r.name.includes('dynamic batch')), 'google batch');
+
+const faq = [
+  { q: 'How much does it cost to transcribe 1 hour of audio with AI?', a: `At pay-as-you-go list prices checked ${RE_CHECKED}, one hour of recorded audio costs from ${fmtH(cheapest.hour)} on AssemblyAI Universal-2 to ${fmtH(dearest.hour)} on Google Speech-to-Text V2 standard recognition. Most current models sit between $0.18 and $0.30 an hour. Rev’s human transcription is ${fmtH(human.hour)} an hour.` },
+  { q: 'What is the cheapest speech-to-text API for large volumes?', a: `For 1,000 hours of recorded audio a month, AssemblyAI Universal-2 is the lowest list price we track at ${fmt(cheapest.hour * 1000)}, followed by Google’s V2 dynamic batch and OpenAI’s deprecated gpt-4o-mini-transcribe at ${fmt(gBatch.hour * 1000)}. Deepgram’s Growth plan lowers Nova-3 to ${fmtH(dgGrowthHour)} an hour but starts at $${n(DG_GROWTH_YEAR)} a year in pre-paid credits.` },
+  { q: 'Does stereo audio cost more to transcribe?', a: 'It can. Google Cloud bills each audio channel separately, and Deepgram bills multichannel audio by total processed duration, so a ten-minute stereo file bills as twenty minutes. Mix down to mono before sending if you do not need per-channel transcripts.' },
+];
+
+const ld = [{ '@context': 'https://schema.org', '@type': 'Article', headline: a.title, description: a.description, datePublished: a.date_published, dateModified: a.date_modified, inLanguage: 'en', author: { '@type': 'Organization', name: 'RenderCost' }, publisher: { '@type': 'Organization', name: 'RenderCost' }, mainEntityOfPage: new URL(`/articles/${a.slug}/`, Astro.site).href, citation: [OAI, GSTT, GEM, DG, AAI, ELAPI, REV] },
+  { '@context': 'https://schema.org', '@type': 'FAQPage', mainEntity: faq.map((f) => ({ '@type': 'Question', name: f.q, acceptedAnswer: { '@type': 'Answer', text: f.a } })) }];
+const ext = { rel: 'nofollow noopener', target: '_blank' };
+---
+<Base title={a.title} description={a.description} crumbs={[{ name: 'Articles', href: '/articles/' }, { name: 'AI transcription cost for 1,000 hours', href: `/articles/${a.slug}/` }]} ogSlug={`article-${a.slug}`} ogType="article" datePublished={a.date_published} dateModified={a.date_modified} jsonld={ld}>
+  <h1>{a.h1}</h1>
+  <div class="chips"><span class="chip"><Icon name="cal" size={12} />Published {a.date_published}</span><span class="chip">Prices in our data checked {dates.join(', ')}</span><span class="chip">Re-checked on official pages {RE_CHECKED}</span><span class="chip">Cost question</span></div>
+  <p class="lead">Speech-to-text APIs bill by the length of the audio, so a transcription budget is a multiplication: hours of audio × price per hour. The hard part is that vendors quote per minute, per hour or per token, and hide the real cost in add-ons and billing rules. Below we put 16 options on one per-hour scale and price 10, 100 and 1,000 hours of recorded audio, using only official pricing pages.</p>
+
+  <h2>Short answer</h2>
+  <p>1,000 hours of recorded audio costs <strong>{fmt(cheapest.hour * 1000)}</strong> on AssemblyAI Universal-2, the lowest list price we track, and <strong>{fmt(gpt.hour * 1000)}</strong> on OpenAI’s current gpt-transcribe. Most current models land between {fmt(180)} and {fmt(300)}. The outliers are Google’s non-batch V2 recognition at <strong>{fmt(gStd.hour * 1000)}</strong>, because its dynamic batch mode is {(gStd.hour / gBatch.hour).toFixed(1)}× cheaper, and human transcription at <strong>{fmt(human.hour * 1000)}</strong>. Speaker labels and stereo files can change the bill more than the choice between the cheaper models.</p>
+
+  <h2>Formula and assumptions</h2>
+  <p><strong>Formula:</strong> cost = hours of audio × price per hour, where price per hour = price per minute × 60. For example, OpenAI’s gpt-transcribe at $0.0045 a minute is $0.0045 × 60 = {fmtH(gpt.hour)} an hour, so 1,000 hours cost {fmt(gpt.hour * 1000)}.</p>
+  <ul>
+    <li>Recorded files (podcasts, interviews, call recordings, lecture archives) sent to the batch or pre-recorded endpoint. Live captioning is priced separately <a href="#live">below</a>.</li>
+    <li>Mono audio, one transcription pass, pay-as-you-go list prices, no taxes and no free credits in the cost columns.</li>
+    <li>Gemini Transcribe is billed per token. The per-hour figure is Google’s own blended estimate (25 audio tokens per second in, 175 text tokens per minute out), so it is marked ~.</li>
+  </ul>
+
+  <h2>Cost of 10, 100 and 1,000 hours by model</h2>
+  <div class="scroll"><table><thead><tr><th scope="col">Model / service</th><th scope="col" class="num">Per hour</th>{VOLS.map((v) => <th scope="col" class="num">{n(v)} hours</th>)}</tr></thead><tbody>
+    {rows.map((r) => <tr><td><a href={toolUrl(r.t)}>{r.name}</a>{r.note && <><br /><span class="mut">{r.note}</span></>}</td><td class="num">{r.approx ? '~' : ''}{fmtH(r.hour)}</td>{VOLS.map((v) => <td class="num"><span class="val">{fmt(r.hour * v, r.approx)}</span></td>)}</tr>)}
+  </tbody></table></div>
+  <p class="mut">Sources: <a href={AAI} {...ext}>AssemblyAI pricing</a>, <a href={GSTT} {...ext}>Google Cloud Speech-to-Text pricing</a>, <a href={OAI} {...ext}>OpenAI API pricing</a>, <a href={GEM} {...ext}>Gemini API pricing</a>, <a href={ELAPI} {...ext}>ElevenLabs API pricing</a>, <a href={REV} {...ext}>Rev AI pricing</a>, <a href={DG} {...ext}>Deepgram pricing</a>. Rates are from our dataset (checked {dates.join(', ')}) and matched the official pages again on {RE_CHECKED}.</p>
+  <ul>
+    <li><strong>The cheap end is crowded.</strong> Seven options cost {fmtH(cheapest.hour)} to {fmtH(0.21)} an hour, so at 1,000 hours the gap between them is at most ${Math.round(0.21 * 1000 - cheapest.hour * 1000)} a month. Accuracy, language coverage and features should decide, not price. Head-to-head: <a href="/speech-to-text/assemblyai-vs-deepgram/">AssemblyAI vs Deepgram</a>, <a href="/speech-to-text/elevenlabs-scribe-vs-openai-whisper/">ElevenLabs Scribe vs OpenAI</a>, <a href="/speech-to-text/assemblyai-vs-gemini-transcribe/">AssemblyAI vs Gemini Transcribe</a>.</li>
+    <li><strong>Two of the cheapest rows are on their way out.</strong> OpenAI marks gpt-4o-mini-transcribe and whisper-1 as deprecated; its current file model, gpt-transcribe, is {fmtH(gpt.hour)} an hour.</li>
+    <li><strong>Google has two very different prices.</strong> V2 standard recognition is $0.016 a minute ({fmtH(gStd.hour)} an hour) for the first 500,000 minutes a month; dynamic batch is $0.003 a minute. If you can wait for results, batch is the obvious choice.</li>
+    <li><strong>Non-English costs more at some vendors.</strong> Rev charges {fmtH(0.3)} an hour for its foreign-language model versus {fmtH(0.2)} for English, and Deepgram’s Nova-3 Multilingual is {fmtH(0.312)} versus {fmtH(dgNova.hour)}.</li>
+  </ul>
+
+  <h2>Speaker labels and other add-ons</h2>
+  <p>Interviews and meetings usually need “who said what” (speaker diarization). How vendors price it:</p>
+  <ul>
+    <li><strong>AssemblyAI</strong> charges {fmtH(DIAR)} an hour extra on both models, so Universal-2 becomes {fmtH(cheapest.hour + DIAR)} and STT-3.7 {fmtH(0.21 + DIAR)}: {fmt((cheapest.hour + DIAR) * 1000)} and {fmt((0.21 + DIAR) * 1000)} for 1,000 hours. Keyterms prompting is another $0.05 an hour on STT-3.7 (included on Universal-2).</li>
+    <li><strong>Gemini Transcribe 1</strong> lists 8-speaker diarization and word-level timestamps as model features, with no separate add-on price.</li>
+    <li><strong>OpenAI</strong>’s diarizing model, gpt-4o-transcribe-diarize, is $0.006 a minute ({fmtH(OAI_DIARIZE_MIN * 60)} an hour) and is also marked deprecated.</li>
+    <li><strong>Deepgram</strong> lists speaker diarization among Nova capabilities; its priced add-ons for pre-recorded audio are entity detection, keyterm prompting and redaction.</li>
+  </ul>
+
+  <h2>Billing rules that change the total</h2>
+  <ul>
+    <li><strong>Stereo can double the bill.</strong> Google bills each audio channel separately. Deepgram bills multichannel audio by total duration: its own example is a ten-minute stereo file billed as twenty minutes. Two-channel call recordings are the usual trap.</li>
+    <li><strong>Minimums on short files.</strong> Rev rounds up to the nearest second with a 15-second minimum, so a five-second clip bills as 15 seconds. Google rounds each request up to the next second; Deepgram bills per second with no minimum.</li>
+    <li><strong>Volume tiers.</strong> Google’s V2 standard price drops to $0.01 a minute between 500,000 and 1,000,000 minutes a month, so a 10,000-hour month ({n(gArchiveMin)} minutes) costs {fmt(gArchive)} there, still far above {fmt(gBatch.hour * 10_000)} on dynamic batch.</li>
+  </ul>
+
+  <h2>When Deepgram’s Growth plan pays off</h2>
+  <p>Deepgram’s Growth plan cuts Nova-3 pre-recorded from $0.0043 to $0.0036 a minute ({fmtH(dgNova.hour)} → {fmtH(dgGrowthHour)} an hour) but requires at least ${n(DG_GROWTH_YEAR)} a year in pre-paid credits. Those credits only run out at about {n(Math.round(dgBreakEvenMonth))} hours a month (${n(DG_GROWTH_YEAR)} ÷ {fmtH(dgGrowthHour)} ÷ 12). Below that, you pre-pay for minutes you will not use; at 1,000 hours a month pay-as-you-go costs {fmt(dgNova.hour * 1000 * 12)} a year.</p>
+
+  <h2>Free credits for testing</h2>
+  <ul>
+    <li><strong>Deepgram:</strong> $200 of free credit that does not expire; Deepgram says that is roughly 43,000 minutes (over 700 hours) of Nova-3.</li>
+    <li><strong>Rev AI:</strong> free credits equal to 5 hours of Reverb transcription, usable on all products.</li>
+    <li><strong>Google Cloud:</strong> the older Speech-to-Text V1 API has 60 free minutes a month; the V2 rates above have no free tier listed.</li>
+    <li><strong>Gemini Transcribe 1:</strong> free of charge on the Gemini API free tier, where Google says data is used to improve its products; on the paid tier it is not.</li>
+  </ul>
+
+  <h2 id="live">Live transcription costs more</h2>
+  <p>Real-time captions use streaming endpoints, which most vendors price above batch:</p>
+  <div class="scroll"><table><thead><tr><th scope="col">Streaming model</th><th scope="col" class="num">Per hour</th><th scope="col" class="num">100 hours</th></tr></thead><tbody>
+    {live.map((r) => <tr><td><a href={toolUrl(r.t)}>{r.name}</a>{r.note && <><br /><span class="mut">{r.note}</span></>}</td><td class="num">{r.approx ? '~' : ''}{fmtH(r.hour)}</td><td class="num"><span class="val">{fmt(r.hour * 100, r.approx)}</span></td></tr>)}
+  </tbody></table></div>
+  <p>ElevenLabs is the exception: Scribe v3 Live is only $0.02 an hour above its batch price. For meeting volumes, see <a href="/cheapest-ai-for/live-meeting-transcription/">cheapest AI for live meeting transcription</a>.</p>
+
+  <h2>What this does not include</h2>
+  <ul>
+    <li>Summaries, translation, sentiment and other “audio intelligence” features, which are billed separately.</li>
+    <li>Enterprise or committed-volume discounts, which are quoted privately, and taxes.</li>
+    <li>Storage and other cloud services; Google notes these are billed separately.</li>
+  </ul>
+  <p>For smaller jobs see <a href="/cheapest-ai-for/podcast-transcription/">cheapest AI for podcast transcription</a> (four 1-hour episodes a month). Full tables: <a href="/speech-to-text/">speech-to-text pricing</a> and <a href="/speech-to-text/cheapest/">cheapest speech-to-text API</a>. Vendor pages: <a href={toolUrl(aai)}>AssemblyAI</a>, <a href={toolUrl(dg)}>Deepgram</a>, <a href={toolUrl(oai)}>OpenAI</a>, <a href={toolUrl(gstt)}>Google Cloud</a>, <a href={toolUrl(gem)}>Gemini Transcribe</a>, <a href={toolUrl(el)}>ElevenLabs Scribe</a>, <a href={toolUrl(rev)}>Rev AI</a>. Data rules: <a href="/methodology/">methodology</a>.</p>
+
+  <Faq items={faq} />
+</Base>

@@ -1,0 +1,39 @@
+---
+import Base from '../../layouts/Base.astro';
+import { events, CHECKED, CAT } from '../../lib/data';
+const types = [...new Set(events.flatMap((e) => e.types))];
+const itemList = {
+  '@context': 'https://schema.org',
+  '@type': 'ItemList',
+  name: 'AI tools that shut down or cut back',
+  numberOfItems: events.length,
+  itemListElement: events.map((e, i) => ({ '@type': 'ListItem', position: i + 1, name: e.title, url: new URL(e.url, Astro.site).href })),
+};
+---
+<Base title={`Shut down or cut back: what to switch to (${CHECKED.slice(0,4)})`} description="When an AI video, voice or image tool shuts down, is acquired, drops its free tier, removes a feature or raises prices sharply: what happened, how to export your data (from official docs only), and nearest replacements by cost per unit." crumbs={[{ name: 'Shut down or cut back', href: '/shutdowns/' }]} ogSlug="shutdowns" dateModified={CHECKED} jsonld={[itemList]}>
+  <h1>Shut down or cut back — what to switch to</h1>
+  <p class="lead">These pages cover service shutdowns, acquisitions, removed free tiers, removed features and sharp price increases. Every date and export step comes from an official page (or a clearly labeled press report) with a check date. We never invent an end date or an export path. Replacement costs come only from our verified unit-price tables.</p>
+  <p class="mut">Last checked {CHECKED}. Event types we track: service shutdown, acquisition or merger, free tier removed, feature or model removed, sharp price increase.</p>
+  <div class="scroll">
+    <table>
+      <thead><tr><th scope="col">Event</th><th scope="col">Type</th><th scope="col">When</th><th scope="col">Category</th><th scope="col">Export steps</th></tr></thead>
+      <tbody>
+        {events.map((e) => (
+          <tr>
+            <td><a href={e.url}>{e.title}</a><div class="mut">{e.tool_name}</div></td>
+            <td>{e.type_labels.join(', ')}</td>
+            <td>{e.dates.filter((d) => d.date).map((d) => d.date).join('; ') || 'Date not stated on the official page'}</td>
+            <td>{CAT[e.category].name}</td>
+            <td>{e.export.status === 'official' ? 'Official steps' : e.export.status === 'not_applicable' ? 'Not applicable' : 'Not found on official docs'}</td>
+          </tr>
+        ))}
+      </tbody>
+    </table>
+  </div>
+  <h2>How we write these pages</h2>
+  <ul>
+    <li>What happened and when: official help pages, pricing pages or a clearly labeled press report. If a popular date is only in third-party blogs, we mark it unverified.</li>
+    <li>How to export: only the steps the vendor itself publishes. If we cannot find them, we say so.</li>
+    <li>What to switch to: tools in the same category with a verified cost per unit in our data, plus any successor the vendor names.</li>
+  </ul>
+</Base>

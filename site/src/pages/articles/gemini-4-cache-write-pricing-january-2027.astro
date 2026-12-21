@@ -1,0 +1,130 @@
+---
+import Base from '../../layouts/Base.astro';
+import Faq from '../../components/Faq.astro';
+import Icon from '../../components/Icon.astro';
+import { articleBySlug } from '../../lib/articles';
+import { modelById, modelUrl, providerById, providerUrl, usdTok } from '../../lib/llm';
+import { dealsAll } from '../../lib/free';
+
+/* Price-change news. Token prices come from data/llm.json (official Gemini API pricing page); the build fails if a
+   Gemini 4 row disappears, goes under review, or no longer matches what the official page showed on RE_CHECKED.
+   The caching terms (1.25x write, 0.05x read, 5-minute minimum TTL, 4,096-token floor, opt-out, Batch exemption)
+   are not in data/: they were read on RE_CHECKED from the two official Google pages cited below
+   (copies in notes/article-2026-12-14/). The Anthropic comparison line was read the same day from Anthropic's pricing page. */
+const a = articleBySlug('gemini-4-cache-write-pricing-january-2027');
+const RE_CHECKED = '2026-12-14';
+const PRICING = 'https://ai.google.dev/gemini-api/docs/pricing';
+const CACHING = 'https://ai.google.dev/gemini-api/docs/caching#gemini-4-caching-pricing-changes';
+const ANTHROPIC = 'https://platform.claude.com/docs/en/about-claude/pricing';
+const need = <T,>(x: T | undefined | null, what: string): T => { if (x === undefined || x === null) throw new Error(`gemini cache article: missing ${what}`); return x; };
+
+// what the official pricing page showed on RE_CHECKED (Standard tier, paid, USD per 1M tokens)
+const SEEN: Record<string, [number, number, number]> = { 'gemini-4-hydrogen': [1.5, 7.5, 0.075], 'gemini-4-neon': [3, 15, 0.15], 'gemini-4-carbon': [4, 20, 0.2] };
+const WRITE_X = 1.25, READ_X = 0.05, FLOOR = 4096;
+const models = Object.entries(SEEN).map(([id, [i, o, c]]) => {
+  const m = need(modelById(id), id);
+  if (m.under_review) throw new Error(`gemini cache article: ${id} is under review`);
+  if (m.input !== i || m.output !== o || m.cached_input !== c) throw new Error(`gemini cache article: ${id} prices differ from the page seen on ${RE_CHECKED}`);
+  if (m.batch_discount_pct !== 50) throw new Error(`gemini cache article: ${id} batch discount changed`);
+  if (Math.abs(m.cached_input! - READ_X * m.input) > 1e-9) throw new Error(`gemini cache article: ${id} cached input is not 0.05x input`);
+  return { m, i: m.input, o: m.output, r: m.cached_input!, w: WRITE_X * m.input };
+});
+const ev = need(dealsAll.find((e: any) => e.id === 'gemini-4-cache-writes'), 'deal row gemini-4-cache-writes');
+if (ev.date !== '2027-01-12') throw new Error('gemini cache article: event date changed');
+
+// Workload 1: one-off prompt (unique 20,000-token document, 1,000-token summary), no reuse.
+const W1 = { IN: 20000, OUT: 1000 };
+// Workload 2: shared-prefix Q&A: 10,000-token manual + 100-token question, 300-token answer, 50 requests while the cache is warm.
+const W2 = { PRE: 10000, Q: 100, OUT: 300, B: 50 };
+// Workload 3: agent loop: 6,000-token instructions + tool definitions, 10 steps, each step appends 200 output + 200 tool-result tokens.
+const W3 = { SYS: 6000, STEPS: 10, ADD: 400, OUT: 200 };
+const steps = Array.from({ length: W3.STEPS }, (_, k) => W3.SYS + k * W3.ADD);
+const IN3 = steps.reduce((s, x) => s + x, 0), OUT3 = W3.STEPS * W3.OUT;
+const WR3 = steps[0] + (W3.STEPS - 1) * W3.ADD, RD3 = IN3 - WR3;
+if (W1.IN < FLOOR || W2.PRE < FLOOR || W3.SYS < FLOOR) throw new Error('gemini cache article: a workload is below the caching floor');
+
+const PER = 1000; // all figures per 1,000 requests / runs
+const rows = models.map((x) => {
+  const { i, o, r, w } = x;
+  const w1 = { now: (W1.IN * i + W1.OUT * o) / 1e6 * PER, jan: (W1.IN * w + W1.OUT * o) / 1e6 * PER };
+  const burst = (wr: number, rd: number) => (W2.PRE + W2.Q) * wr + (W2.B - 1) * (W2.PRE * r + W2.Q * rd) + W2.B * W2.OUT * o;
+  const f2 = PER / W2.B / 1e6;
+  const w2 = { now: burst(i, i) * f2, none: (W2.B * (W2.PRE + W2.Q) * i + W2.B * W2.OUT * o) * f2, jan: burst(w, w) * f2 };
+  const w3 = { none: (IN3 * i + OUT3 * o) / 1e6 * PER, now: (WR3 * i + RD3 * r + OUT3 * o) / 1e6 * PER, jan: (WR3 * w + RD3 * r + OUT3 * o) / 1e6 * PER };
+  return { ...x, w1, w2, w3 };
+});
+const H = rows[0], N = rows[1], C = rows[2];
+const fmt = (v: number) => '$' + (v >= 1000 ? Math.round(v).toLocaleString('en-US') : v.toFixed(2));
+// exact per-token price: $1.875 stays $1.875 (usdTok would round it to $1.88)
+const tok = (v: number) => '$' + (Math.abs(v * 100 - Math.round(v * 100)) < 1e-9 ? v.toFixed(2) : String(+v.toFixed(4)));
+const n = (v: number) => v.toLocaleString('en-US');
+const pct = (a: number, b: number) => `${b >= a ? '+' : '−'}${Math.abs(Math.round((b / a - 1) * 100))}%`;
+// break-even: the extra 0.25x paid on a write is recovered once the prefix is read 0.25 / 0.95 times on average
+const BE = (WRITE_X - 1) / (1 - READ_X);
+
+const faq = [
+  { q: 'When does Google start charging for Gemini 4 cache writes?', a: `On January 12, 2027. From that date tokens written to the cache on any Gemini 4 model are billed at 1.25x the service tier's base input rate, for example ${tok(H.w)} instead of ${usdTok(H.i)} per 1M tokens on Gemini 4 Hydrogen (Standard tier). Checked on Google's pricing and caching pages on ${RE_CHECKED}.` },
+  { q: 'Can I avoid paying for Gemini cache writes?', a: 'Yes. Google lets you turn off cache writes per request with cache_control ({"mode": "off"}); those requests pay the base input rate (1.0x). You can add it now and it takes effect on January 12, 2027. On the Interactions API you have to pass it on every turn.' },
+  { q: 'Does the change affect Gemini 3.8 Flash or the Batch API?', a: 'No. Google says caching behaviour and pricing do not change for Gemini 3 or earlier models, and Batch jobs keep free implicit caching with no cache-write charges for now.' },
+];
+
+const ld = [{ '@context': 'https://schema.org', '@type': 'Article', headline: a.title, description: a.description, datePublished: a.date_published, dateModified: a.date_modified, inLanguage: 'en', author: { '@type': 'Organization', name: 'RenderCost' }, publisher: { '@type': 'Organization', name: 'RenderCost' }, mainEntityOfPage: new URL(`/articles/${a.slug}/`, Astro.site).href, citation: [PRICING, CACHING, ANTHROPIC] },
+  { '@context': 'https://schema.org', '@type': 'FAQPage', mainEntity: faq.map((f) => ({ '@type': 'Question', name: f.q, acceptedAnswer: { '@type': 'Answer', text: f.a } })) }];
+const google = need(providerById('google'), 'provider google');
+---
+<Base title={a.title} description={a.description} crumbs={[{ name: 'Articles', href: '/articles/' }, { name: 'Gemini 4 cache writes', href: `/articles/${a.slug}/` }]} ogSlug={`article-${a.slug}`} ogType="article" datePublished={a.date_published} dateModified={a.date_modified} jsonld={ld}>
+  <h1>{a.h1}</h1>
+  <div class="chips"><span class="chip"><Icon name="cal" size={12} />Published {a.date_published}</span><span class="chip">Prices and terms checked {RE_CHECKED}</span><span class="chip">Price change</span></div>
+  <p class="lead">Google’s Gemini API pricing page now carries a warning: starting January 12, 2027, cache writes on all Gemini 4 models cost 1.25x the base input rate. Today writing to Gemini’s implicit cache is free. Below is what the change means in dollars for three common workloads on Gemini 4 Hydrogen, Neon and Carbon, when caching still pays for itself, and how to switch it off where it does not.</p>
+
+  <h2>What Google announced</h2>
+  <p>Quoting the official <a href={CACHING} rel="nofollow noopener" target="_blank">caching documentation</a> (checked {RE_CHECKED}), the change applies to every Gemini 4 model on the Gemini API:</p>
+  <ul>
+    <li><strong>Paid cache writes:</strong> “Tokens written to the cache are billed at 1.25x your service tier’s base input rate.”</li>
+    <li><strong>Guaranteed read window:</strong> once written, context “stays eligible for the 95% read discount for a default minimum window (TTL) of 5 minutes.” Today implicit caching “is opportunistic and offers no guaranteed retention window or cost savings.”</li>
+    <li><strong>Reads unchanged:</strong> cached reads stay at 0.05x of the base input rate.</li>
+    <li><strong>On by default:</strong> “Without any request changes, eligible context is written to the cache with a 5-minute TTL at the 1.25x write rate.” Caching needs at least {n(FLOOR)} input tokens on Gemini 4.</li>
+    <li><strong>Not affected:</strong> Gemini 3 and earlier models, and Batch API jobs, which “continue to use free implicit caching with no cache-write charges for now.”</li>
+  </ul>
+  <p>The structure now matches Anthropic’s: its <a href={ANTHROPIC} rel="nofollow noopener" target="_blank">pricing page</a> lists a 5-minute cache write at 1.25x base input, and cache hits at 0.05x on Claude Sonnet 5.5 and Opus 5.5 (0.1x on most other Claude models).</p>
+
+  <h2>The new per-token prices</h2>
+  <p>Standard paid tier, USD per 1M tokens, from the <a href={PRICING} rel="nofollow noopener" target="_blank">Gemini API pricing page</a> checked {RE_CHECKED}. The write column is 1.25 × the input price.</p>
+  <div class="scroll"><table><thead><tr><th scope="col">Model</th><th scope="col" class="num">Input</th><th scope="col" class="num">Cache write today</th><th scope="col" class="num">Cache write from Jan 12</th><th scope="col" class="num">Cache read</th><th scope="col" class="num">Output</th></tr></thead><tbody>
+    {rows.map((x) => <tr><td><a href={modelUrl(x.m)}>{x.m.name}</a></td><td class="num">{usdTok(x.i)}</td><td class="num">{usdTok(x.i)} (no surcharge)</td><td class="num"><span class="val">{tok(x.w)}</span></td><td class="num">{usdTok(x.r)}</td><td class="num">{usdTok(x.o)}</td></tr>)}
+  </tbody></table></div>
+
+  <h2>Summary: cost per 1,000 requests, before and after</h2>
+  <p>We priced three workloads, all above the {n(FLOOR)}-token caching floor. The token counts are our assumptions, not Google figures; the formulas are below so you can swap in your own. “Today” assumes the opportunistic cache actually hits; “from Jan 12” uses the default setting (caching on).</p>
+  <div class="scroll"><table><thead><tr><th scope="col">Workload (per 1,000)</th><th scope="col">Model</th><th scope="col" class="num">Today</th><th scope="col" class="num">From Jan 12, default</th><th scope="col" class="num">Change</th><th scope="col" class="num">From Jan 12, writes off</th></tr></thead><tbody>
+    {rows.map((x) => <tr><td>One-off 20k-token prompts</td><td><a href={modelUrl(x.m)}>{x.m.name}</a></td><td class="num">{fmt(x.w1.now)}</td><td class="num"><span class="val">{fmt(x.w1.jan)}</span></td><td class="num">{pct(x.w1.now, x.w1.jan)}</td><td class="num">{fmt(x.w1.now)}</td></tr>)}
+    {rows.map((x) => <tr><td>Shared-manual Q&amp;A</td><td><a href={modelUrl(x.m)}>{x.m.name}</a></td><td class="num">{fmt(x.w2.now)}</td><td class="num"><span class="val">{fmt(x.w2.jan)}</span></td><td class="num">{pct(x.w2.now, x.w2.jan)}</td><td class="num">{fmt(x.w2.none)}</td></tr>)}
+    {rows.map((x) => <tr><td>10-step agent runs</td><td><a href={modelUrl(x.m)}>{x.m.name}</a></td><td class="num">{fmt(x.w3.now)}</td><td class="num"><span class="val">{fmt(x.w3.jan)}</span></td><td class="num">{pct(x.w3.now, x.w3.jan)}</td><td class="num">{fmt(x.w3.none)}</td></tr>)}
+  </tbody></table></div>
+  <p class="mut">Standard tier, list prices checked {RE_CHECKED}; no free tier, Flex, Priority or Batch; grounding and tool fees excluded. “Writes off” means every request sends cache_control off, so nothing is cached and all input bills at 1.0x.</p>
+
+  <h2>Workload 1: one-off prompts get 20% dearer on input</h2>
+  <p>Summarising a unique {n(W1.IN)}-token document into {n(W1.OUT)} tokens never reuses its prompt, so the cache write is pure overhead. <strong>Formula:</strong> today ({n(W1.IN)} × input + {n(W1.OUT)} × output) ÷ 1M; from January 12 ({n(W1.IN)} × 1.25 × input + {n(W1.OUT)} × output) ÷ 1M. On Gemini 4 Hydrogen, 1,000 such documents go from {fmt(H.w1.now)} to {fmt(H.w1.jan)}; on Carbon from {fmt(C.w1.now)} to {fmt(C.w1.jan)}. Google’s own guidance names this case: single-turn or unique-prompt workloads “will pay 1.25x on cacheable input tokens … unless you turn off cache writes.” Turning writes off keeps today’s price exactly.</p>
+
+  <h2>Workload 2: shared-prefix Q&amp;A barely moves</h2>
+  <p>Here {W2.B} questions of {W2.Q} tokens hit the same {n(W2.PRE)}-token manual while the cache is warm, each answered in {W2.OUT} tokens. The first request writes {n(W2.PRE + W2.Q)} tokens; the other {W2.B - 1} read the manual from cache and write only their own question (we bill every non-cached input token as a write, the worst case under default settings). <strong>Formula per batch of {W2.B}:</strong> {n(W2.PRE + W2.Q)} × write + {W2.B - 1} × ({n(W2.PRE)} × read + {W2.Q} × write) + {n(W2.B * W2.OUT)} × output, ÷ 1M.</p>
+  <p>On Hydrogen, 1,000 questions rise from {fmt(H.w2.now)} to {fmt(H.w2.jan)} ({pct(H.w2.now, H.w2.jan)}). The bigger number is the third column: if the cache does not hit at all, the same 1,000 questions cost {fmt(H.w2.none)}. Today that miss can happen, because implicit caching has no guaranteed window; from January 12 a written prefix is guaranteed the discount for at least five minutes. For bursty traffic on a shared prompt, the change is close to neutral and makes the bill more predictable. Opting out here would be a mistake.</p>
+
+  <h2>Workload 3: agent loops pay about 10% more</h2>
+  <p>A {W3.STEPS}-step agent run starts with {n(W3.SYS)} tokens of instructions and tool definitions; each step appends {W3.OUT} tokens of model output and {W3.ADD - W3.OUT} tokens of tool results, and the whole context is re-sent every step. That is {n(IN3)} input and {n(OUT3)} output tokens per run. With caching, step 1 writes its prompt and every later step reads the previous context and writes only the new {W3.ADD} tokens: {n(WR3)} written, {n(RD3)} read.</p>
+  <p><strong>Formula:</strong> ({n(WR3)} × write + {n(RD3)} × read + {n(OUT3)} × output) ÷ 1M. On Gemini 4 Neon, 1,000 runs go from {fmt(N.w3.now)} to {fmt(N.w3.jan)} ({pct(N.w3.now, N.w3.jan)}). Without caching they would cost {fmt(N.w3.none)}, so caching still cuts the bill by about {Math.round((1 - N.w3.jan / N.w3.none) * 100)}% after the change. Steps that come more than five minutes apart (long tool calls, human approval) lose the guaranteed window; if the best-effort cache has evicted the prefix by then, the next step pays a fresh write.</p>
+
+  <h2>When caching still pays: the break-even rule</h2>
+  <p>A write costs 0.25x input more than sending the tokens uncached; every later read of that prefix saves 0.95x. So writing pays off once a prefix is read {BE.toFixed(2)} times on average within its window (0.25 ÷ 0.95). Put plainly: if at least about one in four cached prefixes is reused within five minutes, leave caching on; if your prompts are one-offs, add <code>cache_control: {'{'}"mode": "off"{'}'}</code>. Opting out still allows reads of prefixes that are already cached, and Google says the setting can be added now and takes effect on January 12, 2027. On the Interactions API it is not inherited across turns, so pass it on every request.</p>
+
+  <h2>What to do before January 12</h2>
+  <ul>
+    <li>Split traffic: leave caching on for chats, coding assistants and agents; turn writes off for one-shot summarisation, classification and extraction.</li>
+    <li>Move offline jobs to the Batch API, which keeps free implicit caching for now and has a 50% batch discount on our <a href={modelUrl(H.m)}>Gemini 4 model pages</a>.</li>
+    <li>Re-check budgets made with our <a href="/articles/support-chatbot-cost-per-month-gpt-claude-gemini/">support chatbot cost comparison</a>, which billed Gemini 4 writes at the plain input price, and run your own volumes in the <a href="/calculators/llm-cost/">LLM cost calculator</a>.</li>
+    <li>Compare alternatives at the same tier: <a href="/llm/claude-sonnet-5-5-vs-gemini-4-neon/">Claude Sonnet 5.5 vs Gemini 4 Neon</a>, <a href="/llm/gemini-4-neon-vs-gpt-6-2-sol/">Gemini 4 Neon vs GPT-6.2 Sol</a>, <a href="/llm/claude-opus-5-5-vs-gemini-4-carbon/">Claude Opus 5.5 vs Gemini 4 Carbon</a>, or the full <a href="/llm/cheapest-api/">cheapest LLM API</a> ranking.</li>
+  </ul>
+  <p>The date is also on our <a href="/deals/">promo and price-change calendar</a> and the <a href={providerUrl(google)}>Google Gemini pricing overview</a>. Data rules: <a href="/methodology/">methodology</a>.</p>
+
+  <Faq items={faq} />
+</Base>

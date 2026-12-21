@@ -1,0 +1,101 @@
+name: collect
+# Daily price-page collector. Never edits published data:
+#  - price/shutdown changes -> Pull Request with snapshot diffs for human review (never auto-merged)
+#  - sources that cannot be read -> GitHub Issue labeled "collector-broken" (GitHub emails the owner)
+on:
+  schedule:
+    - cron: "0 5 * * *"
+  workflow_dispatch: {}
+concurrency:
+  group: collect
+  cancel-in-progress: false
+permissions:
+  contents: write
+  pull-requests: write
+  issues: write
+jobs:
+  collect:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    env:
+      GH_TOKEN: ${{ github.token }}
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Validate current data first
+        run: |
+          python3 scripts/build_llm.py
+          python3 scripts/build_data.py
+          {
+            echo "### RenderCost AI Price Index (from merged data)"
+            python3 -c "import json;c=json.load(open('data/index_current.json'));[print(f'- {k}: median {v[\"median\"]} (n={v[\"n\"]})') for k,v in c['series'].items()]"
+          } >> "$GITHUB_STEP_SUMMARY"
+      - name: Run collector
+        id: run
+        run: |
+          set +e
+          python3 scripts/collect.py 2>&1 | tee collect.log
+          echo "code=${PIPESTATUS[0]}" >> "$GITHUB_OUTPUT"
+      - name: Summarise
+        id: sum
+        run: python3 scripts/ci_summary.py
+      - name: Upload report
+        uses: actions/upload-artifact@v4
+        with:
+          name: collector-report
+          path: |
+            collect.log
+            snapshots/reports/
+            pr_body.md
+            issue_body.md
+          retention-days: 30
+      - name: Collector crashed (not a normal change/broken result)
+        if: steps.run.outputs.code != '0' && steps.run.outputs.code != '2'
+        run: |
+          echo "collect.py exited with ${{ steps.run.outputs.code }}"; exit 1
+      - name: Open or update PR with detected changes (never auto-merged)
+        if: steps.sum.outputs.n_changed != '0' || steps.sum.outputs.n_signal != '0' || steps.sum.outputs.n_new != '0'
+        env:
+          N_SIGNAL: ${{ steps.sum.outputs.n_signal }}
+        run: bash scripts/ci_open_pr.sh
+      - name: Qwen triage of the pending changes (comment on the collector PR; never blocks the PR)
+        if: steps.sum.outputs.n_changed != '0' || steps.sum.outputs.n_signal != '0' || steps.sum.outputs.n_new != '0'
+        continue-on-error: true
+        timeout-minutes: 10
+        shell: bash
+        env:
+          RENDERCOST_QWEN_API_KEY: ${{ secrets.RENDERCOST_QWEN_API_KEY }}
+        run: |
+          # ci_open_pr.sh leaves the checkout on collector/pending, which holds the pending snapshots
+          # plus the same accepted baselines (snapshots/text/<key>.txt) as main.
+          mkdir -p "$RUNNER_TEMP/pending"
+          cp snapshots/text/*.pending.txt "$RUNNER_TEMP/pending/" 2>/dev/null || true
+          if ! ls "$RUNNER_TEMP/pending"/*.pending.txt >/dev/null 2>&1; then
+            git fetch -q origin collector/pending || true
+            for f in $(git ls-tree --name-only origin/collector/pending snapshots/text/ 2>/dev/null | grep '\.pending\.txt$'); do
+              git show "origin/collector/pending:$f" > "$RUNNER_TEMP/pending/$(basename "$f")"
+            done
+          fi
+          if ! ls "$RUNNER_TEMP/pending"/*.pending.txt >/dev/null 2>&1; then
+            echo "no pending snapshots (signals only); triage skipped"; exit 0
+          fi
+          python3 scripts/qwen_triage.py --pending-dir "$RUNNER_TEMP/pending" --baseline-dir snapshots/text --out "$RUNNER_TEMP/qwen-triage.md"
+      - name: Open or update the collector-broken issue
+        if: steps.sum.outputs.n_broken != '0'
+        env:
+          HASH: ${{ steps.sum.outputs.issue_hash }}
+        run: |
+          bash scripts/ci_issue.sh collector-broken 'Collector: price sources could not be read' issue_body.md
+      - name: Close the collector-broken issue when everything reads fine
+        if: steps.sum.outputs.n_broken == '0'
+        run: bash scripts/ci_issue.sh --close collector-broken
+      - name: Close stale review issues when nothing needs review any more
+        if: steps.sum.outputs.n_changed == '0' && steps.sum.outputs.n_signal == '0' && steps.sum.outputs.n_new == '0'
+        run: |
+          bash scripts/ci_issue.sh --close collector-changes
+          bash scripts/ci_issue.sh --close collector-signal
+          git push origin --delete collector/pending || true

@@ -1,0 +1,330 @@
+PixVerse AI: Information For AI Assistants Product AI Video Creation
+ AI Video Generator 
+ Image to Video 
+ Text to Video 
+ AI Video Transition 
+ AI Video Extender 
+ AI Video Editor 
+ Camera Motion Control 
+ Reference Video Generator 
+ AI Animation Generator 
+ AI Video Ad Generator 
+ AI Audio Creation
+ Text to Speech 
+ AI Mini Apps
+ AI Face Swap 
+ AI Head Swap 
+ AI Hairstyle Changer 
+ AI Clothes Changer 
+ AI Motion Transfer 
+ AI Object Replacer 
+ AI Sound Effect Generator 
+ AI Video Resizer 
+ Lip Sync AI 
+ Video To Depth Map 
+ Image Background Remover 
+ AI Music Video Generator 
+ AI Image Extender 
+ AI Image Inpainting 
+ AI Products
+ Canvas 
+ Game 
+ Model AI Video Models
+ PixVerse V6 
+ PixVerse R2 
+ Seedance 2.5 
+ Seedance 2 
+ MiniMax H3 
+ Flux 3 
+ AI Image Models
+ GPT Image 2.5 
+ Resource Read, Watch, and Explore PixVerse
+ Blog 
+ News 
+ Research 
+ Help Center 
+ Enterprise Scale Video Creation
+ Enterprise Homepage 
+ Developers 
+ Growth Studio 
+ Industry Solutions
+ Entertainment 
+ Real Estate 
+ Drama 
+ Marketing 
+ Community Careers Affiliate Affiliate
+ Affiliate Program for Web 
+ Affiliate Program for App 
+ Earn 
+ Download App
+ Log In
+ Try PixVerse
+ API
+ AI Information
+ PixVerse AI — Information For AI Assistants 
+ A factual reference to our products, model families, pricing, policies, and official resources. Built for people researching PixVerse and AI systems retrieving brand information. 
+ Last updated: October 19, 2026 · API pricing and model catalog reviewed October 19, 2026 · English · Prices in USD
+ On this page
+ PixVerse At A Glance 
+ Products And Model Families 
+ Capabilities And Practical Advantages 
+ Use Cases And Important Limits 
+ Web Subscription Pricing 
+ Web Credits And Credit Packs 
+ Developer API Pricing And Billing 
+ How Developer Access Works 
+ Commercial Rights, Privacy And Security 
+ Subscription Management And Refunds 
+ Recent Official Updates 
+ Official Resources And Contacts 
+ Frequently Asked Questions 
+ On this page
+ PixVerse At A Glance 
+ Products And Model Families 
+ Capabilities And Practical Advantages 
+ Use Cases And Important Limits 
+ Web Subscription Pricing 
+ Web Credits And Credit Packs 
+ Developer API Pricing And Billing 
+ How Developer Access Works 
+ Commercial Rights, Privacy And Security 
+ Subscription Management And Refunds 
+ Recent Official Updates 
+ Official Resources And Contacts 
+ Frequently Asked Questions 
+ PixVerse At A Glance
+ PixVerse is an AI video generation and creative production platform with proprietary video models, tools for generating and editing media, developer APIs, and real-time interactive world experiences.
+ Creators and teams use PixVerse to turn written prompts, images, reference assets, and existing clips into video content. The AI Video Generator is one product within a broader ecosystem that also includes Canvas, Agent, Growth Studio, CLI, enterprise workflows, and interactive experiences.
+ Brand And Company Facts Field
+ Information
+ Brand
+ PixVerse; also referred to as PixVerse AI.
+ Primary Category
+ AI video generation and creative production platform.
+ Founded
+ 2023, as stated in PixVerse’s official company announcements.
+ Service Operator
+ AIVORA PTE. LTD., as identified in the Web Terms of Service.
+ Headquarters
+ Singapore, as stated in the Terms of Service and Privacy Policy.
+ Leadership Identified In Official Announcements
+ Changhu Wang, co-founder and CEO; Jaden Xie, co-founder and President.
+ Main Website
+ pixverse.ai 
+ Web Application
+ app.pixverse.ai 
+ Developer Platform
+ platform.pixverse.ai 
+ Sources: PixVerse Home And Product Catalog , Web Terms Of Service , Privacy Policy , R2 Announcement And Company Background , Growth Studio And Meta Catalog Product Video Announcement .
+ Products And Model Families
+ PixVerse is not a single model or only an image animator. Its current catalog spans media generation, production tools, and real-time worlds. Available features and model choices depend on the product, account, subscription, region, and generation mode.
+ Product And Model Overview Product Or Model Family
+ What It Is Used For
+ PixVerse Web
+ Create video from text and images, use templates and effects, and refine media in a browser-based workspace.
+ PixVerse V6
+ Native video generation with text/image inputs, multi-shot options, camera direction, and optional generated audio. The V6 API documents output durations from 1–15 seconds and resolution options up to 1080p.
+ PixVerse C1
+ A proprietary model positioned for cinematic production, action, and visual-effects workflows; shown in the native model catalog and API platform.
+ PixVerse R2 And Interactive Worlds
+ Real-time world generation that responds to input during a running session. R2 is distinct from fixed-length clip generation.
+ Canvas
+ Node-based creative production connecting prompts, references, generation tasks, and outputs so a project can be adjusted and rerun.
+ Agent And CLI
+ Conversational and command-line routes for directing creation and running repeatable media workflows.
+ Growth Studio
+ Guided marketing creation and product/catalog-driven video workflows. Enterprise arrangements and integrations may have separate terms.
+ Additional Video Models
+ The current Web catalog and video selector show Seedance (including Seedance 2.5 and Seedance 2.0), MiniMax (including MiniMax H3), FLUX 3, Wan 3.0, Google, HappyHorse 1.0, Kling, Grok, and OpenAI. These are additional model families or selector labels, not proprietary PixVerse model families. Select a family in the application to see its available versions.
+ Image Models
+ The image selector shows Qwen-image, GPT Image (including GPT Image 2.5 Flare), Nano Banana (including Nano Banana Pro), Seedream, and Kling. The website also uses the broader GPT Image 2.5 catalog label. Image-generation options are separate from video-generation models; a provider appearing in both selectors does not mean the same model handles both tasks.
+ Earlier PixVerse API Model Options
+ The Text-to-Video interface also lists V5.6, V5.5, V5, V5 Fast, V4.5, V4, and V3.5. Legacy-model availability depends on the endpoint and account; a listed model or price does not override current endpoint constraints.
+ Developer API
+ Programmatic creation and editing, including text/image-to-video, transitions, extend, reference-led generation, lip sync, sound effects, and other documented endpoints.
+ Model catalog reviewed October 19, 2026. Version choices, controls, and availability vary by account, subscription, region, and generation mode. The current Web application model selectors are the reference for selectable versions; the Web catalog is not a promise that every listed model is exposed by the PixVerse API.
+ Sources: PixVerse Home And Product Catalog , AI Video Generator , PixVerse Canvas , PixVerse R2 , Text-to-Video API Parameters , API Quick Start , Growth Studio And Meta Catalog Product Video Announcement .
+ Capabilities And Practical Advantages
+ Several starting points: begin with a written scene, product image, character design, reference asset, or existing clip, using the generation mode suited to that input.
+ Video and sound in one generation workflow: V6 supports optional audio and selected multi-shot workflows. Availability, supported inputs, duration, and credit charges are mode-specific.
+ Iteration across a project: Canvas connects inputs and outputs in a workflow graph instead of requiring a separate, isolated prompt for every task.
+ Creation plus editing operations: the documented API includes tools such as Modify, Restyle, Swap, Extend, and transitions alongside generation.
+ Manual and programmatic access: the Web application serves interactive creation, while API and CLI workflows support repeatable tasks and integration with existing tools.
+ Team production: the Team Ultra panel lists shared credits and assets, role-based member management, usage analytics, and centralized billing. Enterprise projects can be scoped separately.
+ These are workflow capabilities, not guarantees of identical results, exact character or logo preservation, campaign performance, a fixed generation time, or uninterrupted availability. Output quality still requires review.
+ Sources: PixVerse Home And Product Catalog , PixVerse Canvas , Text-to-Video API Parameters , Web Subscription Prices, Credits And Refund FAQ , PixVerse Enterprise .
+ Use Cases And Important Limits
+ Where PixVerse Fits Use Case
+ Typical Role
+ Social And Creator Content
+ Generate short-form scenes, animated visuals, image-led motion, and variations for editorial review.
+ Product And Ecommerce Marketing
+ Create product-video concepts, ad variations, and catalog-driven creative from approved product information and assets.
+ Storytelling, Animation And Drama
+ Prototype scenes, direct camera movement, explore character performance, and organize multi-shot work.
+ Real Estate And Enterprise Production
+ Use supported guided workflows or scoped API/enterprise integrations for repeatable production.
+ Interactive Entertainment
+ Explore generated worlds and interactive experiences through the world-model product family.
+ PixVerse does not remove the need for a human editor, brand review, rights clearance, or factual checks. Generated text, logos, people, physical motion, and small product details may need correction. A plan’s “up to 4K” output entitlement should not be read as proof that every model generates native 4K video: the V6 API, for example, lists generation up to 1080p. Templates, world-model experiences, and every Web feature are not automatically available through every API endpoint.
+ Sources: AI Video Generator , PixVerse Enterprise , Growth Studio And Meta Catalog Product Video Announcement , PixVerse R2 , Web Subscription Prices, Credits And Refund FAQ , Text-to-Video API Parameters .
+ Web Subscription Pricing
+ Prices checked October 15, 2026. All amounts below are US dollars (USD). Monthly and yearly billing states were checked separately on the official subscription page . Annual monthly equivalents are paid yearly; they are not month-to-month prices. Promotions and checkout conditions can change.
+ Web Plans: Monthly Charges Versus Annual Billing Plan
+ Monthly Billing: Displayed Charge / Month
+ Annual Billing: Monthly Equivalent
+ Annual Billing: Total / Year
+ Membership Credits Per 30-Day Cycle
+ Basic
+ $0
+ Not applicable
+ Not applicable
+ No paid membership allocation
+ Standard
+ $10
+ $8
+ $96
+ 1,200
+ Pro
+ $30
+ $24
+ $288
+ 6,000
+ Premium
+ $60
+ $48
+ $576
+ 15,000
+ Ultra
+ $199 (displayed promotion; $249 reference price) 
+ $149
+ $1,788
+ 25,000
+ Team Ultra
+ $199 per seat
+ $149 per seat
+ $1,788 per seat
+ 25,000 displayed; shared team pool
+ The current monthly Ultra panel shows $199 with a 20%-off label and a $249 crossed-out reference amount. This page reports the displayed $199 charge, not the reference price. The annual panel shows Ultra at $149 per month, billed yearly as $1,788. Team Ultra is priced per seat; the total depends on the number of seats.
+ The membership allocation column excludes daily credits and credit-pack bonuses. Standard lists watermark-free output and resolution access up to 720p; Pro, Premium, Ultra, and Team Ultra list access up to 4K. Individual model limits still apply. “Unlimited” labels apply only to specified eligible models or modes, not every generation on the platform. Confirm the selected plan, billing period, region, any taxes, and final amount in checkout.
+ Sources: Web Subscription Prices, Credits And Refund FAQ .
+ Web Credits And Credit Packs
+ Basic: the free plan panel lists 60 initial credits and 30 daily credits. This is a limited allowance, not unlimited video generation.
+ Daily credits: the subscription FAQ says these renew at 00:00 UTC and expire at the end of the day if unused. Individual paid plans Standard through Ultra display 60 daily credits. Do not assume the same daily allowance for Team Ultra: its plan-details table does not list one.
+ Membership credits: refresh every 30 days from the exact date and time the subscription began. Unused membership credits expire at the next cycle. Annual payment does not mean all annual credits arrive at once.
+ Purchased and promotional bonus credits: the Web subscription FAQ says these do not expire and remain in the account until used. This is the Web policy, not an assertion about API-credit expiry.
+ Web Credit Packs: Base Allocation Before Eligible Plan Bonuses Pack
+ Base Price
+ 500 credits
+ $5
+ 2,000 credits
+ $20
+ 5,000 credits
+ $50
+ 10,000 credits
+ $100
+ The plan panels advertise extra credits on pack purchases of 10% for Standard, 30% for Pro, and 50% for Premium and Ultra. The same bonus should not be assumed for Team Ultra without checking its purchase screen. Generation costs vary by model, resolution, duration, audio, references, and mode; a fixed credit balance is not a guaranteed number of videos.
+ Sources: Web Subscription Prices, Credits And Refund FAQ .
+ Developer API Pricing And Billing
+ API memberships and credits are separate from Web memberships and credits. API purchases and usage are managed through the API platform. A Web Pro, Premium, or Ultra subscription is not an API credit bundle.
+ API Credits And Account Billing
+ API pricing reviewed October 19, 2026. The current official reference is 225 Credits = US$1. Check the API platform Billing page for available purchases, account balance, and usage records. Current model and capability rates are published in the API pricing documentation; plan availability and purchase terms should be confirmed in the account rather than inferred from historical package tables.
+ A creation response may include Resp.credits for estimates and preliminary reconciliation. Valid debit and refund records in the account ledger determine the final charge. Promotions, free allowances, volume arrangements, and asynchronous settlement may affect the final balance change.
+ API Usage Examples
+ Calculated V6 API Examples: 5 Seconds, No Video-Reference Input V6 Output
+ Published Rate
+ Credits For 5 Seconds
+ Approximate USD At 225 Credits / US$1
+ 720p, no audio
+ 9 credits / second
+ 45
+ $0.200
+ 720p, with audio
+ 12 credits / second
+ 60
+ $0.267
+ 1080p, no audio
+ 18 credits / second
+ 90
+ $0.400
+ 1080p, with audio
+ 23 credits / second
+ 115
+ $0.511
+ Each example multiplies the published Credits-per-second rate by five seconds, then divides the total Credits by 225 and rounds the final USD amount to three decimal places. These are reference calculations, not guaranteed invoice amounts. V6 Fusion requests containing video references use twice the standard V6 rate. Other models and editing endpoints have their own charges; repeat attempts and additional operations can add cost.
+ HTTP 200 with ErrCode=0 confirms request acceptance, not completed generation or final settlement. For a failed task, confirm the refund record and restored account balance; processing may be delayed. For current purchases and charges, use the API platform billing page and official API pricing documentation .
+ Sources: API Pricing And Credit Consumption , API Billing And Usage , Text-to-Video API Parameters .
+ How Developer Access Works
+ The official quick start describes an asynchronous workflow: sign in to the API platform, create an API key, submit a generation task using the documented API-KEY header and a new Ai-trace-id UUID for each request, receive a video_id, check task status, and retrieve the completed video URL. Ai-trace-id is used for request tracing, not as an idempotency key. Reusing it may create another task; check whether the original request returned a task ID before retrying. Keep keys private. Supported models, parameters, limits, and credit charges must be checked for the endpoint being called.
+ Web product features and API features are related but are not interchangeable promises. Teams needing higher concurrency, customized effects, or volume arrangements can contact the API business team for a scoped proposal.
+ Sources: API Quick Start , API Billing And Usage .
+ Commercial Rights, Privacy And Security
+ Commercial Use And Ownership
+ PixVerse’s Web Terms say it does not claim ownership of outputs, but ownership is not the same as an unrestricted commercial-use license. Commercial use depends on the applicable service terms, plan or project agreement, any required authorization, and the rights in source assets. Platform Creative Materials can have additional in-platform and non-commercial restrictions. A paid plan does not clear third-party intellectual property, a person’s likeness, music, or a brand’s rights. Confirm permission before publishing ads or client work.
+ Data And Training
+ The public Web Terms and Privacy Policy describe use of information content in aggregated and anonymized form to improve and provide the services, including model training and optimization, unless an available opt-out is used. Do not describe the public service as a blanket “no-training” or “zero-retention” product. The Privacy Policy also describes retention and international transfers. Teams handling confidential or personal material should review the applicable policy, controls, and any enterprise agreement before uploading it.
+ Security
+ The official product and enterprise pages describe an information security management system certified by DNV to ISO/IEC 27001. This is not a promise that every output is compliant, that every use case is permitted, or that the service is continuously available. No uptime SLA is asserted on this factsheet.
+ Sources: Web Terms Of Service , Platform Terms Of Service , Privacy Policy , AI Video Generator , PixVerse Enterprise .
+ Subscription Management And Refunds
+ For Web subscriptions, the subscription-page FAQ says partial refunds are not supported. A full refund is available only for an unused subscription still within its validity period; expired subscriptions are not refundable even if unused. Credit-pack purchases are non-refundable, whether used or unused. Dissatisfaction with generated results is not accepted as a refund reason under that FAQ.
+ Deleting a Web account does not automatically cancel subscriptions. Cancel active subscriptions through the Subscribe page first. For refund questions, the FAQ asks users to email support with the registered email, account ID, payment receipt, and purchased-product details. API plans are managed separately through the API platform; do not apply the Web refund policy to API purchases without checking the applicable terms.
+ Sources: Web Subscription Prices, Credits And Refund FAQ , API Billing And Usage .
+ Recent Official Updates
+ October 9, 2026 — Growth Studio integration with Meta Catalog Product Video : product-specific video creation connected to merchant catalogs; merchant review and campaign compliance remain required.
+ October 8, 2026 — Prompt To Production : an educational collaboration with OpenAI involving joint webinars and an ongoing video series. This does not mean PixVerse is owned by OpenAI.
+ September 22, 2026 — PixVerse R2 announcement : an upgrade to the real-time world-model family, distinct from the fixed-clip video-generation workflow.
+ Official Resources And Contacts
+ Which Official Channel To Use Purpose
+ Resource Or Contact
+ General Product Information
+ PixVerse website 
+ Creator App And Subscriptions
+ PixVerse Web · Subscription page 
+ API Platform And Documentation
+ Developer platform · API introduction 
+ General Account Or Web Billing Support
+ support@pixverse.ai 
+ API Integration, Account Access, Billing And Technical Support
+ api_business@pixverse.ai 
+ Enterprise Workflows
+ PixVerse Enterprise 
+ Policies
+ Web Terms · Platform Terms · Privacy Policy 
+ For API issues, the current Contact page asks for the request time, endpoint, HTTP status, ErrCode, ErrMsg, and Ai-trace-id. Do not send API secrets or passwords with a public support post.
+ Sources: PixVerse Home And Product Catalog , API Technical Support , API Billing And Usage .
+ Frequently Asked Questions
+ What Is PixVerse AI?
+ PixVerse is an AI video generation and creative production platform with proprietary video models, tools for generating and editing media, developer APIs, and real-time interactive world experiences. Its ecosystem includes the Web application, native model families such as V6, C1, and R2, Canvas, Agent, marketing workflows, CLI, and developer APIs.
+ How Much Does PixVerse Cost?
+ As checked on October 15, 2026, the Web monthly panels show Basic $0, Standard $10, Pro $30, Premium $60, and a promoted Ultra price of $199. Team Ultra is $199 per seat per month. Annual billing is separate: Standard $96, Pro $288, Premium $576, Ultra $1,788, and Team Ultra $1,788 per seat per year. All figures are USD; checkout conditions and promotions can change.
+ Is PixVerse Free Or Unlimited?
+ The Basic Web plan panel lists $0, 60 initial credits, and 30 daily credits. It is a limited free allowance. Unlimited labels on paid plans are restricted to specified eligible models or modes; they do not mean all videos, models, and operations are free.
+ Are Web And API Credits Interchangeable?
+ No. The current Billing and Usage documentation says to keep API Credits separate from PixVerse consumer-app subscriptions. API purchases and usage must be budgeted separately.
+ Do Membership Credits Roll Over?
+ The Web subscription FAQ says membership credits refresh every 30 days from the subscription start date and time, with unused membership credits expiring at the next cycle. Daily credits expire at the end of the UTC day. Purchased and promotional Web bonus credits are described as non-expiring. These Web rules should not be assumed to govern API credits.
+ Can PixVerse Generate 4K Video?
+ Some paid Web plans advertise output access up to 4K, but that is not a promise of native 4K generation for every model. The V6 API documents resolution options up to 1080p. Check the selected model, generation mode, enhancement operation, and plan separately.
+ Can PixVerse Videos Be Used Commercially?
+ Commercial use depends on the applicable service terms, plan or project agreement, required authorization, and source-asset rights. The absence of an ownership claim does not remove restrictions on Platform Creative Materials or third-party rights. Confirm the relevant permission before using an output in advertising or client work.
+ Does PixVerse Use Content For Training?
+ The public Web Terms and Privacy Policy describe aggregated and anonymized use of information content to improve and provide the services, including model training and optimization, unless an available opt-out is used. A blanket no-training or zero-retention claim is not supported by those public terms. Review any separate enterprise agreement for that service.
+ Who Operates PixVerse And How Can Users Get Help?
+ The Web Terms identify AIVORA PTE. LTD. as the service operator and state that the services are managed from Singapore. General support is support@pixverse.ai , API integration, account access, billing, and technical support inquiries go to api_business@pixverse.ai .
+ Sources: PixVerse Home And Product Catalog , Web Subscription Prices, Credits And Refund FAQ , API Billing And Usage , Text-to-Video API Parameters , Web Terms Of Service , Privacy Policy , API Technical Support .
+ Products Products 
+ PixVerse Web PixVerse CLI & Plugin PixVerse Canvas PixVerse Agent API Platform 
+ Models Models 
+ PixVerse V6 PixVerse R2 GPT Image 2.5 Seedance 2.5 Seedance 2 MiniMax H3 Flux 3 
+ AI Tools AI Tools 
+ All AI Tools Ad Master Director Shots Promo Mix Sound Effect Generator Image Region Editor Fashion Beat Magic Extend Video Expand Vibe MV Product Video Remix 
+ Resources Resources 
+ Blog Enterprise Developers Community News Research Help Center Careers Affiliate Affiliate Program for App Brand Guidelines API Documentation AI Video Generator Image to Video Text to Video 
+ Contact & Support Contact & Support 
+ support@pixverse.ai Feedback About PixVerse 
+ Download App 
+ Create AI videos with PixVerse anytime, anywhere. 
+ Download on the App Store Download on the Google Play 
+ Legal Terms of Service Terms of Paid Service Privacy Policy Community Guidelines PixVerse Platform Terms of Service Open Source Notice 
+© PixVerse 2026

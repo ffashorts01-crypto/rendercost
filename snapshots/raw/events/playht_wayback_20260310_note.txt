@@ -1,0 +1,7 @@
+SOURCE: https://web.archive.org/web/20260310162301/https://play.ht/
+FETCHED: 2026-12-05 via rendered WebFetch (curl to archive.org failed from this host).
+OFFICIAL PAGE TEXT (homepage banner):
+We have shut down the service. Thank you for being part of our journey.
+Page title in archive: #1 Free AI Voice Generator, Text to Speech, & AI Voice Over
+The archived marketing body still describes the product; the shutdown sentence is the first body line under the title.
+No dated shutdown announcement and no data-export instructions appear on this snapshot.

@@ -1,0 +1,48 @@
+---
+import { hasFreePlan } from '../../lib/free';
+import Base from '../../layouts/Base.astro';
+import CostTable from '../../components/CostTable.astro';
+import Faq from '../../components/Faq.astro';
+import { monthYear, fit } from '../../lib/seo';
+import { shortName, VS_PAIRS, vsSlug, toolById, CAT, costsFor, headline, money, minPlanPrice, hasFree, toolUrl, altUrl, hasAltPage, STATUS_LABEL, UNIT_LABEL, CHECKED, vsThin, type Tool } from '../../lib/data';
+export function getStaticPaths() {
+  return VS_PAIRS.map(([a, b]) => { const [x, y] = [a, b].sort(); const tx = toolById(x); return { params: { cat: CAT[tx.category].slug, pair: vsSlug(a, b) }, props: { x, y } }; });
+}
+const { x, y } = Astro.props as { x: string; y: string };
+const A = toolById(x)!, B = toolById(y)!; const cat = CAT[A.category]; const thin = vsThin(A, B);
+const hA = headline(A.id), hB = headline(B.id);
+const pairChecked = [A, B].map((t) => t.sources[0]?.checked_at || CHECKED).sort().pop() || CHECKED; const pairMy = monthYear(pairChecked);
+const rows = [...costsFor(A.id), ...costsFor(B.id)];
+const sameUnit = hA && hB && hA.unit === hB.unit && hA.currency === hB.currency;
+const cheaper = sameUnit ? (hA.value <= hB.value ? A : B) : null;
+const row = (t: Tool) => { const h = headline(t.id); const g = t.gotchas.map((g) => g.text); return { t, h, mp: minPlanPrice(t), free: hasFreePlan(t), g }; };
+const R = [row(A), row(B)];
+const verdict = sameUnit
+  ? `On headline figures, ${cheaper!.name} is cheaper: ${A.name} ${money(hA.value, hA.currency)} vs ${B.name} ${money(hB.value, hB.currency)} ${UNIT_LABEL[hA.unit]} (${hA.label} vs ${hB.label}). ${['video', 'image'].includes(A.category) ? 'Models and resolutions differ' : 'Plans, models and usage limits differ'}, so compare the rows below for your use case.`
+  : `${A.name} and ${B.name} don't publish comparable units on their pricing pages (${hA ? UNIT_LABEL[hA.unit] : 'no unit cost'} vs ${hB ? UNIT_LABEL[hB.unit] : 'no unit cost'}), so we compare plans and rules instead of declaring a winner.`;
+const faq = [
+  { q: `Is ${A.name} cheaper than ${B.name}?`, a: verdict },
+  { q: `Which has a free plan, ${A.name} or ${B.name}?`, a: `${A.name}: ${R[0].free ? 'yes' : R[0].t.plans.length ? 'no free plan seen' : 'not confirmed'}. ${B.name}: ${R[1].free ? 'yes' : R[1].t.plans.length ? 'no free plan seen' : 'not confirmed'}. Checked ${CHECKED}.` },
+];
+---
+<Base title={fit(60, `${shortName(A)} vs ${shortName(B)} Pricing (${pairMy}): Which Is Cheaper?`, `${shortName(A)} vs ${shortName(B)} Pricing (${pairMy})`)} description={`${A.name} vs ${B.name}: plans, real cost ${cat.unitLabel}, free tiers and hidden limits, from official pricing pages checked ${CHECKED}.`}
+  crumbs={[{ name: cat.name, href: `/${cat.slug}/` }, { name: `${A.name} vs ${B.name}`, href: `/${cat.slug}/${vsSlug(x, y)}/` }]}
+  ogSlug="default" dateModified={CHECKED} noindex={thin}
+  jsonld={[{ '@context':'https://schema.org','@type':'FAQPage', mainEntity: faq.map((f) => ({ '@type':'Question', name: f.q, acceptedAnswer: { '@type':'Answer', text: f.a } })) }]}>
+  <h1>{A.name} vs {B.name}: pricing compared</h1>
+  <p class="answer"><strong>Quick answer:</strong> {verdict} <span class="mut">Official pricing pages, checked {pairChecked}.</span></p>
+  <div class="scroll"><table>
+    <thead><tr><th></th><th>{A.name}</th><th>{B.name}</th></tr></thead>
+    <tbody>
+      <tr><td>Data status</td>{R.map((r) => <td><span class={`badge b-${r.t.status}`}>{STATUS_LABEL[r.t.status]}</span></td>)}</tr>
+      <tr><td>Free plan</td>{R.map((r) => <td>{r.free ? 'Yes' : r.t.plans.length ? 'No' : '?'}</td>)}</tr>
+      <tr><td>Cheapest paid plan</td>{R.map((r) => <td>{r.mp ? money(r.mp) + '/mo' : '—'}</td>)}</tr>
+      <tr><td>Headline unit cost</td>{R.map((r) => <td>{r.h ? `${r.h.approx ? '~' : ''}${money(r.h.value, r.h.currency)} ${UNIT_LABEL[r.h.unit]}` : '—'}<div class="mut">{r.h?.label}</div></td>)}</tr>
+      <tr><td>Watch out for</td>{R.map((r) => <td class="mut">{r.g.slice(0, 3).join(' · ') || '—'}</td>)}</tr>
+      <tr><td>Full pricing</td>{R.map((r) => <td><a href={toolUrl(r.t)}>{r.t.name} pricing →</a></td>)}</tr>
+      <tr><td>Alternatives</td>{R.map((r) => <td>{hasAltPage(r.t) ? <a href={altUrl(r.t)}>{r.t.name} alternatives</a> : '—'}</td>)}</tr>
+    </tbody>
+  </table></div>
+  {rows.length > 0 && <><h2>All calculated rows</h2>{['video_second','video_minute','audio_minute','per_1k_chars','image','song','music_minute','audio_hour','seat_month','model_3d'].map((u) => { const rr = rows.filter((r) => r.unit === u); return rr.length ? <CostTable rows={rr} unit={u} /> : null; })}</>}
+  <Faq items={faq} />
+</Base>

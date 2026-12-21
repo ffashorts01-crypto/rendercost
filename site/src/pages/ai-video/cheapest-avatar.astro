@@ -1,0 +1,12 @@
+---
+import Base from '../../layouts/Base.astro';
+import CostTable from '../../components/CostTable.astro';
+import { rowsForUnit, avatarApiRows, CHECKED } from '../../lib/data';
+// Hedra's avatar-API rates are stored per second; avatarApiRows() shows them per minute from the stored per-minute value
+const rows = [...rowsForUnit('video_minute', (t) => t.subtype === 'avatar'), ...avatarApiRows()];
+---
+<Base title={`Cheapest AI avatar video (${CHECKED.slice(0,4)}): cost per finished minute`} description={`Cost per minute of AI avatar video, only where the vendor states a minute allowance or a credit-to-minute conversion. Last checked ${CHECKED}.`} crumbs={[{name:'AI Video',href:'/ai-video/'},{name:'Avatars',href:'/ai-video/avatars/'},{name:'Cheapest avatar',href:'/ai-video/cheapest-avatar/'}]} ogSlug="video" dateModified={CHECKED} jsonld={[{'@context':'https://schema.org','@type':'ItemList',name:'Cheapest AI avatar video',numberOfItems:rows.length}]} noindex={rows.length < 2}>
+  <h1>Cheapest AI avatar video</h1>
+  <p class="lead">Sorted by cost per finished minute, only for vendors that state the conversion. Hedra's avatar API is priced per second; its rows are shown per minute using the per-minute figure stored for each rate. HeyGen and D-ID are listed on the <a href="/ai-video/avatars/">avatars hub</a> but have no verified per-minute figure yet. Last checked {CHECKED}.</p>
+  <CostTable rows={rows} unit="video_minute" />
+</Base>

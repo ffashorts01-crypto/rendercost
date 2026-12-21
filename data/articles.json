@@ -1,0 +1,72 @@
+{
+  "schema_version": 1,
+  "note": "Editorial articles. Every number in an article must come from data/*.json or an official vendor page fetched on the article's check date and cited in the article.",
+  "articles": [
+    {
+      "slug": "ai-pricing-december-2026",
+      "type": "monthly_roundup",
+      "title": "AI pricing in December 2026: price index, promo deadlines, Gemini increases",
+      "h1": "AI pricing in December 2026",
+      "description": "December 2026 roundup: the RenderCost AI Price Index for video, voice, image and LLM APIs, why it moved, the two promos ending Dec 15 and 17, and the Gemini prices that double on January 1, 2027.",
+      "date_published": "2026-12-07",
+      "date_modified": "2026-12-07",
+      "og_kicker": "Monthly roundup",
+      "og_title": "AI pricing in December 2026"
+    },
+    {
+      "slug": "support-chatbot-cost-per-month-gpt-claude-gemini",
+      "type": "cost_question",
+      "title": "AI support chatbot cost per month: GPT vs Claude vs Gemini (December 2026)",
+      "h1": "What does an AI support chatbot cost per month? GPT vs Claude vs Gemini",
+      "description": "A 4-turn support conversation priced on 8 OpenAI, Anthropic and Google models from official API prices: cost per 1,000, 10,000 and 50,000 conversations a month, what prompt caching saves, and the Gemini 3.8 Flash increase on January 1, 2027.",
+      "date_published": "2026-12-09",
+      "date_modified": "2026-12-15",
+      "og_kicker": "Cost question",
+      "og_title": "Support chatbot cost: GPT vs Claude vs Gemini"
+    },
+    {
+      "slug": "ai-audiobook-narration-cost",
+      "type": "cost_question",
+      "title": "How much does it cost to narrate an audiobook with AI? TTS prices compared (December 2026)",
+      "h1": "How much does it cost to narrate an audiobook with AI?",
+      "description": "A 600,000-character book priced on Amazon Polly, Google Cloud TTS, Gemini TTS, ElevenLabs and Cartesia from official pages: per-character API costs, free monthly allowances, subscription limits and the Gemini TTS price change on January 1, 2027.",
+      "date_published": "2026-12-11",
+      "date_modified": "2026-12-11",
+      "og_kicker": "Cost question",
+      "og_title": "AI audiobook narration: what a book costs"
+    },
+    {
+      "slug": "gemini-4-cache-write-pricing-january-2027",
+      "type": "price_news",
+      "title": "Gemini 4 API starts charging for cache writes on January 12, 2027: what it costs",
+      "h1": "Gemini 4 cache writes cost 1.25x input from January 12, 2027",
+      "description": "From January 12, 2027 Google bills Gemini 4 cache writes at 1.25x the input price. What that adds to one-off prompts, shared-prefix Q&A and agent loops on Gemini 4 Hydrogen, Neon and Carbon, when caching still pays, and how to opt out.",
+      "date_published": "2026-12-14",
+      "date_modified": "2026-12-14",
+      "og_kicker": "Price change",
+      "og_title": "Gemini 4 cache writes: 1.25x from Jan 12"
+    },
+    {
+      "slug": "ai-transcription-cost-1000-hours",
+      "type": "cost_question",
+      "title": "How much does it cost to transcribe 1,000 hours of audio with AI? (December 2026)",
+      "h1": "How much does it cost to transcribe 1,000 hours of audio with AI?",
+      "description": "10, 100 and 1,000 hours of recorded audio priced on 16 speech-to-text options from OpenAI, Google, Deepgram, AssemblyAI, ElevenLabs, Rev and Gemini: official per-minute and per-hour prices, speaker labels, stereo billing, free credits and when Deepgram Growth pays off.",
+      "date_published": "2026-12-16",
+      "date_modified": "2026-12-16",
+      "og_kicker": "Cost question",
+      "og_title": "Transcribing 1,000 hours: what AI costs"
+    },
+    {
+      "slug": "ai-music-generation-cost-100-tracks",
+      "type": "cost_question",
+      "title": "How much does it cost to generate 100 AI music tracks? (December 2026)",
+      "h1": "How much does it cost to generate 100 AI music tracks?",
+      "description": "100 AI music tracks in a month priced on Udio, Stable Audio, Mubert, Suno and the Eleven Music API from official pages: cheapest plans for generating and for downloading, download caps, commercial licences, track length limits and free plans.",
+      "date_published": "2026-12-18",
+      "date_modified": "2026-12-18",
+      "og_kicker": "Cost question",
+      "og_title": "100 AI music tracks: what it costs"
+    }
+  ]
+}

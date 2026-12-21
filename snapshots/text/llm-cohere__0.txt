@@ -1,0 +1,326 @@
+Cohere's Command R Model | Cohere Learn more ."> For AI agents: a documentation index is available at the root level at /llms.txt. Append /llms.txt to any URL for a page-level index, or .md for the markdown version of any page.
+ docs 
+ v2 API 
+ v2 API
+ Search / 
+ Ask AI 
+ DASHBOARD PLAYGROUND DOCS COMMUNITY LOG IN 
+ Guides and concepts API Reference Release Notes LLMU Cookbooks 
+ Search / 
+ Ask AI 
+ Skip to navigation On this page
+ Description 
+ Command R August 2024 Release 
+ Unique Command R Model Capabilities 
+ Multilingual Capabilities 
+ Retrieval Augmented Generation 
+ Tool Use 
+ Scroll to top 
+ Models Command 
+ Cohere's Command R Model
+ Copy page 
+ Command R model details and specifications
+ This page is for version v2 API (default).
+For other versions, use one of these documentation indexes:
+- v2 API (default): https://docs.cohere.com/v2/llms.txt
+- v1 API: https://docs.cohere.com/v1/llms.txt
+ Capabilities
+ Multilingual Safety Modes Citations Tool Use Structured Outputs Reasoning Image Inputs 
+ Pricing
+ Input
+ $ 0.15 / 1M tokens
+ Output
+ $ 0.6 / 1M tokens
+ Specifications
+ Context Window: 128,000 tokens
+ Max Output Tokens: 4,000 tokens
+ Knowledge Cutoff: June 1, 2024
+ API Endpoints
+ Model ID command-r-08-2024
+ Chat V2 Chat V1 Chat Completions 
+ Try in Playground 
+ Description
+ Note
+ For most use cases we recommend our latest model Command A instead.
+ Command R is a large language model optimized for conversational interaction and long context tasks. It targets the “scalable” category of models that balance high performance with strong accuracy, enabling companies to move beyond proof of concept and into production.
+ Command R boasts high precision on retrieval augmented generation (RAG) and tool use tasks, low latency and high throughput, a long 128,000-token context length, and strong capabilities across 10 key languages.
+ For information on toxicity, safety, and using this model responsibly check out our Command model card .
+ Command R August 2024 Release
+ Cohere’s flagship text-generation models, Command R and Command R+, received a substantial update in August 2024. We chose to designate these models with time stamps, so in the API Command R 08-2024 is accesible with command-r-08-2024 .
+ With the release, both models include the following feature improvements:
+ For tool use, Command R and Command R+ have demonstrated improved decision-making around whether or not to use a tool.
+ The updated models are better able to follow instructions included in the request’s system message.
+ Better structured data analysis for structured data manipulation.
+ Improved robustness to non-semantic prompt changes like white space or new lines.
+ Models will decline unanswerable questions and are now able to execute RAG workflows without citations
+ command-r-08-2024 delivers around 50% higher throughput and 20% lower latencies as compared to the previous Command R version, while cutting the hardware footprint required to serve the model by half. Read more in the relevant blog post.
+ What’s more, both these updated models can now operate in one of several safety modes, which gives developers more granular control over how models generate output in a variety of different contexts. Find more in these safety modes docs .
+ Unique Command R Model Capabilities
+ Command R has been trained on a massive corpus of diverse texts in multiple languages, and can perform a wide array of text-generation tasks. Moreover, Command R has been trained with a particular focus on excelling in some of the most critical business use-cases.
+ Multilingual Capabilities
+ We want Command R to serve as many people, organizations, and markets as possible, so the new Command R is capable of interacting in many languages to a fairly high degree of accuracy.
+ The model is optimized to perform well in the following languages: English, French, Spanish, Italian, German, Brazilian Portuguese, Japanese, Korean, Simplified Chinese, and Arabic.
+ Additionally, pre-training data has been included for the following 13 languages: Russian, Polish, Turkish, Vietnamese, Dutch, Czech, Indonesian, Ukrainian, Romanian, Greek, Hindi, Hebrew, Persian.
+ The model has been trained to respond in the language of the user. Here’s an example:
+ Prompt 
+ Écris une description de produit pour une voiture électrique en 50 à 75 mots 
+ Generation 
+ TEXT 
+ Découvrez la voiture électrique qui va révolutionner votre façon de conduire. 
+ Avec son design élégant, cette voiture offre une expérience de conduite unique 
+ avec une accélération puissante et une autonomie impressionnante. Sa 
+ technologie avancée vous garantit une charge rapide et une fiabilité inégalée. 
+ Avec sa conception innovante et durable, cette voiture est parfaite pour les 
+ trajets urbains et les longues distances. Profitez d'une conduite silencieuse 
+ et vivez l'expérience de la voiture électrique! 
+ Command R can not only be used to generate text in several languages but can also perform cross-lingual tasks such as translation or answering questions about content in other languages.
+ Retrieval Augmented Generation
+ Command R has been trained with the ability to ground its generations. This means that it can generate responses based on a list of supplied document snippets, and it will include citations in its response indicating the source of the information.
+ For more information, check out our dedicated guide on retrieval augmented generation .
+ Tool Use
+ Command R has been trained with conversational tool use capabilities. This functionality takes a conversation as input (with an optional user-system preamble), along with a list of available tools. The model will then generate a json-formatted list of actions to execute on a subset of those tools. For more information, check out our dedicated tool use guide.
+ Was this page helpful? Yes No 
+ Edit this page 
+ Previous Cohere's Embed Models (Details and Application)
+ Next Built with 
+ DesktopMenu) --> Guides and concepts API Reference Release Notes LLMU Cookbooks 
+ Get Started 
+ Welcome to Cohere 
+ Cohere Platform 
+ Overview 
+ Installation 
+ Creating a client 
+ Quickstart 
+ Playground 
+ FAQs 
+ Model Vault 
+ Overview 
+ Quickstart 
+ Deploy & manage 
+ Operate & observe 
+ Standard Vault 
+ Encrypted Vault 
+ Text Watermarking 
+ Model Vault with North 
+ Models 
+ An Overview of Cohere's Models 
+ Audio 
+ Aya 
+ Command Command A+ 
+ Command A 
+ Command A Reasoning 
+ Command A Translate 
+ Command A Vision 
+ Command R7B 
+ Command R+ 
+ Command R 
+ Embed 
+ North 
+ Rerank 
+ Parse 
+ Text Generation 
+ Introduction to Text Generation at Cohere 
+ Using the Chat API 
+ Reasoning 
+ Image Inputs 
+ Streaming Responses 
+ Structured Outputs 
+ Predictable Outputs 
+ Advanced Generation Parameters 
+ Retrieval Augmented Generation (RAG) 
+ Tool Use 
+ Tokens and Tokenizers 
+ Summarizing Text 
+ Embeddings (Vectors, Search, Retrieval) 
+ Introduction to Embeddings at Cohere 
+ Semantic Search with Embeddings 
+ Multimodal Embeddings 
+ Batch Embedding Jobs 
+ Reranking 
+ Going to Production 
+ API Keys and Rate Limits 
+ Going Live 
+ Deprecations 
+ How Does Cohere's Pricing Work? 
+ Integrations 
+ Integrating Embedding Models with Other Tools 
+ Cohere and LangChain 
+ LlamaIndex and Cohere 
+ Deployment Options 
+ Overview 
+ SDK Compatibility 
+ Private Deployment 
+ Cloud AI Services 
+ Cohere on OpenRouter 
+ Tutorials 
+ Cookbooks 
+ LLM University 
+ Build Things with Cohere! 
+ Agentic RAG 
+ Cohere on Azure 
+ Responsible Use 
+ Cohere Trust Center 
+ Security 
+ Usage Policy 
+ Command A Technical Report 
+ Command A Translate Technical Report 
+ North Small Translate Technical Report 
+ Command R and Command R+ Model Card 
+ Cohere Web Crawlers 
+ Cohere Labs 
+ Cohere Labs Acceptable Use Policy 
+ More Resources 
+ Cohere Toolkit 
+ Datasets 
+ Improve Cohere Docs 
+ Welcome to Cohere 
+ Overview 
+ Installation 
+ Creating a client 
+ RAG 
+ Reranking 
+ Semantic Search 
+ Text Generation 
+ Tool Use & Agents 
+ Transcribing Audio 
+ Document Parsing 
+ Best Practices 
+ Playground 
+ FAQs 
+ Overview 
+ Quickstart 
+ Home Page 
+ Creating a Vault 
+ Regions 
+ Managing Vaults 
+ Monitoring 
+ Overview 
+ Supported Models 
+ Calling the API 
+ Overview 
+ Supported Models 
+ Calling the API 
+ Confidential Computing Primer 
+ Security Model 
+ Remote Attestation 
+ Verifying Your Deployment 
+ Encryption & Key Management 
+ Compliance 
+ FAQ 
+ Text Watermarking 
+ Model Vault with North 
+ An Overview of Cohere's Models 
+ Cohere Transcribe 
+ Cohere Transcribe Arabic 
+ Aya 
+ Aya Vision 
+ Aya Expanse 
+ Tiny Aya 
+ Command A+ 
+ Command A 
+ Command A Reasoning 
+ Command A Translate 
+ Command A Vision 
+ Command R7B 
+ Command R+ 
+ Command R 
+ Embed 
+ North Small Translate 
+ North Mini Code 
+ Rerank 
+ Parse 
+ Introduction to Text Generation at Cohere 
+ Using the Chat API 
+ Reasoning 
+ Image Inputs 
+ Streaming Responses 
+ Structured Outputs 
+ Parameter Types in Structured Outputs (JSON) 
+ Predictable Outputs 
+ Advanced Generation Parameters 
+ Basic usage 
+ End-to-end example 
+ Streaming 
+ Citations 
+ Tool Use 
+ Basic usage 
+ Usage patterns 
+ Parameter types 
+ Streaming 
+ Citations 
+ Tokens and Tokenizers 
+ Summarizing Text 
+ Introduction to Embeddings at Cohere 
+ Semantic Search with Embeddings 
+ Multimodal Embeddings 
+ Batch Embedding Jobs 
+ Rerank Overview 
+ Rerank Best Practices 
+ API Keys and Rate Limits 
+ Going Live 
+ Deprecations 
+ How Does Cohere's Pricing Work? 
+ Integrating Embedding Models with Other Tools 
+ Elasticsearch and Cohere 
+ MongoDB and Cohere 
+ Redis and Cohere 
+ Haystack and Cohere 
+ Pinecone and Cohere 
+ Weaviate and Cohere 
+ Open Search and Cohere 
+ Vespa and Cohere 
+ Qdrant and Cohere 
+ Milvus and Cohere 
+ Zilliz and Cohere 
+ Chroma and Cohere 
+ Cohere and LangChain 
+ Chat on LangChain 
+ Embed on LangChain 
+ Rerank on LangChain 
+ Tools on LangChain 
+ LlamaIndex and Cohere 
+ Overview 
+ SDK Compatibility 
+ Overview 
+ Setting Up 
+ Model Deployment 
+ Model Deployment - AWS 
+ Usage 
+ Cohere on AWS 
+ Amazon Bedrock 
+ Amazon SageMaker 
+ Deploy Your Own Finetuned Command-R-0824 Model from AWS Marketplace 
+ Cohere on Azure 
+ Cohere on Oracle Cloud Infrastructure (OCI) 
+ Cohere on OpenRouter 
+ Cookbooks 
+ LLM University 
+ Build Things with Cohere! 
+ Cohere Text Generation Tutorial 
+ Building a Chatbot with Cohere 
+ Semantic Search with Cohere 
+ Reranking with Cohere 
+ RAG with Cohere 
+ Building an Agent with Cohere 
+ Agentic RAG 
+ Routing Queries to Data Sources 
+ Generating Parallel Queries 
+ Performing Tasks Sequentially 
+ Generating Multi-Faceted Queries 
+ Querying Structured Data (Tables) 
+ Querying Structured Data (SQL) 
+ Cohere on Azure 
+ Text Generation 
+ Semantic Search 
+ Reranking 
+ Retrieval Augmented Generation (RAG) 
+ Tool Use & Agents 
+ Usage Policy 
+ Command R and Command R+ Model Card 
+ Cohere Web Crawlers 
+ Cohere Labs Acceptable Use Policy 
+ Cohere Toolkit 
+ Datasets 
+ Improve Cohere Docs 
+ v2 API 
+ v1 API

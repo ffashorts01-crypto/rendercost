@@ -1,0 +1,37 @@
+---
+import Base from '../../../layouts/Base.astro';
+import { CHECKED, CAT } from '../../../lib/data';
+const faq = [
+  { q: 'How does the budget picker rank options?', a: 'It takes your monthly budget and the volume you need (for example seconds of video, images, minutes of audio or tokens), then lists every subscription plan and API rate in our data that covers that volume within the budget, cheapest first. For a plan the cost is the plan price and the included volume is the plan price divided by the verified cost per unit; for an API the cost is your volume times the published rate. Options that cannot cover the volume, or cost more than the budget, are listed separately with the reason.' },
+  { q: 'Which options are left out?', a: 'Promotional prices, figures marked under review and tools that publish no usable price are never ranked. Tools whose plan price fits the budget but that publish no cost per unit are listed separately: we cannot tell whether they cover your volume, so we do not rank them.' },
+  { q: 'Can I enter my budget in euros or pounds?', a: 'Yes. Use the currency selector in the header: the budget is converted to USD at the ECB reference rate shown on the page, matched against the USD prices from vendor pages, and results are shown as approximate conversions. Vendors bill in USD.' },
+];
+---
+<Base title="AI budget picker: what fits your monthly budget? Video, image, voice, music, LLM" description="Enter a monthly budget and the volume you need (seconds of video, images, minutes of audio, songs, tokens). See which plans and APIs cover it, ranked by verified cost, with check dates and sources." ogSlug="calculator" dateModified={CHECKED} crumbs={[{ name: 'Calculators', href: '/calculators/' }, { name: 'Budget picker', href: '/calculators/budget/' }]}
+  jsonld={[{ '@context': 'https://schema.org', '@type': 'FAQPage', mainEntity: faq.map((f) => ({ '@type': 'Question', name: f.q, acceptedAnswer: { '@type': 'Answer', text: f.a } })) }]}>
+  <h1>AI budget picker: what fits your monthly budget?</h1>
+  <p class="lead">Choose what you make, enter your monthly budget and the volume you need. You get the plans and APIs that cover it, ranked by verified cost, plus the ones that cannot, with check dates and vendor sources. Data checked {CHECKED}.</p>
+  <div class="calc-panel" role="group" aria-label="Budget picker inputs" id="bp">
+    <div class="field"><div class="field-top"><label for="bp-cat">What do you need?</label></div>
+      <select id="bp-cat"><option>Loading…</option></select></div>
+    <div class="field"><div class="field-top"><label for="bp-budget" id="bp-budget-l">Monthly budget (USD)</label><input id="bp-budget" type="number" min="0" step="1" value="50" inputmode="decimal" /></div>
+      <p class="mut nocur" id="bp-fx" style="margin:6px 0 0;font-size:13.5px"></p></div>
+    <div class="field"><div class="field-top"><label for="bp-need" id="bp-need-l">Volume per month</label><input id="bp-need" type="number" min="0" step="1" value="120" inputmode="decimal" /></div></div>
+    <div class="field" id="bp-out-f" hidden><div class="field-top"><label for="bp-out">Output tokens per month (millions)</label><input id="bp-out" type="number" min="0" step="0.5" value="1" inputmode="decimal" /></div></div>
+    <div><button class="btn btn-ghost" type="button" id="bp-copy">Copy link to these results</button> <span class="mut" id="bp-copied" role="status"></span></div>
+  </div>
+  <div id="bp-sum" class="answer" role="status" aria-live="polite" style="margin-top:18px"></div>
+  <div id="bp-res"><p class="mut">Loading prices…</p></div>
+  <noscript><p class="mut">The picker needs JavaScript. Without it, see the <a href="/calculators/">calculators</a> or the <a href="/ai-video/cheapest/">cheapest tools by category</a>.</p></noscript>
+  <h2>How it works</h2>
+  <ul>
+    <li><strong>Plans:</strong> cost to cover = the plan price per month. Included volume = plan price ÷ our verified cost per unit (the vendor’s credits or minutes). If your volume is above that, the plan is listed under “Cannot cover”. Annual plans show the monthly equivalent and say so.</li>
+    <li><strong>APIs:</strong> cost to cover = your volume × the published rate per unit.</li>
+    <li><strong>No guesses:</strong> promotional prices and figures under review are excluded. Tools with no published cost per unit are never ranked, only flagged. Re-rolls, taxes and top-ups are not included.</li>
+    <li><strong>Currency:</strong> prices are in USD from vendor pages. If you pick EUR or GBP in the header, your budget is converted to USD at the ECB reference rate and results are approximate conversions. See the <a href="/methodology/#currency">methodology</a>.</li>
+  </ul>
+  <p class="mut">Related: <a href="/calculators/">all calculators</a> · <a href="/compare/">compare tools side by side</a> · <a href="/cheapest-ai-for/">cheapest AI by use case</a> · {Object.values(CAT).slice(0, 3).map((c) => <><a href={`/${c.slug}/cheapest/`}>{c.name} cheapest</a> · </>)}<a href="/methodology/">methodology</a></p>
+  <h2>Questions</h2>
+  {faq.map((f) => <><h3>{f.q}</h3><p>{f.a}</p></>)}
+  <script is:inline src="/js/budget.js" defer></script>
+</Base>

@@ -1,0 +1,55 @@
+---
+import Base from '../../layouts/Base.astro';
+import Faq from '../../components/Faq.astro';
+import Icon from '../../components/Icon.astro';
+import { LLM_VS, llmVsSlug, llmVsThin, modelById, providerById, providerUrl, modelUrl, usdTok, usdAmt, ctxLabel, type LlmModel } from '../../lib/llm';
+export function getStaticPaths() { return LLM_VS.map(([a, b]) => ({ params: { pair: llmVsSlug(a, b) }, props: { A: modelById(a)!, B: modelById(b)! } })); }
+const { A, B } = Astro.props as { A: LlmModel; B: LlmModel };
+const thin = llmVsThin(A, B);
+const PA = providerById(A.provider)!, PB = providerById(B.provider)!;
+const rows: [string, (m: LlmModel) => string, (m: LlmModel) => number | null][] = [
+  ['Input / 1M tokens', (m) => usdTok(m.input), (m) => m.input],
+  ['Output / 1M tokens', (m) => usdTok(m.output), (m) => m.output],
+  ['Cached input / 1M', (m) => m.cached_input !== null ? usdTok(m.cached_input) : 'not published', (m) => m.cached_input],
+  ['Batch (input / output)', (m) => m.batch_input !== null ? `${usdTok(m.batch_input)} / ${usdTok(m.batch_output)}` : m.batch_discount_pct ? `${m.batch_discount_pct}% off` : 'not published', () => null],
+  ['Context window', (m) => m.context ? `${ctxLabel(m.context)} tokens` : 'not stated', () => null],
+  ['1M tokens, 3:1 input/output', (m) => usdTok(m.blended_1m), (m) => m.blended_1m],
+  ['1,000 words written', (m) => usdAmt(m.cost_1k_words), (m) => m.cost_1k_words],
+  ['Chatbot, 10,000 messages / month', (m) => usdAmt(m.cost_chatbot_10k), (m) => m.cost_chatbot_10k],
+];
+const [lo, hi] = A.blended_1m <= B.blended_1m ? [A, B] : [B, A];
+const x = hi.blended_1m / lo.blended_1m;
+const tie = A.blended_1m === B.blended_1m;
+const sameIn = A.input === B.input, sameOut = A.output === B.output;
+const inCheaper = A.input <= B.input ? A : B, outCheaper = A.output <= B.output ? A : B;
+const wpw = A.words_per_token !== B.words_per_token ? (A.cost_1k_words <= B.cost_1k_words ? [A, B] : [B, A]) : null;
+const tokNote = wpw ? ` Per word, though, ${wpw[0].name} comes out cheaper (${usdAmt(wpw[0].cost_1k_words)} vs ${usdAmt(wpw[1].cost_1k_words)} per 1,000 words written), based on each vendor’s own words-per-token figure (${wpw[1].words_per_token} for ${wpw[1].name} vs ${wpw[0].words_per_token} for ${wpw[0].name}), so the same text uses more ${wpw[1].name} tokens.` : '';
+const verdict = thin ? 'One side of this comparison is under review, so we do not declare a cheaper model.' : tie && sameIn && sameOut ?
+  `${A.name} and ${B.name} have the same list price per token: ${usdTok(A.input)} input and ${usdTok(A.output)} output per 1M tokens.` + tokNote :
+  tie ? `${A.name} and ${B.name} cost the same on a typical 3:1 workload (${usdTok(A.blended_1m)} per 1M tokens), but ${inCheaper.name} has the cheaper input and ${outCheaper.name} the cheaper output.` + tokNote :
+  `${lo.name} is cheaper on a typical 3:1 workload: ${usdTok(lo.blended_1m)} vs ${usdTok(hi.blended_1m)} per 1M tokens, ${x.toFixed(1).replace(/\.0$/, '')}x less.` + (inCheaper !== outCheaper && !sameIn && !sameOut ? ` But ${inCheaper.name} has the cheaper input and ${outCheaper.name} the cheaper output, so very input-heavy jobs (long documents, chat history) can flip the result.` : '') + (wpw && wpw[0] !== lo ? tokNote : '');
+const faq = [
+  { q: `Is ${A.name} cheaper than ${B.name}?`, a: verdict },
+  { q: `How much does 1,000 words cost on ${A.name} vs ${B.name}?`, a: `${A.name}: ${usdAmt(A.cost_1k_words)}; ${B.name}: ${usdAmt(B.cost_1k_words)}, writing 1,000 words from a 200-word brief at ${A.words_per_token} and ${B.words_per_token} words per token respectively.` },
+  { q: 'Where do these prices come from?', a: `${PA.name}’s pricing page (checked ${A.checked_at}) and ${PB.name}’s pricing page (checked ${B.checked_at}). Standard list prices, no batch or caching discounts.` },
+];
+---
+<Base title={`${A.name} vs ${B.name} API pricing: which is cheaper?`} description={`${A.name} (${usdTok(A.input)}/${usdTok(A.output)}) vs ${B.name} (${usdTok(B.input)}/${usdTok(B.output)}) per 1M tokens: cost per 1,000 words, per chatbot month and per 1M tokens, from official pricing pages.`} crumbs={[{ name: 'Text / LLM', href: '/llm/' }, { name: `${A.name} vs ${B.name}`, href: `/llm/${llmVsSlug(A.id, B.id)}/` }]} ogSlug="llm" dateModified={[A.checked_at, B.checked_at].sort()[1]} noindex={thin} jsonld={[{ '@context': 'https://schema.org', '@type': 'FAQPage', mainEntity: faq.map((f) => ({ '@type': 'Question', name: f.q, acceptedAnswer: { '@type': 'Answer', text: f.a } })) }]}>
+  <h1>{A.name} vs {B.name}: API pricing</h1>
+  <p class="lead">{verdict}</p>
+  <div class="scroll"><table><thead><tr><th scope="col"></th><th scope="col" class="num"><a href={modelUrl(A)}>{A.name}</a><span class="sub">{PA.name}</span></th><th scope="col" class="num"><a href={modelUrl(B)}>{B.name}</a><span class="sub">{PB.name}</span></th></tr></thead><tbody>
+    {rows.map(([n, f, v]) => { const va = v(A), vb = v(B); const win = !thin && va !== null && vb !== null && va !== vb ? (va < vb ? 'A' : 'B') : null; return <tr><td>{n}</td><td class="num">{win === 'A' ? <span class="val">{f(A)}</span> : f(A)}</td><td class="num">{win === 'B' ? <span class="val">{f(B)}</span> : f(B)}</td></tr>; })}
+    <tr><td>Checked</td><td class="num"><a class="chip" href={A.source_url} rel="nofollow noopener" target="_blank">{A.checked_at}</a></td><td class="num"><a class="chip" href={B.source_url} rel="nofollow noopener" target="_blank">{B.checked_at}</a></td></tr>
+  </tbody></table></div>
+  <p class="mut">Highlighted = lower cost. Formulas: 3:1 mix = 0.75 × input + 0.25 × output; 1,000 words = (200 ÷ w × input + 1,000 ÷ w × output) ÷ 1M with w = words per token ({A.name}: {A.words_per_token}, {B.name}: {B.words_per_token}); chatbot = 10,000 × (1,500 × input + 300 × output) ÷ 1M.</p>
+  {[A, B].filter((m) => m.tier || m.notes.length).map((m) => <><h2>{m.name}: pricing details</h2><ul>{m.tier && <li>Prices shown are for {m.tier}.</li>}{m.notes.map((n) => <li>{n}</li>)}</ul></>)}
+  {[A, B].filter((m) => m.under_review).map((m) => <div class="note" role="note"><strong>{m.name} is under review:</strong> {m.review_reason}</div>)}
+  <h2>Pick by job</h2>
+  <ul>
+    <li><strong>Long documents or chat history (input-heavy):</strong> {sameIn ? `same input price on both (${usdTok(A.input)} per 1M).` : `${inCheaper.name} has the lower input price (${usdTok(inCheaper.input)} per 1M).`}</li>
+    <li><strong>Writing and code generation (output-heavy):</strong> {sameOut ? `same output price on both (${usdTok(A.output)} per 1M).` : `${outCheaper.name} has the lower output price (${usdTok(outCheaper.output)} per 1M).`}</li>
+    <li><strong>Repeated prompts:</strong> cached input is {A.cached_input !== null ? usdTok(A.cached_input) : 'not published'} on {A.name} and {B.cached_input !== null ? usdTok(B.cached_input) : 'not published'} on {B.name}.</li>
+  </ul>
+  <p><a href={modelUrl(A)}>{A.name} pricing</a> · <a href={modelUrl(B)}>{B.name} pricing</a> · <a href={providerUrl(PA)}>{PA.name}</a> · <a href={providerUrl(PB)}>{PB.name}</a> · <a href="/calculators/llm-cost/">Calculator</a></p>
+  <Faq items={faq} />
+</Base>

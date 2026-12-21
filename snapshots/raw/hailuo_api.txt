@@ -1,0 +1,685 @@
+Pricing Overview - MiniMax API Docs 
+ Documentation Index
+ Fetch the complete documentation index at: /docs/llms.txt 
+ Use this file to discover all available pages before exploring further.
+ Skip to main content 
+ MiniMax M4 Flagship Released! Learn more → 
+ MiniMax API Docs home page 
+ Search...
+ ⌘ K 
+ Contact Sales 
+ Console 
+ Console 
+ Search... 
+ Navigation 
+ Pricing Overview
+ Developer Guides 
+ API 
+ M Plan 
+ Pricing 
+ Release Notes 
+ Developer Program 
+ Pricing Overview 
+ On this page 
+ Back to top LLM 
+ Video H3 Series Flagship Models 
+ H3 Series Extended Models 
+ Video Regeneration 
+ Context-IR 
+ Image Image Generation 
+ Example cost per generated image 
+ H3-Image-Context-IR (Prompt Enhancement) 
+ Audio 
+ MCP 
+ Server Tools 
+ Audio 
+ Payment Methods Compare Billing Options 
+ Before You Buy 
+ Pay-as-you-go Billing How Billing Works 
+ How Charges Are Calculated 
+ Package Usage Rules Coverage 
+ How Points Are Used 
+ Package Terms and Usage Limits 
+ FAQ Billing and Usage 
+ Pricing Overview
+ Copy page Copy page 
+ Copy page Copy page 
+ Pricing Overview 
+ Model Pricing LLM Video Image Audio 
+ Tool Pricing MCP Server Tools 
+ Packages Audio 
+ Billing Guides Payment Methods Pay-as-you-go Billing Package Usage Rules FAQ 
+ Pricing navigation
+ Pricing Overview 
+ Model Pricing LLM Video Image Audio 
+ Tool Pricing MCP Server Tools 
+ Packages Audio 
+ Billing Guides Payment Methods Pay-as-you-go Billing Package Usage Rules FAQ 
+ Explore MiniMax model and tool pricing, choose an Audio Package, or learn about billing. 
+ LLM 
+ Recharge Now Model 
+ Input 
+$ / M tokens
+ Output 
+$ / M tokens
+ Prompt caching Read 
+$ / M tokens
+ MiniMax-M4 
+ $0.80
+ $3.10
+ $0.05
+ MiniMax-M3.1-Flash 
+ $0.15
+ $0.60
+ $0.015
+ Note: 
+ The billing item is token count; the token-to-character ratio varies slightly depending on the usage scenario, subject to actual consumption
+ Token to English word ratio (estimate): approximately 750 English words consume 1000 tokens
+ Legacy Models
+ Standard
+ Priority*
+ Model 
+ Input 
+$ / M tokens
+ Output 
+$ / M tokens
+ Prompt caching Read 
+$ / M tokens
+ MiniMax-M3 
+≤ 512k input tokens
+ Permanent 50% off 
+ $0.60 $0.30 
+ $2.40 $1.20 
+ $0.12 $0.06 
+ MiniMax-M3 
+> 512k input tokens*
+ Permanent 50% off 
+ $1.20 $0.60 
+ $4.80 $2.40 
+ $0.24 $0.12 
+ Model 
+ Input 
+$ / M tokens
+ Output 
+$ / M tokens
+ Prompt caching Read 
+$ / M tokens
+ MiniMax-M3 
+≤ 512k input tokens
+ Permanent 50% off 
+ $0.90 $0.45 
+ $3.60 $1.80 
+ $0.18 $0.09 
+ MiniMax-M3 
+> 512k input tokens
+ Permanent 50% off 
+ $1.80 $0.90 
+ $7.20 $3.60 
+ $0.36 $0.18 
+ * Priority provides priority admission for faster response times and improved request reliability. Set service_tier to priority to enable it. Pricing is 1.5x standard. 
+ Video 
+ Recharge Now H3 Series Flagship Models 
+ Model
+ Output Resolution
+ Output Video
+ per second 
+ Input Video
+ per second 
+ Input Image
+ per image
+beyond free quota 
+ MiniMax-H3 
+ Quality first, for high-quality video creation. 
+ 2K
+ $0.13
+ $0.13
+ $0.04
+ 768P
+ $0.08
+ $0.08
+ $0.04
+ MiniMax-H3-Highspeed 
+ Balances quality and speed, for everyday content creation. 
+ 768P
+ $0.06
+ $0.06
+ $0.03
+ 480P
+ $0.04
+ $0.04
+ $0.03
+ MiniMax-H3-Lite 
+ Lower cost, for creative exploration and batch generation. 
+ 768P
+ $0.04
+ $0.04
+ $0.02
+ 480P
+ $0.025
+ $0.025
+ $0.02
+ Image input : The first 5 images per task are free; additional images are billed per image. The unit price does not vary with image or output video resolution.
+ Video input : Billed by input duration at the output resolution of the selected model.
+ Task types : For the same model and resolution, all task types share the same unit price. Audio input is free.
+ View flagship model task types
+ Model
+ Text-to-video t2v
+ Image-to-video i2v
+ First & last frame fl2v
+ Reference ref
+ MiniMax-H3
+ Supported
+ Supported
+ Supported
+ Image, video, audio
+ MiniMax-H3-Highspeed
+ Supported
+ Supported
+ Supported
+ Image, video, audio
+ MiniMax-H3-Lite
+ Supported
+ Supported
+ Supported
+ Image, video, audio
+ H3 Series Extended Models 
+ Model
+ Output Resolution
+ Task Type
+ Output Video
+ per second 
+ Input Video
+ per second 
+ Input Image
+ per image 
+ MiniMax-H3-Max 
+ Provider: fal 
+ 768P
+ All
+ $0.08
+ $0.143
+ $0.074
+ first 2 free 
+ 480P
+ All
+ $0.05
+ $0.0553
+ MiniMax-H3-Max-Turbo 
+ Provider: fal 
+ 768P
+ t2v / i2v
+ $0.04
+ —
+ $0.06
+ first 2 free 
+ reference
+ $0.08
+ $0.12
+ 480P
+ t2v / i2v
+ $0.025
+ —
+ reference
+ $0.05
+ $0.04
+ MiniMax-H3-MG 
+ Provider: MachGen 
+ 2K
+ t2v / i2v
+ $0.10
+ —
+ Free
+ reference
+ $0.12
+ $0.12
+ 768P
+ t2v / i2v
+ $0.04
+ —
+ reference
+ $0.06
+ $0.06
+ MiniMax-H3-NC 
+ Provider: Nunchux AI 
+ 768P
+ All
+ $0.03
+ $0.03
+ $0.015
+ first 5 free 
+ 480P
+ All
+ $0.022
+ $0.022
+ $0.011
+ first 5 free 
+ MiniMax-H3-RH 
+ Provider: RunningHub 
+ 480P
+ All
+ $0.038
+ $0.038
+ $0.04
+ first 5 free 
+ Image input : The free quota applies per task; additional images are billed per image.
+ Video input : Applies to reference tasks only. Billed by input duration at the output resolution of the selected model.
+ Audio input : Free for all extended models.
+ MiniMax-H3-RH : Request with model=MiniMax-H3 and resolution=480P ; there is no separate model name.
+ View extended model task types
+ Model
+ Text-to-video t2v
+ Image-to-video i2v
+ First & last frame fl2v
+ Reference ref
+ MiniMax-H3-Max
+ Supported
+ Supported
+ Supported
+ Image, video, audio
+ MiniMax-H3-Max-Turbo
+ Supported
+ Supported
+ Supported
+ Image, video, audio
+ MiniMax-H3-MG
+ Supported
+ Supported
+ Supported
+ Image, video, audio
+ MiniMax-H3-NC
+ Supported
+ Supported
+ Supported
+ Image, video, audio
+ MiniMax-H3-RH
+ Supported
+ Supported
+ Supported
+ Image, video, audio
+ Video Regeneration 
+ Regenerate a 768P video produced by MiniMax-H3 into 2K. Model / API 
+ Spec 
+ Output Video 
+ per second 
+ Input Video 
+ per second 
+ Input Image 
+ per image
+beyond free quota 
+ MiniMax-H3-Regeneration
+ 768P → 2K
+ $0.05
+ $0.05
+ $0.025
+ Input materials from the original task are billed again: the first 5 images are free and additional images are billed per image; video is billed by the original input duration; audio is free.
+ The regeneration fee is charged separately from the original task fee and includes the regenerated video output fee and input material fees.
+ Context-IR 
+ Model / API 
+ Input Price 
+ per M tokens 
+ Output Price 
+ per M tokens 
+ MiniMax-H3-Context-IR
+ $0.90
+ $3.60
+ Legacy Models
+ Model
+ Price
+ MiniMax-Hailuo-2.3-Fast
+ $0.19 per 768P, 6s video
+ MiniMax-Hailuo-2.3-Fast
+ $0.32 per 768P, 10s video
+ MiniMax-Hailuo-2.3-Fast
+ $0.33 per 1080P, 6s video
+ MiniMax-Hailuo-2.3
+ $0.28 per 768P, 6s video
+ MiniMax-Hailuo-2.3
+ $0.56 per 768P, 10s video
+ MiniMax-Hailuo-2.3
+ $0.49 per 1080P, 6s video
+ MiniMax-Hailuo-02
+ $0.28 per 768P, 6s video
+ MiniMax-Hailuo-02
+ $0.56 per 768P, 10s video
+ MiniMax-Hailuo-02
+ $0.49 per 1080P, 6s video
+ MiniMax-Hailuo-02
+ $0.10 per 512P, 6s video
+ MiniMax-Hailuo-02
+ $0.15 per 512P, 10s video
+ Image 
+ Recharge Now 🔔 
+ Limited-Time Offer: 50% Off 4K Image Generation: Enjoy 50% off the total request cost for MiniMax-H3-Image and MiniMax-H3-Image-Highspeed when the final delivered image has at least 16,600,000 pixels (width × height). 
+ Image Generation 
+ Model 
+ Input Text 
+$ / M tokens
+ Input Image 
+$ / M tokens
+ Output Image 
+$ / M tokens
+ MiniMax-H3-Image 
+Standard
+ $2.30
+ $1.50
+ $3.80
+ MiniMax-H3-Image-Highspeed 
+Highspeed
+ $2.30
+ $3.00
+ $7.60
+ Example cost per generated image 
+ Standard
+ Highspeed
+ Model: MiniMax-H3-Image Task
+ Input image
+(each)
+ Output image
+ Example total cost
+$ / image
+ Text-to-image
+ None
+ 1K (1024 × 1024)
+ $0.02179
+ Text-to-image
+ None
+ 2K (2048 × 2048)
+ $0.02333
+ Text-to-image
+ None
+ 4K (4096 × 4096)
+ $0.06879 $0.03439 
+ Limited-time 50% off 
+ Image editing (1 reference image)
+ 1K (1024 × 1024)
+ 1K (1024 × 1024)
+ $0.02654
+ Image editing (1 reference image)
+ 1K (1024 × 1024)
+ 2K (2048 × 2048)
+ $0.02658
+ Image editing (1 reference image)
+ 1K (1024 × 1024)
+ 4K (4096 × 4096)
+ $0.07312 $0.03656 
+ Limited-time 50% off 
+ Image editing (3 reference images)
+ 1K (1024 × 1024)
+ 1K (1024 × 1024)
+ $0.03563
+ Image editing (3 reference images)
+ 1K (1024 × 1024)
+ 2K (2048 × 2048)
+ $0.04177
+ Image editing (3 reference images)
+ 1K (1024 × 1024)
+ 4K (4096 × 4096)
+ $0.07914 $0.03957 
+ Limited-time 50% off 
+ Model: MiniMax-H3-Image-Highspeed Task
+ Input image
+(each)
+ Output image
+ Example total cost
+$ / image
+ Text-to-image
+ None
+ 1K (1024 × 1024)
+ $0.03529
+ Text-to-image
+ None
+ 2K (2048 × 2048)
+ $0.03622
+ Text-to-image
+ None
+ 4K (4096 × 4096)
+ $0.13001 $0.06501 
+ Limited-time 50% off 
+ Image editing (1 reference image)
+ 1K (1024 × 1024)
+ 1K (1024 × 1024)
+ $0.04525
+ Image editing (1 reference image)
+ 1K (1024 × 1024)
+ 2K (2048 × 2048)
+ $0.04576
+ Image editing (1 reference image)
+ 1K (1024 × 1024)
+ 4K (4096 × 4096)
+ $0.13673 $0.06837 
+ Limited-time 50% off 
+ Image editing (3 reference images)
+ 1K (1024 × 1024)
+ 1K (1024 × 1024)
+ $0.06037
+ Image editing (3 reference images)
+ 1K (1024 × 1024)
+ 2K (2048 × 2048)
+ $0.06069
+ Image editing (3 reference images)
+ 1K (1024 × 1024)
+ 4K (4096 × 4096)
+ $0.15407 $0.07703 
+ Limited-time 50% off 
+ The amounts above are illustrative estimates for generating a single image; even with the same input and output resolutions, actual costs may vary depending on the number of text input tokens in each request. Text input tokens include those generated by prompt enhancement. 
+ H3-Image-Context-IR (Prompt Enhancement) 
+ Model / API 
+ Input 
+$ / M tokens
+ H3-Image-Context-IR
+ $2.30
+ Legacy Models
+ Model
+ Price
+ image-01
+image-01-live
+ $0.0035 per image
+ Audio 
+ Recharge Now Automatic Speech Recognition (ASR) API 
+ Endpoint 
+ Description 
+ Price 
+ Speech Recognition
+ Speech-to-Text
+ Audio-to-text transcription with streaming, speaker diarization, and subtitle (srt/vtt) export.
+ $0.38 / hour
+ Text-to-Speech (TTS) API 
+ Model 
+ Description 
+ Price 
+ T2A (Sync)
+ speech-2.8-hd
+ Real-time synthesis with volume/pitch/speed/mixing controls and bitrate/sample-rate options. Best for short-form conversational audio.
+ $100 / M characters
+ T2A (Sync)
+ speech-2.8-turbo
+ Same capabilities as hd, optimized for speed and cost.
+ $60 / M characters
+ T2A Async 
+ speech-2.8-hd
+ Asynchronous long-form synthesis, up to 1M characters per request, retrieved asynchronously.
+ $100 / M characters
+ T2A Async 
+ speech-2.8-turbo
+ Same capabilities as hd, optimized for speed and cost.
+ $60 / M characters
+ Voice Management API 
+ Description 
+ Price 
+ Notes 
+ Voice Design 
+ Generate a voice (voice_id) from a natural-language description; usable in both sync and async T2A endpoints.
+ $3 per voice
+ Charged when the designed voice is first used for synthesis, not at generation time. In-API preview synthesis is billed at $60 / M characters.
+ Rapid Voice Cloning 
+ LLM-powered voice cloning that produces a high-fidelity replica in seconds, without long high-quality reference audio.
+ $1.5 per voice
+ Charged when the cloned voice is first used for synthesis, not at cloning time. Preview characters are billed at the selected preview model’s rate.
+ Legacy Models
+ API
+ Model
+ Price
+ T2A 
+ speech-2.6-turbo / speech-02-turbo
+ $60/M characters
+ T2A 
+ speech-2.6-hd / speech-02-hd
+ $100/M characters
+ MCP 
+ Recharge Now Model
+ Input Price
+ API-vlm 
+ $0.01 / request
+ When API-vlm is called through M Plan, usage deducts from the included M Plan quota according to its pay-as-you-go price. If the included quota is exhausted and purchased Credits are available, additional usage can be automatically covered by purchased Credits. Server Tools 
+ Recharge Now Server Tool
+ Description
+ Price
+ web_search 
+ Web search; the model runs the search on the server and answers based on the results. See Server Tools .
+ $0.01 / request
+ Audio 
+ Purchase Now Category
+ Starter
+ Standard
+ Pro
+ Scale
+ Business
+ Customer Pricing
+ Monthly Subscription 
+ $5
+ $30
+ $99
+ $249
+ $999
+ /
+ 3-month Subscription (10% off)
+ $13.5
+ $81
+ $267
+ $672
+ $2,697
+ /
+ Yearly Subscription (20% off)
+ $48
+ $288
+ $950
+ $2,390
+ $9,590
+ /
+ Audio points per month 
+ 100,000
+ 300,000
+ 1,100,000
+ 3,300,000
+ 20,000,000
+ As many audio points as you need
+ Functions 
+ • Voice slots: 10 
+• RPM: 10
+• Faster speed of generating speech
+• Supports T2A v2, T2A large v2 API 
+• Supports all speech models
+ • Voice slots: 100 
+• RPM: 50 
+• Faster speed of generating speech
+• Supports T2A v2, T2A large v2 API
+• Supports all speech models
+ • Voice slots: 250 
+• RPM: 200
+ • Faster speed of generating speech 
+• Supports T2A v2, T2A large v2 API 
+• Supports all speech models
+ • Voice slots: 500 
+• RPM: 500 
+• Faster speed of generating speech 
+• Supports T2A v2, T2A large v2 API 
+• Supports all speech models
+ • Voice slots: 800 
+• RPM: 800 
+• Faster speed of generating speech 
+• Supports T2A v2, T2A large v2 API 
+• Supports all speech models
+ • Unlimited RPM/TPM 
+• Priority access to model updates 
+• More voices and more cloning options 
+• Exclusive security and stability guarantees
+ Payment Methods 
+ MiniMax offers pay-as-you-go billing and Audio Packages. Choose a billing option based on the models you use, how much you expect to use them, and for how long. Compare Billing Options 
+ Feature
+ Pay-as-you-go
+ Audio Packages
+ Use cases
+ Use any MiniMax model or tool and pay for what you use, with the flexibility to support a wide range of business needs and API workloads.
+ For speech workloads where you expect to use the included audio points.
+ How you pay
+ Add funds to your account and pay for what you use
+ Purchase an Audio Package
+ Coverage
+ All MiniMax models and tools
+ All speech models
+ Billing units
+ Varies by model, configuration, and type of usage
+ Audio points per month
+ Get started
+ Recharge Now 
+ View Audio Packages 
+ Before You Buy 
+ Check the supported models, included points, and how long the package lasts. Audio Packages support all speech models. View Audio Packages · View Usage Rules Pay-as-you-go Billing 
+ With pay-as-you-go billing, you use standard Open Platform API keys and pay from your account balance based on usage. All prices are in USD. How Billing Works 
+ Payment: API usage charges are deducted from your account balance.
+ Billing units: Depending on the service, charges are based on tokens, characters, duration, images, voices, or requests. See the relevant pricing table for the exact unit.
+ Rates: Rates vary by model, API, and configuration. For example, LLM input length and service tier, or video output resolution, can affect pricing.
+ How Charges Are Calculated 
+ For each billing item, multiply actual usage by the applicable unit price. First, convert usage to the unit listed in the pricing table. For example, if a price is listed per million tokens, divide the token count by 1,000,000 before multiplying by the price. If a request includes multiple billing items, add their costs together. 
+ See Model Pricing and Tool Pricing for individual rates. Audio Packages are also available for speech models. To compare these options, see Payment Methods . Package Usage Rules 
+ Audio Packages include points for use with supported speech models and APIs. Before purchasing, check which models are supported, how many points are included, and how long the package lasts. Coverage 
+ Feature
+ Audio Packages
+ Supported models
+ All speech models
+ Supported APIs
+ T2A v2 and T2A large v2
+ Included points
+ Audio points per month
+ Package duration
+ 1 month, 3 months (10% off), or 1 year (20% off)
+ Plan details
+ Audio Packages 
+ How Points Are Used 
+ Starter, Standard, Pro, Scale, and Business each include a monthly allowance of audio points. The allowance varies by plan. See the Audio package pricing table for included points, voice slots, and rate limits. Package Terms and Usage Limits 
+ See the Audio package pricing table for available terms, monthly audio points, rate limits, and other plan features. FAQ 
+ Find answers to common questions about pay-as-you-go billing and Audio Packages. See the relevant pricing tables for exact prices and included features. Billing and Usage 
+ What’s the difference between the Standard and Priority service tiers for MiniMax-M3?
+ Priority gives your requests priority access for faster responses and improved reliability. It costs 1.5 times the Standard rate. To enable it, set service_tier to priority . See the LLM pricing tables for the rates that apply to each input length. 
+ Does video output pricing include charges for input media?
+ H3 video output and input media are billed separately. Images beyond the free allowance incur an additional charge. Input video is billed based on its duration and the output resolution. If you regenerate a video, the input media from the original task is billed again. See the video pricing tables for the applicable rates. 
+ How do I add funds and check usage and charges?
+ Visit the Recharge page to add funds to your account for pay-as-you-go API usage. View usage and charges on the API Usage page . 
+ Which models can I use with Audio Packages?
+ You can use Audio Packages with all speech models via the T2A v2 and T2A large v2 APIs. Before you buy, check the supported models, included points, and plan duration. For details, see Package Usage Rules . 
+ About Music Models
+ As of August 20, 2026, the music generation and lyrics generation APIs are no longer available to new users. Existing paying users can continue using these APIs. To generate music, visit MiniMax Audio or try the open-source MiniMax Music 3 model on Hugging Face or ModelScope . The following rates apply to existing paying users. Model 
+ Price 
+ Music-3.0
+ $0.15 per track (up to 5 minutes)
+ Music-2.6
+ $0.15 per track (up to 5 minutes)
+ Lyrics Generation
+ $0.01 per song
+ Music-2.5+
+ $0.15 per track (up to 5 minutes)
+ Music-2.5
+ $0.15 per track (up to 5 minutes)
+ Music-2.0
+ $0.03 per track (up to 5 minutes)
+ MiniMax API Docs home page discord x linkedin github 
+ Model
+ MiniMax M3.1 Flash MiniMax M3 MiniMax H3 MiniMax Speech 2.8 MiniMax Music 3.0 
+ Product
+ MiniMax Code MiniMax Design MiniMax Audio 
+ API Platform
+ Developer Docs M Plan Subscription Pricing Console Login Status 
+ Company
+ About Us News Investor Relations Careers 
+ {"docsConfig":{"theme":"mint","$schema":"https://mintlify.com/docs.json","name":"MiniMax API Docs","colors":{"primary":"#181E25","dark":"#181E25"},"logo":{"light":"https://mintcdn.com/minimax-cac98058/XYzsL2L2ynonu2Q_/logo/light.svg?fit=max\u0026auto=format\u0026n=XYzsL2L2ynonu2Q_\u0026q=85\u0026s=9c99bb2678d62388d8a4e7cce1750858","dark":"https://mintcdn.com/minimax-cac98058/XYzsL2L2ynonu2Q_/logo/dark.svg?fit=max\u0026auto=format\u0026n=XYzsL2L2ynonu2Q_\u0026q=85\u0026s=e62ef6e36d7512de91c8c48322614594","href":"https://minimax.io"},"favicon":"https://mintcdn.com/minimax-cac98058/3KE0RwwD41Lh3xt2/favicon.ico?fit=max\u0026auto=format\u0026n=3KE0RwwD41Lh3xt2\u0026q=85\u0026s=6a58247013972686c0a551c6c6b98d66","api":{"examples":{"prefill":true}},"appearance":{"default":"system","strict":false},"navbar":{"links":[{"href":"https://platform.minimax.io/contact-sales","label":"Contact Sales"}],"primary":{"type":"button","label":"Console","href":"https://platform.minimax.io/console/home"}},"footer":{"socials":{"discord":"https://www.minimax.io/discord","x":"https://x.com/MiniMax_AI","linkedin":"https://www.linkedin.com/company/minimax-ai","github":"https://github.com/MiniMax-AI"},"links":[{"header":"Model","items":[{"label":"MiniMax M3.1 Flash","href":"https://www.minimax.io/blog/minimax-m31f"},{"label":"MiniMax M3","href":"https://www.minimax.io/blog/minimax-m3"},{"label":"MiniMax H3","href":"https://www.minimax.io/blog/minimax-h3"},{"label":"MiniMax Speech 2.8","href":"https://www.minimax.io/news/minimax-speech-28"},{"label":"MiniMax Music 3.0","href":"https://www.minimax.io/blog/minimax-music-3-0-next-generation-open-weights-production-ready-versatile-music-model"}]},{"header":"Product","items":[{"label":"MiniMax Code","href":"https://agent.minimax.io/"},{"label":"MiniMax Design","href":"https://design.minimax.io/"},{"label":"MiniMax Audio","href":"https://www.minimax.io/audio"}]},{"header":"API Platform","items":[{"label":"Developer Docs","href":"https://platform.minimax.io/docs/guides/models-intro"},{"label":"M Plan Subscription","href":"https://www.minimax.io/m-plan"},{"label":"Pricing","href":"https://platform.minimax.io/docs/pricing/overview"},{"label":"Console Login","href":"https://platform.minimax.io/console/home"},{"label":"Status","href":"https://status.minimax.io/"}]},{"header":"Company","items":[{"label":"About Us","href":"https://www.minimax.io/about"},{"label":"News","href":"https://www.minimax.io/news"},{"label":"Investor Relations","href":"https://ir.minimax.io/"},{"label":"Careers","href":"https://www.minimax.io/careers"}]}]},"seo":{"metatags":{"title":"MiniMax API Docs","description":"MiniMax Open Platform developer documentation with model API references, integration guides, tool setup, and billing information for building AI applications.","charset":"UTF-8","canonical":"https://platform.minimax.io/docs","viewport":"width=device-width, initial-scale=1.0"},"indexing":"all"},"fonts":{"family":"DM Sans"},"icons":{"library":"lucide"},"integrations":{"telemetry":{"enabled":true},"cookies":{"key":"minimax_docs_feedback_consent","value":"v1:granted"}},"banner":{"content":"MiniMax M4 Flagship Released! [Learn more →](/docs/guides/text-generation)","dismissible":true},"contextual":{"options":["copy","view","mcp","cursor","vscode"],"display":"header"},"styling":{"latex":true},"navigation":{"pages":[]}},"deployment":{"deploymentMetadataValue":{"subdomain":"minimax-cac98058","hasAudioNarration":false,"actualSubdomain":"minimax-cac98058","customDomains":["platform.minimax.io"],"gitSource":{"type":"github","owner":"minimax-ai-dev","repo":"docs","deployBranch":"main","contentDirectory":"packages/docs-en","isPrivate":true,"mountPath":"","label":"","_id":"6b10be7f9ffae5051c404092"},"feedback":{"issues":false,"thumbs":true,"edits":false,"agentFeedback":true},"entitlements":{"AI_CHAT":{"status":"ENABLED"},"REMOVE_BRANDING":{"status":"ENABLED"},"CONTEXTUAL_FEEDBACK":{"status":"ENABLED"},"CODE_SNIPPET_FEEDBACK":{"status":"ENABLED"},"WEB_MCP":{"status":"ENABLED"},"NARRATION":{"status":"ENABLED"}},"buildId":"6b1285976bf89f5daeb325fc","clientVersion":"0.0.4453","searchFilterCounts":[{"language":"default","tag":"API","count":49},{"language":"default","tag":"Developer Guides","count":33},{"language":"default","tag":"Use Guides","count":23},{"language":"default","tag":"M Plan","count":20},{"language":"default","tag":"Speech","count":17},{"language":"default","tag":"LLM","count":14},{"language":"default","tag":"Guides","count":13},{"language":"default","tag":"Tools","count":9},{"language":"default","tag":"Legacy APIs","count":8},{"language":"default","tag":"Video","count":8}]},"assistantConfig":{"enableAskAiButton":false,"enableAskAiSearchBar":false},"basePath":"/docs","hasChatPermissions":false,"hasWebMcpPermissions":true,"toggles":[{"name":"kill-isr","enabled":true,"variant":{"name":"disabled","enabled":false,"feature_enabled":true},"impressionData":false},{"name":"agent-mintlify-slack","enabled":true,"variant":{"name":"disabled","enabled":false,"feature_enabled":true},"impressionData":false},{"name":"agent-integrations-settings","enabled":true,"variant":{"name":"disabled","enabled":false,"feature_enabled":true},"impressionData":false},{"name":"rbac-expansion","enabled":true,"variant":{"name":"disabled","enabled":false,"feature_enabled":true},"impressionData":false},{"name":"automations-pr-grouping","enabled":true,"variant":{"name":"disabled","enabled":false,"feature_enabled":true},"impressionData":false},{"name":"custom-prefix","enabled":true,"variant":{"name":"disabled","enabled":false,"feature_enabled":true},"impressionData":false},{"name":"analytics-v7","enabled":true,"variant":{"name":"disabled","enabled":false,"feature_enabled":true},"impressionData":false},{"name":"user-flows-analytics","enabled":true,"variant":{"name":"disabled","enabled":false,"feature_enabled":true},"impressionData":false},{"name":"no-publish-flow","enabled":true,"variant":{"name":"disabled","enabled":false,"feature_enabled":true},"impressionData":false},{"name":"snapshot-serving-live","enabled":true,"variant":{"name":"disabled","enabled":false,"feature_enabled":true},"impressionData":false},{"name":"stripTemperatureMiddleware","enabled":true,"variant":{"name":"disabled","enabled":false,"feature_enabled":true},"impressionData":false},{"name":"support-platform-pylon-zendesk","enabled":true,"variant":{"name":"disabled","enabled":false,"feature_enabled":true},"impressionData":false},{"name":"snapshot-serving","enabled":true,"variant":{"name":"disabled","enabled":false,"feature_enabled":true},"impressionData":false},{"name":"instant-rollback","enabled":true,"variant":{"name":"disabled","enabled":false,"feature_enabled":true},"impressionData":false},{"name":"granular-notifications-server","enabled":true,"variant":{"name":"disabled","enabled":false,"feature_enabled":true},"impressionData":false},{"name":"granular-notifications","enabled":true,"variant":{"name":"disabled","enabled":false,"feature_enabled":true},"impressionData":false},{"name":"automations-fable","enabled":true,"variant":{"name":"disabled","enabled":false,"feature_enabled":true},"impressionData":false},{"name":"fixed-ai-action-pricing","enabled":true,"variant":{"name":"disabled","enabled":false,"feature_enabled":true},"impressionData":false},{"name":"automation-resolve-merge-conflict","enabled":true,"variant":{"name":"disabled","enabled":false,"feature_enabled":true},"impressionData":false},{"name":"scoped-publishing","enabled":true,"variant":{"name":"disabled","enabled":false,"feature_enabled":true},"impressionData":false},{"name":"mintql","enabled":true,"variant":{"name":"disabled","enabled":false,"feature_enabled":true},"impressionData":false},{"name":"page-level-analytics","enabled":true,"variant":{"name":"disabled","enabled":false,"feature_enabled":true},"impressionData":false},{"name":"editor-version-history-v2","enabled":true,"variant":{"name":"disabled","enabled":false,"feature_enabled":true},"impressionData":false},{"name":"billing-page-v2","enabled":true,"variant":{"name":"disabled","enabled":false,"feature_enabled":true},"impressionData":false},{"name":"full-page-search","enabled":true,"variant":{"name":"disabled","enabled":false,"feature_enabled":true},"impressionData":false},{"name":"workspace-projects","enabled":true,"variant":{"name":"disabled","enabled":false,"feature_enabled":true},"impressionData":false},{"name":"fork-pr-previews","enabled":true,"variant":{"name":"disabled","enabled":false,"feature_enabled":true},"impressionData":false},{"name":"revalidation-jwt","enabled":true,"variant":{"name":"disabled","enabled":false,"feature_enabled":true},"impressionData":false},{"name":"hobby-abuse-scan","enabled":true,"variant":{"name":"disabled","enabled":false,"feature_enabled":true},"impressionData":false},{"name":"dashboard-inbox","enabled":true,"variant":{"name":"disabled","enabled":false,"feature_enabled":true},"impressionData":false},{"name":"turbopuffer-dual-write","enabled":true,"variant":{"name":"disabled","enabled":false,"feature_enabled":true},"impressionData":false},{"name":"approve-review-flow","enabled":true,"variant":{"name":"disabled","enabled":false,"feature_enabled":true},"impressionData":false},{"name":"editor-metadata","enabled":true,"variant":{"name":"disabled","enabled":false,"feature_enabled":true},"impressionData":false},{"name":"turbopuffer-serve","enabled":true,"variant":{"name":"disabled","enabled":false,"feature_enabled":true},"impressionData":false},{"name":"live-agents","enabled":true,"variant":{"name":"disabled","enabled":false,"feature_enabled":true},"impressionData":false},{"name":"starter-pricing","enabled":true,"variant":{"name":"control","enabled":true,"payload":{"type":"string","value":"control"},"feature_enabled":true},"impressionData":false},{"name":"llms-txt-v2","enabled":true,"variant":{"name":"disabled","enabled":false,"feature_enabled":true},"impressionData":false}],"starterQuestions":[],"googleFontsInlined":true},"customCss":[{"filePath":"style.css","content":".audio-container{height:50px;margin:16px 0}.video-agent-templates{width:300px;height:180px;object-fit:cover}video{border-radius:12px}table{overflow-x:auto}th,td{vertical-align:middle!important}td .video-agent-templates{margin:0}#navbar .docs-platform-brand{display:inline-flex;align-items:center;flex-shrink:0}#navbar .docs-platform-name{margin-left:20px;padding-left:20px;border-left:1px solid #e5e7eb;color:#6b7280;font-size:14px;font-weight:400;line-height:20px;white-space:nowrap}.dark #navbar .docs-platform-name{border-color:#374151;color:#9ca3af}#topbar-cta-button>a>span,#navbar .docs-console-mobile>span{background-color:#242424;border-radius:8px}#topbar-cta-button>a:hover>span,#navbar .docs-console-mobile:hover>span{background-color:#3a3a3a}#navbar .docs-console-mobile{display:none}#navbar nav:has(#topbar-cta-button){margin-right:0}#navbar .navbar-link>a[href*=\"/contact-sales\"]{display:inline-flex;align-items:center;height:36px;padding:0 14px;border:1px solid #e5e7eb;border-radius:8px;background-color:#fff;color:#181e25;font-weight:500;white-space:nowrap}#navbar .navbar-link>a[href*=\"/contact-sales\"]:hover{border-color:#d1d5db;background-color:#f9fafb}.dark #navbar .navbar-link>a[href*=\"/contact-sales\"]{border-color:#374151;background-color:transparent;color:#fff}.dark #navbar .navbar-link>a[href*=\"/contact-sales\"]:hover{border-color:#4b5563;background-color:rgba(255, 255, 255, 0.06)}#navbar .navbar-link:has(>a[href*=\"/contact-sales\"]){margin-right:0;margin-inline-end:0}#navbar .navbar-link:has(>a[href*=\"/contact-sales\"])~#topbar-cta-button{margin-left:12px;margin-inline-start:12px}@media (max-width: 1023px){#navbar .docs-platform-name{margin-left:12px;padding-left:12px;font-size:12px}#navbar .docs-console-mobile{position:relative;display:inline-flex;align-items:center;flex-shrink:0;padding:8px 10px;font-size:12px;font-weight:500;white-space:nowrap}}@media (max-width: 480px){#navbar .docs-topbar-row{column-gap:4px}#navbar .docs-platform-brand .nav-logo{width:80px;height:auto}#navbar .docs-platform-name{max-width:60px;margin-left:8px;padding-left:8px;font-size:11px;line-height:14px;white-space:normal}#navbar .docs-console-mobile{padding:8px;font-size:11px}#navbar :has(>#search-bar-entry-mobile){gap:6px}#navbar #search-bar-entry-mobile{width:24px}}#content-container p{font-size:1rem;line-height:1.5rem}.eyebrow{text-transform:uppercase}.method-nav-pill>span{font-weight:400}*:has(>.method-pill){border:none}.navbar-link>a{font-weight:400}.nav-tabs-item{font-weight:400}.nav-tabs-item.text-gray-800{font-weight:500}*:has(>.navbar-link)>.navbar-link:first-child>a{color:#181e25;font-weight:500}.dark *:has(>.navbar-link)>.navbar-link:first-child>a{color:#fff}#navbar,#sidebar{letter-spacing:0.02em}.callout{margin-top:2rem;margin-bottom:2rem}#content:has(>.model-retirement-notice:first-child){margin-top:1rem}.callout.model-retirement-notice{margin-top:0}.mplan-tool-intro{margin:16px 0;padding:12px 16px;border-left:4px solid #d97706;border-radius:6px;background:#fffbeb}.dark .mplan-tool-intro{background:rgba(120, 53, 15, 0.22);color:#e5e7eb}.dark .mplan-tool-intro a{color:#fbbf24!important;border-bottom-color:#fbbf24!important}.card span{line-height:1.4rem;margin-top:8px!important}#banner a{border-bottom-color:#181E25;color:#FFF}#footer a[href=\"mailto:api@minimax.io\"] svg{-webkit-mask-image:url('https://filecdn.minimax.chat/public/45f6ad6e-f42e-45ed-938e-7de67bfd367f.svg')!important;mask-image:url('https://filecdn.minimax.chat/public/45f6ad6e-f42e-45ed-938e-7de67bfd367f.svg')!important}#sidebar:has(a[href$=\"/pricing/overview\"]),#sidebar:has(a[href$=\"/pricing/overview/\"]){visibility:hidden}.pricing-sidebar-navigation{display:none}@media (min-width: 1024px){#content:has([data-pricing-sidebar]){container-type:normal;contain:none;isolation:auto}.pricing-sidebar-navigation{--pricing-sidebar-top: calc(var(--mintlify-slot-header-height, calc(4rem + var(--topbar-tabs-height, 3rem))) + var(--banner-height, 0px));display:block;position:fixed;z-index:20;top:var(--pricing-sidebar-top);left:max(2rem, calc((100vw - 92rem) / 2 + 2rem));width:var(--sidebar-width, 18rem);height:calc(100dvh - var(--pricing-sidebar-top));box-sizing:border-box;overflow-y:auto;overscroll-behavior:contain;padding:40px 24px 32px 0;margin:0}}[data-pricing-overview-active] [data-pricing-original]{display:none!important}.pricing-anchor-navigation{font-size:14px;line-height:1.5}.pricing-navigation-group+.pricing-navigation-group{margin-top:28px}.pricing-navigation-title{display:block;margin:0 0 10px;padding-left:16px;color:#111827;font-size:inherit;font-weight:600;line-height:1.5}.pricing-anchor-navigation .pricing-anchor-link{display:block;padding:6px 12px 6px 16px;margin:1px 0;border:0;border-radius:12px;color:#374151;line-height:1.5;text-decoration:none;overflow-wrap:anywhere}.pricing-anchor-navigation .pricing-anchor-link:hover{background:rgba(75, 85, 99, .05);color:#111827}.pricing-anchor-navigation .pricing-anchor-link[aria-current=\"location\"]{background:rgba(24, 30, 37, .075);color:#181e25;font-weight:600}.pricing-anchor-link:focus-visible{outline:2px solid currentColor;outline-offset:-2px}.pricing-section-toc{font-size:14px;line-height:1.5}.pricing-toc-title{margin-bottom:12px;color:#374151;font-weight:500}.pricing-section-toc .pricing-anchor-link{display:block;border:0;padding:5px 0 5px 12px;border-left:1px solid #e5e7eb;color:#6b7280;text-decoration:none;overflow-wrap:anywhere}.pricing-section-toc .pricing-anchor-link[aria-current=\"location\"]{border-left:2px solid #181e25;color:#181e25;font-weight:500}.pricing-mobile-navigation{display:none}#pricing-document .pricing-section,#pricing-document .pricing-section [id]{scroll-margin-top:10rem}.dark .pricing-navigation-title,.dark .pricing-toc-title{color:#e5e7eb}.dark .pricing-anchor-navigation .pricing-anchor-link,.dark .pricing-section-toc .pricing-anchor-link{color:#9ca3af}.dark .pricing-anchor-navigation .pricing-anchor-link:hover{background:rgba(229, 231, 235, .05);color:#d1d5db}.dark .pricing-anchor-navigation .pricing-anchor-link[aria-current=\"location\"]{background:rgba(229, 231, 235, .1);color:#f3f4f6}.dark .pricing-section-toc .pricing-anchor-link{border-left-color:#374151}.dark .pricing-section-toc .pricing-anchor-link[aria-current=\"location\"]{border-left-color:#e5e7eb;color:#e5e7eb}@media (max-width: 1023px){#pricing-document .pricing-mobile-navigation{display:block;margin:0 0 24px}#pricing-document .pricing-mobile-navigation>.accordion{margin-bottom:0}#pricing-document .pricing-mobile-navigation .pricing-anchor-navigation{max-height:min(65vh, 560px);overflow-y:auto;padding:8px 12px 20px;overscroll-behavior:contain}}#pricing-document>.pricing-section{margin-top:56px;padding-top:40px;border-top:1px solid #e5e7eb}#pricing-document>.pricing-overview+.pricing-section{margin-top:36px;border-top:0}#pricing-document>.pricing-section>h2:first-child{margin-top:0}#pricing-document .pricing-overview>span[data-as=\"p\"],#pricing-document .pricing-section>span[data-as=\"p\"]{display:block;margin:1em 0}.dark #pricing-document>.pricing-section{border-color:#374151}@media (max-width: 767px){#pricing-document>.pricing-section{margin-top:40px;padding-top:28px}}#pricing-document section[id=\"models/text\"] table{table-layout:fixed;width:100%}#pricing-document section[id=\"models/text\"] table th:first-child,#pricing-document section[id=\"models/text\"] table td:first-child{width:32%}#pricing-document section[id=\"models/video\"] table{table-layout:fixed;width:100%}#pricing-document section[id=\"models/video\"] table th:first-child,#pricing-document section[id=\"models/video\"] table td:first-child{width:30%}#pricing-document .video-price-table,#pricing-document .video-task-table{display:table;table-layout:fixed;width:100%}#pricing-document .video-price-table td:has(>strong)+td,#pricing-document .video-price-table tbody tr:not(:has(strong))>td:first-child{padding-left:24px}#pricing-document .video-price-table thead th:nth-child(2){padding-left:24px}.restricted-doc{--restricted-border: rgba(15, 23, 42, .12);--restricted-border-strong: rgba(15, 23, 42, .18);--restricted-muted: #64748b;--restricted-surface: rgba(15, 23, 42, .035);--restricted-surface-hover: rgba(15, 23, 42, .055);--restricted-link: #2563eb;color:inherit}.dark .restricted-doc{--restricted-border: rgba(255, 255, 255, .12);--restricted-border-strong: rgba(255, 255, 255, .18);--restricted-muted: #94a3b8;--restricted-surface: rgba(255, 255, 255, .045);--restricted-surface-hover: rgba(255, 255, 255, .07);--restricted-link: #60a5fa}.restricted-doc-loading{min-height:12rem;display:flex;align-items:center;justify-content:center}.restricted-doc-spinner{width:1.75rem;height:1.75rem;border:2px solid rgba(98,112,132,.24);border-top-color:#627084;border-radius:50%;animation:restricted-doc-spin .75s linear infinite}@keyframes restricted-doc-spin{to{transform:rotate(360deg)}}@media (prefers-reduced-motion: reduce){.restricted-doc-spinner{animation-duration:1.5s}}.restricted-doc>h1{margin:0 0 .75rem;font-size:2.25rem;line-height:1.2;font-weight:700;letter-spacing:-.025em}.restricted-doc-description{margin:0 0 2rem;color:var(--restricted-muted);font-size:1.05rem;line-height:1.7}.restricted-doc h2,.restricted-doc h3,.restricted-doc h4{scroll-margin-top:6rem;font-weight:650;letter-spacing:-.015em}.restricted-doc h2{margin:2.75rem 0 1rem;padding-top:.25rem;font-size:1.65rem;line-height:1.35}.restricted-doc h3{margin:2.1rem 0 .75rem;font-size:1.3rem;line-height:1.4}.restricted-doc h4{margin:1.6rem 0 .5rem;font-size:1.1rem;line-height:1.45}.restricted-doc>p{margin:1rem 0}.restricted-doc p,.restricted-doc li{line-height:1.75}.restricted-doc ul,.restricted-doc ol{margin:1rem 0;padding-left:1.5rem}.restricted-doc li{padding-left:.15rem}.restricted-doc li+li{margin-top:.3rem}.restricted-doc li>p{margin:.25rem 0}.restricted-doc a{color:var(--restricted-link);text-decoration:underline;text-decoration-color:color-mix(in srgb, var(--restricted-link) 35%, transparent);text-underline-offset:.2em}.restricted-doc a:hover{text-decoration-color:currentColor}.restricted-doc :not(pre)>code{padding:.15rem .4rem;border:1px solid var(--restricted-border);border-radius:.35rem;background:var(--restricted-surface);font-size:.875em;font-weight:500}.restricted-doc-table-wrap{max-width:100%;margin:1.5rem 0;overflow-x:auto;border:1px solid var(--restricted-border-strong);border-radius:.75rem}.restricted-doc table{width:100%;border-collapse:separate;border-spacing:0;font-size:.925rem;line-height:1.55}.restricted-doc th,.restricted-doc td{min-width:7rem;padding:.75rem 1rem;border-bottom:1px solid var(--restricted-border);vertical-align:top;text-align:left}.restricted-doc th+th,.restricted-doc td+td{border-left:1px solid var(--restricted-border)}.restricted-doc th{background:var(--restricted-surface);font-weight:600;color:inherit}.restricted-doc tbody tr{transition:background-color .15s ease}.restricted-doc tbody tr:hover{background:var(--restricted-surface-hover)}.restricted-doc tr:last-child td{border-bottom:0}.restricted-doc-code{position:relative;margin:1.5rem 0;border:1px solid rgba(255,255,255,.09);border-radius:.75rem;background:#0f172a;color:#e5e7eb;box-shadow:0 1px 2px rgba(15,23,42,.08);overflow:hidden}.restricted-doc-code pre{margin:0;padding:1.1rem 1.2rem;overflow-x:auto;background:transparent}.restricted-doc-code code{display:block;min-width:max-content;padding-right:3.5rem;font-size:.85rem;line-height:1.7;white-space:pre;tab-size:2}.restricted-doc-code button{position:absolute;z-index:1;top:.65rem;right:.65rem;padding:.3rem .6rem;border:1px solid rgba(255,255,255,.16);border-radius:.4rem;background:rgba(30,41,59,.92);color:#cbd5e1;font-size:.75rem;line-height:1.25rem;cursor:pointer;transition:color .15s ease, border-color .15s ease, background-color .15s ease}.restricted-doc-code button:hover{border-color:rgba(255,255,255,.28);background:#334155;color:#fff}.restricted-doc-code .hljs-comment,.restricted-doc-code .hljs-quote{color:#7f8ea3;font-style:italic}.restricted-doc-code .hljs-keyword,.restricted-doc-code .hljs-selector-tag,.restricted-doc-code .hljs-literal,.restricted-doc-code .hljs-section,.restricted-doc-code .hljs-link{color:#c792ea}.restricted-doc-code .hljs-string,.restricted-doc-code .hljs-title,.restricted-doc-code .hljs-name,.restricted-doc-code .hljs-type,.restricted-doc-code .hljs-attribute,.restricted-doc-code .hljs-symbol,.restricted-doc-code .hljs-bullet,.restricted-doc-code .hljs-addition,.restricted-doc-code .hljs-variable,.restricted-doc-code .hljs-template-tag,.restricted-doc-code .hljs-template-variable{color:#addb67}.restricted-doc-code .hljs-number,.restricted-doc-code .hljs-meta,.restricted-doc-code .hljs-built_in,.restricted-doc-code .hljs-builtin-name,.restricted-doc-code .hljs-params{color:#f78c6c}.restricted-doc-code .hljs-attr,.restricted-doc-code .hljs-selector-id,.restricted-doc-code .hljs-selector-class,.restricted-doc-code .hljs-selector-attr,.restricted-doc-code .hljs-selector-pseudo{color:#ffcb6b}.restricted-doc-code .hljs-function,.restricted-doc-code .hljs-class .hljs-title{color:#82aaff}.restricted-doc-code .hljs-regexp,.restricted-doc-code .hljs-deletion{color:#ff5370}.restricted-doc-code .hljs-emphasis{font-style:italic}.restricted-doc-code .hljs-strong{font-weight:700}.restricted-doc-callout{margin:1.5rem 0;padding:.9rem 1rem;border:1px solid rgba(59,130,246,.22);border-radius:.65rem;background:rgba(59,130,246,.07)}.restricted-doc-callout>:first-child{margin-top:0}.restricted-doc-callout>:last-child{margin-bottom:0}.restricted-doc blockquote{margin:1.5rem 0;padding:.1rem 0 .1rem 1.1rem;border-left:2px solid var(--restricted-border-strong);color:var(--restricted-muted);font-style:italic}.restricted-doc blockquote>:first-child{margin-top:0}.restricted-doc blockquote>:last-child{margin-bottom:0}.restricted-doc-toc ul{margin:.6rem 0 0;padding:0;list-style:none}.restricted-doc-toc li{margin:.35rem 0;line-height:1.35}.restricted-doc-toc li[data-level=\"3\"]{padding-left:.75rem}.restricted-doc-toc li[data-level=\"4\"]{padding-left:1.5rem}.restricted-doc-toc a{color:var(--restricted-muted);text-decoration:none}.restricted-doc-toc a:hover{color:var(--restricted-link)}.restricted-doc-toc-title{font-weight:600}.restricted-doc-not-found{min-height:20rem;padding:4rem 0;text-align:center}.restricted-doc-not-found h1{font-size:3rem}@media (max-width: 768px){.restricted-doc>h1{font-size:1.85rem}.restricted-doc th,.restricted-doc td{min-width:6.5rem;padding:.65rem .75rem}.restricted-doc-code pre{padding:1rem}}"}]} 
+ {"page":{"pagePath":"pricing/overview","slug":"/pricing/overview","pageMetadata":{"title":"Pricing Overview","sidebarTitle":"Pricing Overview","description":null,"href":"/pricing/overview"},"pageType":"default","mdx":{"mdxSource":{"compiledSource":"\"use strict\";const{jsx:_jsx,jsxs:_jsxs}=arguments[0];const{useMDXComponents:_provideComponents}=arguments[0];function _createMdxContent(props){const _components={a:`a`,code:`code`,del:`del`,li:`li`,ol:`ol`,p:`p`,span:`span`,strong:`strong`,tbody:`tbody`,td:`td`,th:`th`,thead:`thead`,tr:`tr`,ul:`ul`,..._provideComponents(),...props.components},{Accordion,Heading,Info,Note,Tab,Table,Tabs,Warning}=_components;if(!Accordion)_missingMdxReference(`Accordion`,true);if(!Heading)_missingMdxReference(`Heading`,true);if(!Info)_missingMdxReference(`Info`,true);if(!Note)_missingMdxReference(`Note`,true);if(!Tab)_missingMdxReference(`Tab`,true);if(!Table)_missingMdxReference(`Table`,true);if(!Tabs)_missingMdxReference(`Tabs`,true);if(!Warning)_missingMdxReference(`Warning`,true);return _jsxs(`div`,{id:`pricing-document`,\"data-pricing-language\":`en`,\"data-pricing-overview-title\":`Pricing Overview`,children:[_jsxs(`div`,{role:`navigation`,className:`pricing-sidebar-navigation pricing-anchor-navigation not-prose`,\"data-pricing-sidebar\":``,\"aria-label\":`Pricing navigation`,children:[_jsx(`div`,{className:`pricing-navigation-group`,children:_jsx(`a`,{className:`pricing-anchor-link`,\"data-pricing-anchor\":`overview`,href:`#overview`,children:`Pricing Overview`})}),_jsxs(`div`,{className:`pricing-navigation-group`,\"data-pricing-group\":`models`,children:[_jsx(`span`,{className:`pricing-navigation-title`,children:`Model Pricing`}),_jsxs(`div`,{children:[_jsx(`a`,{className:`pricing-anchor-link`,\"data-pricing-anchor\":`models/text`,href:`#models/text`,children:`LLM`}),_jsx(`a`,{className:`pricing-anchor-link`,\"data-pricing-anchor\":`models/video`,href:`#models/video`,children:`Video`}),_jsx(`a`,{className:`pricing-anchor-link`,\"data-pricing-anchor\":`models/image`,href:`#models/image`,children:`Image`}),_jsx(`a`,{className:`pricing-anchor-link`,\"data-pricing-anchor\":`models/speech`,href:`#models/speech`,children:`Audio`})]})]}),_jsxs(`div`,{className:`pricing-navigation-group`,\"data-pricing-group\":`tools`,children:[_jsx(`span`,{className:`pricing-navigation-title`,children:`Tool Pricing`}),_jsxs(`div`,{children:[_jsx(`a`,{className:`pricing-anchor-link`,\"data-pricing-anchor\":`tools/mcp`,href:`#tools/mcp`,children:`MCP`}),_jsx(`a`,{className:`pricing-anchor-link`,\"data-pricing-anchor\":`tools/tools`,href:`#tools/tools`,children:`Server Tools`})]})]}),_jsxs(`div`,{className:`pricing-navigation-group`,\"data-pricing-group\":`packages`,children:[_jsx(`span`,{className:`pricing-navigation-title`,children:`Packages`}),_jsx(`div`,{children:_jsx(`a`,{className:`pricing-anchor-link`,\"data-pricing-anchor\":`packages/speech`,href:`#packages/speech`,children:`Audio`})})]}),_jsxs(`div`,{className:`pricing-navigation-group`,\"data-pricing-group\":`guides`,children:[_jsx(`span`,{className:`pricing-navigation-title`,children:`Billing Guides`}),_jsxs(`div`,{children:[_jsx(`a`,{className:`pricing-anchor-link`,\"data-pricing-anchor\":`guides/compare`,href:`#guides/compare`,children:`Payment Methods`}),_jsx(`a`,{className:`pricing-anchor-link`,\"data-pricing-anchor\":`guides/billing`,href:`#guides/billing`,children:`Pay-as-you-go Billing`}),_jsx(`a`,{className:`pricing-anchor-link`,\"data-pricing-anchor\":`guides/packages`,href:`#guides/packages`,children:`Package Usage Rules`}),_jsx(`a`,{className:`pricing-anchor-link`,\"data-pricing-anchor\":`guides/faq`,href:`#guides/faq`,children:`FAQ`})]})]})]}),_jsx(`div`,{className:`pricing-mobile-navigation not-prose`,children:_jsx(Accordion,{title:`Pricing navigation`,id:`pricing-navigation`,children:_jsxs(`div`,{role:`navigation`,className:`pricing-anchor-navigation`,\"aria-label\":`Pricing navigation`,children:[_jsx(`div`,{className:`pricing-navigation-group`,children:_jsx(`a`,{className:`pricing-anchor-link`,\"data-pricing-anchor\":`overview`,href:`#overview`,children:`Pricing Overview`})}),_jsxs(`div`,{className:`pricing-navigation-group`,\"data-pricing-group\":`models`,children:[_jsx(`span`,{className:`pricing-navigation-title`,children:`Model Pricing`}),_jsxs(`div`,{children:[_jsx(`a`,{className:`pricing-anchor-link`,\"data-pricing-anchor\":`models/text`,href:`#models/text`,children:`LLM`}),_jsx(`a`,{className:`pricing-anchor-link`,\"data-pricing-anchor\":`models/video`,href:`#models/video`,children:`Video`}),_jsx(`a`,{className:`pricing-anchor-link`,\"data-pricing-anchor\":`models/image`,href:`#models/image`,children:`Image`}),_jsx(`a`,{className:`pricing-anchor-link`,\"data-pricing-anchor\":`models/speech`,href:`#models/speech`,children:`Audio`})]})]}),_jsxs(`div`,{className:`pricing-navigation-group`,\"data-pricing-group\":`tools`,children:[_jsx(`span`,{className:`pricing-navigation-title`,children:`Tool Pricing`}),_jsxs(`div`,{children:[_jsx(`a`,{className:`pricing-anchor-link`,\"data-pricing-anchor\":`tools/mcp`,href:`#tools/mcp`,children:`MCP`}),_jsx(`a`,{className:`pricing-anchor-link`,\"data-pricing-anchor\":`tools/tools`,href:`#tools/tools`,children:`Server Tools`})]})]}),_jsxs(`div`,{className:`pricing-navigation-group`,\"data-pricing-group\":`packages`,children:[_jsx(`span`,{className:`pricing-navigation-title`,children:`Packages`}),_jsx(`div`,{children:_jsx(`a`,{className:`pricing-anchor-link`,\"data-pricing-anchor\":`packages/speech`,href:`#packages/speech`,children:`Audio`})})]}),_jsxs(`div`,{className:`pricing-navigation-group`,\"data-pricing-group\":`guides`,children:[_jsx(`span`,{className:`pricing-navigation-title`,children:`Billing Guides`}),_jsxs(`div`,{children:[_jsx(`a`,{className:`pricing-anchor-link`,\"data-pricing-anchor\":`guides/compare`,href:`#guides/compare`,children:`Payment Methods`}),_jsx(`a`,{className:`pricing-anchor-link`,\"data-pricing-anchor\":`guides/billing`,href:`#guides/billing`,children:`Pay-as-you-go Billing`}),_jsx(`a`,{className:`pricing-anchor-link`,\"data-pricing-anchor\":`guides/packages`,href:`#guides/packages`,children:`Package Usage Rules`}),_jsx(`a`,{className:`pricing-anchor-link`,\"data-pricing-anchor\":`guides/faq`,href:`#guides/faq`,children:`FAQ`})]})]})]})})}),_jsx(`div`,{id:`overview`,className:`pricing-overview`,children:_jsx(_components.p,{children:`Explore MiniMax model and tool pricing, choose an Audio Package, or learn about billing.`})}),_jsxs(`section`,{id:`models/text`,className:`pricing-section`,\"data-pricing-title\":`LLM`,children:[_jsx(Heading,{level:`2`,id:`llm`,children:`LLM`}),_jsx(_components.p,{children:_jsx(_components.a,{href:`https://platform.minimax.io/user-center/payment/balance`,children:`Recharge Now`})}),_jsxs(Table,{children:[_jsx(_components.thead,{children:_jsxs(_components.tr,{children:[_jsx(_components.th,{style:{textAlign:`left`},children:_jsx(_components.strong,{children:`Model`})}),_jsxs(_components.th,{style:{textAlign:`center`},children:[_jsx(_components.strong,{children:`Input`}),_jsx(`br`,{}),`$ / M tokens`]}),_jsxs(_components.th,{style:{textAlign:`center`},children:[_jsx(_components.strong,{children:`Output`}),_jsx(`br`,{}),`$ / M tokens`]}),_jsxs(_components.th,{style:{textAlign:`center`},children:[_jsx(_components.strong,{children:`Prompt caching Read`}),_jsx(`br`,{}),`$ / M tokens`]})]})}),_jsxs(_components.tbody,{children:[_jsxs(_components.tr,{children:[_jsx(_components.td,{style:{textAlign:`left`},children:_jsx(_components.strong,{children:`MiniMax-M4`})}),_jsx(_components.td,{\"data-numeric\":`true`,style:{textAlign:`center`},children:`$0.80`}),_jsx(_components.td,{\"data-numeric\":`true`,style:{textAlign:`center`},children:`$3.10`}),_jsx(_components.td,{\"data-numeric\":`true`,style:{textAlign:`center`},children:`$0.05`})]}),_jsxs(_components.tr,{children:[_jsx(_components.td,{style:{textAlign:`left`},children:_jsx(_components.strong,{children:`MiniMax-M3.1-Flash`})}),_jsx(_components.td,{\"data-numeric\":`true`,style:{textAlign:`center`},children:`$0.15`}),_jsx(_components.td,{\"data-numeric\":`true`,style:{textAlign:`center`},children:`$0.60`}),_jsx(_components.td,{\"data-numeric\":`true`,style:{textAlign:`center`},children:`$0.015`})]})]})]}),_jsxs(Info,{children:[_jsx(_components.p,{children:`Note:`}),_jsxs(_components.ol,{children:[`\n`,_jsx(_components.li,{children:`The billing item is token count; the token-to-character ratio varies slightly depending on the usage scenario, subject to actual consumption`}),`\n`,_jsx(_components.li,{children:`Token to English word ratio (estimate): approximately 750 English words consume 1000 tokens`}),`\n`]})]}),_jsx(Accordion,{title:`Legacy Models`,id:`legacy-models`,children:_jsxs(Tabs,{children:[_jsx(Tab,{title:`Standard`,id:`standard`,children:_jsxs(Table,{children:[_jsx(_components.thead,{children:_jsxs(_components.tr,{children:[_jsx(_components.th,{style:{textAlign:`left`},children:_jsx(_components.strong,{children:`Model`})}),_jsxs(_components.th,{style:{textAlign:`center`},children:[_jsx(_components.strong,{children:`Input`}),_jsx(`br`,{}),`$ / M tokens`]}),_jsxs(_components.th,{style:{textAlign:`center`},children:[_jsx(_components.strong,{children:`Output`}),_jsx(`br`,{}),`$ / M tokens`]}),_jsxs(_components.th,{style:{textAlign:`center`},children:[_jsx(_components.strong,{children:`Prompt caching Read`}),_jsx(`br`,{}),`$ / M tokens`]})]})}),_jsxs(_components.tbody,{children:[_jsxs(_components.tr,{children:[_jsxs(_components.td,{style:{textAlign:`left`},children:[_jsx(_components.strong,{children:`MiniMax-M3`}),_jsx(`br`,{}),`≤ 512k input tokens`,_jsx(`br`,{}),_jsx(`span`,{className:`mint-inline-flex mint-items-center mint-rounded-full mint-bg-red-50 mint-px-2 mint-py-0.5 mint-text-xs mint-font-semibold mint-text-red-700 dark:mint-bg-red-900/30 dark:mint-text-red-300`,children:`Permanent 50% off`})]}),_jsx(_components.td,{style:{textAlign:`center`},children:_jsxs(`span`,{style:{whiteSpace:`nowrap`},children:[_jsx(_components.del,{children:`$0.60`}),` $0.30`]})}),_jsx(_components.td,{style:{textAlign:`center`},children:_jsxs(`span`,{style:{whiteSpace:`nowrap`},children:[_jsx(_components.del,{children:`$2.40`}),` $1.20`]})}),_jsx(_components.td,{style:{textAlign:`center`},children:_jsxs(`span`,{style:{whiteSpace:`nowrap`},children:[_jsx(_components.del,{children:`$0.12`}),` $0.06`]})})]}),_jsxs(_components.tr,{children:[_jsxs(_components.td,{style:{textAlign:`left`},children:[_jsx(_components.strong,{children:`MiniMax-M3`}),_jsx(`br`,{}),`> 512k input tokens*`,_jsx(`br`,{}),_jsx(`span`,{className:`mint-inline-flex mint-items-center mint-rounded-full mint-bg-red-50 mint-px-2 mint-py-0.5 mint-text-xs mint-font-semibold mint-text-red-700 dark:mint-bg-red-900/30 dark:mint-text-red-300`,children:`Permanent 50% off`})]}),_jsx(_components.td,{style:{textAlign:`center`},children:_jsxs(`span`,{style:{whiteSpace:`nowrap`},children:[_jsx(_components.del,{children:`$1.20`}),` $0.60`]})}),_jsx(_components.td,{style:{textAlign:`center`},children:_jsxs(`span`,{style:{whiteSpace:`nowrap`},children:[_jsx(_components.del,{children:`$4.80`}),` $2.40`]})}),_jsx(_components.td,{style:{textAlign:`center`},children:_jsxs(`span`,{style:{whiteSpace:`nowrap`},children:[_jsx(_components.del,{children:`$0.24`}),` $0.12`]})})]})]})]})}),_jsxs(Tab,{title:`Priority*`,id:`priority`,children:[_jsxs(Table,{children:[_jsx(_components.thead,{children:_jsxs(_components.tr,{children:[_jsx(_components.th,{style:{textAlign:`left`},children:_jsx(_components.strong,{children:`Model`})}),_jsxs(_components.th,{style:{textAlign:`center`},children:[_jsx(_components.strong,{children:`Input`}),_jsx(`br`,{}),`$ / M tokens`]}),_jsxs(_components.th,{style:{textAlign:`center`},children:[_jsx(_components.strong,{children:`Output`}),_jsx(`br`,{}),`$ / M tokens`]}),_jsxs(_components.th,{style:{textAlign:`center`},children:[_jsx(_components.strong,{children:`Prompt caching Read`}),_jsx(`br`,{}),`$ / M tokens`]})]})}),_jsxs(_components.tbody,{children:[_jsxs(_components.tr,{children:[_jsxs(_components.td,{style:{textAlign:`left`},children:[_jsx(_components.strong,{children:`MiniMax-M3`}),_jsx(`br`,{}),`≤ 512k input tokens`,_jsx(`br`,{}),_jsx(`span`,{className:`mint-inline-flex mint-items-center mint-rounded-full mint-bg-red-50 mint-px-2 mint-py-0.5 mint-text-xs mint-font-semibold mint-text-red-700 dark:mint-bg-red-900/30 dark:mint-text-red-300`,children:`Permanent 50% off`})]}),_jsx(_components.td,{style:{textAlign:`center`},children:_jsxs(`span`,{style:{whiteSpace:`nowrap`},children:[_jsx(_components.del,{children:`$0.90`}),` $0.45`]})}),_jsx(_components.td,{style:{textAlign:`center`},children:_jsxs(`span`,{style:{whiteSpace:`nowrap`},children:[_jsx(_components.del,{children:`$3.60`}),` $1.80`]})}),_jsx(_components.td,{style:{textAlign:`center`},children:_jsxs(`span`,{style:{whiteSpace:`nowrap`},children:[_jsx(_components.del,{children:`$0.18`}),` $0.09`]})})]}),_jsxs(_components.tr,{children:[_jsxs(_components.td,{style:{textAlign:`left`},children:[_jsx(_components.strong,{children:`MiniMax-M3`}),_jsx(`br`,{}),`> 512k input tokens`,_jsx(`br`,{}),_jsx(`span`,{className:`mint-inline-flex mint-items-center mint-rounded-full mint-bg-red-50 mint-px-2 mint-py-0.5 mint-text-xs mint-font-semibold mint-text-red-700 dark:mint-bg-red-900/30 dark:mint-text-red-300`,children:`Permanent 50% off`})]}),_jsx(_components.td,{style:{textAlign:`center`},children:_jsxs(`span`,{style:{whiteSpace:`nowrap`},children:[_jsx(_components.del,{children:`$1.80`}),` $0.90`]})}),_jsx(_components.td,{style:{textAlign:`center`},children:_jsxs(`span`,{style:{whiteSpace:`nowrap`},children:[_jsx(_components.del,{children:`$7.20`}),` $3.60`]})}),_jsx(_components.td,{style:{textAlign:`center`},children:_jsxs(`span`,{style:{whiteSpace:`nowrap`},children:[_jsx(_components.del,{children:`$0.36`}),` $0.18`]})})]})]})]}),_jsxs(_components.p,{children:[`* Priority provides priority admission for faster response times and improved request reliability. Set `,_jsx(_components.code,{children:`service_tier`}),` to `,_jsx(_components.code,{children:`priority`}),` to enable it. Pricing is 1.5x standard.`]})]})]})})]}),_jsxs(`section`,{id:`models/video`,className:`pricing-section`,\"data-pricing-title\":`Video`,children:[_jsx(Heading,{level:`2`,id:`video`,children:`Video`}),_jsx(_components.p,{children:_jsx(_components.a,{href:`https://platform.minimax.io/user-center/payment/balance`,children:`Recharge Now`})}),_jsx(Heading,{level:`3`,id:`h3-series-flagship-models`,children:`H3 Series Flagship Models`}),_jsxs(`table`,{className:`video-price-table`,children:[_jsx(`thead`,{children:_jsxs(`tr`,{children:[_jsx(`th`,{style:{width:`31%`},children:`Model`}),_jsx(`th`,{style:{width:`17%`},children:`Output Resolution`}),_jsxs(`th`,{style:{width:`17%`,textAlign:`right`},children:[`Output Video`,_jsx(`br`,{}),_jsx(`span`,{className:`mint-text-xs mint-font-normal`,children:`per second`})]}),_jsxs(`th`,{style:{width:`17%`,textAlign:`right`},children:[`Input Video`,_jsx(`br`,{}),_jsx(`span`,{className:`mint-text-xs mint-font-normal`,children:`per second`})]}),_jsxs(`th`,{style:{width:`18%`,textAlign:`right`},children:[`Input Image`,_jsx(`br`,{}),_jsxs(`span`,{className:`mint-text-xs mint-font-normal`,children:[`per image`,_jsx(`br`,{}),`beyond free quota`]})]})]})}),_jsxs(`tbody`,{children:[_jsxs(`tr`,{children:[_jsxs(`td`,{rowSpan:2,children:[_jsx(`strong`,{children:`MiniMax-H3`}),_jsx(`br`,{}),_jsx(`span`,{className:`mint-text-xs`,children:`Quality first, for high-quality video creation.`})]}),_jsx(`td`,{children:`2K`}),_jsx(`td`,{style:{textAlign:`right`},children:`$0.13`}),_jsx(`td`,{style:{textAlign:`right`},children:`$0.13`}),_jsx(`td`,{style:{textAlign:`right`},children:`$0.04`})]}),_jsxs(`tr`,{children:[_jsx(`td`,{children:`768P`}),_jsx(`td`,{style:{textAlign:`right`},children:`$0.08`}),_jsx(`td`,{style:{textAlign:`right`},children:`$0.08`}),_jsx(`td`,{style:{textAlign:`right`},children:`$0.04`})]}),_jsxs(`tr`,{children:[_jsxs(`td`,{rowSpan:2,children:[_jsx(`strong`,{children:`MiniMax-H3-Highspeed`}),_jsx(`br`,{}),_jsx(`span`,{className:`mint-text-xs`,children:`Balances quality and speed, for everyday content creation.`})]}),_jsx(`td`,{children:`768P`}),_jsx(`td`,{style:{textAlign:`right`},children:`$0.06`}),_jsx(`td`,{style:{textAlign:`right`},children:`$0.06`}),_jsx(`td`,{style:{textAlign:`right`},children:`$0.03`})]}),_jsxs(`tr`,{children:[_jsx(`td`,{children:`480P`}),_jsx(`td`,{style:{textAlign:`right`},children:`$0.04`}),_jsx(`td`,{style:{textAlign:`right`},children:`$0.04`}),_jsx(`td`,{style:{textAlign:`right`},children:`$0.03`})]}),_jsxs(`tr`,{children:[_jsxs(`td`,{rowSpan:2,children:[_jsx(`strong`,{children:`MiniMax-H3-Lite`}),_jsx(`br`,{}),_jsx(`span`,{className:`mint-text-xs`,children:`Lower cost, for creative exploration and batch generation.`})]}),_jsx(`td`,{children:`768P`}),_jsx(`td`,{style:{textAlign:`right`},children:`$0.04`}),_jsx(`td`,{style:{textAlign:`right`},children:`$0.04`}),_jsx(`td`,{style:{textAlign:`right`},children:`$0.02`})]}),_jsxs(`tr`,{children:[_jsx(`td`,{children:`480P`}),_jsx(`td`,{style:{textAlign:`right`},children:`$0.025`}),_jsx(`td`,{style:{textAlign:`right`},children:`$0.025`}),_jsx(`td`,{style:{textAlign:`right`},children:`$0.02`})]})]})]}),_jsxs(_components.ul,{children:[`\n`,_jsxs(_components.li,{children:[_jsx(_components.strong,{children:`Image input`}),`: The first `,_jsx(_components.strong,{children:`5 images`}),` per task are free; additional images are billed per image. The unit price does not vary with image or output video resolution.`]}),`\n`,_jsxs(_components.li,{children:[_jsx(_components.strong,{children:`Video input`}),`: Billed by input duration at the output resolution of the selected model.`]}),`\n`,_jsxs(_components.li,{children:[_jsx(_components.strong,{children:`Task types`}),`: For the same model and resolution, all task types share the same unit price. Audio input is free.`]}),`\n`]}),_jsx(Accordion,{title:`View flagship model task types`,id:`view-flagship-model-task-types`,children:_jsxs(`table`,{className:`video-task-table`,children:[_jsx(`thead`,{children:_jsxs(`tr`,{children:[_jsx(`th`,{style:{width:`30%`},children:`Model`}),_jsx(`th`,{style:{width:`15%`},children:`Text-to-video t2v`}),_jsx(`th`,{style:{width:`15%`},children:`Image-to-video i2v`}),_jsx(`th`,{style:{width:`17%`},children:`First \u0026 last frame fl2v`}),_jsx(`th`,{style:{width:`23%`},children:`Reference ref`})]})}),_jsxs(`tbody`,{children:[_jsxs(`tr`,{children:[_jsx(`td`,{children:`MiniMax-H3`}),_jsx(`td`,{children:`Supported`}),_jsx(`td`,{children:`Supported`}),_jsx(`td`,{children:`Supported`}),_jsx(`td`,{style:{whiteSpace:`nowrap`},children:`Image, video, audio`})]}),_jsxs(`tr`,{children:[_jsx(`td`,{children:`MiniMax-H3-Highspeed`}),_jsx(`td`,{children:`Supported`}),_jsx(`td`,{children:`Supported`}),_jsx(`td`,{children:`Supported`}),_jsx(`td`,{style:{whiteSpace:`nowrap`},children:`Image, video, audio`})]}),_jsxs(`tr`,{children:[_jsx(`td`,{children:`MiniMax-H3-Lite`}),_jsx(`td`,{children:`Supported`}),_jsx(`td`,{children:`Supported`}),_jsx(`td`,{children:`Supported`}),_jsx(`td`,{style:{whiteSpace:`nowrap`},children:`Image, video, audio`})]})]})]})}),_jsx(Heading,{level:`3`,id:`h3-series-extended-models`,children:`H3 Series Extended Models`}),_jsxs(`table`,{className:`video-price-table`,children:[_jsx(`thead`,{children:_jsxs(`tr`,{children:[_jsx(`th`,{style:{width:`24.5%`},children:`Model`}),_jsx(`th`,{style:{width:`17%`,paddingLeft:`12px`},children:`Output Resolution`}),_jsx(`th`,{style:{width:`14.5%`,paddingLeft:`12px`},children:`Task Type`}),_jsxs(`th`,{style:{width:`15%`,textAlign:`right`},children:[`Output Video`,_jsx(`br`,{}),_jsx(`span`,{className:`mint-text-xs mint-font-normal`,children:`per second`})]}),_jsxs(`th`,{style:{width:`15%`,textAlign:`right`},children:[`Input Video`,_jsx(`br`,{}),_jsx(`span`,{className:`mint-text-xs mint-font-normal`,children:`per second`})]}),_jsxs(`th`,{style:{width:`14%`,textAlign:`right`},children:[`Input Image`,_jsx(`br`,{}),_jsx(`span`,{className:`mint-text-xs mint-font-normal`,children:`per image`})]})]})}),_jsxs(`tbody`,{children:[_jsxs(`tr`,{children:[_jsxs(`td`,{rowSpan:2,style:{paddingRight:`0`},children:[_jsx(`strong`,{children:`MiniMax-H3-Max`}),_jsx(`br`,{}),_jsx(`span`,{className:`mint-text-xs`,children:`Provider: fal`})]}),_jsx(`td`,{style:{paddingLeft:`12px`},children:`768P`}),_jsx(`td`,{style:{paddingLeft:`12px`,whiteSpace:`nowrap`},children:`All`}),_jsx(`td`,{style:{textAlign:`right`},children:`$0.08`}),_jsx(`td`,{style:{textAlign:`right`},children:`$0.143`}),_jsxs(`td`,{rowSpan:2,style:{textAlign:`right`},children:[`$0.074`,_jsx(`br`,{}),_jsx(`span`,{className:`mint-text-xs`,children:`first 2 free`})]})]}),_jsxs(`tr`,{children:[_jsx(`td`,{style:{paddingLeft:`12px`},children:`480P`}),_jsx(`td`,{style:{paddingLeft:`12px`,whiteSpace:`nowrap`},children:`All`}),_jsx(`td`,{style:{textAlign:`right`},children:`$0.05`}),_jsx(`td`,{style:{textAlign:`right`,paddingRight:`8px`},children:`$0.0553`})]}),_jsxs(`tr`,{children:[_jsxs(`td`,{rowSpan:4,style:{paddingRight:`0`},children:[_jsx(`strong`,{children:`MiniMax-H3-Max-Turbo`}),_jsx(`br`,{}),_jsx(`span`,{className:`mint-text-xs`,children:`Provider: fal`})]}),_jsx(`td`,{rowSpan:2,style:{paddingLeft:`12px`},children:`768P`}),_jsx(`td`,{style:{paddingLeft:`12px`,whiteSpace:`nowrap`},children:`t2v / i2v`}),_jsx(`td`,{style:{textAlign:`right`},children:`$0.04`}),_jsx(`td`,{style:{textAlign:`right`},children:`—`}),_jsxs(`td`,{rowSpan:4,style:{textAlign:`right`},children:[`$0.06`,_jsx(`br`,{}),_jsx(`span`,{className:`mint-text-xs`,children:`first 2 free`})]})]}),_jsxs(`tr`,{children:[_jsx(`td`,{style:{paddingLeft:`12px`,whiteSpace:`nowrap`},children:`reference`}),_jsx(`td`,{style:{textAlign:`right`},children:`$0.08`}),_jsx(`td`,{style:{textAlign:`right`,paddingRight:`8px`},children:`$0.12`})]}),_jsxs(`tr`,{children:[_jsx(`td`,{rowSpan:2,style:{paddingLeft:`12px`},children:`480P`}),_jsx(`td`,{style:{paddingLeft:`12px`,whiteSpace:`nowrap`},children:`t2v / i2v`}),_jsx(`td`,{style:{textAlign:`right`},children:`$0.025`}),_jsx(`td`,{style:{textAlign:`right`,paddingRight:`8px`},children:`—`})]}),_jsxs(`tr`,{children:[_jsx(`td`,{style:{paddingLeft:`12px`,whiteSpace:`nowrap`},children:`reference`}),_jsx(`td`,{style:{textAlign:`right`},children:`$0.05`}),_jsx(`td`,{style:{textAlign:`right`,paddingRight:`8px`},children:`$0.04`})]}),_jsxs(`tr`,{children:[_jsxs(`td`,{rowSpan:4,style:{paddingRight:`0`},children:[_jsx(`strong`,{children:`MiniMax-H3-MG`}),_jsx(`br`,{}),_jsx(`span`,{className:`mint-text-xs`,children:`Provider: MachGen`})]}),_jsx(`td`,{rowSpan:2,style:{paddingLeft:`12px`},children:`2K`}),_jsx(`td`,{style:{paddingLeft:`12px`,whiteSpace:`nowrap`},children:`t2v / i2v`}),_jsx(`td`,{style:{textAlign:`right`},children:`$0.10`}),_jsx(`td`,{style:{textAlign:`right`},children:`—`}),_jsx(`td`,{rowSpan:4,style:{textAlign:`right`},children:`Free`})]}),_jsxs(`tr`,{children:[_jsx(`td`,{style:{paddingLeft:`12px`,whiteSpace:`nowrap`},children:`reference`}),_jsx(`td`,{style:{textAlign:`right`},children:`$0.12`}),_jsx(`td`,{style:{textAlign:`right`,paddingRight:`8px`},children:`$0.12`})]}),_jsxs(`tr`,{children:[_jsx(`td`,{rowSpan:2,style:{paddingLeft:`12px`},children:`768P`}),_jsx(`td`,{style:{paddingLeft:`12px`,whiteSpace:`nowrap`},children:`t2v / i2v`}),_jsx(`td`,{style:{textAlign:`right`},children:`$0.04`}),_jsx(`td`,{style:{textAlign:`right`,paddingRight:`8px`},children:`—`})]}),_jsxs(`tr`,{children:[_jsx(`td`,{style:{paddingLeft:`12px`,whiteSpace:`nowrap`},children:`reference`}),_jsx(`td`,{style:{textAlign:`right`},children:`$0.06`}),_jsx(`td`,{style:{textAlign:`right`,paddingRight:`8px`},children:`$0.06`})]}),_jsxs(`tr`,{children:[_jsxs(`td`,{rowSpan:2,style:{paddingRight:`0`},children:[_jsx(`strong`,{children:`MiniMax-H3-NC`}),_jsx(`br`,{}),_jsx(`span`,{className:`mint-text-xs`,children:`Provider: Nunchux AI`})]}),_jsx(`td`,{style:{paddingLeft:`12px`},children:`768P`}),_jsx(`td`,{style:{paddingLeft:`12px`,whiteSpace:`nowrap`},children:`All`}),_jsx(`td`,{style:{textAlign:`right`},children:`$0.03`}),_jsx(`td`,{style:{textAlign:`right`},children:`$0.03`}),_jsxs(`td`,{style:{textAlign:`right`},children:[`$0.015`,_jsx(`br`,{}),_jsx(`span`,{className:`mint-text-xs`,children:`first 5 free`})]})]}),_jsxs(`tr`,{children:[_jsx(`td`,{style:{paddingLeft:`12px`},children:`480P`}),_jsx(`td`,{style:{paddingLeft:`12px`,whiteSpace:`nowrap`},children:`All`}),_jsx(`td`,{style:{textAlign:`right`},children:`$0.022`}),_jsx(`td`,{style:{textAlign:`right`},children:`$0.022`}),_jsxs(`td`,{style:{textAlign:`right`},children:[`$0.011`,_jsx(`br`,{}),_jsx(`span`,{className:`mint-text-xs`,children:`first 5 free`})]})]}),_jsxs(`tr`,{children:[_jsxs(`td`,{style:{paddingRight:`0`},children:[_jsx(`strong`,{children:`MiniMax-H3-RH`}),_jsx(`br`,{}),_jsx(`span`,{className:`mint-text-xs`,children:`Provider: RunningHub`})]}),_jsx(`td`,{style:{paddingLeft:`12px`},children:`480P`}),_jsx(`td`,{style:{paddingLeft:`12px`,whiteSpace:`nowrap`},children:`All`}),_jsx(`td`,{style:{textAlign:`right`},children:`$0.038`}),_jsx(`td`,{style:{textAlign:`right`},children:`$0.038`}),_jsxs(`td`,{style:{textAlign:`right`},children:[`$0.04`,_jsx(`br`,{}),_jsx(`span`,{className:`mint-text-xs`,children:`first 5 free`})]})]})]})]}),_jsxs(_components.ul,{children:[`\n`,_jsxs(_components.li,{children:[_jsx(_components.strong,{children:`Image input`}),`: The free quota applies per task; additional images are billed per image.`]}),`\n`,_jsxs(_components.li,{children:[_jsx(_components.strong,{children:`Video input`}),`: Applies to reference tasks only. Billed by input duration at the output resolution of the selected model.`]}),`\n`,_jsxs(_components.li,{children:[_jsx(_components.strong,{children:`Audio input`}),`: Free for all extended models.`]}),`\n`,_jsxs(_components.li,{children:[_jsx(_components.strong,{children:`MiniMax-H3-RH`}),`: Request with `,_jsx(_components.code,{children:`model=MiniMax-H3`}),` and `,_jsx(_components.code,{children:`resolution=480P`}),`; there is no separate model name.`]}),`\n`]}),_jsx(Accordion,{title:`View extended model task types`,id:`view-extended-model-task-types`,children:_jsxs(`table`,{className:`video-task-table`,children:[_jsx(`thead`,{children:_jsxs(`tr`,{children:[_jsx(`th`,{style:{width:`30%`},children:`Model`}),_jsx(`th`,{style:{width:`15%`},children:`Text-to-video t2v`}),_jsx(`th`,{style:{width:`15%`},children:`Image-to-video i2v`}),_jsx(`th`,{style:{width:`17%`},children:`First \u0026 last frame fl2v`}),_jsx(`th`,{style:{width:`23%`},children:`Reference ref`})]})}),_jsxs(`tbody`,{children:[_jsxs(`tr`,{children:[_jsx(`td`,{children:`MiniMax-H3-Max`}),_jsx(`td`,{children:`Supported`}),_jsx(`td`,{children:`Supported`}),_jsx(`td`,{children:`Supported`}),_jsx(`td`,{style:{whiteSpace:`nowrap`},children:`Image, video, audio`})]}),_jsxs(`tr`,{children:[_jsx(`td`,{children:`MiniMax-H3-Max-Turbo`}),_jsx(`td`,{children:`Supported`}),_jsx(`td`,{children:`Supported`}),_jsx(`td`,{children:`Supported`}),_jsx(`td`,{style:{whiteSpace:`nowrap`},children:`Image, video, audio`})]}),_jsxs(`tr`,{children:[_jsx(`td`,{children:`MiniMax-H3-MG`}),_jsx(`td`,{children:`Supported`}),_jsx(`td`,{children:`Supported`}),_jsx(`td`,{children:`Supported`}),_jsx(`td`,{style:{whiteSpace:`nowrap`},children:`Image, video, audio`})]}),_jsxs(`tr`,{children:[_jsx(`td`,{children:`MiniMax-H3-NC`}),_jsx(`td`,{children:`Supported`}),_jsx(`td`,{children:`Supported`}),_jsx(`td`,{children:`Supported`}),_jsx(`td`,{style:{whiteSpace:`nowrap`},children:`Image, video, audio`})]}),_jsxs(`tr`,{children:[_jsx(`td`,{children:`MiniMax-H3-RH`}),_jsx(`td`,{children:`Supported`}),_jsx(`td`,{children:`Supported`}),_jsx(`td`,{children:`Supported`}),_jsx(`td`,{style:{whiteSpace:`nowrap`},children:`Image, video, audio`})]})]})]})}),_jsx(Heading,{level:`3`,id:`video-regeneration`,children:`Video Regeneration`}),_jsx(_components.p,{children:`Regenerate a 768P video produced by MiniMax-H3 into 2K.`}),_jsxs(Table,{children:[_jsx(_components.thead,{children:_jsxs(_components.tr,{children:[_jsx(_components.th,{style:{textAlign:`left`},children:_jsx(_components.strong,{children:`Model / API`})}),_jsx(_components.th,{style:{textAlign:`left`},children:_jsx(_components.strong,{children:`Spec`})}),_jsxs(_components.th,{style:{textAlign:`right`},children:[_jsx(_components.strong,{children:`Output Video`}),_jsx(`br`,{}),_jsx(`span`,{className:`mint-text-xs mint-font-normal`,children:`per second`})]}),_jsxs(_components.th,{style:{textAlign:`right`},children:[_jsx(_components.strong,{children:`Input Video`}),_jsx(`br`,{}),_jsx(`span`,{className:`mint-text-xs mint-font-normal`,children:`per second`})]}),_jsxs(_components.th,{style:{textAlign:`right`},children:[_jsx(_components.strong,{children:`Input Image`}),_jsx(`br`,{}),_jsxs(`span`,{className:`mint-text-xs mint-font-normal`,children:[`per image`,_jsx(`br`,{}),`beyond free quota`]})]})]})}),_jsx(_components.tbody,{children:_jsxs(_components.tr,{children:[_jsx(_components.td,{style:{textAlign:`left`},children:_jsx(`div`,{children:`MiniMax-H3-Regeneration`})}),_jsx(_components.td,{style:{textAlign:`left`},children:`768P → 2K`}),_jsx(_components.td,{\"data-numeric\":`true`,style:{textAlign:`right`},children:`$0.05`}),_jsx(_components.td,{\"data-numeric\":`true`,style:{textAlign:`right`},children:`$0.05`}),_jsx(_components.td,{\"data-numeric\":`true`,style:{textAlign:`right`},children:`$0.025`})]})})]}),_jsxs(_components.ul,{children:[`\n`,_jsxs(_components.li,{children:[`Input materials from the original task are billed again: the first `,_jsx(_components.strong,{children:`5 images`}),` are free and additional images are billed per image; video is billed by the original input duration; audio is free.`]}),`\n`,_jsx(_components.li,{children:`The regeneration fee is charged separately from the original task fee and includes the regenerated video output fee and input material fees.`}),`\n`]}),_jsx(Heading,{level:`3`,id:`context-ir`,children:`Context-IR`}),_jsxs(Table,{children:[_jsx(_components.thead,{children:_jsxs(_components.tr,{children:[_jsx(_components.th,{style:{textAlign:`left`},children:_jsx(_components.strong,{children:`Model / API`})}),_jsxs(_components.th,{style:{textAlign:`right`},children:[_jsx(_components.strong,{children:`Input Price`}),_jsx(`br`,{}),_jsx(`span`,{className:`mint-text-xs mint-font-normal`,children:`per M tokens`})]}),_jsxs(_components.th,{style:{textAlign:`right`},children:[_jsx(_components.strong,{children:`Output Price`}),_jsx(`br`,{}),_jsx(`span`,{className:`mint-text-xs mint-font-normal`,children:`per M tokens`})]})]})}),_jsx(_components.tbody,{children:_jsxs(_components.tr,{children:[_jsx(_components.td,{style:{textAlign:`left`},children:_jsx(`div`,{children:`MiniMax-H3-Context-IR`})}),_jsx(_components.td,{\"data-numeric\":`true`,style:{textAlign:`right`},children:`$0.90`}),_jsx(_components.td,{\"data-numeric\":`true`,style:{textAlign:`right`},children:`$3.60`})]})})]}),_jsx(Accordion,{title:`Legacy Models`,id:`legacy-models-1`,children:_jsxs(Table,{children:[_jsx(_components.thead,{children:_jsxs(_components.tr,{children:[_jsx(_components.th,{style:{textAlign:`left`},children:`Model`}),_jsx(_components.th,{style:{textAlign:`left`},children:`Price`})]})}),_jsxs(_components.tbody,{children:[_jsxs(_components.tr,{children:[_jsx(_components.td,{style:{textAlign:`left`},children:`MiniMax-Hailuo-2.3-Fast`}),_jsx(_components.td,{style:{textAlign:`left`},children:`$0.19 per 768P, 6s video`})]}),_jsxs(_components.tr,{children:[_jsx(_components.td,{style:{textAlign:`left`},children:`MiniMax-Hailuo-2.3-Fast`}),_jsx(_components.td,{style:{textAlign:`left`},children:`$0.32 per 768P, 10s video`})]}),_jsxs(_components.tr,{children:[_jsx(_components.td,{style:{textAlign:`left`},children:`MiniMax-Hailuo-2.3-Fast`}),_jsx(_components.td,{style:{textAlign:`left`},children:`$0.33 per 1080P, 6s video`})]}),_jsxs(_components.tr,{children:[_jsx(_components.td,{style:{textAlign:`left`},children:`MiniMax-Hailuo-2.3`}),_jsx(_components.td,{style:{textAlign:`left`},children:`$0.28 per 768P, 6s video`})]}),_jsxs(_components.tr,{children:[_jsx(_components.td,{style:{textAlign:`left`},children:`MiniMax-Hailuo-2.3`}),_jsx(_components.td,{style:{textAlign:`left`},children:`$0.56 per 768P, 10s video`})]}),_jsxs(_components.tr,{children:[_jsx(_components.td,{style:{textAlign:`left`},children:`MiniMax-Hailuo-2.3`}),_jsx(_components.td,{style:{textAlign:`left`},children:`$0.49 per 1080P, 6s video`})]}),_jsxs(_components.tr,{children:[_jsx(_components.td,{style:{textAlign:`left`},children:`MiniMax-Hailuo-02`}),_jsx(_components.td,{style:{textAlign:`left`},children:`$0.28 per 768P, 6s video`})]}),_jsxs(_components.tr,{children:[_jsx(_components.td,{style:{textAlign:`left`},children:`MiniMax-Hailuo-02`}),_jsx(_components.td,{style:{textAlign:`left`},children:`$0.56 per 768P, 10s video`})]}),_jsxs(_components.tr,{children:[_jsx(_components.td,{style:{textAlign:`left`},children:`MiniMax-Hailuo-02`}),_jsx(_components.td,{style:{textAlign:`left`},children:`$0.49 per 1080P, 6s video`})]}),_jsxs(_components.tr,{children:[_jsx(_components.td,{style:{textAlign:`left`},children:`MiniMax-Hailuo-02`}),_jsx(_components.td,{style:{textAlign:`left`},children:`$0.10 per 512P, 6s video`})]}),_jsxs(_components.tr,{children:[_jsx(_components.td,{style:{textAlign:`left`},children:`MiniMax-Hailuo-02`}),_jsx(_components.td,{style:{textAlign:`left`},children:`$0.15 per 512P, 10s video`})]})]})]})})]}),_jsxs(`section`,{id:`models/image`,className:`pricing-section`,\"data-pricing-title\":`Image`,children:[_jsx(Heading,{level:`2`,id:`image`,children:`Image`}),_jsx(_components.p,{children:_jsx(_components.a,{href:`https://platform.minimax.io/user-center/payment/balance`,children:`Recharge Now`})}),_jsx(Warning,{icon:_jsx(_components.span,{\"aria-hidden\":`true`,style:{fontFamily:`\"Apple Color Emoji\", \"Segoe UI Emoji\", \"Noto Color Emoji\", sans-serif`,fontSize:`18px`,lineHeight:1},children:`🔔`}),children:_jsxs(_components.p,{children:[_jsx(_components.strong,{children:`Limited-Time Offer: 50% Off 4K Image Generation:`}),` Enjoy 50% off the total request cost for MiniMax-H3-Image and MiniMax-H3-Image-Highspeed when the final delivered image has at least 16,600,000 pixels (width × height).`]})}),_jsx(Heading,{level:`3`,id:`image-generation`,children:`Image Generation`}),_jsxs(Table,{children:[_jsx(_components.thead,{children:_jsxs(_components.tr,{children:[_jsx(_components.th,{style:{textAlign:`left`},children:_jsx(_components.strong,{children:`Model`})}),_jsxs(_components.th,{style:{textAlign:`center`},children:[_jsx(_components.strong,{children:`Input Text`}),_jsx(`br`,{}),`$ / M tokens`]}),_jsxs(_components.th,{style:{textAlign:`center`},children:[_jsx(_components.strong,{children:`Input Image`}),_jsx(`br`,{}),`$ / M tokens`]}),_jsxs(_components.th,{style:{textAlign:`center`},children:[_jsx(_components.strong,{children:`Output Image`}),_jsx(`br`,{}),`$ / M tokens`]})]})}),_jsxs(_components.tbody,{children:[_jsxs(_components.tr,{children:[_jsxs(_components.td,{style:{textAlign:`left`},children:[_jsx(_components.strong,{children:`MiniMax-H3-Image`}),_jsx(`br`,{}),`Standard`]}),_jsx(_components.td,{\"data-numeric\":`true`,style:{textAlign:`center`},children:`$2.30`}),_jsx(_components.td,{\"data-numeric\":`true`,style:{textAlign:`center`},children:`$1.50`}),_jsx(_components.td,{\"data-numeric\":`true`,style:{textAlign:`center`},children:`$3.80`})]}),_jsxs(_components.tr,{children:[_jsxs(_components.td,{style:{textAlign:`left`},children:[_jsx(_components.strong,{children:`MiniMax-H3-Image-Highspeed`}),_jsx(`br`,{}),`Highspeed`]}),_jsx(_components.td,{\"data-numeric\":`true`,style:{textAlign:`center`},children:`$2.30`}),_jsx(_components.td,{\"data-numeric\":`true`,style:{textAlign:`center`},children:`$3.00`}),_jsx(_components.td,{\"data-numeric\":`true`,style:{textAlign:`center`},children:`$7.60`})]})]})]}),_jsx(Heading,{level:`3`,id:`example-cost-per-generated-image`,children:`Example cost per generated image`}),_jsxs(Tabs,{children:[_jsxs(Tab,{title:`Standard`,id:`standard-2`,children:[_jsxs(_components.p,{children:[`Model: `,_jsx(_components.strong,{children:`MiniMax-H3-Image`})]}),_jsx(`div`,{role:`region`,\"aria-label\":`Standard cost examples`,tabIndex:0,style:{overflowX:`auto`},children:_jsxs(`table`,{style:{display:`table`,width:`100%`},children:[_jsx(`thead`,{children:_jsxs(`tr`,{children:[_jsx(`th`,{style:{width:`24%`},children:`Task`}),_jsxs(`th`,{style:{width:`27%`},children:[`Input image`,_jsx(`br`,{}),`(each)`]}),_jsx(`th`,{style:{width:`27%`},children:`Output image`}),_jsxs(`th`,{style:{width:`22%`,textAlign:`center`},children:[`Example total cost`,_jsx(`br`,{}),`$ / image`]})]})}),_jsxs(`tbody`,{children:[_jsxs(`tr`,{children:[_jsx(`td`,{children:`Text-to-image`}),_jsx(`td`,{style:{whiteSpace:`nowrap`},children:`None`}),_jsx(`td`,{style:{whiteSpace:`nowrap`},children:`1K (1024 × 1024)`}),_jsx(`td`,{style:{textAlign:`center`,whiteSpace:`nowrap`},children:`$0.02179`})]}),_jsxs(`tr`,{children:[_jsx(`td`,{children:`Text-to-image`}),_jsx(`td`,{style:{whiteSpace:`nowrap`},children:`None`}),_jsx(`td`,{style:{whiteSpace:`nowrap`},children:`2K (2048 × 2048)`}),_jsx(`td`,{style:{textAlign:`center`,whiteSpace:`nowrap`},children:`$0.02333`})]}),_jsxs(`tr`,{children:[_jsx(`td`,{children:`Text-to-image`}),_jsx(`td`,{style:{whiteSpace:`nowrap`},children:`None`}),_jsx(`td`,{style:{whiteSpace:`nowrap`},children:`4K (4096 × 4096)`}),_jsxs(`td`,{style:{textAlign:`center`,whiteSpace:`nowrap`},children:[_jsxs(`span`,{children:[_jsx(`s`,{title:`Original price`,children:`$0.06879`}),` `,_jsx(`strong`,{title:`Promotional price`,children:`$0.03439`})]}),_jsx(`br`,{}),_jsx(`span`,{className:`mint-inline-flex mint-items-center mint-rounded-full mint-bg-red-50 mint-px-2 mint-py-0.5 mint-text-xs mint-font-semibold mint-text-red-700 dark:mint-bg-red-900/30 dark:mint-text-red-300`,children:`Limited-time 50% off`})]})]}),_jsxs(`tr`,{children:[_jsx(`td`,{children:`Image editing (1 reference image)`}),_jsx(`td`,{style:{whiteSpace:`nowrap`},children:`1K (1024 × 1024)`}),_jsx(`td`,{style:{whiteSpace:`nowrap`},children:`1K (1024 × 1024)`}),_jsx(`td`,{style:{textAlign:`center`,whiteSpace:`nowrap`},children:`$0.02654`})]}),_jsxs(`tr`,{children:[_jsx(`td`,{children:`Image editing (1 reference image)`}),_jsx(`td`,{style:{whiteSpace:`nowrap`},children:`1K (1024 × 1024)`}),_jsx(`td`,{style:{whiteSpace:`nowrap`},children:`2K (2048 × 2048)`}),_jsx(`td`,{style:{textAlign:`center`,whiteSpace:`nowrap`},children:`$0.02658`})]}),_jsxs(`tr`,{children:[_jsx(`td`,{children:`Image editing (1 reference image)`}),_jsx(`td`,{style:{whiteSpace:`nowrap`},children:`1K (1024 × 1024)`}),_jsx(`td`,{style:{whiteSpace:`nowrap`},children:`4K (4096 × 4096)`}),_jsxs(`td`,{style:{textAlign:`center`,whiteSpace:`nowrap`},children:[_jsxs(`span`,{children:[_jsx(`s`,{title:`Original price`,children:`$0.07312`}),` `,_jsx(`strong`,{title:`Promotional price`,children:`$0.03656`})]}),_jsx(`br`,{}),_jsx(`span`,{className:`mint-inline-flex mint-items-center mint-rounded-full mint-bg-red-50 mint-px-2 mint-py-0.5 mint-text-xs mint-font-semibold mint-text-red-700 dark:mint-bg-red-900/30 dark:mint-text-red-300`,children:`Limited-time 50% off`})]})]}),_jsxs(`tr`,{children:[_jsx(`td`,{children:`Image editing (3 reference images)`}),_jsx(`td`,{style:{whiteSpace:`nowrap`},children:`1K (1024 × 1024)`}),_jsx(`td`,{style:{whiteSpace:`nowrap`},children:`1K (1024 × 1024)`}),_jsx(`td`,{style:{textAlign:`center`,whiteSpace:`nowrap`},children:`$0.03563`})]}),_jsxs(`tr`,{children:[_jsx(`td`,{children:`Image editing (3 reference images)`}),_jsx(`td`,{style:{whiteSpace:`nowrap`},children:`1K (1024 × 1024)`}),_jsx(`td`,{style:{whiteSpace:`nowrap`},children:`2K (2048 × 2048)`}),_jsx(`td`,{style:{textAlign:`center`,whiteSpace:`nowrap`},children:`$0.04177`})]}),_jsxs(`tr`,{children:[_jsx(`td`,{children:`Image editing (3 reference images)`}),_jsx(`td`,{style:{whiteSpace:`nowrap`},children:`1K (1024 × 1024)`}),_jsx(`td`,{style:{whiteSpace:`nowrap`},children:`4K (4096 × 4096)`}),_jsxs(`td`,{style:{textAlign:`center`,whiteSpace:`nowrap`},children:[_jsxs(`span`,{children:[_jsx(`s`,{title:`Original price`,children:`$0.07914`}),` `,_jsx(`strong`,{title:`Promotional price`,children:`$0.03957`})]}),_jsx(`br`,{}),_jsx(`span`,{className:`mint-inline-flex mint-items-center mint-rounded-full mint-bg-red-50 mint-px-2 mint-py-0.5 mint-text-xs mint-font-semibold mint-text-red-700 dark:mint-bg-red-900/30 dark:mint-text-red-300`,children:`Limited-time 50% off`})]})]})]})]})})]}),_jsxs(Tab,{title:`Highspeed`,id:`highspeed`,children:[_jsxs(_components.p,{children:[`Model: `,_jsx(_components.strong,{children:`MiniMax-H3-Image-Highspeed`})]}),_jsx(`div`,{role:`region`,\"aria-label\":`Highspeed cost examples`,tabIndex:0,style:{overflowX:`auto`},children:_jsxs(`table`,{style:{display:`table`,width:`100%`},children:[_jsx(`thead`,{children:_jsxs(`tr`,{children:[_jsx(`th`,{style:{width:`24%`},children:`Task`}),_jsxs(`th`,{style:{width:`27%`},children:[`Input image`,_jsx(`br`,{}),`(each)`]}),_jsx(`th`,{style:{width:`27%`},children:`Output image`}),_jsxs(`th`,{style:{width:`22%`,textAlign:`center`},children:[`Example total cost`,_jsx(`br`,{}),`$ / image`]})]})}),_jsxs(`tbody`,{children:[_jsxs(`tr`,{children:[_jsx(`td`,{children:`Text-to-image`}),_jsx(`td`,{style:{whiteSpace:`nowrap`},children:`None`}),_jsx(`td`,{style:{whiteSpace:`nowrap`},children:`1K (1024 × 1024)`}),_jsx(`td`,{style:{textAlign:`center`,whiteSpace:`nowrap`},children:`$0.03529`})]}),_jsxs(`tr`,{children:[_jsx(`td`,{children:`Text-to-image`}),_jsx(`td`,{style:{whiteSpace:`nowrap`},children:`None`}),_jsx(`td`,{style:{whiteSpace:`nowrap`},children:`2K (2048 × 2048)`}),_jsx(`td`,{style:{textAlign:`center`,whiteSpace:`nowrap`},children:`$0.03622`})]}),_jsxs(`tr`,{children:[_jsx(`td`,{children:`Text-to-image`}),_jsx(`td`,{style:{whiteSpace:`nowrap`},children:`None`}),_jsx(`td`,{style:{whiteSpace:`nowrap`},children:`4K (4096 × 4096)`}),_jsxs(`td`,{style:{textAlign:`center`,whiteSpace:`nowrap`},children:[_jsxs(`span`,{children:[_jsx(`s`,{title:`Original price`,children:`$0.13001`}),` `,_jsx(`strong`,{title:`Promotional price`,children:`$0.06501`})]}),_jsx(`br`,{}),_jsx(`span`,{className:`mint-inline-flex mint-items-center mint-rounded-full mint-bg-red-50 mint-px-2 mint-py-0.5 mint-text-xs mint-font-semibold mint-text-red-700 dark:mint-bg-red-900/30 dark:mint-text-red-300`,children:`Limited-time 50% off`})]})]}),_jsxs(`tr`,{children:[_jsx(`td`,{children:`Image editing (1 reference image)`}),_jsx(`td`,{style:{whiteSpace:`nowrap`},children:`1K (1024 × 1024)`}),_jsx(`td`,{style:{whiteSpace:`nowrap`},children:`1K (1024 × 1024)`}),_jsx(`td`,{style:{textAlign:`center`,whiteSpace:`nowrap`},children:`$0.04525`})]}),_jsxs(`tr`,{children:[_jsx(`td`,{children:`Image editing (1 reference image)`}),_jsx(`td`,{style:{whiteSpace:`nowrap`},children:`1K (1024 × 1024)`}),_jsx(`td`,{style:{whiteSpace:`nowrap`},children:`2K (2048 × 2048)`}),_jsx(`td`,{style:{textAlign:`center`,whiteSpace:`nowrap`},children:`$0.04576`})]}),_jsxs(`tr`,{children:[_jsx(`td`,{children:`Image editing (1 reference image)`}),_jsx(`td`,{style:{whiteSpace:`nowrap`},children:`1K (1024 × 1024)`}),_jsx(`td`,{style:{whiteSpace:`nowrap`},children:`4K (4096 × 4096)`}),_jsxs(`td`,{style:{textAlign:`center`,whiteSpace:`nowrap`},children:[_jsxs(`span`,{children:[_jsx(`s`,{title:`Original price`,children:`$0.13673`}),` `,_jsx(`strong`,{title:`Promotional price`,children:`$0.06837`})]}),_jsx(`br`,{}),_jsx(`span`,{className:`mint-inline-flex mint-items-center mint-rounded-full mint-bg-red-50 mint-px-2 mint-py-0.5 mint-text-xs mint-font-semibold mint-text-red-700 dark:mint-bg-red-900/30 dark:mint-text-red-300`,children:`Limited-time 50% off`})]})]}),_jsxs(`tr`,{children:[_jsx(`td`,{children:`Image editing (3 reference images)`}),_jsx(`td`,{style:{whiteSpace:`nowrap`},children:`1K (1024 × 1024)`}),_jsx(`td`,{style:{whiteSpace:`nowrap`},children:`1K (1024 × 1024)`}),_jsx(`td`,{style:{textAlign:`center`,whiteSpace:`nowrap`},children:`$0.06037`})]}),_jsxs(`tr`,{children:[_jsx(`td`,{children:`Image editing (3 reference images)`}),_jsx(`td`,{style:{whiteSpace:`nowrap`},children:`1K (1024 × 1024)`}),_jsx(`td`,{style:{whiteSpace:`nowrap`},children:`2K (2048 × 2048)`}),_jsx(`td`,{style:{textAlign:`center`,whiteSpace:`nowrap`},children:`$0.06069`})]}),_jsxs(`tr`,{children:[_jsx(`td`,{children:`Image editing (3 reference images)`}),_jsx(`td`,{style:{whiteSpace:`nowrap`},children:`1K (1024 × 1024)`}),_jsx(`td`,{style:{whiteSpace:`nowrap`},children:`4K (4096 × 4096)`}),_jsxs(`td`,{style:{textAlign:`center`,whiteSpace:`nowrap`},children:[_jsxs(`span`,{children:[_jsx(`s`,{title:`Original price`,children:`$0.15407`}),` `,_jsx(`strong`,{title:`Promotional price`,children:`$0.07703`})]}),_jsx(`br`,{}),_jsx(`span`,{className:`mint-inline-flex mint-items-center mint-rounded-full mint-bg-red-50 mint-px-2 mint-py-0.5 mint-text-xs mint-font-semibold mint-text-red-700 dark:mint-bg-red-900/30 dark:mint-text-red-300`,children:`Limited-time 50% off`})]})]})]})]})})]})]}),_jsx(Note,{children:_jsx(_components.p,{children:`The amounts above are illustrative estimates for generating a single image; even with the same input and output resolutions, actual costs may vary depending on the number of text input tokens in each request. Text input tokens include those generated by prompt enhancement.`})}),_jsx(Heading,{level:`3`,id:`h3-image-context-ir-prompt-enhancement`,children:`H3-Image-Context-IR (Prompt Enhancement)`}),_jsxs(Table,{children:[_jsx(_components.thead,{children:_jsxs(_components.tr,{children:[_jsx(_components.th,{style:{textAlign:`left`},children:_jsx(_components.strong,{children:`Model / API`})}),_jsxs(_components.th,{style:{textAlign:`center`},children:[_jsx(_components.strong,{children:`Input`}),_jsx(`br`,{}),`$ / M tokens`]})]})}),_jsx(_components.tbody,{children:_jsxs(_components.tr,{children:[_jsx(_components.td,{style:{textAlign:`left`},children:`H3-Image-Context-IR`}),_jsx(_components.td,{\"data-numeric\":`true`,style:{textAlign:`center`},children:`$2.30`})]})})]}),_jsx(Accordion,{title:`Legacy Models`,id:`legacy-models-2`,children:_jsxs(Table,{children:[_jsx(_components.thead,{children:_jsxs(_components.tr,{children:[_jsx(_components.th,{style:{textAlign:`left`},children:`Model`}),_jsx(_components.th,{style:{textAlign:`left`},children:`Price`})]})}),_jsx(_components.tbody,{children:_jsxs(_components.tr,{children:[_jsxs(_components.td,{style:{textAlign:`left`},children:[`image-01`,_jsx(`br`,{}),`image-01-live`]}),_jsx(_components.td,{style:{textAlign:`left`},children:`$0.0035 per image`})]})})]})})]}),_jsxs(`section`,{id:`models/speech`,className:`pricing-section`,\"data-pricing-title\":`Audio`,children:[_jsx(Heading,{level:`2`,id:`audio`,children:`Audio`}),_jsx(_components.p,{children:_jsx(_components.a,{href:`https://platform.minimax.io/user-center/payment/balance`,children:`Recharge Now`})}),_jsx(_components.p,{children:_jsx(_components.strong,{children:`Automatic Speech Recognition (ASR)`})}),_jsxs(Table,{children:[_jsx(_components.thead,{children:_jsxs(_components.tr,{children:[_jsx(_components.th,{style:{textAlign:`left`},children:_jsx(_components.strong,{children:`API`})}),_jsx(_components.th,{style:{textAlign:`left`},children:_jsx(_components.strong,{children:`Endpoint`})}),_jsx(_components.th,{style:{textAlign:`left`},children:_jsx(_components.strong,{children:`Description`})}),_jsx(_components.th,{style:{textAlign:`left`},children:_jsx(_components.strong,{children:`Price`})})]})}),_jsx(_components.tbody,{children:_jsxs(_components.tr,{children:[_jsx(_components.td,{style:{textAlign:`left`},children:`Speech Recognition`}),_jsx(_components.td,{style:{textAlign:`left`},children:`Speech-to-Text`}),_jsx(_components.td,{style:{textAlign:`left`},children:`Audio-to-text transcription with streaming, speaker diarization, and subtitle (srt/vtt) export.`}),_jsx(_components.td,{style:{textAlign:`left`},children:`$0.38 / hour`})]})})]}),_jsx(_components.p,{children:_jsx(_components.strong,{children:`Text-to-Speech (TTS)`})}),_jsxs(Table,{children:[_jsx(_components.thead,{children:_jsxs(_components.tr,{children:[_jsx(_components.th,{style:{textAlign:`left`},children:_jsx(_components.strong,{children:`API`})}),_jsx(_components.th,{style:{textAlign:`left`},children:_jsx(_components.strong,{children:`Model`})}),_jsx(_components.th,{style:{textAlign:`left`},children:_jsx(_components.strong,{children:`Description`})}),_jsx(_components.th,{style:{textAlign:`left`},children:_jsx(_components.strong,{children:`Price`})})]})}),_jsxs(_components.tbody,{children:[_jsxs(_components.tr,{children:[_jsxs(_components.td,{style:{textAlign:`left`},children:[_jsx(_components.strong,{children:`T2A`}),` (Sync)`]}),_jsx(_components.td,{style:{textAlign:`left`},children:`speech-2.8-hd`}),_jsx(_components.td,{style:{textAlign:`left`},children:`Real-time synthesis with volume/pitch/speed/mixing controls and bitrate/sample-rate options. Best for short-form conversational audio.`}),_jsx(_components.td,{style:{textAlign:`left`},children:`$100 / M characters`})]}),_jsxs(_components.tr,{children:[_jsxs(_components.td,{style:{textAlign:`left`},children:[_jsx(_components.strong,{children:`T2A`}),` (Sync)`]}),_jsx(_components.td,{style:{textAlign:`left`},children:`speech-2.8-turbo`}),_jsx(_components.td,{style:{textAlign:`left`},children:`Same capabilities as hd, optimized for speed and cost.`}),_jsx(_components.td,{style:{textAlign:`left`},children:`$60 / M characters`})]}),_jsxs(_components.tr,{children:[_jsx(_components.td,{style:{textAlign:`left`},children:_jsx(_components.strong,{children:`T2A Async`})}),_jsx(_components.td,{style:{textAlign:`left`},children:`speech-2.8-hd`}),_jsx(_components.td,{style:{textAlign:`left`},children:`Asynchronous long-form synthesis, up to 1M characters per request, retrieved asynchronously.`}),_jsx(_components.td,{style:{textAlign:`left`},children:`$100 / M characters`})]}),_jsxs(_components.tr,{children:[_jsx(_components.td,{style:{textAlign:`left`},children:_jsx(_components.strong,{children:`T2A Async`})}),_jsx(_components.td,{style:{textAlign:`left`},children:`speech-2.8-turbo`}),_jsx(_components.td,{style:{textAlign:`left`},children:`Same capabilities as hd, optimized for speed and cost.`}),_jsx(_components.td,{style:{textAlign:`left`},children:`$60 / M characters`})]})]})]}),_jsx(_components.p,{children:_jsx(_components.strong,{children:`Voice Management`})}),_jsxs(Table,{children:[_jsx(_components.thead,{children:_jsxs(_components.tr,{children:[_jsx(_components.th,{style:{textAlign:`left`},children:_jsx(_components.strong,{children:`API`})}),_jsx(_components.th,{style:{textAlign:`left`},children:_jsx(_components.strong,{children:`Description`})}),_jsx(_components.th,{style:{textAlign:`left`},children:_jsx(_components.strong,{children:`Price`})}),_jsx(_components.th,{style:{textAlign:`left`},children:_jsx(_components.strong,{children:`Notes`})})]})}),_jsxs(_components.tbody,{children:[_jsxs(_components.tr,{children:[_jsx(_components.td,{style:{textAlign:`left`},children:_jsx(_components.strong,{children:`Voice Design`})}),_jsx(_components.td,{style:{textAlign:`left`},children:`Generate a voice (voice_id) from a natural-language description; usable in both sync and async T2A endpoints.`}),_jsx(_components.td,{style:{textAlign:`left`},children:`$3 per voice`}),_jsx(_components.td,{style:{textAlign:`left`},children:`Charged when the designed voice is first used for synthesis, not at generation time. In-API preview synthesis is billed at $60 / M characters.`})]}),_jsxs(_components.tr,{children:[_jsx(_components.td,{style:{textAlign:`left`},children:_jsx(_components.strong,{children:`Rapid Voice Cloning`})}),_jsx(_components.td,{style:{textAlign:`left`},children:`LLM-powered voice cloning that produces a high-fidelity replica in seconds, without long high-quality reference audio.`}),_jsx(_components.td,{style:{textAlign:`left`},children:`$1.5 per voice`}),_jsx(_components.td,{style:{textAlign:`left`},children:`Charged when the cloned voice is first used for synthesis, not at cloning time. Preview characters are billed at the selected preview model’s rate.`})]})]})]}),_jsx(Accordion,{title:`Legacy Models`,id:`legacy-models-3`,children:_jsxs(Table,{children:[_jsx(_components.thead,{children:_jsxs(_components.tr,{children:[_jsx(_components.th,{style:{textAlign:`left`},children:`API`}),_jsx(_components.th,{style:{textAlign:`left`},children:`Model`}),_jsx(_components.th,{style:{textAlign:`left`},children:`Price`})]})}),_jsxs(_components.tbody,{children:[_jsxs(_components.tr,{children:[_jsx(_components.td,{style:{textAlign:`left`},children:_jsx(_components.strong,{children:`T2A`})}),_jsx(_components.td,{style:{textAlign:`left`},children:`speech-2.6-turbo / speech-02-turbo`}),_jsx(_components.td,{style:{textAlign:`left`},children:`$60/M characters`})]}),_jsxs(_components.tr,{children:[_jsx(_components.td,{style:{textAlign:`left`},children:_jsx(_components.strong,{children:`T2A`})}),_jsx(_components.td,{style:{textAlign:`left`},children:`speech-2.6-hd / speech-02-hd`}),_jsx(_components.td,{style:{textAlign:`left`},children:`$100/M characters`})]})]})]})})]}),_jsxs(`section`,{id:`tools/mcp`,className:`pricing-section`,\"data-pricing-title\":`MCP`,children:[_jsx(Heading,{level:`2`,id:`mcp`,children:`MCP`}),_jsx(_components.p,{children:_jsx(_components.a,{href:`https://platform.minimax.io/user-center/payment/balance`,children:`Recharge Now`})}),_jsxs(Table,{children:[_jsx(_components.thead,{children:_jsxs(_components.tr,{children:[_jsx(_components.th,{style:{textAlign:`left`},children:`Model`}),_jsx(_components.th,{style:{textAlign:`left`},children:`Input Price`})]})}),_jsx(_components.tbody,{children:_jsxs(_components.tr,{children:[_jsx(_components.td,{style:{textAlign:`left`},children:_jsx(_components.strong,{children:`API-vlm`})}),_jsx(_components.td,{style:{textAlign:`left`},children:`$0.01 / request`})]})})]}),_jsx(_components.p,{children:`When API-vlm is called through M Plan, usage deducts from the included M Plan quota according to its pay-as-you-go price. If the included quota is exhausted and purchased Credits are available, additional usage can be automatically covered by purchased Credits.`})]}),_jsxs(`section`,{id:`tools/tools`,className:`pricing-section`,\"data-pricing-title\":`Server Tools`,children:[_jsxs(Heading,{level:`2`,id:`server-tools`,children:[`Server Tools `,_jsx(`span`,{className:`mint-inline-flex mint-items-center mint-rounded-full mint-bg-blue-50 mint-px-2 mint-py-0.5 mint-text-xs mint-font-semibold mint-text-blue-700 before:mint-content-['Beta'] dark:mint-bg-blue-900/30 dark:mint-text-blue-300`})]}),_jsx(_components.p,{children:_jsx(_components.a,{href:`https://platform.minimax.io/user-center/payment/balance`,children:`Recharge Now`})}),_jsxs(Table,{children:[_jsx(_components.thead,{children:_jsxs(_components.tr,{children:[_jsx(_components.th,{style:{textAlign:`left`},children:`Server Tool`}),_jsx(_components.th,{style:{textAlign:`left`},children:`Description`}),_jsx(_components.th,{style:{textAlign:`left`},children:`Price`})]})}),_jsx(_components.tbody,{children:_jsxs(_components.tr,{children:[_jsx(_components.td,{style:{textAlign:`left`},children:_jsx(_components.strong,{children:`web_search`})}),_jsxs(_components.td,{style:{textAlign:`left`},children:[`Web search; the model runs the search on the server and answers based on the results. See `,_jsx(_components.a,{href:`/guides/server-tools`,children:`Server Tools`}),`.`]}),_jsx(_components.td,{style:{textAlign:`left`},children:`$0.01 / request`})]})})]})]}),_jsxs(`section`,{id:`packages/speech`,className:`pricing-section`,\"data-pricing-title\":`Audio`,\"data-pricing-heading-title\":`Audio`,children:[_jsx(Heading,{level:`2`,id:`audio-subscription`,children:`Audio`}),_jsx(_components.p,{children:_jsx(_components.a,{href:`https://platform.minimax.io/console/resource-packs/buy/audio`,children:`Purchase Now`})}),_jsxs(Table,{children:[_jsx(_components.thead,{children:_jsxs(_components.tr,{children:[_jsx(_components.th,{style:{textAlign:`left`},children:`Category`}),_jsx(_components.th,{style:{textAlign:`left`},children:`Starter`}),_jsx(_components.th,{style:{textAlign:`left`},children:`Standard`}),_jsx(_components.th,{style:{textAlign:`left`},children:`Pro`}),_jsx(_components.th,{style:{textAlign:`left`},children:`Scale`}),_jsx(_components.th,{style:{textAlign:`left`},children:`Business`}),_jsx(_components.th,{style:{textAlign:`left`},children:`Customer Pricing`})]})}),_jsxs(_components.tbody,{children:[_jsxs(_components.tr,{children:[_jsx(_components.td,{style:{textAlign:`left`},children:_jsx(_components.strong,{children:`Monthly Subscription`})}),_jsx(_components.td,{\"data-numeric\":`true`,style:{textAlign:`left`},children:`$5`}),_jsx(_components.td,{\"data-numeric\":`true`,style:{textAlign:`left`},children:`$30`}),_jsx(_components.td,{\"data-numeric\":`true`,style:{textAlign:`left`},children:`$99`}),_jsx(_components.td,{\"data-numeric\":`true`,style:{textAlign:`left`},children:`$249`}),_jsx(_components.td,{\"data-numeric\":`true`,style:{textAlign:`left`},children:`$999`}),_jsx(_components.td,{\"data-numeric\":`true`,style:{textAlign:`left`},children:`/`})]}),_jsxs(_components.tr,{children:[_jsxs(_components.td,{style:{textAlign:`left`},children:[_jsx(_components.strong,{children:`3-month Subscription`}),` (10% off)`]}),_jsx(_components.td,{\"data-numeric\":`true`,style:{textAlign:`left`},children:`$13.5`}),_jsx(_components.td,{\"data-numeric\":`true`,style:{textAlign:`left`},children:`$81`}),_jsx(_components.td,{\"data-numeric\":`true`,style:{textAlign:`left`},children:`$267`}),_jsx(_components.td,{\"data-numeric\":`true`,style:{textAlign:`left`},children:`$672`}),_jsx(_components.td,{\"data-numeric\":`true`,style:{textAlign:`left`},children:`$2,697`}),_jsx(_components.td,{\"data-numeric\":`true`,style:{textAlign:`left`},children:`/`})]}),_jsxs(_components.tr,{children:[_jsxs(_components.td,{style:{textAlign:`left`},children:[_jsx(_components.strong,{children:`Yearly Subscription`}),` (20% off)`]}),_jsx(_components.td,{\"data-numeric\":`true`,style:{textAlign:`left`},children:`$48`}),_jsx(_components.td,{\"data-numeric\":`true`,style:{textAlign:`left`},children:`$288`}),_jsx(_components.td,{\"data-numeric\":`true`,style:{textAlign:`left`},children:`$950`}),_jsx(_components.td,{\"data-numeric\":`true`,style:{textAlign:`left`},children:`$2,390`}),_jsx(_components.td,{\"data-numeric\":`true`,style:{textAlign:`left`},children:`$9,590`}),_jsx(_components.td,{\"data-numeric\":`true`,style:{textAlign:`left`},children:`/`})]}),_jsxs(_components.tr,{children:[_jsx(_components.td,{style:{textAlign:`left`},children:_jsx(_components.strong,{children:`Audio points per month`})}),_jsx(_components.td,{\"data-numeric\":`true`,style:{textAlign:`left`},children:`100,000`}),_jsx(_components.td,{\"data-numeric\":`true`,style:{textAlign:`left`},children:`300,000`}),_jsx(_components.td,{\"data-numeric\":`true`,style:{textAlign:`left`},children:`1,100,000`}),_jsx(_components.td,{\"data-numeric\":`true`,style:{textAlign:`left`},children:`3,300,000`}),_jsx(_components.td,{\"data-numeric\":`true`,style:{textAlign:`left`},children:`20,000,000`}),_jsx(_components.td,{style:{textAlign:`left`},children:`As many audio points as you need`})]}),_jsxs(_components.tr,{children:[_jsx(_components.td,{style:{textAlign:`left`},children:_jsx(_components.strong,{children:`Functions`})}),_jsxs(_components.td,{style:{textAlign:`left`},children:[`• Voice slots: 10 `,_jsx(`br`,{}),`• RPM: 10`,_jsx(`br`,{}),`• Faster speed of generating speech`,_jsx(`br`,{}),`• Supports T2A v2, T2A large v2 API `,_jsx(`br`,{}),`• Supports all speech models`]}),_jsxs(_components.td,{style:{textAlign:`left`},children:[`• Voice slots: 100 `,_jsx(`br`,{}),`• RPM: 50 `,_jsx(`br`,{}),`• Faster speed of generating speech`,_jsx(`br`,{}),`• Supports T2A v2, T2A large v2 API`,_jsx(`br`,{}),`• Supports all speech models`]}),_jsxs(_components.td,{style:{textAlign:`left`},children:[`• Voice slots: 250 `,_jsx(`br`,{}),`• RPM: 200`,_jsx(`br`,{}),` • Faster speed of generating speech `,_jsx(`br`,{}),`• Supports T2A v2, T2A large v2 API `,_jsx(`br`,{}),`• Supports all speech models`]}),_jsxs(_components.td,{style:{textAlign:`left`},children:[`• Voice slots: 500 `,_jsx(`br`,{}),`• RPM: 500 `,_jsx(`br`,{}),`• Faster speed of generating speech `,_jsx(`br`,{}),`• Supports T2A v2, T2A large v2 API `,_jsx(`br`,{}),`• Supports all speech models`]}),_jsxs(_components.td,{style:{textAlign:`left`},children:[`• Voice slots: 800 `,_jsx(`br`,{}),`• RPM: 800 `,_jsx(`br`,{}),`• Faster speed of generating speech `,_jsx(`br`,{}),`• Supports T2A v2, T2A large v2 API `,_jsx(`br`,{}),`• Supports all speech models`]}),_jsxs(_components.td,{style:{textAlign:`left`},children:[`• Unlimited RPM/TPM `,_jsx(`br`,{}),`• Priority access to model updates `,_jsx(`br`,{}),`• More voices and more cloning options `,_jsx(`br`,{}),`• Exclusive security and stability guarantees`]})]})]})]})]}),_jsxs(`section`,{id:`guides/compare`,className:`pricing-section`,\"data-pricing-title\":`Payment Methods`,children:[_jsx(Heading,{level:`2`,id:`guides/compare-title`,children:`Payment Methods`}),_jsx(_components.p,{children:`MiniMax offers pay-as-you-go billing and Audio Packages. Choose a billing option based on the models you use, how much you expect to use them, and for how long.`}),_jsx(Heading,{level:`3`,id:`guides/compare/comparison`,children:`Compare Billing Options`}),_jsxs(Table,{children:[_jsx(_components.thead,{children:_jsxs(_components.tr,{children:[_jsx(_components.th,{children:`Feature`}),_jsx(_components.th,{children:`Pay-as-you-go`}),_jsx(_components.th,{children:`Audio Packages`})]})}),_jsxs(_components.tbody,{children:[_jsxs(_components.tr,{children:[_jsx(_components.td,{children:`Use cases`}),_jsx(_components.td,{children:`Use any MiniMax model or tool and pay for what you use, with the flexibility to support a wide range of business needs and API workloads.`}),_jsx(_components.td,{children:`For speech workloads where you expect to use the included audio points.`})]}),_jsxs(_components.tr,{children:[_jsx(_components.td,{children:`How you pay`}),_jsx(_components.td,{children:`Add funds to your account and pay for what you use`}),_jsx(_components.td,{children:`Purchase an Audio Package`})]}),_jsxs(_components.tr,{children:[_jsx(_components.td,{children:`Coverage`}),_jsx(_components.td,{children:`All MiniMax models and tools`}),_jsx(_components.td,{children:`All speech models`})]}),_jsxs(_components.tr,{children:[_jsx(_components.td,{children:`Billing units`}),_jsx(_components.td,{children:`Varies by model, configuration, and type of usage`}),_jsx(_components.td,{children:`Audio points per month`})]}),_jsxs(_components.tr,{children:[_jsx(_components.td,{children:`Get started`}),_jsx(_components.td,{children:_jsx(_components.a,{href:`https://platform.minimax.io/user-center/payment/balance`,children:`Recharge Now`})}),_jsx(_components.td,{children:_jsx(_components.a,{href:`#packages/speech`,children:`View Audio Packages`})})]})]})]}),_jsx(Heading,{level:`3`,id:`guides/compare/choose-package`,children:`Before You Buy`}),_jsx(_components.p,{children:`Check the supported models, included points, and how long the package lasts. Audio Packages support all speech models.`}),_jsxs(_components.p,{children:[_jsx(_components.a,{href:`#packages/speech`,children:`View Audio Packages`}),` · `,_jsx(_components.a,{href:`#guides/packages`,children:`View Usage Rules`})]})]}),_jsxs(`section`,{id:`guides/billing`,className:`pricing-section`,\"data-pricing-title\":`Pay-as-you-go Billing`,children:[_jsx(Heading,{level:`2`,id:`guides/billing-title`,children:`Pay-as-you-go Billing`}),_jsx(_components.p,{children:`With pay-as-you-go billing, you use standard Open Platform API keys and pay from your account balance based on usage. All prices are in USD.`}),_jsx(Heading,{level:`3`,id:`guides/billing/billing`,children:`How Billing Works`}),_jsxs(_components.ul,{children:[`\n`,_jsxs(_components.li,{children:[_jsx(`strong`,{children:`Payment:`}),` API usage charges are deducted from your account balance.`]}),`\n`,_jsxs(_components.li,{children:[_jsx(`strong`,{children:`Billing units:`}),` Depending on the service, charges are based on tokens, characters, duration, images, voices, or requests. See the relevant pricing table for the exact unit.`]}),`\n`,_jsxs(_components.li,{children:[_jsx(`strong`,{children:`Rates:`}),` Rates vary by model, API, and configuration. For example, LLM input length and service tier, or video output resolution, can affect pricing.`]}),`\n`]}),_jsx(Heading,{level:`3`,id:`guides/billing/calculation`,children:`How Charges Are Calculated`}),_jsx(Info,{children:_jsx(_components.p,{children:`For each billing item, multiply actual usage by the applicable unit price. First, convert usage to the unit listed in the pricing table. For example, if a price is listed per million tokens, divide the token count by 1,000,000 before multiplying by the price. If a request includes multiple billing items, add their costs together.`})}),_jsxs(_components.p,{children:[`See Model Pricing and Tool Pricing for individual rates. Audio Packages are also available for speech models. To compare these options, see `,_jsx(_components.a,{href:`#guides/compare`,children:`Payment Methods`}),`.`]})]}),_jsxs(`section`,{id:`guides/packages`,className:`pricing-section`,\"data-pricing-title\":`Package Usage Rules`,children:[_jsx(Heading,{level:`2`,id:`guides/packages-title`,children:`Package Usage Rules`}),_jsx(_components.p,{children:`Audio Packages include points for use with supported speech models and APIs. Before purchasing, check which models are supported, how many points are included, and how long the package lasts.`}),_jsx(Heading,{level:`3`,id:`guides/packages/scope`,children:`Coverage`}),_jsxs(Table,{children:[_jsx(_components.thead,{children:_jsxs(_components.tr,{children:[_jsx(_components.th,{children:`Feature`}),_jsx(_components.th,{children:`Audio Packages`})]})}),_jsxs(_components.tbody,{children:[_jsxs(_components.tr,{children:[_jsx(_components.td,{children:`Supported models`}),_jsx(_components.td,{children:`All speech models`})]}),_jsxs(_components.tr,{children:[_jsx(_components.td,{children:`Supported APIs`}),_jsx(_components.td,{children:`T2A v2 and T2A large v2`})]}),_jsxs(_components.tr,{children:[_jsx(_components.td,{children:`Included points`}),_jsx(_components.td,{children:`Audio points per month`})]}),_jsxs(_components.tr,{children:[_jsx(_components.td,{children:`Package duration`}),_jsx(_components.td,{children:`1 month, 3 months (10% off), or 1 year (20% off)`})]}),_jsxs(_components.tr,{children:[_jsx(_components.td,{children:`Plan details`}),_jsx(_components.td,{children:_jsx(_components.a,{href:`#packages/speech`,children:`Audio Packages`})})]})]})]}),_jsx(Heading,{level:`3`,id:`guides/packages/deductions`,children:`How Points Are Used`}),_jsxs(_components.p,{children:[`Starter, Standard, Pro, Scale, and Business each include a monthly allowance of audio points. The allowance varies by plan. See the `,_jsx(_components.a,{href:`#packages/speech`,children:`Audio package pricing table`}),` for included points, voice slots, and rate limits.`]}),_jsx(Heading,{level:`3`,id:`guides/packages/validity`,children:`Package Terms and Usage Limits`}),_jsxs(_components.p,{children:[`See the `,_jsx(_components.a,{href:`#packages/speech`,children:`Audio package pricing table`}),` for available terms, monthly audio points, rate limits, and other plan features.`]})]}),_jsxs(`section`,{id:`guides/faq`,className:`pricing-section`,\"data-pricing-title\":`FAQ`,children:[_jsx(Heading,{level:`2`,id:`guides/faq-title`,children:`FAQ`}),_jsx(_components.p,{children:`Find answers to common questions about pay-as-you-go billing and Audio Packages. See the relevant pricing tables for exact prices and included features.`}),_jsx(Heading,{level:`3`,id:`guides/faq/faq`,children:`Billing and Usage`}),_jsx(Accordion,{title:`What’s the difference between the Standard and Priority service tiers for MiniMax-M3?`,id:`whats-the-difference-between-the-standard-and-priority-service-tiers-for-minimax-m3`,children:_jsxs(_components.p,{children:[`Priority gives your requests priority access for faster responses and improved reliability. It costs 1.5 times the Standard rate. To enable it, set `,_jsx(_components.code,{children:`service_tier`}),` to `,_jsx(_components.code,{children:`priority`}),`. See the LLM pricing tables for the rates that apply to each input length.`]})}),_jsx(Accordion,{title:`Does video output pricing include charges for input media?`,id:`does-video-output-pricing-include-charges-for-input-media`,children:_jsx(_components.p,{children:`H3 video output and input media are billed separately. Images beyond the free allowance incur an additional charge. Input video is billed based on its duration and the output resolution. If you regenerate a video, the input media from the original task is billed again. See the video pricing tables for the applicable rates.`})}),_jsx(Accordion,{title:`How do I add funds and check usage and charges?`,id:`how-do-i-add-funds-and-check-usage-and-charges`,children:_jsxs(_components.p,{children:[`Visit the `,_jsx(_components.a,{href:`https://platform.minimax.io/user-center/payment/balance`,children:`Recharge page`}),` to add funds to your account for pay-as-you-go API usage. View usage and charges on the `,_jsx(_components.a,{href:`https://platform.minimax.io/console/consumption-detail`,children:`API Usage page`}),`.`]})}),_jsx(Accordion,{title:`Which models can I use with Audio Packages?`,id:`which-models-can-i-use-with-audio-packages`,children:_jsxs(_components.p,{children:[`You can use Audio Packages with all speech models via the T2A v2 and T2A large v2 APIs. Before you buy, check the supported models, included points, and plan duration. For details, see `,_jsx(_components.a,{href:`#guides/packages`,children:`Package Usage Rules`}),`.`]})}),_jsx(`div`,{id:`models/music`,children:_jsxs(Accordion,{title:`About Music Models`,id:`about-music-models`,children:[_jsx(_components.p,{children:`As of August 20, 2026, the music generation and lyrics generation APIs are no longer available to new users. Existing paying users can continue using these APIs.`}),_jsxs(_components.p,{children:[`To generate music, visit `,_jsx(_components.a,{href:`https://www.minimax.io/audio`,children:_jsx(_components.strong,{children:`MiniMax Audio`})}),` or try the open-source `,_jsx(_components.strong,{children:`MiniMax Music 3`}),` model on `,_jsx(_components.a,{href:`https://huggingface.co/MiniMaxAI/MiniMax-Music3`,children:_jsx(_components.strong,{children:`Hugging Face`})}),` or `,_jsx(_components.a,{href:`https://modelscope.cn/models/MiniMax/MiniMax-Music3`,children:_jsx(_components.strong,{children:`ModelScope`})}),`.`]}),_jsx(_components.p,{children:`The following rates apply to existing paying users.`}),_jsxs(Table,{children:[_jsx(_components.thead,{children:_jsxs(_components.tr,{children:[_jsx(_components.th,{style:{textAlign:`left`},children:_jsx(_components.strong,{children:`Model`})}),_jsx(_components.th,{style:{textAlign:`center`},children:_jsx(_components.strong,{children:`Price`})})]})}),_jsxs(_components.tbody,{children:[_jsxs(_components.tr,{children:[_jsx(_components.td,{style:{textAlign:`left`},children:`Music-3.0`}),_jsx(_components.td,{style:{textAlign:`center`},children:`$0.15 per track (up to 5 minutes)`})]}),_jsxs(_components.tr,{children:[_jsx(_components.td,{style:{textAlign:`left`},children:`Music-2.6`}),_jsx(_components.td,{style:{textAlign:`center`},children:`$0.15 per track (up to 5 minutes)`})]}),_jsxs(_components.tr,{children:[_jsx(_components.td,{style:{textAlign:`left`},children:`Lyrics Generation`}),_jsx(_components.td,{style:{textAlign:`center`},children:`$0.01 per song`})]}),_jsxs(_components.tr,{children:[_jsx(_components.td,{style:{textAlign:`left`},children:`Music-2.5+`}),_jsx(_components.td,{style:{textAlign:`center`},children:`$0.15 per track (up to 5 minutes)`})]}),_jsxs(_components.tr,{children:[_jsx(_components.td,{style:{textAlign:`left`},children:`Music-2.5`}),_jsx(_components.td,{style:{textAlign:`center`},children:`$0.15 per track (up to 5 minutes)`})]}),_jsxs(_components.tr,{children:[_jsx(_components.td,{style:{textAlign:`left`},children:`Music-2.0`}),_jsx(_components.td,{style:{textAlign:`center`},children:`$0.03 per track (up to 5 minutes)`})]})]})]})]})})]})]})}function MDXContent(props={}){const{wrapper:MDXLayout}={..._provideComponents(),...props.components};return MDXLayout?_jsx(MDXLayout,{...props,children:_jsx(_createMdxContent,{...props})}):_createMdxContent(props)}return{default:MDXContent};function _missingMdxReference(id,component){throw new Error(`Expected `+(component?`component`:`object`)+\" `\"+id+\"` to be defined: you likely forgot to import, pass, or provide it.\")}","frontmatter":{},"scope":{"config":{},"pageMetadata":{"title":"Pricing Overview","sidebarTitle":"Pricing Overview","description":null,"href":"/pricing/overview"}}},"mdxSourceWithNoJs":null},"mdxExtracts":{"tableOfContents":[{"title":"LLM","slug":"llm","depth":2,"children":[]},{"title":"Video","slug":"video","depth":2,"children":[{"title":"H3 Series Flagship Models","slug":"h3-series-flagship-models","depth":3,"children":[]},{"title":"H3 Series Extended Models","slug":"h3-series-extended-models","depth":3,"children":[]},{"title":"Video Regeneration","slug":"video-regeneration","depth":3,"children":[]},{"title":"Context-IR","slug":"context-ir","depth":3,"children":[]}]},{"title":"Image","slug":"image","depth":2,"children":[{"title":"Image Generation","slug":"image-generation","depth":3,"children":[]},{"title":"Example cost per generated image","slug":"example-cost-per-generated-image","depth":3,"children":[]},{"title":"H3-Image-Context-IR (Prompt Enhancement)","slug":"h3-image-context-ir-prompt-enhancement","depth":3,"children":[]}]},{"title":"Audio","slug":"audio","depth":2,"children":[]},{"title":"MCP","slug":"mcp","depth":2,"children":[]},{"title":"Server Tools ","slug":"server-tools","depth":2,"children":[]},{"title":"Audio","slug":"audio-subscription","depth":2,"children":[]},{"title":"Payment Methods","slug":"guides/compare-title","depth":2,"children":[{"title":"Compare Billing Options","slug":"guides/compare/comparison","depth":3,"children":[]},{"title":"Before You Buy","slug":"guides/compare/choose-package","depth":3,"children":[]}]},{"title":"Pay-as-you-go Billing","slug":"guides/billing-title","depth":2,"children":[{"title":"How Billing Works","slug":"guides/billing/billing","depth":3,"children":[]},{"title":"How Charges Are Calculated","slug":"guides/billing/calculation","depth":3,"children":[]}]},{"title":"Package Usage Rules","slug":"guides/packages-title","depth":2,"children":[{"title":"Coverage","slug":"guides/packages/scope","depth":3,"children":[]},{"title":"How Points Are Used","slug":"guides/packages/deductions","depth":3,"children":[]},{"title":"Package Terms and Usage Limits","slug":"guides/packages/validity","depth":3,"children":[]}]},{"title":"FAQ","slug":"guides/faq-title","depth":2,"children":[{"title":"Billing and Usage","slug":"guides/faq/faq","depth":3,"children":[]}]}],"codeExamples":{}},"jsLinks":["/docs/_mintlify/custom/minimax-cac98058/74cbedfd7ddc6a81/scripts/auto-token.js","/docs/_mintlify/custom/minimax-cac98058/08175b8daa74cd64/scripts/logo.js","/docs/_mintlify/custom/minimax-cac98058/bdfa294452778802/scripts/head-userinfo.js","/docs/_mintlify/custom/minimax-cac98058/ee26a6e83cc5ae7f/scripts/navbar-same-tab.js","/docs/_mintlify/custom/minimax-cac98058/b2a91de372d716f8/scripts/pricing-dropdown.js","/docs/_mintlify/custom/minimax-cac98058/c76999ca41eb4aec/scripts/domain-link-rewrite.js","/docs/_mintlify/custom/minimax-cac98058/4fe58d73df53e822/scripts/cookie-consent.js","/docs/_mintlify/custom/minimax-cac98058/444224329a77c4b1/scripts/page-view-tracking.js","/docs/_mintlify/custom/minimax-cac98058/07d15e8ada8d8bbf/scripts/restricted-docs-core.js","/docs/_mintlify/custom/minimax-cac98058/409396746d530a03/scripts/restricted-docs-highlight.js","/docs/_mintlify/custom/minimax-cac98058/728362c2608a54be/scripts/restricted-docs.js","/docs/_mintlify/custom/minimax-cac98058/50d87c5c4c9a98b0/scripts/rum.js","/docs/_mintlify/custom/minimax-cac98058/fbc61270b1626c86/scripts/pricing-navigation.js","/docs/_mintlify/custom/minimax-cac98058/b067abec70d0dbb6/scripts/feedback-consent.js"],"dynamicCss":".mint-inline-flex {\n display: inline-flex\n}\n.mint-items-center {\n align-items: center\n}\n.mint-rounded-full {\n border-radius: 9999px\n}\n.mint-bg-blue-50 {\n --tw-bg-opacity: 1;\n background-color: rgb(239 246 255 / var(--tw-bg-opacity, 1))\n}\n.mint-bg-red-50 {\n --tw-bg-opacity: 1;\n background-color: rgb(254 242 242 / var(--tw-bg-opacity, 1))\n}\n.mint-px-2 {\n padding-left: 0.5rem;\n padding-right: 0.5rem\n}\n.mint-py-0\\.5 {\n padding-top: 0.125rem;\n padding-bottom: 0.125rem\n}\n.mint-text-xs {\n font-size: 0.75rem;\n line-height: 1rem\n}\n.mint-font-normal {\n font-weight: 400\n}\n.mint-font-semibold {\n font-weight: 600\n}\n.mint-text-blue-700 {\n --tw-text-opacity: 1;\n color: rgb(29 78 216 / var(--tw-text-opacity, 1))\n}\n.mint-text-red-700 {\n --tw-text-opacity: 1;\n color: rgb(185 28 28 / var(--tw-text-opacity, 1))\n}\n.before\\:mint-content-\\[\\'Beta\\'\\]::before {\n --tw-content: 'Beta';\n content: var(--tw-content)\n}\n.dark\\:mint-bg-blue-900\\/30:is(.dark *) {\n background-color: rgb(30 58 138 / 0.3)\n}\n.dark\\:mint-bg-red-900\\/30:is(.dark *) {\n background-color: rgb(127 29 29 / 0.3)\n}\n.dark\\:mint-text-blue-300:is(.dark *) {\n --tw-text-opacity: 1;\n color: rgb(147 197 253 / var(--tw-text-opacity, 1))\n}\n.dark\\:mint-text-red-300:is(.dark *) {\n --tw-text-opacity: 1;\n color: rgb(252 165 165 / var(--tw-text-opacity, 1))\n}","subdomain":"minimax-cac98058","siteName":"MiniMax API Docs","title":"Pricing Overview - MiniMax API Docs","contextualStarterQuestions":[],"navMaps":{"firstHrefInVersion":{},"firstHrefInLanguage":{}},"lastModified":"2026-12-03T12:19:43.068Z","originalFileLocation":"pricing/overview.mdx"},"headHtml":"\u003cscript data-mint-head>(function(){var d=document.documentElement,p=null;if(!p){try{p=localStorage.getItem(\"isDarkMode\")}catch(e){}if(p==='true')p='dark';else if(p==='false')p='light';if(p!=='light'\u0026\u0026p!=='dark'\u0026\u0026p!=='system')p=\"system\"}var r=p==='system'?(matchMedia(\"(prefers-color-scheme: dark)\").matches?'dark':'light'):p;d.classList.remove(r==='dark'?'light':'dark');d.classList.add(r);d.setAttribute(\"data-theme-preference\",p)})();\u003c/script>\u003cmeta data-mint-head name=\"description\" content=\"MiniMax Open Platform developer documentation with model API references, integration guides, tool setup, and billing information for building AI applications.\">\u003cmeta data-mint-head name=\"application-name\" content=\"MiniMax API Docs\">\u003cmeta data-mint-head name=\"generator\" content=\"Mintlify\">\u003clink data-mint-head rel=\"icon\" type=\"image/png\" sizes=\"192x192\" href=\"/docs/mintlify-assets/_mintlify/favicons/minimax-cac98058/-WSO_KEoennf5XoM/_generated/favicon/android-chrome-192x192.png\" media=\"(prefers-color-scheme: light)\">\u003clink data-mint-head rel=\"apple-touch-icon\" type=\"image/png\" sizes=\"180x180\" href=\"/docs/mintlify-assets/_mintlify/favicons/minimax-cac98058/-WSO_KEoennf5XoM/_generated/favicon/apple-touch-icon.png\">\u003clink data-mint-head rel=\"icon\" type=\"image/png\" sizes=\"16x16\" href=\"/docs/mintlify-assets/_mintlify/favicons/minimax-cac98058/-WSO_KEoennf5XoM/_generated/favicon/favicon-16x16.png\" media=\"(prefers-color-scheme: light)\">\u003clink data-mint-head rel=\"icon\" type=\"image/png\" sizes=\"32x32\" href=\"/docs/mintlify-assets/_mintlify/favicons/minimax-cac98058/-WSO_KEoennf5XoM/_generated/favicon/favicon-32x32.png\" media=\"(prefers-color-scheme: light)\">\u003clink data-mint-head rel=\"shortcut icon\" type=\"image/x-icon\" href=\"/docs/mintlify-assets/_mintlify/favicons/minimax-cac98058/-WSO_KEoennf5XoM/_generated/favicon/favicon.ico\" media=\"(prefers-color-scheme: light)\">\u003clink data-mint-head rel=\"icon\" type=\"image/png\" sizes=\"192x192\" href=\"/docs/mintlify-assets/_mintlify/favicons/minimax-cac98058/-WSO_KEoennf5XoM/_generated/favicon-dark/android-chrome-192x192.png\" media=\"(prefers-color-scheme: dark)\">\u003clink data-mint-head rel=\"icon\" type=\"image/png\" sizes=\"16x16\" href=\"/docs/mintlify-assets/_mintlify/favicons/minimax-cac98058/-WSO_KEoennf5XoM/_generated/favicon-dark/favicon-16x16.png\" media=\"(prefers-color-scheme: dark)\">\u003clink data-mint-head rel=\"icon\" type=\"image/png\" sizes=\"32x32\" href=\"/docs/mintlify-assets/_mintlify/favicons/minimax-cac98058/-WSO_KEoennf5XoM/_generated/favicon-dark/favicon-32x32.png\" media=\"(prefers-color-scheme: dark)\">\u003clink data-mint-head rel=\"shortcut icon\" type=\"image/x-icon\" href=\"/docs/mintlify-assets/_mintlify/favicons/minimax-cac98058/-WSO_KEoennf5XoM/_generated/favicon-dark/favicon.ico\" media=\"(prefers-color-scheme: dark)\">\u003cmeta data-mint-head property=\"og:title\" content=\"Pricing Overview - MiniMax API Docs\">\u003cmeta data-mint-head property=\"og:description\" content=\"MiniMax Open Platform developer documentation with model API references, integration guides, tool setup, and billing information for building AI applications.\">\u003cmeta data-mint-head property=\"og:site_name\" content=\"MiniMax API Docs\">\u003cmeta data-mint-head property=\"og:url\" content=\"https://platform.minimax.io/docs/pricing/overview\">\u003cmeta data-mint-head property=\"og:type\" content=\"website\">\u003cmeta data-mint-head property=\"og:image\" content=\"https://minimax-cac98058.mintlify.site/docs/_mintlify/api/og/v2?division=Documentation\u0026amp;title=Pricing+Overview\u0026amp;theme=329045bc9618e343e09b4393\u0026amp;signature=01c116b962f4b2646db11b9524b5b842968fe91e79dacf7be5933de1f7f12233\">\u003cmeta data-mint-head property=\"og:image:width\" content=\"1200\">\u003cmeta data-mint-head property=\"og:image:height\" content=\"630\">\u003cmeta data-mint-head name=\"twitter:card\" content=\"summary_large_image\">\u003cmeta data-mint-head name=\"twitter:title\" content=\"Pricing Overview - MiniMax API Docs\">\u003cmeta data-mint-head name=\"twitter:description\" content=\"MiniMax Open Platform developer documentation with model API references, integration guides, tool setup, and billing information for building AI applications.\">\u003cmeta data-mint-head name=\"twitter:image\" content=\"https://minimax-cac98058.mintlify.site/docs/_mintlify/api/og/v2?division=Documentation\u0026amp;title=Pricing+Overview\u0026amp;theme=329045bc9618e343e09b4393\u0026amp;signature=01c116b962f4b2646db11b9524b5b842968fe91e79dacf7be5933de1f7f12233\">\u003cmeta data-mint-head name=\"twitter:image:width\" content=\"1200\">\u003cmeta data-mint-head name=\"twitter:image:height\" content=\"630\">\u003cmeta data-mint-head name=\"msapplication-config\" content=\"/docs/mintlify-assets/_mintlify/favicons/minimax-cac98058/-WSO_KEoennf5XoM/_generated/favicon/browserconfig.xml\">\u003cmeta data-mint-head name=\"apple-mobile-web-app-title\" content=\"MiniMax API Docs\">\u003cmeta data-mint-head name=\"msapplication-TileColor\" content=\"#181E25\">\u003cmeta data-mint-head name=\"charset\" content=\"UTF-8\">\u003cmeta data-mint-head name=\"viewport\" content=\"width=device-width, initial-scale=1.0\">\u003clink data-mint-head rel=\"canonical\" href=\"https://platform.minimax.io/docs/pricing/overview\">\u003clink data-mint-head rel=\"alternate\" type=\"application/xml\" href=\"/docs/sitemap.xml\">\u003clink data-mint-head rel=\"alternate\" type=\"text/markdown\" href=\"/docs/pricing/overview.md\">\u003cscript data-mint-head type=\"application/ld+json\">{\"@context\":\"https://schema.org\",\"@graph\":[{\"@type\":\"Organization\",\"@id\":\"https://platform.minimax.io/#organization\",\"name\":\"MiniMax API Docs\",\"url\":\"https://platform.minimax.io\",\"logo\":{\"@type\":\"ImageObject\",\"url\":\"https://mintcdn.com/minimax-cac98058/XYzsL2L2ynonu2Q_/logo/light.svg?fit=max\u0026auto=format\u0026n=XYzsL2L2ynonu2Q_\u0026q=85\u0026s=9c99bb2678d62388d8a4e7cce1750858\"}},{\"@type\":\"WebSite\",\"@id\":\"https://platform.minimax.io/docs#website\",\"name\":\"MiniMax API Docs\",\"url\":\"https://platform.minimax.io/docs\",\"publisher\":{\"@id\":\"https://platform.minimax.io/#organization\"}},{\"@type\":\"WebPage\",\"@id\":\"https://platform.minimax.io/docs/pricing/overview#webpage\",\"url\":\"https://platform.minimax.io/docs/pricing/overview\",\"name\":\"Pricing Overview\",\"dateModified\":\"2026-12-03T12:19:43.068Z\",\"isPartOf\":{\"@id\":\"https://platform.minimax.io/docs#website\"}},{\"@type\":[\"Article\",\"TechArticle\"],\"@id\":\"https://platform.minimax.io/docs/pricing/overview#article\",\"headline\":\"Pricing Overview\",\"name\":\"Pricing Overview\",\"url\":\"https://platform.minimax.io/docs/pricing/overview\",\"mainEntityOfPage\":{\"@id\":\"https://platform.minimax.io/docs/pricing/overview#webpage\"},\"dateModified\":\"2026-12-03T12:19:43.068Z\",\"publisher\":{\"@id\":\"https://platform.minimax.io/#organization\"},\"isPartOf\":{\"@id\":\"https://platform.minimax.io/docs#website\"}}]}\u003c/script>","agentPointerHref":"/docs/pricing/overview.md","siteName":"MiniMax API Docs","nav":{"global":null,"tabs":[{"tab":"Developer Guides","pages":[{"title":"Developer Guides","href":"/guides/models-intro"}]},{"tab":"API","pages":[{"title":"API","href":"/api-reference/api-overview"}]},{"tab":"M Plan","pages":[{"title":"M Plan","href":"/m-plan/intro"}]},{"tab":"Pricing","pages":[{"title":"Pricing Overview","sidebarTitle":"Pricing Overview","href":"/pricing/overview"}]},{"tab":"Release Notes","pages":[{"title":"Release Notes","href":"/release-notes/models"}]},{"tab":"Developer Program","href":"https://platform.minimax.io/activity/contact-us-en"}]},"basePath":"","title":"Pricing Overview - MiniMax API Docs","deploymentId":"dpl_2Ja9WRbxdgSB12oQLm2PJEkKFtyF","buildId":"dpl_2Ja9WRbxdgSB12oQLm2PJEkKFtyF","dynamics":["10e4515597"],"chunks":["BannerMarkdown-COrm4PJN.js","dist-DyDOH6EY.js","lib-DMeTj1gb.js","lib-B8HbPgcC.js","katex-Dbtb6Wk7.js","html-void-elements-mCSPHezU.js","marked.esm-CZWythHk.js"]}

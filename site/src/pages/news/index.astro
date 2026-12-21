@@ -1,0 +1,24 @@
+---
+import Base from '../../layouts/Base.astro';
+import Icon from '../../components/Icon.astro';
+import { newsItems, newsItemUrl, CATEGORY_LABEL, newsUpdated, type NewsCategory } from '../../lib/newsroom';
+const cats = Object.keys(CATEGORY_LABEL).filter((c) => newsItems.some((p) => p.category === c)) as NewsCategory[];
+const updated = newsUpdated();
+const ld = [{ '@context': 'https://schema.org', '@type': 'CollectionPage', name: 'RenderCost news: AI pricing changes', description: 'Short, sourced news posts about verified AI price changes, new models and plans, promos and removed plans.', url: new URL('/news/', Astro.site).href,
+  hasPart: newsItems.map((p) => ({ '@type': 'NewsArticle', headline: p.headline, url: new URL(newsItemUrl(p), Astro.site).href, datePublished: p.date })) }];
+---
+<Base title="AI pricing news: price changes, new models and plans" description="Short news posts about verified AI price changes: what changed, old and new prices, cost per minute, image or 1M tokens, and the official source with its check date." crumbs={[{ name: 'News', href: '/news/' }]} ogSlug="news" dateModified={updated} jsonld={ld}>
+  <h1>AI pricing news</h1>
+  <p class="lead">Short posts about price changes we have verified on the vendors' own pages: what changed, the old and new numbers, what it means per minute of video, per image or per 1M tokens, and where the figure comes from. Trivial wording edits never become news. The full table of events is the <a href="/changes/">price change log</a>.</p>
+  <div class="chips" role="group" aria-label="Filter news by category">
+    <button type="button" class="chip" data-news-filter="all" aria-pressed="true">All ({newsItems.length})</button>
+    {cats.map((c) => <button type="button" class="chip" data-news-filter={c} aria-pressed="false">{CATEGORY_LABEL[c]} ({newsItems.filter((p) => p.category === c).length})</button>)}
+    <a class="chip" href="/news/feed.xml">Atom feed</a>
+  </div>
+  <ul class="news-list">{newsItems.map((p) => <li data-news-cat={p.category}>
+    <a href={newsItemUrl(p)}><strong>{p.headline}</strong></a><br />
+    <span class="chip"><Icon name="cal" size={12} />{p.date}</span> <span class="badge">{CATEGORY_LABEL[p.category]}</span> <span class="mut">Checked {p.checked_at}</span><br />
+    <span class="mut">{p.summary}</span>
+  </li>)}</ul>
+  <p>Looking for the raw log? See the <a href="/changes/">price change log</a>, the <a href="/changes/weekly/">weekly reports</a>, the <a href="/deals/">deals and promo calendar</a> and our <a href="/articles/">articles</a>.</p>
+</Base>

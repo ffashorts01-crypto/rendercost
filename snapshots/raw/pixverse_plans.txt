@@ -1,0 +1,151 @@
+Plans & Subscription | PixVerse Help Center Product AI Video Creation
+ AI Video Generator 
+ Image to Video 
+ Text to Video 
+ AI Video Transition 
+ AI Video Extender 
+ AI Video Editor 
+ Camera Motion Control 
+ Reference Video Generator 
+ AI Animation Generator 
+ AI Video Ad Generator 
+ AI Audio Creation
+ Text to Speech 
+ AI Mini Apps
+ AI Face Swap 
+ AI Head Swap 
+ AI Hairstyle Changer 
+ AI Clothes Changer 
+ AI Motion Transfer 
+ AI Object Replacer 
+ AI Sound Effect Generator 
+ AI Video Resizer 
+ Lip Sync AI 
+ Video To Depth Map 
+ Image Background Remover 
+ AI Music Video Generator 
+ AI Image Extender 
+ AI Image Inpainting 
+ AI Products
+ Canvas 
+ Game 
+ Model AI Video Models
+ PixVerse V6 
+ PixVerse R2 
+ Seedance 2.5 
+ Seedance 2 
+ MiniMax H3 
+ Flux 3 
+ AI Image Models
+ GPT Image 2.5 
+ Resource Read, Watch, and Explore PixVerse
+ Blog 
+ News 
+ Research 
+ Help Center 
+ Enterprise Scale Video Creation
+ Enterprise Homepage 
+ Developers 
+ Growth Studio 
+ Industry Solutions
+ Entertainment 
+ Real Estate 
+ Drama 
+ Marketing 
+ Community Careers Affiliate Affiliate
+ Affiliate Program for Web 
+ Affiliate Program for App 
+ Earn 
+ Download App
+ Log In
+ Try PixVerse
+ API
+ Help Center 
+ Plans & Subscription 
+ Plans & Subscription 
+ Subscribe, upgrade, cancel and understand Unlimited Generation 
+ Last updated: December 3, 2026 
+ On This Page How do I buy a PixVerse subscription? 
+ How do I upgrade my PixVerse plan? 
+ How do I cancel my PixVerse subscription? 
+ How can I tell whether my PixVerse subscription is cancelled? 
+ Why is Stripe still trying to charge me after my PixVerse subscription expired? 
+ How do Unlimited Generation and Relax Mode work? 
+ p:first-child]:mt-[1.3333333em]"> How do I buy a PixVerse subscription? # 
+ Log in to your PixVerse account, open the subscription page, select a plan and follow the on-screen instructions to pay. Once the payment is successful, the membership benefits are added to the corresponding account.
+ Log in to your PixVerse account.
+ Open the subscription page .
+ Select the plan you want.
+ Follow the on-screen instructions to complete the payment.
+ Check your account first
+ Make sure you are logged in to the correct account before you purchase. The membership benefits are added to the corresponding account.
+ How do I upgrade my PixVerse plan? # 
+ To upgrade a subscription purchased through Stripe, open the PixVerse website, go to Subscription , select the higher-tier plan you want and choose Upgrade .
+ Open the PixVerse website and go to Subscription .
+ Select the higher-tier plan you want.
+ Choose Upgrade .
+ If you cannot find the upgrade option or you see an error, email support@pixverse.ai with your PixVerse account ID and a screenshot that shows the issue.
+ How do I cancel my PixVerse subscription? # 
+ To cancel automatic renewal, use the platform where you originally purchased the subscription. After you turn off automatic renewal, your current subscription benefits remain available until the end of the current billing period.
+ PixVerse website
+ Open the Subscription page.
+ Find your current plan and select Cancel Plan .
+ Follow the prompts to complete the cancellation.
+ Apple App Store and Google Play
+ Open the subscription settings in the relevant app store.
+ Find PixVerse and follow the instructions to cancel the subscription.
+ If you cannot complete the process, email support@pixverse.ai with a screenshot or screen recording that shows the issue.
+ How can I tell whether my PixVerse subscription is cancelled? # 
+ On the website, open the Subscription page, find your current membership plan and check the button shown for it. The button tells you whether automatic renewal is still on.
+ Cancel Plan: your subscription is active and automatic renewal has not been turned off.
+ Resume Plan: your subscription has been scheduled for cancellation, or automatic renewal has already been turned off, but your current subscription period is still active. Select Resume Plan to resume automatic renewal.
+ Cancel Scheduled: automatic renewal has already been turned off and your current subscription period is still active, but your subscription channel does not support resuming automatic renewal directly.
+ To turn automatic renewal off, see How do I cancel my PixVerse subscription? .
+ Why is Stripe still trying to charge me after my PixVerse subscription expired? # 
+ If a subscription was not cancelled before its renewal date and the renewal payment was unsuccessful, Stripe may keep trying to collect the renewal payment. This can happen even after your PixVerse account appears to have returned to the Basic plan. To stop the attempts, cancel the subscription in the Stripe customer portal.
+ You can manage your Stripe subscription directly in the customer portal, including upgrading, downgrading or cancelling it. If you cannot find the PixVerse account linked to the subscription, open the customer portal login and enter the email address you used when you made the payment.
+ After you sign in to the portal, cancel the subscription if you do not want it to renew. This stops future automatic renewal attempts.
+ How do Unlimited Generation and Relax Mode work? # 
+ Unlimited Generation lets eligible subscribers generate on supported models without spending credits, with no fixed cap for normal creative use. Unlimited defines access, not speed. Turning Relax Mode on applies your plan’s Unlimited access or credit discounts and routes those tasks to a dedicated queue; turning Relax Mode off routes new tasks to the priority queue for faster generation at standard credit pricing.
+ Eligibility and duration
+ Unlimited Generation and plan credit discounts apply only to the supported models, modes and access periods listed for your plan on the subscription page . Models or features not listed there are not included.
+ Active subscription required: Unlimited access remains active only while your eligible subscription is active. If your subscription expires, is not renewed, or changes to a plan that does not include Unlimited access, your Unlimited access ends as well, even if a stated access period (such as 365-day Unlimited or a limited-time promotional period) has not finished.
+ Included costs: Where Unlimited Generation applies on a supported model, generation costs 0 credits for eligible parameters as shown in the product interface.
+ Relax Mode, queues and speed
+ Relax Mode on: Eligible generations receive 0-credit Unlimited access or your plan’s applicable credit discount and enter a dedicated queue , separate from the priority queue used for regular credit-based generations.
+ Relax Mode off: New generations bypass the dedicated queue and run in the priority queue at faster speeds, deducting credits at the model’s regular price.
+ Dynamic performance: Processing speed and completion times in Relax Mode (and in Off-Peak Mode on eligible plans and PixVerse models) are not guaranteed. Queue availability and wait times adjust dynamically based on overall platform demand, queue load and upstream model provider availability, without a fixed published schedule. During high demand or sustained heavy usage, queues may be longer and occasional generation delays or failures may occur.
+ Already queued tasks: Changing the Relax Mode setting affects only new requests. Tasks already waiting in the queue remain in their original queue and billing mode.
+ Need faster turnaround?
+ If your workflow requires faster speeds or predictable turnaround, turn off Relax Mode before submitting new generations to use the priority queue with credits.
+ Concurrency limits
+ Unlimited Generation does not increase how many generations can run at the same time. Each plan includes its own concurrent generation limit, and tasks waiting in the queue still count toward your active concurrency. On Team plans, concurrent generation limits apply per seat rather than across the entire team workspace.
+ Fair use and responsible use
+ Built for creators, not abuse
+ PixVerse serves individual and team creators, and does not allow abuse of Unlimited Generation or any other plan benefit. Programmatic, automated or large-scale batch calls (including automated bulk submissions through scripts or the PixVerse CLI) may trigger PixVerse’s risk-control mechanisms and affect your account access.
+ Normal human creative use has no fixed generation cap, but scraping, automated or programmatic batch generation, reselling, and unauthorized account sharing are not permitted. Usage patterns, including under Unlimited Generation and Relax Mode , may be reviewed to ensure compliance with fair use and PixVerse’s Terms of Service . Where usage indicates abuse or policy violations, PixVerse may limit, throttle, suspend or terminate access.
+ Still need help? 
+ If you cannot find what you are looking for, email PixVerse Support at support@pixverse.ai. 
+ Email Support Join Discord 
+ On This Page
+ How do I buy a PixVerse subscription? 
+ How do I upgrade my PixVerse plan? 
+ How do I cancel my PixVerse subscription? 
+ How can I tell whether my PixVerse subscription is cancelled? 
+ Why is Stripe still trying to charge me after my PixVerse subscription expired? 
+ How do Unlimited Generation and Relax Mode work? 
+ Products Products 
+ PixVerse Web PixVerse CLI & Plugin PixVerse Canvas PixVerse Agent API Platform 
+ Models Models 
+ PixVerse V6 PixVerse R2 GPT Image 2.5 Seedance 2.5 Seedance 2 MiniMax H3 Flux 3 
+ AI Tools AI Tools 
+ All AI Tools Ad Master Director Shots Promo Mix Sound Effect Generator Image Region Editor Fashion Beat Magic Extend Video Expand Vibe MV Product Video Remix 
+ Resources Resources 
+ Blog Enterprise Developers Community News Research Help Center Careers Affiliate Affiliate Program for App Brand Guidelines API Documentation AI Video Generator Image to Video Text to Video 
+ Contact & Support Contact & Support 
+ support@pixverse.ai Feedback About PixVerse 
+ Download App 
+ Create AI videos with PixVerse anytime, anywhere. 
+ Download on the App Store Download on the Google Play 
+ Legal Terms of Service Terms of Paid Service Privacy Policy Community Guidelines PixVerse Platform Terms of Service Open Source Notice 
+© PixVerse 2026

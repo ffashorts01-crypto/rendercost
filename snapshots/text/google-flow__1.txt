@@ -1,0 +1,221 @@
+Manage your Google Flow credits - Computer - Google Flow Help Skip to main content 
+ Google Flow Help 
+ Sign in 
+ Google Help 
+ Help Center
+ Google Flow 
+ Privacy Policy 
+ Terms of Service 
+ Submit feedback
+ Send feedback on...
+This help content & information 
+General Help Center experience 
+ Close Next 
+ Google Flow 
+ Manage your Google Flow credits
+ To generate content in Google Flow, you need to use Google Flow credits or AI credits. Your Google Flow or AI credits are shared across your account, regardless of which device you use. The number of Google Flow credits required depends on the AI model you use.
+ Understand differences between subscriptions
+ Generation limits for non-subscribers
+ During peak hours, roughly 2 PM to 5 PM UTC, you may not be able to generate videos without a subscription.
+ You can still generate images and use the Google Flow Agent.
+ To get immediate access, subscribe to a Google AI plan .
+ Number of Google Flow credits received
+ With or without a subscription, you receive 50 Google Flow credits per day. Subscribers receive extra Google Flow credits: 
+ With no subscription , you receive only 50 Google Flow credits per day to try Google Flow.
+ Google AI Plus subscribers receive an extra 200 Google Flow credits each month.
+ Google AI Pro subscribers receive an extra 1,000 Google Flow credits each month.
+ Google AI Ultra $100 subscribers receive an extra 10,000 Google Flow credits each month. 
+ Google AI Ultra $200 subscribers receive an extra 25,000 Google Flow credits each month.
+ Check your remaining Google Flow credits
+ You'll be notified if:
+ Your Google Flow credits are low.
+ You don’t have enough Google Flow credits to complete a request.
+ You’re out of Google Flow credits for the month.
+ To check your remaining Google Flow credits:
+ On your device, go to Google Flow .
+ At the top right, click your profile picture or initial .
+ Under your profile information, you’ll find your remaining Google Flow credits.
+ Check your Google Flow or AI credit activity
+ Important: This feature is only available to Google AI Plus, Pro, or Ultra subscribers.
+ Check your Google Flow & AI credits activity 
+ If you’re subscribed to Google AI Plus, Pro, or Google AI Ultra, you can check your Google Flow and AI credits activity for:
+ Your remaining Google Flow and AI credits.
+ The next refresh date.
+ Your credit usage, including the following details:
+ Timestamp and date
+ Category (for example, Google Flow)
+ Amount (shows subtractions and additions to your AI credits)
+ Learn how to manage your AI credits with Google One .
+ Get more Google Flow credits or AI credits
+ To get more AI credits, you can:
+ Change your plan: Subscribe to a Google AI Plus, Google AI Pro, or Google AI Ultra plan, or upgrade your existing plan.
+ To receive 200 Google Flow credits each month, learn how to get a Google AI Plus membership .
+ To receive 1,000 Google Flow credits each month, learn how to get a Google AI Pro membership. 
+ To receive 10,000 Google Flow credits each month, learn how to get a Google AI Ultra $100 membership .
+ To receive 25,000 Google Flow credits each month, learn how to get a Google AI Ultra $200 membership 
+ Buy more AI credits: In supported regions (except Japan), Plus, Pro, and Ultra subscribers can purchase AI credits.
+ Tip: You can share AI credits with your Google One family group, but only the plan manager can purchase more AI credits or change the subscription.
+ How your Google Flow credits refresh
+ How daily Google Flow credits refresh
+ Your daily credit refresh is triggered by your first generation.
+ For example, if you use your Google Flow credits for the first time on August 12, your next 50 Google Flow credits will become available on August 13.
+ If you don’t use the full 50 Google Flow credits in a day, the unused Google Flow credits don’t roll over.
+ How Google AI subscription Google Flow credits refresh
+ Google Flow credits for your Google AI Plus, Pro, or Ultra plan refresh at the start of your billing cycle.
+ Unused monthly Google Flow credits do not roll over to the next month.
+ Tip: Unlike monthly Google Flow credits, AI credits may expire after a certain period, as set out when you acquire them. Learn more about purchasing Google AI credits. 
+ Learn about credit costs in Google Flow
+ Important: Limits are subject to change at any time. To find the latest costs, at the top right of your prompt box, click Settings .
+ Omni Flash 1.2 credit costs
+ Feature 
+ Eligible users 
+ Resolution 
+ Credit cost per generation 
+ Generate or edit videos up to 10s
+ All users
+ 360p
+ 1 credit per second
+ 720p
+ 3 credits per second
+ Generate or edit videos up to 15s
+ Google AI Plus, Pro, & Ultra subscribers only
+ 360p
+ 1 credit per second up to 10s
+ 2 credits per extra second between 11-15s
+ 720p
+ 3 credits per second up to 10s
+ 6 credits per extra second between 11-15s
+ Extend videos by 3-10s
+ Google AI Plus, Pro & Ultra subscribers only
+ 360p
+ 1 credit per second added
+ 720p
+ 3 credits per second added
+ Upscale videos to 720p or 1080p
+ Google AI Plus, Pro & Ultra subscribers only
+ Up to 1080p
+ 0 credits for 1-10s
+ 1 credit per extra second over 10s
+ Upscale videos to 4K
+ Google AI Ultra subscribers only
+ 4K
+ 50 credits flat for 1-10s
+ 5 credits per extra second over 10s
+ Veo 3.1 Lite credit costs
+ With Veo 3.1 Lite, all users can generate 4s, 6s, or 8s videos in 720p. Credit costs per generation depend on your Google AI subscription plan.
+ Feature 
+ Eligible users 
+ Resolution 
+ Credit cost per generation 
+ Generate 4s, 6s, or 8s videos
+ Google AI Ultra subscribers 
+ 720p
+ 5 credits
+ All other users
+ 10 credits
+ Generate 4s, 6s, or 8s videos in Lower Priority mode
+ Ultra 20x subscribers & family plan managers only
+ 0 credits
+ Retiring Google Flow model credit costs
+ Important: 
+ On December 5, 2026, Veo 3.1 Fast, Veo 3.1 Quality, and Omni Flash 1.1 will be retired. Until then, you can generate with these models at standard credit rates while transitioning your workflows to Omni Flash 1.2 or Veo 3.1 Lite.
+ On November 5, 2026, Veo Extend was retired. To extend a video, you must be a Google AI Plus, Pro, or Ultra subscriber and use Omni Flash 1.2.
+ The Google Flow/AI credit costs below are per generation, not per request. Some product features will create multiple generations per request. For example, in Google Flow, you can make a single request that may generate 2 videos.
+ Model
+ Generation type(s)
+ Google Flow/AI credits needed per generation
+ Veo 3.1 - Lite
+ 4s, 6s, 8s videos
+ Non-Ultra subscribers: 10
+ Ultra subscribers: 5
+ Veo 3.1 - Fast
+ 4s, 6s, 8s videos
+ Non-Ultra subscribers: 20
+ Ultra subscribers: 10
+ Veo 3.1 - Quality
+ 8s videos
+ All users: 100
+ Omni Flash 1.1 (720p)
+ 4s, 6s, 8s, 10s videos
+ Does not include edits to uploaded & generated videos
+ All users: 
+ 4s: 7
+ 6s: 10
+ 8s: 12
+ 10s: 15
+ Omni Flash 1.1 (360p)
+ 4s, 6s, 8s, 10s videos
+ Does not include edits to uploaded & generated videos
+ All users: 
+ 4s: 4
+ 6s: 5
+ 8s: 6
+ 10s: 7
+ Omni Flash 1.1
+ Edit uploaded & generated videos of all lengths and resolutions
+ All users: 40
+ All retiring models
+ 1080p upscaling
+ Plus, Pro, and Ultra subscribers: 0
+ Non-subscribers: Not available
+ All retiring models
+ 4K upscaling
+ Non-Ultra subscribers: Not available
+ Ultra subscribers: 50
+ Computer Android phone & tablet iPhone & iPad More 
+ true
+ Help 
+ 1 of 16
+ Get started with Google Flow 
+ 2 of 16
+ Use the Google Flow Agent 
+ 3 of 16
+ Create videos in Google Flow 
+ 4 of 16
+ Edit videos & build scenes in Google Flow 
+ 5 of 16
+ Create & edit images in Google Flow 
+ 6 of 16
+ Create & use your avatar in Google Flow 
+ 7 of 16
+ Create & manage Tools in Google Flow 
+ 8 of 16
+ Manage your Google Flow projects, assets & collections 
+ 9 of 16
+ Learn about Google Flow models & supported features 
+ 10 of 16
+ Manage your data in Google Flow 
+ 11 of 16
+ Use keyboard shortcuts in Google Flow 
+ 12 of 16
+ Download your Google Flow data 
+ 13 of 16
+ Manage your Google Flow credits 
+ 14 of 16
+ Where you can use Google Flow 
+ 15 of 16
+ Report a problem or send general feedback 
+ 16 of 16
+ Report Google AI policy violations that involve your likeness 
+ ©2026 Google Privacy Policy 
+ Terms of Service 
+ Language Afrikaans‎ azərbaycan‎ dansk‎ Deutsch‎ eesti‎ español‎ español (Latinoamérica)‎ Filipino‎ français (Canada)‎ hrvatski‎ Indonesia‎ italiano‎ Kiswahili‎ latviešu‎ lietuvių‎ magyar‎ Melayu‎ Nederlands‎ norsk‎ o‘zbek‎ polski‎ português‎ português (Brasil)‎ română‎ shqip‎ slovenčina‎ slovenščina‎ suomi‎ svenska‎ Tiếng Việt‎ íslenska‎ Ελληνικά‎ български‎ српски‎ українська‎ қазақ тілі‎ հայերեն‎ ‏ עברית ‏ اردو नेपाली‎ हिन्दी‎ ไทย‎ ქართული‎ 中文（繁體）‎ 日本語‎ 한국어‎ English‎ Enable Dark Mode
+ Send feedback on...
+ This help content & information General Help Center experience 
+ Search
+ Clear search
+ Close search
+ Google apps
+ Main menu
+ 1062756253075094558
+ true
+ Search Help Center
+ false
+ true
+ true
+ true
+ false
+ false
+ false
+ false
+ false

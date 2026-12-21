@@ -1,0 +1,26 @@
+---
+import Icon from './Icon.astro';
+import { toolById, toolUrl } from '../lib/data';
+import { freePageUrl, FLAG_LABEL, type FreeEntry } from '../lib/free';
+const { entries, heading } = Astro.props as { entries: FreeEntry[]; heading?: string };
+const ver = entries.filter((e) => e.status === 'verified');
+const trial = entries.filter((e) => e.status === 'trial');
+const none = entries.filter((e) => e.status === 'none_listed');
+const nv = entries.filter((e) => e.status === 'not_verified');
+const wmCol = !entries.every((e) => e.category === 'llm');
+const link = (e: FreeEntry) => (e.page ? freePageUrl(e) : toolById(e.id) ? toolUrl(toolById(e.id)!) : null);
+---
+{heading && <h2>{heading}</h2>}
+{ver.length > 0 && <div class="scroll tall"><table>
+  <thead><tr><th scope="col">Tool and plan</th><th scope="col">What the free plan includes</th>{wmCol && <th scope="col">Watermark</th>}<th scope="col">Commercial use</th><th scope="col">Card needed</th><th scope="col">Checked / source</th></tr></thead>
+  <tbody>{ver.map((e) => { const href = link(e); return (
+    <tr id={e.id}>
+      <td>{href ? <a href={href}>{e.name}</a> : e.name}<span class="sub">{e.plan_name}{e.price_text ? ' · ' + e.price_text : ''}</span>{e.page && <span class="sub"><a href={freePageUrl(e)}>Free plan limits →</a></span>}</td>
+      <td>{e.allowance}{e.other.map((o) => <span class="sub">{o}</span>)}</td>
+      {(['watermark', 'commercial', 'card'] as const).filter((k) => wmCol || k !== 'watermark').map((k) => { const f = e[k]; return <td><span class={f.v === 'n/s' ? 'mut' : ''}>{FLAG_LABEL[k][f.v]}</span>{f.t && <span class="sub">{f.t}</span>}</td>; })}
+      <td><span class="chip"><Icon name="cal" size={12} />{e.checked_at}</span> <a class="chip" href={e.source_url} rel="nofollow noopener" target="_blank">Source <Icon name="ext" size={11} /></a></td>
+    </tr>); })}</tbody>
+</table></div>}
+{trial.length > 0 && <><h3>Free trials only (not a free plan)</h3><ul>{trial.map((e) => <li><strong>{e.name}</strong>: {e.plan_name}, {e.price_text}. {e.allowance}. <span class="mut">Checked {e.checked_at}.</span> <a class="chip" href={e.source_url} rel="nofollow noopener" target="_blank">Source <Icon name="ext" size={11} /></a></li>)}</ul></>}
+{none.length > 0 && <><h3>No free plan listed</h3><ul>{none.map((e) => <li><strong>{e.name}</strong>: {e.reason} <span class="mut">Checked {e.checked_at}.</span> <a class="chip" href={e.source_url} rel="nofollow noopener" target="_blank">Source <Icon name="ext" size={11} /></a></li>)}</ul></>}
+{nv.length > 0 && <><h3>Not verified</h3><p class="mut">We list these so you can see what is missing. We state nothing about their free plans until we can read the official terms.</p><ul>{nv.map((e) => <li><strong>{e.name}</strong>: not verified. {e.reason} <span class="mut">Checked {e.checked_at}.</span> {e.source_url.startsWith('https://rendercost.com') ? null : <a class="chip" href={e.source_url} rel="nofollow noopener" target="_blank">Page <Icon name="ext" size={11} /></a>}</li>)}</ul></>}

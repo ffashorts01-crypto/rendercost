@@ -1,0 +1,87 @@
+---
+import { pricedService, priceOffer } from '../../lib/schema';
+import Base from '../../layouts/Base.astro';
+import Faq from '../../components/Faq.astro';
+import Icon from '../../components/Icon.astro';
+import LlmTable from '../../components/LlmTable.astro';
+import NewsLatest from '../../components/NewsLatest.astro';
+import { monthYear, fit, usdShort, faqLd, ART_CHATBOT, ART_ROUNDUP } from '../../lib/seo';
+import { llmAllModels, llmModels, providerById, providerUrl, modelUrl, modelById, modelsOf, LLM_VS, llmVsSlug, llmVsThin, usdTok, usdAmt, ctxLabel, KIND_LABEL, type LlmModel } from '../../lib/llm';
+export function getStaticPaths() { return llmAllModels.map((m) => ({ params: { model: m.id }, props: { m } })); }
+const { m } = Astro.props as { m: LlmModel };
+const p = providerById(m.provider)!;
+const thin = m.under_review;
+const w = m.words_per_token;
+const inW = 200 / w, outW = 1000 / w;
+const tasks = [
+  { n: 'Write 1,000 words from a 200-word brief', f: `${Math.round(inW)} input tokens × ${usdTok(m.input)} + ${Math.round(outW)} output tokens × ${usdTok(m.output)}, per 1M`, v: m.cost_1k_words },
+  { n: '1M tokens, 75% input / 25% output', f: `0.75 × ${usdTok(m.input)} + 0.25 × ${usdTok(m.output)}`, v: m.blended_1m },
+  { n: 'Chatbot, 10,000 messages a month', f: `10,000 × (1,500 × ${usdTok(m.input)} + 300 × ${usdTok(m.output)}) ÷ 1M`, v: m.cost_chatbot_10k },
+  { n: '100 articles of 1,000 words', f: `100 × the 1,000-word cost`, v: m.cost_1k_words * 100 },
+];
+const siblings = modelsOf(m.provider, true).filter((x) => x.id !== m.id);
+const others = llmModels.filter((x) => x.provider !== m.provider).sort((a, b) => Math.abs(a.blended_1m - m.blended_1m) - Math.abs(b.blended_1m - m.blended_1m)).slice(0, 4);
+const vs = LLM_VS.filter(([a, b]) => a === m.id || b === m.id).map(([a, b]) => [modelById(a)!, modelById(b)!] as const).filter(([A, B]) => !llmVsThin(A, B));
+const cheaper = llmModels.filter((x) => x.blended_1m < m.blended_1m).length;
+const ratio = m.output / m.input;
+const my = monthYear(m.checked_at);
+const sameCheaper = llmModels.filter((x) => x.provider === m.provider && x.blended_1m < m.blended_1m).length;
+const noteOf = p.notes.slice(0, 3);
+const faq = [
+  { q: `How much does the ${m.name} API cost?`, a: `${usdTok(m.input)} per 1M input tokens and ${usdTok(m.output)} per 1M output tokens${m.cached_input !== null ? `, with cached input at ${usdTok(m.cached_input)}` : ''}${m.tier ? ` (${m.tier})` : ''}, according to ${p.name}’s pricing page checked ${m.checked_at}.` },
+  ...(m.cached_input !== null || m.batch_input !== null || m.batch_discount_pct ? [{ q: `How can I lower the ${m.name} API price?`, a: [m.cached_input !== null ? `Cached input is billed at ${usdTok(m.cached_input)} per 1M tokens instead of ${usdTok(m.input)} (${Math.round((1 - m.cached_input / m.input) * 100)}% less).` : '', m.batch_input !== null ? `The Batch API price is ${usdTok(m.batch_input)} input and ${usdTok(m.batch_output)} output per 1M tokens${m.batch_discount_pct ? ` (${m.batch_discount_pct}% off)` : ''} for asynchronous jobs.` : m.batch_discount_pct ? `${p.name} states a ${m.batch_discount_pct}% batch discount on its pricing page; it does not print a separate batch price for this model.` : ''].filter(Boolean).join(' ') + ` Source: ${p.name}’s official pricing page, checked ${m.checked_at}.` }] : []),
+  { q: `What does ${m.name} cost for a chatbot or for writing 1,000 words?`, a: thin ? 'This model’s price is under review, so we do not calculate task costs yet.' : `A chatbot with 10,000 messages a month (1,500 input and 300 output tokens each) costs about ${usdAmt(m.cost_chatbot_10k)} at list price. 1,000 generated words from a 200-word brief cost about ${usdAmt(m.cost_1k_words)}, assuming ${w} words per token. Formulas: ${tasks[2].f}; ${tasks[0].f}. Caching and batch discounts are not included.` },
+  ...(noteOf.length ? [{ q: `Are there extra ${p.name} charges or conditions for ${m.name}?`, a: noteOf.slice(0, 2).join(' ') + ` Source: ${p.notes_src || m.source_url}.` }] : []),
+  { q: `Is ${m.name} cheap compared with other models?`, a: thin ? 'Not ranked while under review.' : `${cheaper} of the ${llmModels.length} models we track are cheaper on a 3:1 input-to-output workload${sameCheaper ? `, and ${sameCheaper} of them are ${p.name} models` : ''}. Output costs ${ratio.toFixed(1).replace(/\.0$/, '')}x the input price.${m.context ? ` Context window: ${m.context.toLocaleString('en-US')} tokens.` : ''}` },
+];
+const ld: any[] = [faqLd(faq)];
+const title = fit(60, `${m.name} API Pricing (${my}): ${usdShort(m.input)} In, ${usdShort(m.output)} Out`, `${m.name} API Pricing (${my}): ${usdShort(m.input)}/${usdShort(m.output)} per 1M`, `${m.name} API Pricing (${my}): ${usdShort(m.input)}/${usdShort(m.output)}`, `${m.name} API Pricing (${my})`);
+const desc = fit(155, `${m.name} API pricing (${my}): ${usdTok(m.input)} input, ${usdTok(m.output)} output${m.cached_input !== null ? `, ${usdTok(m.cached_input)} cached` : ''} per 1M tokens. Cost per 1,000 words, batch and context. Source: ${p.name}.`, `${m.name} API: ${usdTok(m.input)} input, ${usdTok(m.output)} output per 1M tokens (${my}). Official source and check date.`);
+if (!thin) ld.push(pricedService({ name: `${m.name} API`, description: `${m.name} API pricing from ${p.name}: ${usdTok(m.input)} per 1M input tokens and ${usdTok(m.output)} per 1M output tokens (official page, checked ${m.checked_at}).`, pagePath: modelUrl(m), category: 'Large language model API', provider: { name: p.name, url: p.website }, vendorUrl: p.website, dateModified: m.checked_at,
+  offers: [priceOffer({ name: 'Input tokens', price: m.input, currency: 'USD', url: m.source_url, unit: { value: 1000000, unitText: 'input tokens' } }),
+           priceOffer({ name: 'Output tokens', price: m.output, currency: 'USD', url: m.source_url, unit: { value: 1000000, unitText: 'output tokens' } }),
+           ...(m.cached_input !== null ? [priceOffer({ name: 'Cached input tokens', price: m.cached_input, currency: 'USD', url: m.source_url, unit: { value: 1000000, unitText: 'cached input tokens' } })] : [])] }));
+---
+<Base title={title} description={desc} crumbs={[{ name: 'Text / LLM', href: '/llm/' }, { name: p.name, href: providerUrl(p) }, { name: m.name, href: modelUrl(m) }]} ogSlug="llm" dateModified={m.checked_at} noindex={thin} jsonld={ld}>
+  <h1>{m.name} API pricing</h1>
+  <div class="chips"><a class="chip" href={providerUrl(p)}>{p.name}</a><span class="chip">{KIND_LABEL[m.kind]}</span>{m.context && <span class="chip">{ctxLabel(m.context)} context</span>}<span class="chip"><Icon name="cal" size={12} />Checked {m.checked_at}</span>{m.api_id && <span class="chip"><code>{m.api_id}</code></span>}</div>
+  <p class="answer"><strong>Quick answer:</strong> {m.name} API pricing is {usdTok(m.input)} per 1M input tokens and {usdTok(m.output)} per 1M output tokens{m.cached_input !== null ? `, or ${usdTok(m.cached_input)} for cached input` : ''}. {!thin && `A chatbot with 10,000 messages a month costs about ${usdAmt(m.cost_chatbot_10k)}; 1,000 written words cost about ${usdAmt(m.cost_1k_words)}.`} <span class="mut">Checked {m.checked_at} on <a href={m.source_url} rel="nofollow noopener" target="_blank">{p.name}’s official pricing page</a>.</span></p>
+  <p class="lead">{m.name} costs <strong>{usdTok(m.input)}</strong> per million input tokens and <strong>{usdTok(m.output)}</strong> per million output tokens{m.tier ? ` (${m.tier})` : ''}. {thin ? 'Part of this price is under review, so it is not ranked or used in the index.' : `That works out to about ${usdAmt(m.cost_1k_words)} per 1,000 words written and ${usdTok(m.blended_1m)} for a typical 1M-token workload.`}</p>
+  {thin && <div class="note" role="note"><strong>Under review:</strong> {m.review_reason}</div>}
+
+  <h2>Official prices</h2>
+  <div class="scroll"><table><thead><tr><th scope="col">Item</th><th scope="col" class="num">USD per 1M tokens</th></tr></thead><tbody>
+    <tr><td>Input</td><td class="num"><span class="val">{usdTok(m.input)}</span></td></tr>
+    <tr><td>Output</td><td class="num"><span class="val">{usdTok(m.output)}</span></td></tr>
+    <tr><td>Cached input</td><td class="num">{m.cached_input !== null ? usdTok(m.cached_input) : 'not published'}</td></tr>
+    <tr><td>Batch input / output</td><td class="num">{m.batch_input !== null ? `${usdTok(m.batch_input)} / ${usdTok(m.batch_output)}` : m.batch_discount_pct ? `${m.batch_discount_pct}% off (no separate price printed)` : 'not published'}</td></tr>
+    <tr><td>Context window</td><td class="num">{m.context ? `${m.context.toLocaleString('en-US')} tokens` : 'not stated on the pricing page'}</td></tr>
+  </tbody></table></div>
+  <p class="mut">Quoted from the official page: “{m.evidence}” <a href={m.source_url} rel="nofollow noopener" target="_blank">Source</a>, checked {m.checked_at}.{m.context_source && m.context_source !== m.source_url && <> Context window: <a href={m.context_source} rel="nofollow noopener" target="_blank">documentation</a>.</>}</p>
+  {m.notes.length > 0 && <ul>{m.notes.map((n) => <li>{n}</li>)}</ul>}
+
+  {!thin && <>
+    <h2>What jobs cost on {m.name}</h2>
+    <div class="scroll"><table><thead><tr><th scope="col">Job</th><th scope="col">Formula</th><th scope="col" class="num">Cost</th></tr></thead><tbody>
+      {tasks.map((t) => <tr><td>{t.n}</td><td class="mut">{t.f}</td><td class="num"><span class="val">{usdAmt(t.v)}</span></td></tr>)}
+    </tbody></table></div>
+    <p class="mut">Assumes {w} words per token (<a href={m.words_per_token_source} rel="nofollow noopener" target="_blank">{p.words_per_token ? `${p.name}’s figure` : 'OpenAI’s rule of thumb'}</a>), standard pricing, no caching or batch discount. Try your own numbers in the <a href="/calculators/llm-cost/">LLM cost calculator</a>.</p>
+  </>}
+
+  {siblings.length > 0 && <><h2>Other {p.name} models</h2><LlmTable rows={siblings} showProvider={false} best={false} /></>}
+  {!thin && others.length > 0 && <><h2>Similar price from other providers</h2><LlmTable rows={others} best={false} /></>}
+  {vs.length > 0 && <><h2>Comparisons</h2><ul>{vs.map(([A, B]) => <li><a href={`/llm/${llmVsSlug(A.id, B.id)}/`}>{A.name} vs {B.name}</a></li>)}</ul></>}
+  {noteOf.length > 0 && <><h2>{p.name} billing details that change the price</h2><ul>{noteOf.map((n) => <li>{n}</li>)}</ul>{p.notes_src && <p class="mut"><a href={p.notes_src} rel="nofollow noopener" target="_blank">Source</a>, checked {m.checked_at}.</p>}</>}
+  <NewsLatest ids={[m.id]} />
+  <h2>Related pricing pages</h2>
+  <ul class="related-links">
+    <li><a href={providerUrl(p)}>{p.name} pricing: API and plans</a></li>
+    <li><a href="/llm/cheapest-api/">Cheapest LLM API per 1M tokens</a></li>
+    <li><a href="/llm/chat-subscriptions/">ChatGPT, Claude, Gemini and Perplexity subscription prices</a></li>
+    <li><a href="/calculators/llm-cost/">LLM API cost calculator</a></li>
+    <li><a href={ART_CHATBOT.href}>{ART_CHATBOT.name}</a></li>
+    <li><a href={ART_ROUNDUP.href}>{ART_ROUNDUP.name}</a></li>
+    <li><a href="/llm/">All LLM API prices</a></li>
+  </ul>
+  <Faq items={faq} />
+</Base>

@@ -1,0 +1,14 @@
+---
+import Base from '../../layouts/Base.astro';
+import CostTable from '../../components/CostTable.astro';
+import { rowsForUnit, CHECKED } from '../../lib/data';
+const mins = rowsForUnit('audio_minute');
+const chars = rowsForUnit('per_1k_chars');
+---
+<Base title={`AI voice cost per minute (${CHECKED.slice(0,4)}): official TTS prices`} description={`Cost per minute of speech and per 1,000 characters, from official text-to-speech pricing pages. Last checked ${CHECKED}.`} crumbs={[{name:'AI Voice',href:'/ai-voice/'},{name:'Cost per minute',href:'/ai-voice/cost-per-minute/'}]} ogSlug="voice" dateModified={CHECKED} jsonld={[{'@context':'https://schema.org','@type':'ItemList',name:'AI voice cost per minute',numberOfItems:mins.length+chars.length}]}>
+  <h1>AI voice: cost per minute and per 1,000 characters</h1>
+  <p class="lead">Subscription tools often publish included minutes; APIs often publish a price per 1,000 characters. We never mix the two units in one ranking. Last checked {CHECKED}.</p>
+  {mins.length > 0 && <><h2>Per minute of speech</h2><CostTable rows={mins} unit="audio_minute" /></>}
+  {chars.length > 0 && <><h2>Per 1,000 characters (API)</h2><CostTable rows={chars} unit="per_1k_chars" /></>}
+  <p>See also: <a href="/ai-voice/cheapest/">cheapest TTS</a> · <a href="/calculators/voice-cost/">calculator</a></p>
+</Base>

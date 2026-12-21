@@ -1,0 +1,35 @@
+---
+import Base from '../../layouts/Base.astro';
+import FreeHub from '../../components/FreeHub.astro';
+import Faq from '../../components/Faq.astro';
+import { freeFor, freeStats, hubFaq, list, FREE_CHECKED } from '../../lib/free';
+import { monthYear, faqLd, fit } from '../../lib/seo';
+const all = freeFor('image');
+const s = freeStats(all);
+const my = monthYear(FREE_CHECKED);
+const title = fit(60, `Free AI Image Generators (${my}): Limits Compared`, `Free AI Image Generators (${my})`);
+const faq = hubFaq('AI image tools', 'AI image generator', all, FREE_CHECKED);
+const nm = (e: any) => e.name;
+const answer = `${s.ver.length} of the ${all.length} AI image tools below list a free plan or free tier on their official pricing page (checked ${FREE_CHECKED}).` + (s.noWm.length ? ` Stated as no watermark: ${list(s.noWm.map(nm))}.` : '') + (s.wm.length ? ` Watermarked, or watermark removal is a paid feature: ${list(s.wm.map(nm))}.` : '') + (s.comNo.length ? ` No commercial use on the free plan: ${list(s.comNo.map(nm))}.` : '') + ' Where a page does not state a limit we show “Not stated”.';
+const description = fit(155, `Free AI image generators, ${my}: ${s.ver.length} free plans with daily or monthly limits, commercial-use and public-image terms. Sources and dates.`, `Free AI image generator plans compared: limits and commercial terms from official pages. Checked ${FREE_CHECKED}.`);
+---
+<Base title={title} description={description} crumbs={[{ name: 'AI Image', href: '/ai-image/' }, { name: 'Free plans', href: '/ai-image/free/' }]} ogSlug="image" dateModified={FREE_CHECKED} jsonld={[faqLd(faq), { '@context': 'https://schema.org', '@type': 'ItemList', name: 'Free AI image generators and free-plan limits', numberOfItems: s.ver.length }]}>
+  <h1>Free AI image generators and free-plan limits</h1>
+  <p class="answer"><strong>Quick answer:</strong> {answer}</p>
+  <p class="lead">Which AI image generators have a free plan, how much you get, and what the official pages say about public images, commercial use and card requirements. Last checked {FREE_CHECKED}. Every row links to the official page it came from.</p>
+  <FreeHub entries={all} />
+  <p class="mut">A free plan is not the same as “no watermark” or “commercial use allowed.” We copy only what the vendor states. See our <a href="/methodology/">methodology</a> and <a href="/disclosure/">affiliate disclosure</a>; no free-plan row is ranked or changed for commission.</p>
+  <Faq items={faq} />
+  <h2>Related pages</h2>
+  <ul class="related-links">
+    <li><a href="/ai-image/cheapest/">Cheapest AI image generator</a></li>
+    <li><a href="/ai-image/cheapest-api/">Cheapest AI image API</a></li>
+    <li><a href="/ai-image/cost-per-image/">AI image cost per image</a></li>
+    <li><a href="/calculators/image-cost/">AI image cost calculator</a></li>
+    <li><a href="/ai-image/">AI image pricing compared</a></li>
+    <li><a href="/ai-video/free/">Free AI video generators</a></li>
+    <li><a href="/ai-voice/free/">Free text to speech and AI voice generators</a></li>
+    <li><a href="/llm/free/">Free AI chat plans and free LLM APIs</a></li>
+    <li><a href="/deals/">AI tool deals and promo deadlines</a></li>
+  </ul>
+</Base>

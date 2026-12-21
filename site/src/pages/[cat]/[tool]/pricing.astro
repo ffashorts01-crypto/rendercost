@@ -1,0 +1,200 @@
+---
+import { pricedService, priceOffer } from '../../../lib/schema';
+import Base from '../../../layouts/Base.astro';
+import Faq from '../../../components/Faq.astro';
+import Icon from '../../../components/Icon.astro';
+import Affiliate from '../../../components/Affiliate.astro';
+import CostTable from '../../../components/CostTable.astro';
+import NewsLatest from '../../../components/NewsLatest.astro';
+import EmbedThis from '../../../components/EmbedThis.astro';
+import { embedTools } from '../../../lib/embed';
+import { hasFreePlan, freeOfTool, freePageUrl, FLAG_LABEL } from '../../../lib/free';
+import { monthYear, fit, usdShort, faqLd, ART_ROUNDUP } from '../../../lib/seo';
+import { UNIT_WORD, ONE_UNIT, tools, CAT, SUB, rowsForUnit, isAvatarApiOnly, costsFor, headline, money, minPlanPrice, hasFree, toolUrl, altUrl, STATUS_LABEL, UNIT_LABEL, VS_PAIRS, vsSlug, toolById, lastChecked, eventsForTool, peers, altThin, hasAltPage, offerPriceValidUntil, publicPlans, type Tool } from '../../../lib/data';
+export function getStaticPaths() {
+  return tools.map((t) => ({ params: { cat: CAT[t.category].slug, tool: t.id }, props: { t } }));
+}
+const { t } = Astro.props as { t: Tool };
+const cat = CAT[t.category];
+const cs = costsFor(t.id); const csReview = costsFor(t.id, true).filter((c) => c.under_review); const h = headline(t.id); const pubPlans = publicPlans(t);
+const minP = minPlanPrice(t); const fe = freeOfTool(t.id); const free = hasFreePlan(t);
+const year = t.plans[0]?.checked_at?.slice(0, 4) || '2026';
+const related = tools.filter((x) => x.id !== t.id && x.subtype === t.subtype).slice(0, 6);
+const vs = VS_PAIRS.filter(([a, b]) => a === t.id || b === t.id);
+const okSources = t.sources.filter((s) => s.status.startsWith('ok'));
+const checked = lastChecked(t);
+// the vendor's pricing page was read and says it publishes no prices (custom quotes, or only API prices)
+const noPublic = t.sources.some((s) => s.status === 'no_public_prices');
+const evs = eventsForTool(t.id);
+const peerList = peers(t);
+// ---- unique summary text, assembled only from stored facts ----
+const parts: string[] = [];
+if (t.status === 'missing' && noPublic) parts.push(`${t.name} does not publish prices on its official pricing page (checked ${checked}), so we list no numbers for it — only what its own pages state.`);
+else if (t.status === 'missing') parts.push(`${t.name} does not show its prices in a form we could read on ${checked}, so we list no numbers for it yet — only the rules we could confirm from its own pages.`);
+else {
+  if (t.plans.length) parts.push(`${t.name} has ${t.plans.filter(p=>p.billing!=='annual').length} plan option(s) on its pricing page${free ? ', including a free tier' : ''}${minP ? `; the cheapest paid option we found costs ${money(minP)} per month` : ''}.`);
+  if (t.rates.some((r) => r.money !== null && r.per !== 'credit')) parts.push(`It also publishes pay-as-you-go API prices, which we list separately from subscriptions.`);
+  if (h) parts.push(`Our headline figure: ${h.label} works out to ${h.approx ? 'about ' : ''}${money(h.value, h.currency)} ${UNIT_LABEL[h.unit]}${h.per_minute ? ` (≈ ${money(h.per_minute, h.currency)} per minute of video)` : ''}, calculated from the vendor's own numbers.`);
+  else if (t.under_review) parts.push(`Some ${t.name} figures are under review (reason below), so we show no headline cost per ${t.category === 'video' ? 'second or minute' : UNIT_WORD[t.category]} and leave ${t.name} out of rankings until they are checked.`);
+  else parts.push(`${t.name} does not publish a credit-to-output conversion we could verify, so we do not show a cost per ${UNIT_WORD[t.category]}.`);
+}
+const my = monthYear(checked);
+const cheapestPaid = (() => { const m = pubPlans.filter((p) => p.price !== null && p.price > 0 && p.billing === 'monthly'); const any = pubPlans.filter((p) => p.price !== null && p.price > 0); const pool = m.length ? m : any; return pool.length ? Math.min(...pool.map((p) => p.price as number)) : null; })();
+const apiMin = (() => { const a = cs.filter((c) => c.method.startsWith('api')); return a.length ? [...a].sort((x, y) => x.value - y.value)[0] : null; })();
+const UNIT_SHORT: Record<string, string> = { video_second: '/sec', video_minute: '/min', audio_minute: '/min', image: '/image', per_1k_chars: '/1K chars' , song: '/song', music_minute: '/min', audio_hour: '/hr', seat_month: '/seat', model_3d: '/model' };
+const unitHook = (c: any) => c ? `${c.approx ? '~' : ''}${usdShort(c.value)}${UNIT_SHORT[c.unit]}` : null;
+const tn = t.short || t.name;
+const pm = (v: number | null | undefined, cur = 'USD') => money(v, cur).replace(/(\.\d)$/, '$10');
+const planGroups: { name: string; mo?: number; an?: number; other?: number; free?: boolean }[] = [];
+for (const p of pubPlans.filter((x) => x.price !== null)) { let g = planGroups.find((x) => x.name === p.name); if (!g) planGroups.push(g = { name: p.name }); if (p.price === 0) g.free = true; else if (p.billing === 'annual') g.an = p.price as number; else if (p.billing === 'monthly') g.mo = p.price as number; else g.other = p.price as number; }
+const gTxt = (g: any, long: boolean) => g.free ? '$0' : g.mo !== undefined ? (g.an !== undefined ? (long ? `${pm(g.mo)}/mo billed monthly or ${pm(g.an)}/mo billed annually` : `${pm(g.mo)}/mo (${pm(g.an)} annual)`) : (long ? `${pm(g.mo)}/mo billed monthly` : `${pm(g.mo)}/mo`)) : g.an !== undefined ? `${pm(g.an)}/mo billed annually` : `${pm(g.other)}/mo`;
+const paidGroups = planGroups.filter((g) => !g.free);
+const gLow = (g: any) => Math.min(...[g.mo, g.an, g.other].filter((v) => v !== undefined) as number[]);
+const gHigh = (g: any) => (g.mo ?? g.other ?? g.an) as number;
+const cheapestG = paidGroups.length ? [...paidGroups].sort((x, y) => gLow(x) - gLow(y))[0] : null;
+const cheapestTxt = cheapestG ? (cheapestG.mo !== undefined ? `${pm(cheapestG.mo)}/month (${cheapestG.name}${cheapestG.an !== undefined ? `; ${pm(cheapestG.an)}/month billed annually` : ''})` : cheapestG.an !== undefined ? `${pm(cheapestG.an)}/month billed annually (${cheapestG.name})` : `${pm(cheapestG.other)}/month (${cheapestG.name})`) : null;
+const cheapestShort = cheapestG ? (cheapestG.mo !== undefined ? `${pm(cheapestG.mo)}/mo (${cheapestG.name}${cheapestG.an !== undefined ? `; ${pm(cheapestG.an)} annual` : ''})` : cheapestG.an !== undefined ? `${pm(cheapestG.an)}/mo billed annually (${cheapestG.name})` : `${pm(cheapestG.other)}/mo (${cheapestG.name})`) : null;
+const planCredits = (name: string) => { const x = pubPlans.find((p) => p.name === name && p.credits_per_month); return x ? ` and includes ${x.credits_per_month!.toLocaleString('en-US')} ${x.credit_unit} per month` : ''; };
+const freeTierG = t.gotchas.find((g) => /^Free tier:/i.test(g.text));
+const faq: { q: string; a: string }[] = [];
+const planListAns = (t.plans.length && !pubPlans.length) ? `The plan prices on ${t.name}'s page are under review: ${t.review_reason} The vendor's exact wording is in the plans table below; we do not rank or headline these figures.` : t.plans.length ? pubPlans.filter(p => p.price !== null).map((p) => `${p.name}${p.billing === 'annual' ? ' (annual billing)' : p.billing === 'unclear' ? '' : ' (monthly)'}: ${pm(p.price, p.currency)}/month${p.credits_per_month ? ` for ${p.credits_per_month.toLocaleString('en-US')} ${p.credit_unit}` : ''}`).join('; ') + `. Checked ${checked} on the official pricing page.` : (t.rates.length ? (noPublic ? `${t.name} publishes API prices only (its subscription prices are not published): ` : `${t.name} is priced pay-as-you-go: `) + t.rates.filter(r=>r.money!==null && r.per!=='credit').slice(0,3).map((r) => `${r.label} ${money(r.money, r.currency)} per ${r.per.replace('1k_chars','1,000 characters')}`).join('; ') + '.' : (noPublic ? `${t.name} does not publish prices on its official pricing page (checked ${checked}). Check the official page linked below.` : `We could not read ${t.name}'s prices on ${checked}. Check the official page linked below.`));
+if (cheapestTxt) {
+  const topG = [...paidGroups].sort((x, y) => gHigh(y) - gHigh(x))[0];
+  faq.push({ q: `How much does ${t.name} cost per month?`, a: `${t.name} ${free ? 'has a free plan, and its paid plans' : 'paid plans'} start at ${cheapestTxt}${topG && topG !== cheapestG ? ` and go up to ${topG.name} at ${gTxt(topG, false)}` : ''}. Checked ${checked} on the official pricing page.` });
+  faq.push({ q: `What are the ${t.name} pricing plans and prices?`, a: planListAns });
+} else faq.push({ q: `How much does ${t.name} cost in ${year}?`, a: planListAns });
+if (h) faq.push({ q: `What does ${h.unit === 'video_minute' ? 'one minute of video' : h.unit === 'music_minute' ? 'one minute of music' : ONE_UNIT[t.category]} cost on ${t.name}?`, a: `${h.label}: ${h.approx ? '~' : ''}${money(h.value, h.currency)} ${UNIT_LABEL[h.unit]}. Formula: ${h.formula}. ${h.assumptions}` });
+for (const g of [...paidGroups].sort((x, y) => gLow(x) - gLow(y)).slice(0, 2)) faq.push({ q: `How much does the ${t.name} ${g.name} plan cost?`, a: `The ${t.name} ${g.name} plan costs ${gTxt(g, true)}${planCredits(g.name)}. Checked ${checked} on the official pricing page.` });
+faq.push({ q: `Does ${t.name} have a free plan?`, a: fe ? `Yes. The ${t.name} ${fe.plan_name} plan (${fe.price_text}): ${fe.allowance.replace(/\.$/, '')}.${fe.commercial.v === 'no' || fe.commercial.v === 'paid' ? ' Commercial use: ' + FLAG_LABEL.commercial[fe.commercial.v].toLowerCase() + '.' : ''}${fe.watermark.v === 'yes' || fe.watermark.v === 'paid' ? ' Free output is watermarked or watermark removal is paid.' : ''} Checked ${fe.checked_at} on the official page${fe.page ? '; full limits on our ' + t.name + ' free plan page' : ''}.` : free ? `Yes. ${t.plans.find((p) => p.price === 0)?.evidence}.` : (!t.plans.length && freeTierG) ? `Yes, a free tier: ${freeTierG.text.replace(/^Free tier:\s*/i, '')} Checked ${freeTierG.checked_at}.` : t.plans.length ? `We did not see a free plan on the pricing page on ${checked}.` : (noPublic ? `Not confirmed: ${t.name} does not publish plan details on its pricing page.` : `Not confirmed — the pricing page could not be read.`) });
+const roll = t.gotchas.find((g) => /roll|expire|reset|carry/i.test(g.text));
+if (roll) faq.push({ q: `Do ${t.name} credits roll over?`, a: roll.text });
+// ---- extra FAQ entries, all derived from stored facts ----
+const apiSrc = t.sources.find((x) => x.kind === 'api');
+if (apiSrc && !apiSrc.status.startsWith('ok')) faq.push({ q: `How much does the ${t.name} API cost?`, a: `We have no verified ${t.name} API price. The API pricing page (${apiSrc.url}) could not be read automatically on ${apiSrc.checked_at} (${apiSrc.status.replace(/_/g, ' ')}), and we never fill gaps from third-party sites or estimates.` });
+else if (t.rates.some((r) => r.money !== null && r.per !== 'credit')) faq.push({ q: `How much does the ${t.name} API cost?`, a: t.rates.filter((r) => r.money !== null && r.per !== 'credit').slice(0, 4).map((r) => `${r.label}: ${money(r.money, r.currency)} per ${r.per.replace('1k_chars', '1,000 characters').replace('1m_tokens', '1M tokens')}`).join('; ') + `. Official API pricing page, checked ${((ds) => (ds.length > 1 ? ds.join(' and ') : apiSrc?.checked_at || checked))([...new Set(t.rates.filter((r) => r.money !== null && r.per !== 'credit').slice(0, 4).map((r) => r.checked_at).filter(Boolean))].sort())}.` });
+const unitKey = h?.unit;
+const rivals = unitKey ? rowsForUnit(unitKey, (x) => x.id !== t.id && x.subtype === t.subtype && !(unitKey === 'video_second' && isAvatarApiOnly(x.id))).sort((a, b) => a.value - b.value) : [];
+const seenR = new Set<string>(); const topRivals = rivals.filter((r) => !seenR.has(r.tool_id) && seenR.add(r.tool_id)).slice(0, 3);
+if (h && topRivals.length) faq.push({ q: `Is ${t.name} cheap compared with other ${SUB[t.subtype].toLowerCase()}?`, a: `${t.name}'s headline figure is ${h.approx ? '~' : ''}${money(h.value, h.currency)} ${UNIT_LABEL[h.unit]} (${h.label}). The lowest verified figures for other tools on the same unit are ${topRivals.map((r) => `${toolById(r.tool_id).name} ${r.approx ? '~' : ''}${money(r.value, r.currency)}`).join(', ')}. Plans, resolution and limits differ, so read the details on each page.` });
+if (t.under_review && t.review_reason) faq.push({ q: `Why are some ${t.name} prices marked "under review"?`, a: `${t.review_reason} We show the vendor's exact wording, do not rank these figures, and will update them after a manual check.` });
+const faqShown = faq.slice(0, 8);
+// ---- query-matched title, description and direct answer ----
+const tails = [
+  cheapestPaid !== null && apiMin && `from ${usdShort(cheapestPaid)}/mo, API ${unitHook(apiMin)}`,
+  cheapestPaid !== null && h && h.unit !== 'seat_month' && `from ${usdShort(cheapestPaid)}/mo, ${unitHook(h)}`,
+  cheapestPaid !== null && free && `Free Plan, from ${usdShort(cheapestPaid)}/mo`,
+  cheapestPaid !== null && `Plans from ${usdShort(cheapestPaid)}/mo`,
+  apiMin && `API from ${unitHook(apiMin)}`,
+  h && `${unitHook(h)} Real Cost`,
+  'Plans and Real Cost',
+].flatMap((x) => (x ? [`${tn} Pricing & Cost (${my}): ${x}`, `${tn} Pricing (${my}): ${x}`] : []));
+const title = t.status === 'missing' ? `${tn} Pricing (${my}): No Public Prices` : (t.plans.length && !pubPlans.length) ? fit(60, `${tn} Pricing & Cost (${my}): Plans Under Review`, `${tn} Pricing (${my}): Plan Prices Under Review`, `${tn} Pricing (${my}): Under Review`) : fit(60, ...tails, `${tn} Pricing & Cost (${my})`, `${tn} Pricing (${my})`);
+const planBits = planGroups.slice(0, 5).map((g) => `${g.name} ${gTxt(g, true)}`).join(', ');
+const planBitsShort = planGroups.slice(0, 4).map((g) => `${g.name} ${gTxt(g, false)}`).join(', ');
+const unitWord = UNIT_WORD[t.category];
+const mainSrc = t.sources.find((x) => x.kind === 'plans' && x.status.startsWith('ok')) || okSources[0] || t.sources[0];
+const answerParts: string[] = [];
+if (!t.plans.length && apiMin && t.status !== 'missing') answerParts.push(noPublic ? `${t.name} publishes pay-as-you-go API prices only; its subscription prices are not published.` : `${t.name} is billed pay-as-you-go; it lists no subscription plans.`);
+if (cheapestTxt) answerParts.push(`${t.name} costs from ${cheapestTxt}${free ? ', and it has a free plan' : ''}.`);
+if (planGroups.length) answerParts.push(`Plans: ${planBits}${planGroups.length > 5 ? ', and more' : ''}.`);
+else if (t.plans.length) answerParts.push(`${t.name}'s listed plan prices are under review, so we quote none.`);
+else if (!t.rates.length) answerParts.push(noPublic ? `${t.name} publishes no prices on its official pricing page.` : `${t.name} shows no prices we could read.`);
+if (apiMin) answerParts.push(`Cheapest verified API rate: ${apiMin.label} at ${apiMin.approx ? '~' : ''}${money(apiMin.value, apiMin.currency)} ${UNIT_LABEL[apiMin.unit]}.`);
+if (h && h !== apiMin) answerParts.push(`Cost per ${unitWord}: ${h.label} works out to ${h.approx ? '~' : ''}${money(h.value, h.currency)} ${UNIT_LABEL[h.unit]}${h.per_minute ? ` (≈ ${money(h.per_minute, h.currency)} per minute)` : ''}.`);
+else if (!h && !apiMin) answerParts.push(`We show no cost per ${unitWord} for ${t.name} because ${t.under_review ? 'part of its pricing is under review' : 'the vendor does not publish a conversion we could verify'}.`);
+const answer = answerParts.join(' ');
+const othersTxt = (n: number) => paidGroups.filter((g) => g !== cheapestG).slice(0, n).map((g) => `${g.name} ${gTxt(g, false).replace(/ \(.*\)/, '')}`).join(', ');
+const descCands = cheapestShort ? [3, 2, 1, 0].map((n) => `${t.name} pricing (${my}): from ${cheapestShort}${free ? ', free plan available' : ''}. ${n && othersTxt(n) ? othersTxt(n) + '. ' : ''}Checked ${checked} on the official page.`) : [];
+const apiDesc = apiMin ? `${t.name} pricing (${my}): pay-as-you-go from ${unitHook(apiMin)} (${apiMin.label}). Checked ${checked} on the official page, source linked.` : null;
+const desc = (t.plans.length && !pubPlans.length) ? fit(155, `${t.name} pricing (${my}): plan prices are under review and not ranked. The page's exact wording, the reason and the source are shown.`, `${t.name} pricing (${my}): plan prices under review, not ranked.`) : fit(155, ...descCands, apiDesc,
+  `${t.name} pricing ${my}: ${planGroups.slice(0, 3).map((g) => `${g.name} ${gTxt(g, false).replace(/ \(.*\)/, '')}`).join(', ')}. Checked ${checked}.`,
+  `${t.name} plans, credits and cost per ${unitWord} from the official page, checked ${checked}. Sources included.`);
+const serviceDesc = `${t.name} plans, credits and the real cost ${cat.unitLabel}, calculated from the official pricing page (checked ${checked}). Hidden limits, credit expiry and sources included.`;
+const jsonld: any[] = [faqLd(faqShown)];
+const offers = pubPlans.filter((p) => p.price !== null).map((p) => priceOffer({ name: `${p.name} (${p.billing})`, price: p.price as number, currency: p.currency, url: p.source_url, validUntil: offerPriceValidUntil(p) }));
+if (offers.length) jsonld.push(pricedService({ name: t.name, description: serviceDesc, pagePath: toolUrl(t), category: SUB[t.subtype], serviceType: `${SUB[t.subtype]} (${cat.name})`, provider: { name: t.name, url: t.website }, vendorUrl: t.website, dateModified: checked, offers }));
+const hubLinks: { href: string; name: string }[] = [];
+if (t.category === 'video') {
+  if (t.subtype === 'generator') hubLinks.push({ href: '/ai-video/cheapest/', name: 'Cheapest AI video generator' }, { href: '/ai-video/cheapest-api/', name: 'Cheapest AI video API' }, { href: '/ai-video/cost-per-second/', name: 'AI video cost per second' });
+  else if (t.subtype === 'avatar') hubLinks.push({ href: '/ai-video/cheapest-avatar/', name: 'Cheapest AI avatar video tool' }, { href: '/ai-video/free-avatar-video/', name: 'Free AI avatar video generators' }, { href: '/ai-video/cheapest/', name: 'Cheapest AI video generator' });
+  else hubLinks.push({ href: '/ai-video/cheapest-editor/', name: 'Cheapest AI video editor' }, { href: '/ai-video/cheapest/', name: 'Cheapest AI video generator' });
+  hubLinks.push({ href: '/calculators/video-cost/', name: 'AI video cost calculator' });
+} else if (t.category === 'music') {
+  hubLinks.push({ href: '/ai-music/', name: 'AI music generator pricing' }, { href: '/ai-music/cheapest/', name: 'Cheapest AI music generator' }, { href: '/ai-voice/cheapest/', name: 'Cheapest AI voice generator' });
+} else if (t.category === 'stt') {
+  hubLinks.push({ href: '/speech-to-text/', name: 'Speech-to-text pricing compared' }, { href: '/speech-to-text/cheapest/', name: 'Cheapest speech-to-text API per hour' }, { href: '/ai-voice/cheapest/', name: 'Cheapest text to speech tool' });
+} else if (t.category === 'coding') {
+  hubLinks.push({ href: '/ai-coding/', name: 'AI coding assistant pricing' }, { href: '/ai-coding/cheapest/', name: 'Cheapest AI coding assistant' });
+} else if (t.category === '3d') {
+  hubLinks.push({ href: '/ai-3d/', name: 'AI 3D model generator pricing' }, { href: '/ai-3d/cheapest/', name: 'Cheapest AI 3D model generator' }, { href: '/ai-image/cheapest/', name: 'Cheapest AI image generator' });
+} else if (t.category === 'voice') {
+  hubLinks.push({ href: '/ai-voice/cheapest/', name: 'Cheapest AI voice generator' }, { href: '/ai-voice/cost-per-minute/', name: 'AI voice cost per minute' }, { href: '/ai-voice/api-price-per-1k-characters/', name: 'Text-to-speech API price per 1,000 characters' }, { href: '/calculators/voice-cost/', name: 'AI voice cost calculator' });
+} else {
+  hubLinks.push({ href: '/ai-image/cheapest/', name: 'Cheapest AI image generator' }, { href: '/ai-image/cheapest-api/', name: 'Cheapest AI image API' }, { href: '/ai-image/cost-per-image/', name: 'AI image cost per image' }, { href: '/calculators/image-cost/', name: 'AI image cost calculator' });
+}
+hubLinks.push({ href: '/llm/cheapest-api/', name: 'Cheapest LLM API per 1M tokens' });
+hubLinks.push({ href: t.category === 'video' ? '/ai-video/free/' : t.category === 'voice' ? '/ai-voice/free/' : '/ai-image/free/', name: t.category === 'voice' ? 'Free text to speech and AI voice generators' : t.category === 'video' ? 'Free AI video generators' : 'Free AI image generators' }, { href: '/deals/', name: 'AI tool deals and promo deadlines' });
+if (fe?.page) hubLinks.unshift({ href: freePageUrl(fe), name: t.name + ' free plan limits' });
+---
+<Base title={title} description={desc} jsonld={jsonld} crumbs={[{ name: cat.name, href: `/${cat.slug}/` }, { name: `${t.name} pricing`, href: toolUrl(t) }]} ogSlug={t.id} dateModified={checked} noindex={t.status === 'missing'} alertTool={{ id: t.id, name: t.short || t.name }}>
+  <h1>{t.name} Pricing & Cost: How Much Does It Cost in {my}?</h1>
+  <div class="chips"><span class={`badge b-${t.status}`} style="margin-left:0">{STATUS_LABEL[t.status]}</span>{t.under_review && <span class="badge b-review">Under review</span>}<span class="chip"><Icon name="cal" size={12} />Checked {checked}</span><span class="chip">{SUB[t.subtype]}</span></div>
+  <p class="answer"><strong>Quick answer:</strong> {answer} <span class="mut">Checked {checked} on <a href={mainSrc.url} rel="nofollow noopener" target="_blank">the official page</a>.</span></p>
+  <p class="lead">{parts.join(' ')}</p>
+  {t.review_flags && t.review_flags.map((f) => <div class="note"><strong>Under review:</strong> {f}</div>)}
+  <Affiliate tool={t} />
+
+  {cs.length > 0 && <><h2>Real cost per unit</h2>{[...new Set(cs.map((c) => c.unit))].map((u) => <CostTable rows={cs.filter((c) => c.unit === u)} showTool={false} unit={u} />)}</>}
+
+  {csReview.length > 0 && <><h2>Unit costs under review</h2><p>These figures are not shown as numbers, not ranked and not exported, because the vendor's own page is ambiguous: {t.review_reason}</p><ul>{csReview.map((c) => <li>{c.label} <span class="badge b-partial">under review</span></li>)}</ul></>}
+
+  {t.plans.length > 0 && <>
+    <h2>{t.name} plans</h2>
+    <div class="scroll"><table>
+      <thead><tr><th>Plan</th><th>Billing</th><th class="num">Price / month</th><th>Included</th><th>What the page says</th></tr></thead>
+      <tbody>{t.plans.map((p) => <tr>
+        <td>{p.name}{p.under_review && <> <span class="badge b-partial">under review</span></>}</td><td>{p.billing}</td>
+        <td class="num">{p.price === null ? 'not shown' : money(p.price, p.currency)}{p.list_price && <div class="mut">list {money(p.list_price, p.currency)}</div>}{p.promo_price !== null && <div class="mut">offer {money(p.promo_price, p.currency)} {p.promo_note}{p.promo_ends && ` until ${p.promo_ends}`}</div>}</td>
+        <td>{p.credits_per_month ? `${p.credits_per_month.toLocaleString('en-US')} ${p.credit_unit}/mo` : '—'}</td>
+        <td class="mut">“{p.evidence}”{p.note && <><br/>{p.note}</>}</td></tr>)}</tbody>
+    </table></div>
+  </>}
+
+  {t.rates.length > 0 && <>
+    <h2>Credit costs and API rates</h2>
+    <div class="scroll"><table>
+      <thead><tr><th>Item</th><th class="num">Cost</th><th>Per</th><th>Vendor wording</th></tr></thead>
+      <tbody>{t.rates.map((r) => <tr><td>{r.label}</td><td class="num">{r.credits !== null ? `${r.credits} credits` : money(r.money, r.currency)}</td><td>{r.per.replace('1k_chars', '1,000 characters').replace('1m_tokens', '1M tokens')}</td><td class="mut">“{r.evidence}”</td></tr>)}</tbody>
+    </table></div>
+  </>}
+
+  {fe && <>
+    <h2>{t.name} free plan</h2>
+    <p>{fe.plan_name} ({fe.price_text}): {fe.allowance} <span class="mut">Watermark: {FLAG_LABEL.watermark[fe.watermark.v].toLowerCase()}. Commercial use: {FLAG_LABEL.commercial[fe.commercial.v].toLowerCase()}. Card: {FLAG_LABEL.card[fe.card.v].toLowerCase()}. Checked {fe.checked_at}, <a href={fe.source_url} rel="nofollow noopener" target="_blank">official page</a>.</span> {fe.page && <a href={freePageUrl(fe)}>{t.name} free plan limits →</a>}</p>
+  </>}
+
+  <h2>Hidden gotchas</h2>
+  {t.gotchas.length ? <ul>{t.gotchas.map((g) => <li>{g.text} <a class="mut" href={g.source_url} rel="nofollow noopener" target="_blank">source</a></li>)}</ul> : <p class="mut">No limits confirmed from official pages yet.</p>}
+  {t.notes && <p class="mut">Note: {t.notes}</p>}
+
+  <NewsLatest ids={[t.id]} />
+
+  <Faq items={faqShown} />
+
+  {embedTools.some((x) => x.id === t.id) && <EmbedThis kind="tool" id={t.id} href={toolUrl(t)} anchor={`${t.name} pricing`} label={t.name} />}
+
+  <h2>Sources</h2>
+  <ul>{t.sources.map((s) => <li><a href={s.url} rel="nofollow noopener" target="_blank">{s.url}</a> — {s.kind}, checked {s.checked_at}{!s.status.startsWith('ok') && <span class="mut"> ({s.status.replace(/_/g, ' ')}{s.note ? `: ${s.note}` : ''})</span>}</li>)}</ul>
+
+    {evs.length > 0 && <><h2>Shut down or cut back</h2><ul>{evs.map((e) => <li><a href={e.url}>{e.title}</a> <span class="mut">{e.type_labels.join(', ')}</span></li>)}</ul></>}
+
+<h2>Related {t.name} and AI pricing pages</h2><ul class="related-links">
+    {vs.map(([a, b]) => { const o = toolById(a === t.id ? b : a); return <li><a href={`/${cat.slug}/${vsSlug(a, b)}/`}>{t.name} vs {o.name} pricing</a></li>; })}
+    {related.map((r) => <li><a href={toolUrl(r)}>{r.name} pricing</a></li>)}
+    {hasAltPage(t) && !altThin(t) && <li><a href={altUrl(t)}>{t.name} alternatives: cheaper options</a></li>}
+    {hubLinks.map((l) => <li><a href={l.href}>{l.name}</a></li>)}
+    <li><a href={"/compare/?tools=" + t.id} rel="nofollow">Compare {t.name} with other tools (build your own)</a></li>
+    <li><a href={ART_ROUNDUP.href}>{ART_ROUNDUP.name}</a></li>
+    <li><a href="/ai-price-index/">AI price index: median cost per unit</a></li>
+  </ul>
+</Base>

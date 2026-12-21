@@ -1,0 +1,64 @@
+---
+import Base from '../../layouts/Base.astro';
+import Faq from '../../components/Faq.astro';
+import { TASKS, taskRows, taskCalc, taskVolume, taskDefaults, TASK_CALC_SRC, usd, type Task } from '../../lib/tasks';
+import { CHECKED, toolById, toolUrl, UNIT_LABEL } from '../../lib/data';
+export function getStaticPaths() { return TASKS.map((t) => ({ params: { task: t.slug }, props: { t } })); }
+const { t } = Astro.props as { t: Task };
+const rows = taskRows(t);
+const def = taskDefaults(t);
+const vol = taskVolume(t, def);
+const init = taskCalc(rows, vol, t.perUnitDigits, t.volumeNoun, t.unitNoun);
+const unitText = UNIT_LABEL[t.unit];
+const sentence = (r: any) => `${r.tool} (${r.label}) at about ${usd(r.bill)} a month`;
+const faq = [
+  { q: t.h1, a: init.top ? `With the default settings (${Object.entries(def).map(([k, v]) => `${t.inputs.find((i) => i.id === k)!.label.toLowerCase()}: ${v}`).join(', ')}) the cheapest option in our verified data is ${sentence(init.top)}, based on official prices checked ${CHECKED}. Change the sliders to match your volume.` : 'We do not have enough verified rows for this task yet.' },
+  ...(init.topApi ? [{ q: 'What is the cheapest pay-as-you-go option?', a: `${sentence(init.topApi)}. APIs charge per ${t.unitNoun} with no monthly minimum, which suits one-off jobs.` }] : []),
+  ...(init.topPlan ? [{ q: 'What is the cheapest subscription?', a: `${sentence(init.topPlan)}. For plan rows we show the larger of the unit-rate cost and the plan price, because a subscription bills its monthly price even if you use less.` }] : []),
+  ...t.faqExtra,
+  { q: 'Where do these numbers come from?', a: `Every rate is copied from a vendor’s own pricing page and shown with the date we checked it (latest data update ${CHECKED}). Rows we could not verify, promotional prices and figures marked “under review” are left out.` },
+];
+const rel = [...init.top ? [init.top.tool] : []];
+const topTools = [init.top, init.topApi, init.topPlan].filter(Boolean).map((r: any) => rows.find((x) => x.tool === r.tool)).filter(Boolean);
+const ld = [
+  { '@context': 'https://schema.org', '@type': 'FAQPage', mainEntity: faq.map((f) => ({ '@type': 'Question', name: f.q, acceptedAnswer: { '@type': 'Answer', text: f.a } })) },
+  { '@context': 'https://schema.org', '@type': 'WebPage', name: t.h1, description: t.desc, dateModified: CHECKED, inLanguage: 'en', about: { '@type': 'Thing', name: t.kicker } },
+];
+---
+<Base title={t.title} description={t.desc} crumbs={[{ name: 'Calculators', href: '/calculators/' }, { name: t.h1.replace(/^What (do|does) /, '').replace(/\?$/, ''), href: `/calculators/${t.slug}/` }]} ogSlug="calculator" dateModified={CHECKED} noindex={rows.length < 3} jsonld={ld}>
+  <span class="eyebrow" style="margin-top:24px">{t.kicker}</span>
+  <h1 style="margin-top:8px">{t.h1}</h1>
+  <p class="lead">{t.lead}</p>
+  <div class="calc-panel" role="group" aria-label="Calculator inputs">
+    {t.inputs.map((i) => (
+      <div class="field">
+        <div class="field-top"><label for={`in-${i.id}`}>{i.label}</label><input id={`in-${i.id}`} type="number" min={i.min} max={i.max} step={i.step} value={i.value} data-task-input={i.id} /></div>
+        <input type="range" min={i.min} max={i.max} step={i.step} value={i.value} data-for={`in-${i.id}`} aria-label={`${i.label} slider`} />
+        {i.hint && <span class="mut">{i.hint}</span>}
+      </div>
+    ))}
+  </div>
+  <div class="result" aria-live="polite" id="result" style="min-height:150px" set:html={init.result}></div>
+  <div class="scroll"><table id="calc">
+    <thead><tr><th scope="col">Tool</th><th scope="col">Model / plan</th><th scope="col" class="num">Rate {unitText}</th><th scope="col" class="num">Monthly bill (est.)</th><th scope="col">What it means</th><th scope="col">Source</th></tr></thead>
+    <tbody set:html={init.body}></tbody>
+  </table></div>
+  <p class="mut">Estimate = volume × official unit rate; for subscription rows, never less than the plan price. Checked {CHECKED}. Rows marked ~ rely on a minute or credit conversion the vendor states itself.</p>
+
+  <h2>How we calculated this</h2>
+  <ul>{t.assumptions.map((a) => <li>{a}</li>)}</ul>
+  <h3>Not included</h3>
+  <ul>{t.excludes.map((a) => <li>{a}</li>)}</ul>
+  {topTools.length > 0 && <>
+    <h2>Pricing details for the cheapest options</h2>
+    <ul>{topTools.map((r: any) => <li><a href={r.url}>{r.tool} pricing</a>: plans, credits, expiry rules and the vendor wording behind the number.</li>)}</ul>
+  </>}
+  <h2>Related</h2>
+  <ul><li><a href={t.hub.href}>{t.hub.name}</a></li>{t.related.map((r) => <li><a href={r.href}>{r.name}</a></li>)}<li><a href="/embed/">Embed live prices on your own site</a></li></ul>
+  <Faq items={faq} />
+  <script is:inline set:html={`(function(){var rows=${JSON.stringify(rows)};var calc=${TASK_CALC_SRC};var T=${JSON.stringify({ mult: t.mult, digits: t.perUnitDigits, noun: t.volumeNoun, unit: t.unitNoun })};
+    var ins=[].slice.call(document.querySelectorAll('[data-task-input]'));
+    function render(){var vol=T.mult;ins.forEach(function(i){vol*=(+i.value||0)||0;});var o=calc(rows,vol,T.digits,T.noun,T.unit);document.getElementById('result').innerHTML=o.result;document.querySelector('#calc tbody').innerHTML=o.body;}
+    ins.forEach(function(i){i.addEventListener('input',render);});
+  })();`}></script>
+</Base>

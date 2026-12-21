@@ -1,0 +1,79 @@
+---
+import Base from '../../layouts/Base.astro';
+import Faq from '../../components/Faq.astro';
+import { USE_CASES, ucUrl, ucRows, ucPromoRows, ucThin, ucChecked, ucBestPerTool, usd2, type UseCase } from '../../lib/usecases';
+import { CAT, toolById, altUrl, hasAltPage, altThin, vsHref, money } from '../../lib/data';
+import { monthYear, fit, faqLd } from '../../lib/seo';
+export function getStaticPaths() { return USE_CASES.map((u) => ({ params: { slug: u.slug }, props: { u } })); }
+const { u } = Astro.props as { u: UseCase };
+const rows = ucRows(u); const promo = ucPromoRows(u); const best = ucBestPerTool(u); const thin = ucThin(u);
+const checked = ucChecked(u) || '2026-12-15'; const my = monthYear(checked);
+const top = rows[0]; const topApi = rows.find((r) => r.api); const topPlan = rows.find((r) => !r.api);
+const last = best[best.length - 1];
+const spread = top && last && top.bill > 0 ? last.bill / top.bill : null;
+const nTools = best.length;
+const hub = u.cat === 'llm' ? { href: '/llm/', name: 'LLM API pricing' } : { href: '/' + CAT[u.cat].slug + '/', name: CAT[u.cat].name };
+const rate = (r: any) => (r.approx ? '~' : '') + '$' + (u.kind === 'llm' ? r.rate.toFixed(2) : r.rate.toFixed(u.digits).replace(/0+$/, '').replace(/\.$/, ''));
+const answer = top
+  ? 'For ' + u.volumeText + ', the cheapest verified option is ' + top.tool + ' (' + top.label + ') at about ' + usd2(top.bill) + ' a month.' +
+    (topApi && topApi !== top ? ' Cheapest pay-as-you-go: ' + topApi.tool + ' at ' + usd2(topApi.bill) + '.' : '') +
+    (topPlan && topPlan !== top ? ' Cheapest subscription: ' + topPlan.tool + ' at ' + usd2(topPlan.bill) + '.' : '') +
+    (spread && spread >= 1.5 && nTools >= 3 ? ' Across the ' + nTools + ' ' + (u.kind === 'llm' ? 'models' : 'tools') + ' we compare, the cheapest option per ' + (u.kind === 'llm' ? 'model' : 'tool') + ' ranges from ' + usd2(top.bill) + ' to ' + usd2(last.bill) + ' (' + (spread >= 10 ? Math.round(spread) : spread.toFixed(1)) + '× apart).' : '')
+  : 'No verified rows for this use case yet.';
+const top3 = best.slice(0, 3);
+const t0 = top3[0] ? toolById(top3[0].toolId) : undefined, t1 = top3[1] ? toolById(top3[1].toolId) : undefined;
+const vs01 = t0 && t1 ? vsHref(t0, t1) : null;
+const faq = [
+  { q: 'What is the ' + u.h1.toLowerCase().replace(/^cheapest /, 'cheapest ') + '?', a: top ? top.tool + ' (' + top.label + '): about ' + usd2(top.bill) + ' a month for ' + u.volumeText + ', from the official rate of ' + rate(top) + (u.kind === 'llm' ? ' per month at this volume' : ' per ' + u.unitNoun) + ' (checked ' + top.checked + '). Runners-up: ' + top3.slice(1).map((r) => r.tool + ' ' + usd2(r.bill)).join(', ') + '.' : 'No verified figure yet.' },
+  ...(topApi && topPlan ? [{ q: 'Is a subscription or a pay-as-you-go API cheaper for this?', a: 'At this volume the cheapest API row costs ' + usd2(topApi.bill) + ' (' + topApi.tool + ') and the cheapest subscription row ' + usd2(topPlan.bill) + ' (' + topPlan.tool + '). ' + (topApi.bill <= topPlan.bill ? 'Pay-as-you-go wins here because a plan bills its full price even if you use less.' : 'The subscription wins here because its included allowance is cheaper per unit at this volume.') }] : []),
+  { q: 'What assumptions are behind these numbers?', a: u.assumptions.join(' ') + ' Prices come from each vendor’s official page; we never estimate a price we could not read.' },
+  ...u.faqExtra,
+];
+const itemList = { '@context': 'https://schema.org', '@type': 'ItemList', name: u.h1, numberOfItems: Math.min(best.length, 10), itemListElement: best.slice(0, 10).map((r, i) => ({ '@type': 'ListItem', position: i + 1, name: r.tool + ': ' + r.label, url: new URL(r.url, Astro.site).href })) };
+const og = u.cat === 'llm' ? 'llm' : u.cat === 'stt' ? 'stt' : u.cat;
+---
+<Base title={fit(70, u.title + ' (' + my + ')', u.title)} description={u.desc + ' Checked ' + checked + '.'} crumbs={[{ name: 'Cheapest AI for…', href: '/cheapest-ai-for/' }, { name: u.h1.replace(/^Cheapest /, '').replace(/^./, (c) => c.toUpperCase()), href: ucUrl(u) }]} ogSlug={og} dateModified={checked} noindex={thin} jsonld={[itemList, faqLd(faq)]}>
+  <span class="eyebrow">{u.kicker}</span>
+  <h1>{u.h1}</h1>
+  <p class="answer"><strong>Quick answer:</strong> {answer} <span class="mut">Official pricing pages, checked up to {checked}.</span></p>
+  <p class="lead">{u.intro}</p>
+  {thin && <p class="mut">This page is noindex until at least three tools have verified figures for this use case.</p>}
+  <h2>Monthly cost for {u.volumeText}</h2>
+  <div class="scroll"><table class="sortable">
+    <thead><tr><th scope="col">#</th><th scope="col" data-sort>{u.kind === 'llm' ? 'Model' : 'Tool'}</th><th scope="col">{u.kind === 'llm' ? 'Provider and price' : 'Model / plan'}</th>{u.kind !== 'llm' && <th scope="col" data-sort class="num">Rate per {u.unitNoun}</th>}<th scope="col" data-sort class="num">Monthly cost (est.)</th>{u.kind !== 'llm' && <th scope="col">What it means</th>}<th scope="col">Checked</th><th scope="col">Source</th></tr></thead>
+    <tbody>
+      {rows.map((r, i) => (
+        <tr class={i === 0 ? 'best' : undefined}>
+          <td>{i + 1}</td>
+          <td><a href={r.url}>{r.tool}</a></td>
+          <td>{r.label}<br /><span class={'badge ' + (r.api ? 'b-api' : 'b-plan')}>{r.api ? 'API' : 'Plan'}</span>{r.approx && <span class="badge b-promo">~ vendor-stated</span>}{i === 0 && <span class="badge b-best">Cheapest</span>}</td>
+          {u.kind !== 'llm' && <td class="num" data-v={r.rate}>{rate(r)}</td>}
+          <td class="num" data-v={r.bill}><span class="val">{usd2(r.bill)}</span></td>
+          {u.kind !== 'llm' && <td class="mut">{r.note}</td>}
+          <td>{r.checked}</td>
+          <td><a class="chip" href={r.src} rel="nofollow noopener" target="_blank">Vendor page</a></td>
+        </tr>
+      ))}
+    </tbody>
+  </table></div>
+  <p class="mut">Estimate = volume × official unit rate{u.kind !== 'llm' ? '; subscription rows never go below the plan price' : ''}. Rows marked ~ use a conversion the vendor states itself. Ranked by cost only: no quality scores, and affiliate links never change the order.</p>
+  {promo.length > 0 && <>
+    <h2>Promotional rates (not ranked)</h2>
+    <p>These rates are temporary, so they are left out of the ranking above. Same volume, same math.</p>
+    <ul>{promo.map((r) => <li><a href={r.url}>{r.tool}</a> {r.label}: {rate(r)} per {u.unitNoun} → about {usd2(r.bill)} a month <span class="mut">(checked {r.checked}, <a href={r.src} rel="nofollow noopener" target="_blank">source</a>)</span></li>)}</ul>
+  </>}
+  <h2>How we calculated this</h2>
+  <ul>{u.assumptions.map((a) => <li>{a}</li>)}</ul>
+  <h3>Not included</h3>
+  <ul>{u.excludes.map((a) => <li>{a}</li>)}</ul>
+  {top3.length > 0 && <>
+    <h2>The cheapest options in detail</h2>
+    <ul>
+      {top3.map((r) => { const t = toolById(r.toolId); return <li><a href={r.url}>{r.tool} pricing</a>{t && hasAltPage(t) && !altThin(t) && <> · <a href={altUrl(t)}>{r.tool} alternatives</a></>}</li>; })}
+      {vs01 && <li><a href={vs01}>{t0!.name} vs {t1!.name}: pricing compared</a></li>}
+    </ul>
+  </>}
+  <h2>Related</h2>
+  <ul><li><a href={hub.href}>{hub.name}</a></li>{u.related.map((r) => <li><a href={r.href}>{r.name}</a></li>)}<li><a href="/cheapest-ai-for/">Cheapest AI for other use cases</a></li></ul>
+  <Faq items={faq} />
+</Base>

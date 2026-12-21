@@ -1,0 +1,21 @@
+---
+import Base from '../../../layouts/Base.astro';
+import { weeks, weekUrl } from '../../../lib/weekly';
+import { indexCurrent, CHECKED } from '../../../lib/data';
+const list = [...weeks].reverse();
+---
+<Base title="Weekly AI price change reports: what changed in AI video, voice and image pricing" description={`A weekly report of verified price, plan and model changes for AI video, voice and image tools, built from our checked dataset. ${list.length} report${list.length === 1 ? '' : 's'} so far, latest data ${CHECKED}.`} crumbs={[{ name: 'Price changes', href: '/changes/' }, { name: 'Weekly reports', href: '/changes/weekly/' }]} ogSlug="changes" dateModified={CHECKED} jsonld={[{ '@context': 'https://schema.org', '@type': 'CollectionPage', name: 'Weekly AI price change reports', dateModified: CHECKED }]}>
+  <h1>Weekly AI price change reports</h1>
+  <p class="lead">One page per week, built from the changes we have actually verified and merged into our dataset. A daily check watches vendor pages, but a detection only becomes news here after a person has confirmed it on the vendor’s own page.</p>
+  <ul class="events">
+    {list.map((w) => <li><span class="d">{w.key}</span><span class="t"><a href={weekUrl(w.key)}>Week {w.week}, {w.year}: {w.start} to {w.end}</a> <span class="mut">{w.changes.length} change{w.changes.length === 1 ? '' : 's'} · {w.announced.length} announced · {w.addedTotal} price points added</span></span></li>)}
+  </ul>
+  <h2>How these reports are made</h2>
+  <ul>
+    <li>The collector fetches vendor pricing pages every day and stores a snapshot.</li>
+    <li>A change opens a review. Nothing is published until a person confirms the number on the vendor’s page and merges it into the dataset.</li>
+    <li>Each weekly report is generated from that merged history: dated changes, announced increases or promo ends, and new price points added to the dataset.</li>
+    <li>Weeks with nothing to report get no page.</li>
+  </ul>
+  <p>Subscribe with the <a href="/changes/feed.xml">Atom feed</a> or the <a href="/changes/rss.xml">RSS feed</a>. For the long-run trend see the <a href="/ai-price-index/">RenderCost AI Price Index</a> and its <a href="/ai-price-index/monthly/">monthly reports</a>.</p>
+</Base>

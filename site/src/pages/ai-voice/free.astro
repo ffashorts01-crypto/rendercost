@@ -1,0 +1,35 @@
+---
+import Base from '../../layouts/Base.astro';
+import FreeHub from '../../components/FreeHub.astro';
+import Faq from '../../components/Faq.astro';
+import { freeFor, freeStats, hubFaq, list, FREE_CHECKED } from '../../lib/free';
+import { monthYear, faqLd, fit } from '../../lib/seo';
+const all = freeFor('voice');
+const s = freeStats(all);
+const my = monthYear(FREE_CHECKED);
+const title = fit(60, `Free Text to Speech & AI Voice Generators (${my})`, `Free Text to Speech (${my}): Limits Compared`);
+const faq = hubFaq('text-to-speech and AI voice tools', 'text-to-speech', all, FREE_CHECKED);
+const nm = (e: any) => e.name;
+const answer = `${s.ver.length} of the ${all.length} text-to-speech and AI voice tools below list a free plan or free tier on their official pricing page (checked ${FREE_CHECKED}).` + (s.noWm.length ? ` Stated as no watermark: ${list(s.noWm.map(nm))}.` : '') + (s.wm.length ? ` Watermarked, or watermark removal is a paid feature: ${list(s.wm.map(nm))}.` : '') + (s.comNo.length ? ` No commercial use on the free plan: ${list(s.comNo.map(nm))}.` : '') + ' Where a page does not state a limit we show “Not stated”.';
+const description = fit(155, `Free text to speech and AI voice generators, ${my}: ${s.ver.length} free plans and API tiers with limits, commercial use and card terms. Sources and dates.`, `Free text to speech plans compared: limits and commercial terms from official pages. Checked ${FREE_CHECKED}.`);
+---
+<Base title={title} description={description} crumbs={[{ name: 'AI Voice', href: '/ai-voice/' }, { name: 'Free plans', href: '/ai-voice/free/' }]} ogSlug="voice" dateModified={FREE_CHECKED} jsonld={[faqLd(faq), { '@context': 'https://schema.org', '@type': 'ItemList', name: 'Free text to speech and free AI voice generators', numberOfItems: s.ver.length }]}>
+  <h1>Free text to speech and free AI voice generators</h1>
+  <p class="answer"><strong>Quick answer:</strong> {answer}</p>
+  <p class="lead">Free text-to-speech plans and free API tiers, with the monthly characters or credits, commercial-use wording and card requirements the official pages state. Last checked {FREE_CHECKED}. Every row links to the official page it came from.</p>
+  <FreeHub entries={all} />
+  <p class="mut">A free plan is not the same as “no watermark” or “commercial use allowed.” We copy only what the vendor states. See our <a href="/methodology/">methodology</a> and <a href="/disclosure/">affiliate disclosure</a>; no free-plan row is ranked or changed for commission.</p>
+  <Faq items={faq} />
+  <h2>Related pages</h2>
+  <ul class="related-links">
+    <li><a href="/ai-voice/cheapest/">Cheapest AI voice generator</a></li>
+    <li><a href="/ai-voice/cost-per-minute/">AI voice cost per minute</a></li>
+    <li><a href="/ai-voice/api-price-per-1k-characters/">Text-to-speech API price per 1,000 characters</a></li>
+    <li><a href="/calculators/voice-cost/">AI voice cost calculator</a></li>
+    <li><a href="/ai-voice/">AI voice pricing compared</a></li>
+    <li><a href="/ai-video/free/">Free AI video generators</a></li>
+    <li><a href="/ai-image/free/">Free AI image generators</a></li>
+    <li><a href="/llm/free/">Free AI chat plans and free LLM APIs</a></li>
+    <li><a href="/deals/">AI tool deals and promo deadlines</a></li>
+  </ul>
+</Base>

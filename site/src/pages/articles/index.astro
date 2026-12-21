@@ -1,0 +1,12 @@
+---
+import Base from '../../layouts/Base.astro';
+import Icon from '../../components/Icon.astro';
+import { articles, articleUrl, TYPE_LABEL } from '../../lib/articles';
+const ld = [{ '@context': 'https://schema.org', '@type': 'CollectionPage', name: 'RenderCost articles', description: 'Monthly AI pricing roundups and cost questions answered with verified official prices.', url: new URL('/articles/', Astro.site).href, hasPart: articles.map((a) => ({ '@type': 'Article', headline: a.title, url: new URL(articleUrl(a), Astro.site).href, datePublished: a.date_published })) }];
+---
+<Base title="AI pricing articles and monthly roundups" description="Monthly AI pricing roundups and cost questions answered from RenderCost's verified official prices, with formulas, sources and check dates." crumbs={[{ name: 'Articles', href: '/articles/' }]} ogSlug="articles" dateModified={articles[0]?.date_modified} jsonld={ld}>
+  <h1>Articles</h1>
+  <p class="lead">Monthly roundups of the RenderCost AI Price Index and practical cost questions answered from our own data. Every number links to an official vendor page with the date we checked it.</p>
+  <ul>{articles.map((a) => <li><a href={articleUrl(a)}><strong>{a.title}</strong></a><br /><span class="chip"><Icon name="cal" size={12} />{a.date_published}</span> <span class="badge">{TYPE_LABEL[a.type]}</span><br /><span class="mut">{a.description}</span></li>)}</ul>
+  <p>Looking for individual price moves? See the <a href="/changes/">price change log</a>, the <a href="/changes/weekly/">weekly reports</a> and the <a href="/ai-price-index/">RenderCost AI Price Index</a>.</p>
+</Base>

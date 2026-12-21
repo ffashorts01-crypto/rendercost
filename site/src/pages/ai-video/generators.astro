@@ -1,0 +1,10 @@
+---
+import { CHECKED } from '../../lib/data';
+import Base from '../../layouts/Base.astro';
+import CategoryBody from '../../components/CategoryBody.astro';
+---
+<Base title="AI Video Generators Pricing: Cost per Second Compared" description="Runway, Kling, Luma, Pika, Hailuo, Veo/Gemini Omni, Wan and more: real cost per second of generated video from official pricing pages." crumbs={[{name:'AI Video',href:'/ai-video/'},{name:'Generators',href:'/ai-video/generators/'}]} ogSlug="video" dateModified={CHECKED}>
+  <h1>AI video generators: cost per second</h1>
+  <p class="lead">Text-to-video and image-to-video generators compared on the same unit. Resolution and audio change the price a lot, so each model is a separate row.</p>
+  <CategoryBody cat="video" subtype="generator" />
+</Base>

@@ -1,0 +1,36 @@
+---
+import Base from '../../layouts/Base.astro';
+import Icon from '../../components/Icon.astro';
+import { newsItems, newsItemUrl, CATEGORY_LABEL, altBlocks, pricingLinks, compareLinks, type NewsItem } from '../../lib/newsroom';
+export function getStaticPaths() { return newsItems.map((p) => ({ params: { slug: p.slug }, props: { p } })); }
+const { p } = Astro.props as { p: NewsItem };
+const pricing = pricingLinks(p); const alts = altBlocks(p);
+const shown = new Set([...pricing, ...p.related].map((l) => l.href));
+const compare = compareLinks(p).filter((l) => !shown.has(l.href));
+const url = new URL(newsItemUrl(p), Astro.site).href;
+const ld = [{ '@context': 'https://schema.org', '@type': 'NewsArticle', headline: p.headline, description: p.summary, datePublished: p.date, dateModified: p.checked_at, inLanguage: 'en', articleSection: CATEGORY_LABEL[p.category],
+  mainEntityOfPage: url, author: { '@type': 'Organization', name: 'RenderCost' }, publisher: { '@type': 'Organization', name: 'RenderCost' }, citation: p.sources.map((s) => s.url) }];
+const hasChanges = p.changes.length > 0;
+---
+<Base title={p.headline} description={p.summary.length > 300 ? p.summary.slice(0, 297) + '...' : p.summary} crumbs={[{ name: 'News', href: '/news/' }, { name: p.headline, href: newsItemUrl(p) }]} ogSlug={`news-${p.slug}`} ogType="article" datePublished={p.date} dateModified={p.checked_at} jsonld={ld}>
+  <h1>{p.headline}</h1>
+  <div class="chips"><span class="chip"><Icon name="cal" size={12} />Published {p.date}</span><span class="chip">Checked {p.checked_at}</span><span class="badge">{CATEGORY_LABEL[p.category]}</span>{pricing.slice(0, 3).map((l) => <a class="chip" href={l.href}>{l.name}</a>)}</div>
+  <p class="lead">{p.summary}</p>
+  {hasChanges && <><h2>What changed</h2>
+  <div class="scroll"><table><thead><tr><th scope="col">Item</th><th scope="col">Before</th><th scope="col">Now</th></tr></thead>
+    <tbody>{p.changes.map((c) => <tr><td>{c.item}</td><td class="num">{c.old}</td><td class="num"><span class="val">{c.new}</span></td></tr>)}</tbody></table></div></>}
+  <h2>The details</h2>
+  {p.body.map((x) => <p>{x}</p>)}
+  <h2>What it means in practice</h2>
+  <p>{p.impact}</p>
+  {alts.map((b) => <>
+    <h2>{b.label}</h2>
+    <ul>{b.items.map((i) => <li><a href={i.href}><strong>{i.name}</strong></a>: {i.value} <span class="mut">({i.note})</span></li>)}</ul>
+    <p class="mut">Computed from RenderCost data when this page was built; plans, promos and under-review prices are excluded. Quality, limits and licences differ, so read the tool pages before switching.</p>
+  </>)}
+  <h2>Source</h2>
+  <ul>{p.sources.map((s) => <li><a href={s.url} rel="nofollow noopener" target="_blank">{s.label}</a> <span class="mut">({s.url}), checked {p.checked_at}</span></li>)}</ul>
+  <p class="mut">Prices are copied from the vendor's page on the check date above and can change without notice; confirm at checkout. We never use affiliate relationships to choose or rank what appears here (see our <a href="/disclosure/">disclosure</a>).</p>
+  <h2>Keep reading</h2>
+  <ul>{pricing.map((l) => <li><a href={l.href}>{l.name}</a></li>)}{p.related.map((r) => <li><a href={r.href}>{r.name}</a></li>)}{compare.map((l) => <li><a href={l.href}>{l.name}</a></li>)}<li><a href="/news/">All AI pricing news</a></li><li><a href="/changes/">Price change log</a></li></ul>
+</Base>

@@ -1,0 +1,25 @@
+---
+import Base from '../layouts/Base.astro';
+---
+<Base title="Unsubscribe from price alerts — RenderCost" description="Remove your email address from RenderCost price-change alerts." ogSlug="default" noindex={true} hideSignup={true} crumbs={[{name:'Unsubscribe',href:'/unsubscribe/'}]}>
+  <h1>Unsubscribe from price alerts</h1>
+  <div id="unsub" class="card">
+    <p id="unsub-text">Press the button to delete your email address and everything stored with it. This cannot be undone.</p>
+    <button class="btn" type="button" id="unsub-btn">Delete my email and unsubscribe</button>
+  </div>
+  <p class="mut">See the <a href="/privacy/">privacy note</a> for what is stored.</p>
+  <script is:inline>
+    (function () {
+      var t = new URLSearchParams(location.search).get('t') || '';
+      var btn = document.getElementById('unsub-btn'), txt = document.getElementById('unsub-text');
+      if (!/^[a-f0-9]{48}$/.test(t)) { txt.textContent = 'This unsubscribe link is not valid. Use the link from the confirmation or from one of our emails.'; btn.hidden = true; return; }
+      btn.addEventListener('click', function () {
+        btn.disabled = true;
+        fetch('/api/unsubscribe', { method: 'POST', headers: { 'content-type': 'application/json' }, body: JSON.stringify({ token: t }) })
+          .then(function (r) { return r.json(); })
+          .then(function (d) { if (d.ok) { txt.textContent = 'Done. Your email address has been deleted and you will not get alerts.'; btn.hidden = true; } else { txt.textContent = d.message || 'Something went wrong. Please try again.'; btn.disabled = false; } })
+          .catch(function () { txt.textContent = 'Could not reach the server. Please try again.'; btn.disabled = false; });
+      });
+    })();
+  </script>
+</Base>

@@ -1,0 +1,29 @@
+---
+import Base from '../../layouts/Base.astro';
+import Icon from '../../components/Icon.astro';
+import { TASKS } from '../../lib/tasks';
+import { CHECKED } from '../../lib/data';
+const general = [
+  { href: '/calculators/budget/', icon: 'calc', name: 'Budget picker: what fits my budget?', text: 'Enter a monthly budget and the volume you need; see which plans and APIs cover it, ranked by verified cost, and which cannot.' },
+  { href: '/calculators/video-cost/', icon: 'video', name: 'AI video cost calculator', text: 'Seconds per month and re-rolls across every video generator and editor with a verified rate.' },
+  { href: '/calculators/voice-cost/', icon: 'voice', name: 'AI voice cost calculator', text: 'Minutes or characters per month across text-to-speech tools.' },
+  { href: '/calculators/image-cost/', icon: 'image', name: 'AI image cost calculator', text: 'Images per month across image generators with a verified price per image.' },
+  { href: '/calculators/llm-cost/', icon: 'text', name: 'LLM API cost calculator', text: 'Input and output tokens per request, requests per month and cache share, across every LLM we track.' },
+  { href: '/calculators/plan-vs-api/', icon: 'calc', name: 'Plan vs API', text: 'Where a subscription’s unit cost beats pay-as-you-go, for tools that publish both.' },
+];
+const icon: Record<string, string> = { video_second: 'video', audio_minute: 'voice', image: 'image' };
+---
+<Base title="AI cost calculators: video, voice and image jobs priced from official rates" description={`Calculators for AI video, voice and image costs, from 30 Shorts a month to an hour of voiceover. Every rate is an official price with a check date (data updated ${CHECKED}).`} crumbs={[{ name: 'Calculators', href: '/calculators/' }]} ogSlug="calculator" dateModified={CHECKED} jsonld={[{ '@context': 'https://schema.org', '@type': 'CollectionPage', name: 'AI cost calculators', description: 'Calculators for AI video, voice and image costs based on official prices.', dateModified: CHECKED }]}>
+  <h1>AI cost calculators</h1>
+  <p class="lead">Pick the job you actually have, not the plan a vendor wants to sell you. Each calculator uses only rates copied from official pricing pages, shows the check date, and leaves out promos and figures we marked “under review”.</p>
+  <h2 style="margin-top:36px">Start from a job</h2>
+  <div class="grid">
+    {TASKS.map((t) => <a class="card" href={`/calculators/${t.slug}/`}><span class="eyebrow">{t.kicker}</span><strong style="display:block;margin:6px 0">{t.h1.replace(/\?$/, '')}</strong><span class="mut">Adjustable sliders, cheapest option highlighted</span></a>)}
+  </div>
+  <h2>General calculators</h2>
+  <div class="grid">
+    {general.map((g) => <a class="card" href={g.href}><span class="eyebrow"><Icon name={g.icon} size={16} /> Calculator</span><strong style="display:block;margin:6px 0">{g.name}</strong><span class="mut">{g.text}</span></a>)}
+  </div>
+  <h2>How the estimates work</h2>
+  <p>Monthly cost is volume multiplied by the official unit rate. For subscription rows we never show less than the plan price, because a plan bills its monthly fee whether or not you use all the credits. Rows that use a vendor’s own minute or credit conversion are marked with a tilde (~). Read the <a href="/methodology/">methodology</a> for the full rules.</p>
+</Base>

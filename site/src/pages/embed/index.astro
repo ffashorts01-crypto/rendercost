@@ -1,0 +1,82 @@
+---
+import Base from '../../layouts/Base.astro';
+import Faq from '../../components/Faq.astro';
+import Icon from '../../components/Icon.astro';
+import { embedTools, embedCats, embedCatInfo } from '../../lib/embed';
+import { CAT, toolUrl, CHECKED } from '../../lib/data';
+const opts = [
+  ...embedCats.map((c) => { const i = embedCatInfo(c); return { v: 'category:' + c, n: 'Category: ' + i.name + ' (cheapest tools)', href: i.href, a: i.anchor }; }),
+  ...embedTools.map((t) => ({ v: `tool:${t.id}`, n: t.name, href: toolUrl(t), a: `${t.name} pricing` })),
+];
+const origin = Astro.site!.origin;
+const faq = [
+  { q: 'Is the widget free?', a: 'Yes. It is free for any site, with no signup, cookies or tracking. The only condition is the “Data: rendercost.com” link back to RenderCost inside the widget, plus the text link that comes with the snippet.' },
+  { q: 'Does it update itself?', a: 'Yes. The widget loads the current verified prices from RenderCost, so it changes when our dataset changes. Each row shows the date we last checked it.' },
+  { q: 'What does it show?', a: 'The cheapest paid plan and up to three of a tool’s lowest verified unit costs, or the five cheapest tools in a category (video, voice, image, music, speech to text, coding, 3D and LLM APIs), from official vendor pages. Promotional prices and numbers under review are never shown.' },
+  { q: 'Can I use only the iframe?', a: 'Yes. The iframe code works without JavaScript on your page (fixed height). Please keep the text link under it.' },
+];
+const ld = [{ '@context': 'https://schema.org', '@type': 'FAQPage', mainEntity: faq.map((f) => ({ '@type': 'Question', name: f.q, acceptedAnswer: { '@type': 'Answer', text: f.a } })) }];
+---
+<Base title="Embed AI price widgets: cost per minute, second and image via RenderCost" description="Free embeddable widget with verified AI video, voice and image prices. Copy the code for any tool or category; each row shows its source date." crumbs={[{ name: 'Embed widget', href: '/embed/' }]} ogSlug="embed" dateModified={CHECKED} jsonld={ld}>
+  <h1>Embed RenderCost prices on your site</h1>
+  <p class="lead">Add a small, fast card with verified prices for one AI tool, or the cheapest tools in a category. It updates itself, carries the check date on every row, and needs no signup.</p>
+  <div class="panel" style="padding:20px;border:1px solid var(--line);border-radius:14px;margin-top:20px">
+    <label for="pick"><strong>Choose a tool or category</strong></label>
+    <select id="pick" style="display:block;margin:8px 0 16px;padding:10px;min-height:44px;width:100%;max-width:420px;border:1px solid var(--line-2);border-radius:10px;background:var(--surface);color:var(--fg)">
+      {opts.map((o, i) => <option value={o.v} data-href={o.href} data-a={o.a} selected={i === 3}>{o.n}</option>)}
+    </select>
+    <label for="theme"><strong>Theme</strong></label>
+    <select id="theme" style="display:block;margin:8px 0 16px;padding:10px;min-height:44px;width:100%;max-width:420px;border:1px solid var(--line-2);border-radius:10px;background:var(--surface);color:var(--fg)">
+      <option value="">Automatic (follows the visitor's light or dark mode)</option><option value="light">Always light</option><option value="dark">Always dark</option>
+    </select>
+    <h2 style="margin-top:8px">Script (auto height)</h2>
+    <textarea id="code-js" readonly rows="4" style="width:100%;font:13px/1.4 ui-monospace,Menlo,Consolas,monospace;padding:10px;border:1px solid var(--line-2);border-radius:10px;background:var(--surface-2);color:var(--fg)" aria-label="Script embed code"></textarea>
+    <p><button type="button" class="btn btn-ghost" data-copy="code-js">Copy script code</button></p>
+    <h2>Iframe only</h2>
+    <textarea id="code-if" readonly rows="4" style="width:100%;font:13px/1.4 ui-monospace,Menlo,Consolas,monospace;padding:10px;border:1px solid var(--line-2);border-radius:10px;background:var(--surface-2);color:var(--fg)" aria-label="Iframe embed code"></textarea>
+    <p><button type="button" class="btn btn-ghost" data-copy="code-if">Copy iframe code</button> <span id="copied" class="mut" role="status"></span></p>
+    <h2>Preview</h2>
+    <iframe id="prev" title="Widget preview" width="100%" height="260" style="border:0;max-width:520px;width:100%" loading="lazy"></iframe>
+  </div>
+  <h2>How it works</h2>
+  <ul>
+    <li>The script inserts a sandboxed iframe from rendercost.com. It sets no cookies and loads no third-party code.</li>
+    <li>Prices come from the same verified dataset as this site: official vendor pages, with source URL and check date.</li>
+    <li>Promotional prices and rows marked under review are excluded.</li>
+    <li>The snippet includes a text link to the matching RenderCost page. Please keep it.</li>
+  </ul>
+  <h2>Terms of use</h2>
+  <ul>
+    <li><strong>Free with attribution.</strong> You may use the widget on personal, editorial and commercial sites at no cost, with no signup. The only condition: keep the visible “Data: rendercost.com” link that is inside the widget and the text link that comes with the snippet. Both are normal, followed links; please do not hide, remove or mark them <code>nofollow</code>.</li>
+    <li><strong>Use the code as given.</strong> Embed the iframe or the script from this page. Do not copy the numbers into your own page and call them live: prices change and each row carries its own check date.</li>
+    <li><strong>Data licence.</strong> The prices and index data are open under CC BY 4.0: link back to the page the data comes from.</li>
+    <li><strong>No guarantee.</strong> Prices come from official vendor pages on the dates shown and can change at any time. Check the vendor’s page before you buy.</li>
+    <li><strong>Fair use.</strong> The widget is cached and lightweight. For heavy or automated use, download the <a href="/data/prices.csv">prices CSV</a> instead of loading the widget thousands of times.</li>
+    <li>We may change or retire widget layouts. The embed URLs on this page stay supported.</li>
+  </ul>
+  <h2>Using the data in a report or article?</h2>
+  <p>Cite the <a href="/ai-price-index/monthly/">monthly RenderCost AI Price Index report</a>: it has a CSV and a ready citation. See also <a href="/calculators/">cost calculators</a>, <a href="/ai-price-index/">the live RenderCost AI Price Index</a> and the <a href="/data/prices.csv">full prices CSV</a>.</p>
+  <Faq items={faq} />
+  <script is:inline define:vars={{ origin }}>
+    (function () {
+      var pick = document.getElementById('pick'), theme = document.getElementById('theme'), js = document.getElementById('code-js'), fr = document.getElementById('code-if'), prev = document.getElementById('prev');
+      function esc(s) { return s.replace(/&/g, '&amp;').replace(/"/g, '&quot;').replace(/</g, '&lt;'); }
+      function render() {
+        var o = pick.options[pick.selectedIndex], kind = o.value.split(':')[0], id = o.value.split(':')[1];
+        var th = theme.value, q = th ? '?theme=' + th : '';
+        var path = (kind === 'tool' ? '/embed/w/tool/' + id + '/' : '/embed/w/category/' + id + '/') + q;
+        var link = '<a href="' + origin + o.getAttribute('data-href') + '">' + esc(o.getAttribute('data-a')) + ' via RenderCost</a>';
+        js.value = '<script async src="' + origin + '/embed/widget.js" data-' + kind + '="' + id + '"' + (th ? ' data-theme="' + th + '"' : '') + '><\/script>\n<p style="font:12px system-ui">' + link + '</p>';
+        fr.value = '<iframe src="' + origin + path + '" width="100%" height="' + (kind === 'tool' ? 330 : 390) + '" style="border:0;max-width:520px" loading="lazy" title="AI price data from RenderCost"></iframe>\n<p style="font:12px system-ui">' + link + '</p>';
+        prev.src = path;
+      }
+      pick.addEventListener('change', render); theme.addEventListener('change', render); render();
+      window.addEventListener('message', function (e) { if (e.source === prev.contentWindow && e.data && e.data.rendercost === 'height') prev.height = String(Math.min(1200, e.data.h)); });
+      document.querySelectorAll('[data-copy]').forEach(function (b) { b.addEventListener('click', function () {
+        var t = document.getElementById(b.getAttribute('data-copy')); t.select();
+        var done = function () { document.getElementById('copied').textContent = 'Copied'; setTimeout(function () { document.getElementById('copied').textContent = ''; }, 2000); };
+        if (navigator.clipboard) navigator.clipboard.writeText(t.value).then(done, function () { document.execCommand('copy'); done(); }); else { document.execCommand('copy'); done(); }
+      }); });
+    })();
+  </script>
+</Base>

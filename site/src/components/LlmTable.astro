@@ -1,0 +1,39 @@
+---
+import Icon from './Icon.astro';
+import { modelUrl, providerById, providerUrl, usdTok, usdAmt, ctxLabel, type LlmModel } from '../lib/llm';
+const { rows, sortBy = 'blended_1m', showProvider = true, best = true } = Astro.props as { rows: LlmModel[]; sortBy?: 'blended_1m' | 'cost_1k_words' | 'input' | 'output'; showProvider?: boolean; best?: boolean };
+const sorted = [...rows].sort((a, b) => (a as any)[sortBy] - (b as any)[sortBy]);
+const top = best && sorted.length > 1 ? sorted.find((m) => !m.under_review) : null;
+---
+<div class={`scroll${sorted.length > 14 ? ' tall' : ''}`}>
+<table class="sortable llm-t">
+  <thead><tr>
+    <th scope="col" data-sort>Model</th>
+    <th scope="col" data-sort class="num">Input / 1M</th>
+    <th scope="col" data-sort class="num">Output / 1M</th>
+    <th scope="col" data-sort class="num">Cached input / 1M</th>
+    <th scope="col" data-sort class="num">Context</th>
+    <th scope="col" data-sort class="num">1M tokens, 3:1 mix</th>
+    <th scope="col" data-sort class="num">1,000 words written</th>
+    <th scope="col" data-sort>Checked</th>
+    <th scope="col">Source</th>
+  </tr></thead>
+  <tbody>
+  {sorted.map((m) => { const p = providerById(m.provider)!; return (
+    <tr class={top === m ? 'best' : undefined}>
+      <td><a href={modelUrl(m)}>{m.name}</a>{showProvider && <span class="sub"><a href={providerUrl(p)}>{p.name}</a></span>}
+        {m.tier && <span class="sub">Price tier: {m.tier}</span>}
+        {m.under_review && <span class="badge b-review">Under review</span>}{top === m && <span class="badge b-best">Lowest</span>}</td>
+      <td class="num" data-v={m.input}>{usdTok(m.input)}</td>
+      <td class="num" data-v={m.output}>{usdTok(m.output)}</td>
+      <td class="num" data-v={m.cached_input ?? ''}>{usdTok(m.cached_input)}</td>
+      <td class="num" data-v={m.context ?? ''}>{ctxLabel(m.context)}</td>
+      <td class="num" data-v={m.under_review ? '' : m.blended_1m}>{m.under_review ? '—' : <span class="val">{usdTok(m.blended_1m)}</span>}</td>
+      <td class="num" data-v={m.under_review ? '' : m.cost_1k_words}>{m.under_review ? '—' : usdAmt(m.cost_1k_words)}</td>
+      <td data-v={m.checked_at}><span class="chip"><Icon name="cal" size={12} />{m.checked_at}</span></td>
+      <td><a class="chip" href={m.source_url} rel="nofollow noopener" target="_blank">Official page <Icon name="ext" size={12} /></a></td>
+    </tr>); })}
+  </tbody>
+</table>
+</div>
+<p class="mut" style="font-size:13.5px">3:1 mix = 0.75 × input + 0.25 × output (USD per 1M tokens). 1,000 words written = (200 ÷ w × input + 1,000 ÷ w × output) ÷ 1,000,000, where w is words per token: 0.75 by default (OpenAI’s rule of thumb), 0.555 for Claude (Anthropic’s own figure for its current tokenizer). Rows under review show their list price but are never ranked.</p>

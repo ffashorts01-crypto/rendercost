@@ -1,0 +1,31 @@
+---
+interface Props { tool?: { id: string; name: string } }
+const { tool } = Astro.props;
+---
+<section class="signup" id="alerts" aria-labelledby="alerts-title">
+  {tool
+    ? <><h2 id="alerts-title">Notify me when {tool.name} prices change</h2>
+        <p class="lead" style="margin-bottom:0">Leave your email and we’ll email you when tracked {tool.name} prices change. You can follow other tools too: just submit the form again on their pages.</p></>
+    : <><h2 id="alerts-title">Price-change alerts</h2>
+        <p class="lead" style="margin-bottom:0">We re-check vendor pricing pages and log shutdowns, removed features and price changes. Leave your email and we’ll email you when tracked prices change.</p></>}
+  <form data-signup method="post" action="/api/subscribe" novalidate>
+    {tool && <input type="hidden" name="tool" value={tool.id} />}
+    <div class="fld"><label for="signup-email">Email</label>
+    <input id="signup-email" name="email" type="email" required autocomplete="email" inputmode="email" placeholder="you@company.com" maxlength="254" /></div>
+    {!tool && <div class="fld"><label for="signup-topic">Follow</label>
+    <select id="signup-topic" name="topic">
+      <option value="all">All categories</option>
+      <option value="video">AI video</option>
+      <option value="voice">AI voice</option>
+      <option value="image">AI image</option>
+      <option value="shutdowns">Shut downs and cutbacks</option>
+    </select></div>}
+    <div class="hp" aria-hidden="true">
+      <label for="company_website">Company website</label>
+      <input id="company_website" name="company_website" type="text" tabindex="-1" autocomplete="off" />
+    </div>
+    <label class="consent"><input type="checkbox" name="consent" required /> <span>I agree that RenderCost stores my email address to send me price-change alerts. I can unsubscribe at any time. <a href="/privacy/">Privacy note</a></span></label>
+    <button class="btn" type="submit">{tool ? 'Notify me about ' + tool.name : 'Notify me'}</button>
+  </form>
+  <p class="mut msg" role="status" aria-live="polite" style="margin:12px 0 0;min-height:20px"></p>
+</section>

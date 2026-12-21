@@ -1,0 +1,124 @@
+---
+import Base from '../../layouts/Base.astro';
+import CostTable from '../../components/CostTable.astro';
+import Faq from '../../components/Faq.astro';
+import { events, toolById, toolUrl, costsFor, headline, money, UNIT_LABEL, CAT } from '../../lib/data';
+import { articleSchema, faqSchema } from '../../lib/schema';
+
+export function getStaticPaths() {
+  return events.map((ev) => ({ params: { slug: ev.slug }, props: { ev } }));
+}
+
+const ev = Astro.props.ev;
+const extra = ev.replacement_extra_tool_ids || [];
+const ids = ev.replacement_tool_ids.concat(extra);
+const reps = ids.map((id) => toolById(id)).filter((t) => t);
+const costRows = reps.flatMap((t) => costsFor(t.id));
+const firstFact = ev.what_happened[0] ? ev.what_happened[0].text : ev.title;
+const dated = ev.dates.filter((d) => d.date).map((d) => d.date + ': ' + d.label).join(' ');
+const whenText = dated || 'The official page we read does not state a calendar date.';
+const evExport = ev['export'];
+const exportAnswer = evExport.status === 'official'
+  ? evExport.steps.join(' ') + ' Source: the vendor official help page, checked ' + evExport.checked_at + '.'
+  : (evExport.notes || []).join(' ');
+const faq = [
+  { q: 'What happened to ' + ev.tool_name + '?', a: firstFact },
+  { q: 'When did this happen?', a: whenText },
+  { q: 'How do I export my ' + ev.tool_name + ' data?', a: exportAnswer },
+];
+const article = articleSchema({ headline: ev.title, datePublished: ev.date_published, dateModified: ev.date_modified, url: ev.url });
+const faqLd = faqSchema(faq);
+const pageTitle = ev.title + ' (' + ev.date_published.slice(0, 4) + '): what to switch to';
+const pageDesc = ev.tool_name + ': ' + ev.type_labels.join(', ').toLowerCase() + '. What happened, official export steps where published, and nearest replacements with verified cost per unit. Last checked ' + ev.date_modified + '.';
+const og = 'event-' + ev.id;
+const units = [];
+for (const c of costRows) {
+  if (!units.includes(c.unit)) units.push(c.unit);
+}
+const crumbs = [{ name: 'Shut down or cut back', href: '/shutdowns/' }, { name: ev.tool_name, href: ev.url }];
+---
+<Base title={pageTitle} description={pageDesc} crumbs={crumbs} ogSlug={og} ogType="article" datePublished={ev.date_published} dateModified={ev.date_modified} jsonld={[article, faqLd]}>
+  <h1>{ev.title}</h1>
+  <p><span class="badge">{ev.type_labels.join(' · ')}</span> <span class="mut">Last checked {ev.date_modified} · {CAT[ev.category].name}</span></p>
+  <p class="lead">{firstFact}</p>
+
+  <h2>What happened, and when</h2>
+  <table>
+    <thead><tr><th scope="col">Date</th><th scope="col">Fact</th><th scope="col">Source</th></tr></thead>
+    <tbody>
+      {ev.dates.map((d) => (
+        <tr>
+          <td>{d.date || 'Not dated on the official page'}</td>
+          <td>{d.label}<div class="mut">"{d.evidence}"{d.note ? ' -- ' + d.note : ''}</div></td>
+          <td><a href={d.source_url} rel="nofollow noopener" target="_blank">official or cited source</a><div class="mut">checked {d.checked_at}</div></td>
+        </tr>
+      ))}
+    </tbody>
+  </table>
+  {ev.what_happened.slice(1).map((p) => <p>{p.text} <a class="mut" href={p.source_url} rel="nofollow noopener" target="_blank">source</a></p>)}
+
+  <h2>How to export your data</h2>
+  {evExport.status === 'official' ? (
+    <>
+      <p>These steps are copied from the vendor official documentation (checked {evExport.checked_at}).</p>
+      <ol>{evExport.steps.map((s) => <li>{s}</li>)}</ol>
+      <p class="mut">"{evExport.evidence}"</p>
+    </>
+  ) : (
+    <p>We have not found official export instructions{evExport.status === 'not_applicable' ? ' for this change (it is not a full product shutdown)' : ''}.</p>
+  )}
+  {evExport.notes.map((n) => <p class="mut">{n}</p>)}
+  <p><a href={evExport.source_url} rel="nofollow noopener" target="_blank">Source we checked</a></p>
+
+  <h2>Nearest replacements (features and cost per unit)</h2>
+  <p>{ev.replacement_intro}</p>
+  <div class="scroll">
+    <table>
+      <thead><tr><th scope="col">Tool</th><th scope="col">Role</th><th scope="col">Headline unit cost</th><th scope="col">Why it is listed</th><th scope="col">Checked</th></tr></thead>
+      <tbody>
+        {reps.map((t) => {
+          const h = headline(t.id);
+          const why = ev.replacement_same_vendor && t.id === 'google-flow'
+            ? 'Official product still running; Google names Omni Flash 1.2 and Veo 3.1 Lite as the models to move to.'
+            : 'Same category: ' + t.subtype + '. Not an official replacement.';
+          const costLabel = h ? ((h.approx ? '~' : '') + money(h.value, h.currency) + ' ' + UNIT_LABEL[h.unit]) : '--';
+          return (
+            <tr>
+              <td><a href={toolUrl(t)}>{t.name} pricing</a></td>
+              <td>{t.subtype}</td>
+              <td>{costLabel}<div class="mut">{h ? h.label : ''}</div></td>
+              <td class="mut">{why}</td>
+              <td>{t.sources[0] ? t.sources[0].checked_at : ''}</td>
+            </tr>
+          );
+        })}
+      </tbody>
+    </table>
+  </div>
+  {costRows.length > 0 && (
+    <>
+      <h3>Verified unit costs</h3>
+      {units.map((u) => <CostTable rows={costRows.filter((c) => c.unit === u)} unit={u} />)}
+    </>
+  )}
+
+  {ev.unverified.length > 0 && (
+    <>
+      <h2>What we could not verify</h2>
+      <ul>{ev.unverified.map((u) => <li>{u}</li>)}</ul>
+    </>
+  )}
+
+  <Faq items={faq} />
+  <h2>Sources</h2>
+  <ul>
+    {ev.sources.map((s) => (
+      <li>
+        <a href={s.url} rel="nofollow noopener" target="_blank">{s.url}</a>
+        -- {s.kind}, checked {s.checked_at}
+        {s.status !== 'ok' && s.status !== 'ok_rendered' ? ' (' + s.status + (s.note ? ': ' + s.note : '') + ')' : ''}
+        {s.note && (s.status === 'ok' || s.status === 'ok_rendered') ? ' (' + s.note + ')' : ''}
+      </li>
+    ))}
+  </ul>
+</Base>

@@ -1,0 +1,284 @@
+Pricing — Tripo Developers 
+ Docs Models Pricing Support Developers Blog Cookbook Showcase Collaboration Program Events 
+ Account 
+ EN 
+ Sign in 
+ API Pricing
+ Simple, transparent pay-as-you-go pricing. Top up your balance and use it across all API operations.
+ Get API key Top up 
+ Price Calculator
+ API Endpoint Image to 3D 
+ Model Version H3.5 (Default) $0.30 
+ Texture Standard Texture (Default) +$0.10 
+ Geometry & Topology Add-ons
+ HD Geometry Quality +$0.15 Quad Mesh Not supported Smart Low-poly Not supported Generate Parts +$0.30 
+ View API Docs 
+ Cost Summary 
+ Image to 3D
+ H3.5 · Standard Texture
+ $0.40 
+ Run Count 
+ ×1 ×10 ×100 ×1,000 
+ Estimated Total 
+ $0.40
+ 3D Model Generation
+ H Series P Series Splat Series 
+ Task Type
+ Model
+ No Texture
+ Standard Texture
+ Docs
+ Text to 3D
+ H3.1
+ $0.10 
+ $0.20 
+ API Docs 
+ H3.5
+ $0.30 
+ $0.40 
+ Image to 3D
+ H3.1
+ $0.20 
+ $0.30 
+ API Docs 
+ H3.5
+ $0.30 
+ $0.40 
+ Multiview to 3D
+ H3.1
+ $0.20 
+ $0.30 
+ API Docs 
+ H3.5
+ $0.30 
+ $0.40 
+ Add-ons (stacked on base price)
+ HD Texture +$0.10 
+ 8K Ultra Texture +$0.20 
+ HD Geometry Quality +$0.20 
+ Quad Mesh +$0.05 
+ Smart Low-poly +$0.10 
+ Generate Parts +$0.20 
+ H3.5 (v3.5-20261108) uses preview pricing. The add-ons below apply to both models, except that on H3.5 detailed geometry adds $0.15, generate in parts adds $0.30, and quad mesh and smart low-poly are not available.
+ Task Type
+ Model
+ No Texture
+ Standard Texture
+ Docs
+ Text to 3D
+ P1
+ $0.30 
+ $0.40 
+ API Docs 
+ P2
+ $1.00 
+ $1.10 
+ Image to 3D
+ P1
+ $0.40 
+ $0.50 
+ API Docs 
+ P2
+ $1.00 
+ $1.10 
+ Multiview to 3D
+ P1
+ $0.40 
+ $0.50 
+ API Docs 
+ P2
+ $1.00 
+ $1.10 
+ P1 does not support quad, smart_low_poly, generate_parts, or geometry_quality.
+P2 base price is $1.00; texture add-ons match P1, with standard texture +$0.10. P2 face_limit: triangle 48–50,000; quad 48–25,000. P2 supports quad.
+ Operation
+ Amount
+ Docs
+ Image to Gaussian Splat
+ $0.30 
+ API Docs 
+ Model Processing
+ Operation
+ Amount
+ Docs
+ Texture (Fast)
+ $0.10 
+ API Docs 
+ Texture (Standard)
+ $0.10 
+ API Docs 
+ Texture (HD)
+ $0.20 
+ API Docs 
+ Texture (8K Ultra)
+ $0.30 
+ API Docs 
+ Format Convert (Basic)
+ $0.05 
+ API Docs 
+ Format Convert (Advanced)
+ $0.10 
+ API Docs 
+ Retopology (v3.0 Triangle)
+ $0.35 
+ API Docs 
+ Retopology (v3.0 Quad)
+ $0.40 
+ API Docs 
+ Retopology (v2.0 Smart)
+ $0.30 
+ API Docs 
+ Retopology (v1.0 Basic)
+ $0.10 
+ API Docs 
+ Smart UV
+ $0.20 
+ API Docs 
+ Segmentation
+ $0.40 
+ API Docs 
+ Part Completion (Default)
+ $0.50 
+ API Docs 
+ Part Completion (Quick Cap)
+ $0.30 
+ API Docs 
+ Smart Segmentation (Image)
+ $0.85 
+ API Docs 
+ Smart Segmentation (Model)
+ $0.55 
+ API Docs 
+ Conversational Segmentation Mask
+ Up to $2.00 / session 
+ API Docs 
+ Triggers Advanced Convert pricing (any non-default value below or resize is billed at $0.10) 
+ quad
+ face_limit
+ flatten_bottom
+ flatten_bottom_threshold
+ texture_size
+ texture_format
+ pivot_to_center_bottom
+ scale_factor
+ scale_mode
+ scale_value
+ Pass scale_mode and scale_value together: scale_mode="factor" with scale_value=1 stays Basic at $0.05; other multipliers and target height / longest_side bill as Advanced at $0.10.
+ Conversational Segmentation Mask holds $2.00 when a session opens and settles when it ends: $0.15 per mask plus $0.04 per turn, up to $2.00. The rest is returned.
+ Animation
+ Operation
+ Amount
+ Docs
+ Rig Check
+ Free 
+ API Docs 
+ Auto Rig
+ $0.25 
+ API Docs 
+ Animation Retarget
+ $0.10 / animation 
+ API Docs 
+ Image Generation
+ Model
+ ≤1K
+ 2K
+ 4K
+ Docs
+ seedream_v5 / seedream_v4
+ $0.05 
+ $0.05 
+ $0.05 
+ API Docs 
+ banana
+ $0.05 
+ — 
+ — 
+ API Docs 
+ banana2
+ $0.10 
+ $0.10 
+ $0.15 
+ API Docs 
+ banana_pro
+ $0.15 
+ $0.15 
+ $0.20 
+ API Docs 
+ chat_image_1 Retiring 2026-10-23
+ $0.05 
+ — 
+ — 
+ API Docs 
+ chat_image_1.5 Retiring 2026-12-01
+ $0.10 
+ — 
+ — 
+ API Docs 
+ chat_image_2
+ $0.10 
+ $0.10 
+ $0.15 
+ API Docs 
+ chat_image_2.5_flare
+ $0.10 
+ $0.10 
+ $0.15 
+ API Docs 
+ chat_image_2.5_sunburst
+ $0.10 
+ $0.10 
+ $0.15 
+ API Docs 
+ chat_image quality tiers
+ Model
+ ≤1K
+ 2K
+ 4K
+ Docs
+ chat_image_2 · high
+ $0.20 
+ $0.25 
+ $0.40 
+ API Docs 
+ chat_image_2.5_* · high
+ $0.20 
+ $0.25 
+ $0.40 
+ API Docs 
+ chat_image_2.5_* · xhigh
+ $0.25 
+ $0.30 
+ $0.45 
+ API Docs 
+ chat_image_2.5_* · max
+ $0.30 
+ $0.50 
+ $0.50 
+ API Docs 
+ Omitting quality, or passing low / medium, is billed at the base price above. auto is not supported. When size is auto, the 2K tier applies.
+ Operation
+ Amount
+ Docs
+ Image to Multiview
+ $0.10 
+ API Docs 
+ Edit Multiview
+ $0.05 / edited image 
+ API Docs 
+ Add balance
+ Pick an amount and check out with Stripe in a few seconds. You can also enter any amount from $1 in the next step.
+ $50 $100 $250 
+ ≈ 250 text-to-3D models with standard texture
+ Top up 
+ Enterprise
+ Need custom volumes, dedicated support, or SLA guarantees? Contact our sales team for a tailored plan. business@tripo3d.ai 
+ Contact Us 
+ Products
+ Tripo Studio Tripo API MCP & CLI 
+ Company
+ Pricing Terms of Service Privacy Policy Status 
+ Resources
+ Docs Cookbook Showcase Events Blog TripoSR (Open source) Documentation index (llms.txt) 
+ © 2023 - 2026 Tripo. All rights reserved.
+ Pay-as-you-go · From $1
+ Top up

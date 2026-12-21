@@ -1,0 +1,2340 @@
+{
+  "schema_version": 1,
+  "posts": [
+    {
+      "slug": "runway-api-adds-kling-4-5-december-2026",
+      "date": "2026-12-15",
+      "checked_at": "2026-12-15",
+      "tools": [
+        "runway"
+      ],
+      "category": "new_model",
+      "headline": "Runway API adds Kling 4.5: $0.066 per second at 480p, $0.246 at 1080p",
+      "summary": "Runway's API pricing page now lists Kling 4.5 at 6.6 credits per second for 480p draft previews and 24.6 credits per second for 1080p. At Runway's $0.01 API credit that is $0.066 and $0.246 per second of video.",
+      "body": [
+        "Runway's developer pricing guide gained a new model on 15 December 2026: kling_4_5. The 480p tier is meant for draft previews and costs 6.6 credits per second. The 1080p tier, used for direct generation and for enhancing a draft, costs 24.6 credits per second. Both are rounded up to the next whole credit, with a minimum charge of 20 credits at 480p and 74 credits at 1080p (the price of a 3-second clip).",
+        "Runway sells API credits at $0.01 each, so the dollar prices are simple multiplication of the listed credits. For scale, the older kling3.0_standard model (no audio) is listed at 9 credits per second, or $0.09 per second, on the same page.",
+        "Nothing else on Runway's pricing changed in this check. Subscription plan prices and the other API models are the same as on 5 December."
+      ],
+      "impact": "A 10-second clip costs 66 credits ($0.66) at 480p and 246 credits ($2.46) at 1080p. Per minute of video that is $3.96 at 480p and $14.76 at 1080p. A sensible workflow is to iterate at 480p and pay the 1080p rate only for the take you keep: five 480p drafts of 10 seconds plus one 1080p final cost $5.76.",
+      "changes": [
+        {
+          "item": "Kling 4.5, 480p draft previews",
+          "old": "not listed",
+          "new": "6.6 credits / second ($0.066)"
+        },
+        {
+          "item": "Kling 4.5, 1080p",
+          "old": "not listed",
+          "new": "24.6 credits / second ($0.246)"
+        },
+        {
+          "item": "API credit price",
+          "old": "$0.01",
+          "new": "$0.01 (unchanged)"
+        },
+        {
+          "item": "Kling 3.0 standard, no audio",
+          "old": "9 credits / second",
+          "new": "9 credits / second (unchanged)"
+        }
+      ],
+      "alt": [
+        {
+          "type": "unit",
+          "unit": "video_second",
+          "subtype": "generator",
+          "api": true,
+          "exclude": [
+            "runway"
+          ],
+          "label": "Cheapest AI video APIs per minute of video"
+        }
+      ],
+      "sources": [
+        {
+          "url": "https://docs.dev.runwayml.com/guides/pricing/",
+          "label": "Runway API pricing guide"
+        }
+      ],
+      "related": [
+        {
+          "href": "/ai-video/cheapest-api/",
+          "name": "Cheapest AI video API"
+        },
+        {
+          "href": "/ai-video/api-price-per-second/",
+          "name": "AI video API price per second"
+        },
+        {
+          "href": "/calculators/video-cost/",
+          "name": "AI video cost calculator"
+        }
+      ]
+    },
+    {
+      "slug": "luma-gpt-image-2-6-credit-prices-december-2026",
+      "date": "2026-12-15",
+      "checked_at": "2026-12-15",
+      "tools": [
+        "luma"
+      ],
+      "category": "new_model",
+      "headline": "Luma prices GPT Image 2.6 at 12 to 175 credits per image, from $0.036 on Plus",
+      "summary": "Luma's pricing page lists GPT Image 2.6 (Flare and Sunburst) by quality and resolution, from 12 credits for a low-quality 1K image to 175 credits for max quality at 4K. On the $30 Plus plan that is $0.036 to $0.525 per image.",
+      "body": [
+        "Luma's credit table for GPT Image 2.6 has five quality levels and three resolutions. At 1K it costs 12 credits (Low), 17 (Medium), 19 (High), 29 (XHigh) and 53 (Max). At 4K it runs from 24 credits (Low) up to 175 credits (Max). The previous page snapshot named these models GPT Image 2.5; from 15 December we track the 2.6 table and Luma as an AI image tool.",
+        "Credits are bought through Luma's plans: Plus is $30 a month for 10,000 credits ($25 a month on annual billing), Pro is $90 for 40,000 credits and Ultra is $300 for 150,000 credits.",
+        "Because we had not tracked Luma's image prices before, we have no earlier credit costs to compare with, so this is a new price point and not a price change."
+      ],
+      "impact": "On Plus with monthly billing a credit costs $0.003, so a Low 1K image is $0.036, Medium 1K $0.051, High 1K $0.057 and Max 4K $0.525. On Plus with annual billing a Low 1K image is $0.03. Higher plans lower the credit price: on Pro a credit is $0.00225 and on Ultra $0.002, which puts a Low 1K image at $0.027 and $0.024.",
+      "changes": [
+        {
+          "item": "GPT Image 2.6, Low quality, 1K, credits per image",
+          "old": "not tracked",
+          "new": "12"
+        },
+        {
+          "item": "GPT Image 2.6, Medium quality, 1K",
+          "old": "not tracked",
+          "new": "17"
+        },
+        {
+          "item": "GPT Image 2.6, Max quality, 1K",
+          "old": "not tracked",
+          "new": "53"
+        },
+        {
+          "item": "GPT Image 2.6, Low quality, 4K",
+          "old": "not tracked",
+          "new": "24"
+        },
+        {
+          "item": "GPT Image 2.6, Max quality, 4K",
+          "old": "not tracked",
+          "new": "175"
+        },
+        {
+          "item": "Cost per image on Plus (monthly), Low 1K to Max 4K",
+          "old": "not tracked",
+          "new": "$0.036 to $0.525"
+        }
+      ],
+      "alt": [
+        {
+          "type": "unit",
+          "unit": "image",
+          "exclude": [
+            "luma"
+          ],
+          "label": "Cheapest AI image generators per image"
+        }
+      ],
+      "sources": [
+        {
+          "url": "https://lumalabs.ai/pricing",
+          "label": "Luma pricing page"
+        }
+      ],
+      "related": [
+        {
+          "href": "/ai-image/cheapest/",
+          "name": "Cheapest AI image generator"
+        },
+        {
+          "href": "/ai-image/cost-per-image/",
+          "name": "AI image cost per image"
+        },
+        {
+          "href": "/calculators/image-cost/",
+          "name": "AI image cost calculator"
+        }
+      ]
+    },
+    {
+      "slug": "invideo-raises-annual-prices-december-2026",
+      "date": "2026-12-15",
+      "checked_at": "2026-12-15",
+      "tools": [
+        "invideo"
+      ],
+      "category": "price_increase",
+      "headline": "InVideo AI raises annual prices: Plus $24 to $30, Max $60 to $75 per seat",
+      "summary": "InVideo AI's annual plans got more expensive between our checks of 5 and 15 December 2026. Plus now costs $30 per seat per month billed annually (was $24) and Max $75 (was $60), because the discount against list price shrank from 60% to 50%.",
+      "body": [
+        "On 15 December 2026 our collector found new annual prices on InVideo's pricing page. Plus (2,000 credits per seat per month) shows $30 per seat per month billed annually, or $360 a year for one seat, marked as 50% off a $60 list price. Max with 5,000 credits shows $75, or $900 a year, marked as 50% off $150. When we first recorded the page on 5 December, the same plans were $24 and $60, which is 60% off the same list prices.",
+        "Monthly billing did not change: Starter $20, Plus $60 and Max $150 per seat per month. Annual Starter is still $10 per seat per month in our data.",
+        "The page also carries a “Christmas sale, Up to 75% off” banner with a countdown. The “-75%” tags sit on the Max annual options with 8,000 and 10,000 credits, and the page text does not show their discounted prices, so we cannot quote a number for them. The end date of 17 December 2026 comes from the offer data in the page source, not from visible text; see our deals calendar."
+      ],
+      "impact": "Per credit, both annual plans went from $0.012 to $0.015, a 25% increase. InVideo's only per-clip rate in our data is Seedance 2.5 at 720p, about 56 credits for a 5-second clip (the page marks it as approximate). On Plus annual that is about $0.84 per clip, $0.168 per second or $10.08 per minute of video, up from about $0.672 per clip and $8.06 per minute at the old price.",
+      "changes": [
+        {
+          "item": "Plus, annual, per seat per month",
+          "old": "$24",
+          "new": "$30"
+        },
+        {
+          "item": "Plus, annual, per seat per year",
+          "old": "$288",
+          "new": "$360"
+        },
+        {
+          "item": "Max (5,000 credits), annual, per seat per month",
+          "old": "$60",
+          "new": "$75"
+        },
+        {
+          "item": "Max, annual, per seat per year",
+          "old": "$720",
+          "new": "$900"
+        },
+        {
+          "item": "Discount vs list price, annual plans",
+          "old": "60%",
+          "new": "50%"
+        },
+        {
+          "item": "Price per credit, Plus and Max annual",
+          "old": "$0.012",
+          "new": "$0.015"
+        },
+        {
+          "item": "Plus, Max and Starter on monthly billing",
+          "old": "$60 / $150 / $20",
+          "new": "unchanged"
+        }
+      ],
+      "alt": [
+        {
+          "type": "unit",
+          "unit": "video_second",
+          "subtype": "generator",
+          "exclude": [
+            "invideo"
+          ],
+          "label": "Cheapest AI video generators per minute of video (a different kind of tool, shown for scale; too few editors have comparable per-minute data)"
+        }
+      ],
+      "sources": [
+        {
+          "url": "https://invideo.io/pricing/",
+          "label": "InVideo AI pricing page"
+        }
+      ],
+      "related": [
+        {
+          "href": "/ai-video/cheapest-editor/",
+          "name": "Cheapest AI video editor"
+        },
+        {
+          "href": "/ai-video/editors/",
+          "name": "AI video editors compared"
+        },
+        {
+          "href": "/deals/",
+          "name": "AI tool deals and promo deadlines"
+        }
+      ]
+    },
+    {
+      "slug": "pika-cuts-seedance-2-5-credit-cost-december-2026",
+      "date": "2026-12-14",
+      "checked_at": "2026-12-14",
+      "tools": [
+        "pika"
+      ],
+      "category": "price_decrease",
+      "headline": "Pika cuts Seedance 2.5 (720p) from 122 to 116 credits per 5-second clip",
+      "summary": "Pika lowered the credit cost of a 5-second Seedance 2.5 clip at 720p from 122 to 116 credits, about 5% less, on its pricing page as checked on 14 December 2026. Plan prices did not change.",
+      "body": [
+        "Pika's model table now lists Seedance 2.5 at 720p for 116 credits per 5-second generation. When we recorded the page on 5 December it was 122 credits. The FAQ on the same page puts the new figure at “about 116 credits, around $1.93 on Starter”.",
+        "Pika's plans did not move in this check: Starter is $10 a month for 600 credits, Creator $35 for 2,600 and Fancy $95 for 8,550. What changed is how many credits one Seedance clip burns, so every plan gets the same 4.9% saving on this model.",
+        "Seedance 2.5 is much dearer than Pika's own headline model in our data, Pika 2.5 at 720p, which costs 20 credits for 5 seconds."
+      ],
+      "impact": "On Starter a credit is worth about $0.0167 ($10 for 600 credits), so a 5-second Seedance 2.5 clip falls from $2.03 to $1.93, and a minute of footage from $24.40 to $23.20. On Creator ($35 for 2,600 credits) the clip costs $1.56; on Fancy ($95 for 8,550 credits) it costs $1.29. For comparison, Pika 2.5 at 720p on Starter is $0.0667 per second, which is $4.00 per minute.",
+      "changes": [
+        {
+          "item": "Seedance 2.5, 720p, credits per 5-second clip",
+          "old": "122",
+          "new": "116"
+        },
+        {
+          "item": "Cost per clip on Starter",
+          "old": "$2.03",
+          "new": "$1.93"
+        },
+        {
+          "item": "Cost per minute on Starter",
+          "old": "$24.40",
+          "new": "$23.20"
+        },
+        {
+          "item": "Plan prices (Starter / Creator / Fancy)",
+          "old": "$10 / $35 / $95",
+          "new": "unchanged"
+        }
+      ],
+      "alt": [
+        {
+          "type": "unit",
+          "unit": "video_second",
+          "subtype": "generator",
+          "exclude": [
+            "pika"
+          ],
+          "label": "Cheapest AI video generators per minute of video"
+        }
+      ],
+      "sources": [
+        {
+          "url": "https://pika.art/pricing",
+          "label": "Pika pricing page"
+        }
+      ],
+      "related": [
+        {
+          "href": "/ai-video/cheapest/",
+          "name": "Cheapest AI video generator"
+        },
+        {
+          "href": "/ai-video/cost-per-second/",
+          "name": "AI video cost per second"
+        },
+        {
+          "href": "/ai-video/free/",
+          "name": "AI video free plans compared"
+        }
+      ]
+    },
+    {
+      "slug": "pictory-prices-double-december-2026",
+      "date": "2026-12-14",
+      "checked_at": "2026-12-14",
+      "tools": [
+        "pictory"
+      ],
+      "category": "price_increase",
+      "headline": "Pictory's listed prices double: Starter $12.50 to $25, Professional $17.50 to $35 (annual)",
+      "summary": "Pictory's pricing page now shows twice the prices we recorded on 5 December 2026: Starter $25 per month on annual billing (was $12.50), Professional $35 (was $17.50) and Teams $119 (was $59.50). Starter on monthly billing went from $14.50 to $29.",
+      "body": [
+        "On 5 December 2026 Pictory's page showed a “Product Hunt Special” price on the annual Starter plan, with a “Was $29” reference. On 14 December the same plans show $25 for Starter, $35 for Professional and $119 for Teams per month on annual billing, next to “Was $29”, “Was $59” and “Was $199” reference prices under a “Limited Offer: 40% Off Pro Annual” banner. The page gives no end date for that offer. Monthly Starter is now $29.",
+        "Plan allowances are unchanged in our data: Starter 24,000 credits a year (up to 360 minutes of video), Professional 72,000 credits (up to 1,080 minutes) and Teams 216,000 credits (up to 3,600 minutes) on annual billing; monthly Starter has 2,000 credits, up to 30 minutes.",
+        "Because Pictory shows promotional “Was” prices without a permanent price, we keep its annual figures under review on RenderCost: they are labeled on the tool page and left out of rankings and the open CSV."
+      ],
+      "impact": "Using the minutes Pictory itself states for each plan, Starter on annual billing works out to $0.83 per minute of video ($300 a year for 360 minutes), up from $0.42. Professional is $0.39 per minute ($420 for 1,080 minutes), up from $0.19. Starter on monthly billing is $0.97 per minute ($29 for 30 minutes), up from $0.48. Those are upper-bound allowances (“up to”), so real cost per finished minute can be higher.",
+      "changes": [
+        {
+          "item": "Starter, annual, per month",
+          "old": "$12.50",
+          "new": "$25"
+        },
+        {
+          "item": "Starter, monthly",
+          "old": "$14.50",
+          "new": "$29"
+        },
+        {
+          "item": "Professional, annual, per month",
+          "old": "$17.50",
+          "new": "$35"
+        },
+        {
+          "item": "Teams, annual, per month",
+          "old": "$59.50",
+          "new": "$119"
+        },
+        {
+          "item": "Starter annual, per vendor-stated minute",
+          "old": "$0.42",
+          "new": "$0.83"
+        },
+        {
+          "item": "Professional annual, per vendor-stated minute",
+          "old": "$0.19",
+          "new": "$0.39"
+        }
+      ],
+      "alt": [
+        {
+          "type": "unit",
+          "unit": "video_second",
+          "subtype": "generator",
+          "exclude": [
+            "pictory"
+          ],
+          "label": "Cheapest AI video generators per minute of video (a different kind of tool, shown for scale; too few editors have comparable per-minute data)"
+        }
+      ],
+      "sources": [
+        {
+          "url": "https://pictory.ai/pricing",
+          "label": "Pictory pricing page"
+        }
+      ],
+      "related": [
+        {
+          "href": "/ai-video/cheapest-editor/",
+          "name": "Cheapest AI video editor"
+        },
+        {
+          "href": "/ai-video/invideo-vs-pictory/",
+          "name": "InVideo vs Pictory pricing"
+        },
+        {
+          "href": "/methodology/",
+          "name": "How we treat promotional prices"
+        }
+      ]
+    },
+    {
+      "slug": "openai-gpt-6-3-astra-and-ultrafast-pricing-december-2026",
+      "date": "2026-12-14",
+      "checked_at": "2026-12-14",
+      "tools": [
+        "openai",
+        "gpt-6-3-astra",
+        "gpt-6-2-astra",
+        "gpt-6-2-sol"
+      ],
+      "category": "new_model",
+      "headline": "OpenAI adds GPT-6.3 Astra at $8 / $40 and an Ultrafast tier at 3x the price",
+      "summary": "OpenAI's API price list now includes GPT-6.3 Astra at $8.00 input and $40.00 output per 1M tokens, the same as GPT-6.2 Astra. It also lists a promotional Ultrafast mode for GPT-6.2 Astra and Sol at 3x the Standard rate, rising to 6x on 1 March 2027.",
+      "body": [
+        "GPT-6.3 Astra costs $8.00 per 1M input tokens, $0.40 per 1M cached input tokens and $40.00 per 1M output tokens at the short-context tier (up to 272K input tokens), with Batch at $4.00 and $20.00. That is identical to GPT-6.2 Astra, so moving to the newer model does not change your bill per token.",
+        "Ultrafast is a separate mode priced as a multiple of the Standard rate. Our data records it for GPT-6.2 Astra at $24.00 input, $1.20 cached and $120.00 output per 1M tokens, and for GPT-6.2 Sol at $6.00, $0.30 and $30.00. That is 3x the Standard rate of $8.00 / $40.00 and $2.00 / $10.00.",
+        "The 3x price is promotional. OpenAI says it ends on 28 February 2027 (Pacific time). From 1 March 2027 Ultrafast costs 6x Standard for these models: $48.00 / $240.00 for Astra and $12.00 / $60.00 for Sol."
+      ],
+      "impact": "Take a request with 2,000 input tokens and 500 output tokens and no caching. On GPT-6.2 or 6.3 Astra at Standard rates it costs $0.036. With Ultrafast during the promotion it is $0.108, and from 1 March 2027 it is $0.216. Per 1,000 such requests that is $36.00, $108.00 and $216.00. For GPT-6.2 Sol the same request is $0.009 at Standard, $0.027 on promotional Ultrafast and $0.054 from March.",
+      "changes": [
+        {
+          "item": "GPT-6.3 Astra, input / output per 1M tokens",
+          "old": "not listed",
+          "new": "$8.00 / $40.00"
+        },
+        {
+          "item": "GPT-6.2 Astra Ultrafast, per 1M tokens (promo until 2027-02-28)",
+          "old": "not listed",
+          "new": "$24.00 / $120.00"
+        },
+        {
+          "item": "GPT-6.2 Sol Ultrafast, per 1M tokens (promo until 2027-02-28)",
+          "old": "not listed",
+          "new": "$6.00 / $30.00"
+        },
+        {
+          "item": "Ultrafast from 2027-03-01 (6x Standard), Astra",
+          "old": "$24.00 / $120.00",
+          "new": "$48.00 / $240.00"
+        },
+        {
+          "item": "Ultrafast from 2027-03-01 (6x Standard), Sol",
+          "old": "$6.00 / $30.00",
+          "new": "$12.00 / $60.00"
+        }
+      ],
+      "alt": [
+        {
+          "type": "llm",
+          "kind": "flagship",
+          "exclude": [
+            "gpt-6-3-astra",
+            "gpt-6-2-astra"
+          ],
+          "label": "Cheapest flagship LLM APIs (price for 1M input plus 1M output tokens)"
+        }
+      ],
+      "sources": [
+        {
+          "url": "https://platform.openai.com/docs/pricing",
+          "label": "OpenAI API pricing"
+        }
+      ],
+      "related": [
+        {
+          "href": "/llm/cheapest-api/",
+          "name": "Cheapest LLM API"
+        },
+        {
+          "href": "/calculators/llm-cost/",
+          "name": "LLM API cost calculator"
+        },
+        {
+          "href": "/deals/",
+          "name": "AI tool deals and promo deadlines"
+        }
+      ]
+    },
+    {
+      "slug": "mistral-vibe-student-price-no-longer-listed-december-2026",
+      "date": "2026-12-14",
+      "checked_at": "2026-12-14",
+      "tools": [
+        "mistral"
+      ],
+      "category": "plan_removed",
+      "headline": "Mistral Vibe no longer lists its $5.99 student price for Pro",
+      "summary": "Mistral's pricing page no longer shows the $5.99 a month price for verified students that it listed beside the $14.99 Pro plan in an earlier read. We checked the page again on 14 December 2026 and found only the standard price.",
+      "body": [
+        "When we read Mistral's pricing page with a browser on 6 December 2026, the Pro plan of Mistral Vibe (formerly Le Chat) showed $14.99 a month, excluding taxes, with a note: “Verified students: $5.99 / month”. On 14 December the page still shows Pro at $14.99 but the student line is gone.",
+        "We cannot tell from the page whether the student programme has ended, moved to another page or is simply not rendered in the version we read,. Treat the $5.99 price as unconfirmed until Mistral says otherwise. Free is $0 a month and Team is $24.99 per user per month in our data, unchanged.",
+        "We removed the student price from the Pro plan notes on RenderCost, but left a line that says it was seen earlier and is no longer shown."
+      ],
+      "impact": "If you were counting on the student price, the gap is $9.00 a month, or $108 a year: Pro is $14.99 against $5.99 (a 60% discount). Check your Mistral account or ask Mistral support before you subscribe: we cannot tell from the page how existing student subscriptions are treated.",
+      "changes": [
+        {
+          "item": "Pro plan, verified students, per month",
+          "old": "$5.99",
+          "new": "not shown"
+        },
+        {
+          "item": "Pro plan, standard, per month",
+          "old": "$14.99",
+          "new": "$14.99 (unchanged)"
+        },
+        {
+          "item": "Team, per user per month",
+          "old": "$24.99",
+          "new": "$24.99 (unchanged)"
+        }
+      ],
+      "alt": [
+        {
+          "type": "chat_plan",
+          "segment": "consumer",
+          "exclude": [
+            "mistral"
+          ],
+          "label": "Cheapest paid consumer chat plans from other providers (per month)"
+        }
+      ],
+      "sources": [
+        {
+          "url": "https://mistral.ai/pricing",
+          "label": "Mistral pricing page"
+        }
+      ],
+      "related": [
+        {
+          "href": "/llm/chat-subscriptions/",
+          "name": "ChatGPT, Claude, Gemini and Perplexity subscription prices"
+        },
+        {
+          "href": "/llm/free/",
+          "name": "AI chat and LLM free plans compared"
+        }
+      ]
+    },
+    {
+      "slug": "meta-muse-ember-1-1-pricing-december-2026",
+      "date": "2026-12-14",
+      "checked_at": "2026-12-14",
+      "tools": [
+        "meta",
+        "muse-ember-1-1"
+      ],
+      "category": "new_model",
+      "headline": "Meta Muse Ember 1.1 costs $0.07 / $0.35 per 1M tokens, 30% below Ember 1.0",
+      "summary": "Meta's Model API lists Muse Ember 1.1 at $0.07 per 1M input tokens and $0.35 per 1M output tokens, 30% less than Muse Ember 1.0. It was free until 11:59pm Pacific Time on 15 December 2026.",
+      "body": [
+        "Muse Ember 1.1 (model name muse-ember-1.1) has a 1M-token context window and is priced at $0.07 per 1M input tokens, $0.002 per 1M cached input tokens and $0.35 per 1M output tokens. Muse Ember 1.0 is $0.10, $0.004 and $0.50. That is 30% lower on input and output and half the price on cached input.",
+        "From 8 December until 11:59pm Pacific Time on 15 December 2026, Meta offered the model free on its Model API, with rate limits of 150 requests and 3,000,000 tokens per minute while free. The listed prices apply after that.",
+        "One structural difference matters for long prompts: Muse Ember 1.0 charges higher rates for requests over 200K input tokens, while 1.1 has no long-context rate. The price is the same at any context length."
+      ],
+      "impact": "For a request with 2,000 input tokens and 500 output tokens, Muse Ember 1.1 costs $0.000315 against $0.00045 on Ember 1.0. A million such requests cost $315 on 1.1 and $450 on 1.0. One million input plus one million output tokens cost $0.42 on 1.1 and $0.60 on 1.0.",
+      "changes": [
+        {
+          "item": "Input per 1M tokens (Ember 1.0 → Ember 1.1)",
+          "old": "$0.10",
+          "new": "$0.07"
+        },
+        {
+          "item": "Cached input per 1M tokens",
+          "old": "$0.004",
+          "new": "$0.002"
+        },
+        {
+          "item": "Output per 1M tokens",
+          "old": "$0.50",
+          "new": "$0.35"
+        },
+        {
+          "item": "Long-context surcharge above 200K input tokens",
+          "old": "yes (Ember 1.0)",
+          "new": "none (Ember 1.1)"
+        },
+        {
+          "item": "Free access on Meta Model API",
+          "old": "not offered",
+          "new": "until 2026-12-15, 11:59pm Pacific"
+        }
+      ],
+      "alt": [
+        {
+          "type": "llm",
+          "kind": "small",
+          "exclude": [
+            "muse-ember-1-1"
+          ],
+          "label": "Cheapest small LLM APIs (price for 1M input plus 1M output tokens)"
+        }
+      ],
+      "sources": [
+        {
+          "url": "https://dev.meta.ai/docs/pricing-rate-limits",
+          "label": "Meta Model API pricing and rate limits"
+        },
+        {
+          "url": "https://dev.meta.ai/products/meta-model-api",
+          "label": "Meta Model API models"
+        }
+      ],
+      "related": [
+        {
+          "href": "/llm/cheapest-api/",
+          "name": "Cheapest LLM API"
+        },
+        {
+          "href": "/calculators/llm-cost/",
+          "name": "LLM API cost calculator"
+        },
+        {
+          "href": "/llm/",
+          "name": "All LLM API prices"
+        }
+      ]
+    },
+    {
+      "slug": "higgsfield-ultra-first-month-79-december-2026",
+      "date": "2026-12-14",
+      "checked_at": "2026-12-14",
+      "tools": [
+        "higgsfield"
+      ],
+      "category": "promo",
+      "headline": "Higgsfield Ultra first month is now $79, down from $99, then $129",
+      "summary": "Higgsfield's Ultra 3,000 plan now advertises $79 for the first month, then $129 a month, as read on 14 December 2026. On 5 December the first-month price was $99. The page lists no end date for the offer.",
+      "body": [
+        "The machine-readable Higgsfield pricing page (marked “Last updated: 2026-12-14” by the vendor) reads: “$79 first month, then $129/mo” for the Ultra 3,000 plan with 3,000 credits a month. Our record from 5 December read “$99 first month, then $129/mo”. The standard price of $129 did not change.",
+        "The other Higgsfield plans are unchanged in our data: Starter $19 a month for 270 credits, Plus $59 a month for 1,200 credits, and Plus on annual billing at $30 a month.",
+        "Promotional months are one-off. RenderCost never uses them in rankings, so this offer does not change where Higgsfield appears in our cost tables."
+      ],
+      "impact": "Per credit, the first month of Ultra costs $0.0263 ($79 for 3,000 credits), against $0.033 under the old offer and $0.043 at the standard Ultra price. Plus on monthly billing is $0.0492 per credit, so even at $129 Ultra is cheaper per credit than Plus, and the first month is roughly half of it. The saving versus the standard price is $50 in month one, up from $30. From month two the plan is back at $129.",
+      "changes": [
+        {
+          "item": "Ultra 3,000, first month",
+          "old": "$99",
+          "new": "$79"
+        },
+        {
+          "item": "Ultra 3,000, from month two",
+          "old": "$129",
+          "new": "$129 (unchanged)"
+        },
+        {
+          "item": "First month, price per credit",
+          "old": "$0.033",
+          "new": "$0.026"
+        },
+        {
+          "item": "Starter / Plus monthly",
+          "old": "$19 / $59",
+          "new": "unchanged"
+        }
+      ],
+      "alt": [
+        {
+          "type": "unit",
+          "unit": "video_second",
+          "subtype": "generator",
+          "exclude": [
+            "higgsfield"
+          ],
+          "label": "Cheapest AI video generators per minute of video"
+        }
+      ],
+      "sources": [
+        {
+          "url": "https://higgsfield.ai/pricing.md",
+          "label": "Higgsfield pricing page (machine-readable)"
+        }
+      ],
+      "related": [
+        {
+          "href": "/ai-video/cheapest/",
+          "name": "Cheapest AI video generator"
+        },
+        {
+          "href": "/deals/",
+          "name": "AI tool deals and promo deadlines"
+        },
+        {
+          "href": "/ai-video/free/",
+          "name": "AI video free plans compared"
+        }
+      ]
+    },
+    {
+      "slug": "google-gemini-transcribe-1-pricing-december-2026",
+      "date": "2026-12-14",
+      "checked_at": "2026-12-14",
+      "tools": [
+        "gemini-transcribe"
+      ],
+      "category": "new_model",
+      "headline": "Google's Gemini Transcribe 1 costs about $0.19 per hour of audio",
+      "summary": "Google's Gemini API pricing page now lists two speech-to-text models: Gemini Transcribe 1 for pre-recorded audio at about $0.19 per hour and Gemini Transcribe Live 1 for streaming at about $0.38 per hour, by Google's own blended estimate.",
+      "body": [
+        "Google bills Gemini Transcribe by tokens. Gemini Transcribe 1 charges $1.25 per 1M audio input tokens and $7.50 per 1M text output tokens; Google estimates that as $0.0019 per minute for input plus $0.0013 per minute for output, a blended rate of about $0.0032 per minute or $0.19 per hour. The estimate assumes 25 audio tokens per second and 175 text tokens per minute.",
+        "Gemini Transcribe Live 1, the streaming version, charges $2.50 per 1M audio input tokens and $15.00 per 1M text output tokens. Google's blended estimate is about $0.0064 per minute, or $0.38 per hour, exactly twice the pre-recorded price.",
+        "The pre-recorded model accepts audio up to 8 hours long and returns word-level timestamps and speaker labels for up to 8 speakers. On the free tier both input and output are free of charge, but Google then uses the content to improve its products."
+      ],
+      "impact": "At the blended estimate, 100 hours of recordings cost about $19 with Gemini Transcribe 1 and about $38 on the live model. The per-hour figure is Google's estimate, not a fixed rate: the real bill depends on how many tokens your audio and transcript produce, so a transcript with a lot of speech per minute costs more.",
+      "changes": [
+        {
+          "item": "Gemini Transcribe 1, per hour of audio (estimate)",
+          "old": "not listed",
+          "new": "$0.19"
+        },
+        {
+          "item": "Gemini Transcribe 1, per minute (estimate)",
+          "old": "not listed",
+          "new": "$0.0032"
+        },
+        {
+          "item": "Gemini Transcribe Live 1 (streaming), per hour (estimate)",
+          "old": "not listed",
+          "new": "$0.38"
+        },
+        {
+          "item": "Token prices, Transcribe 1 (audio in / text out per 1M)",
+          "old": "not listed",
+          "new": "$1.25 / $7.50"
+        }
+      ],
+      "alt": [
+        {
+          "type": "unit",
+          "unit": "audio_hour",
+          "exclude": [
+            "gemini-transcribe"
+          ],
+          "label": "Other speech-to-text options, cheapest per hour of audio"
+        }
+      ],
+      "sources": [
+        {
+          "url": "https://ai.google.dev/gemini-api/docs/pricing",
+          "label": "Gemini API pricing"
+        }
+      ],
+      "related": [
+        {
+          "href": "/speech-to-text/cheapest/",
+          "name": "Cheapest speech-to-text API"
+        },
+        {
+          "href": "/speech-to-text/",
+          "name": "Speech-to-text pricing compared"
+        }
+      ]
+    },
+    {
+      "slug": "google-gemini-team-plans-from-20-december-2026",
+      "date": "2026-12-14",
+      "checked_at": "2026-12-14",
+      "tools": [
+        "google"
+      ],
+      "category": "new_plan",
+      "headline": "Google lists Gemini Team plans: Standard from $20, Premium from $100 per seat",
+      "summary": "Google's Gemini subscriptions page now lists two Team plans for small businesses: Team Standard from $20 per seat per month on annual billing ($25 monthly) and Team Premium from $100 ($125 monthly), as read on 14 December 2026.",
+      "body": [
+        "Gemini Team is aimed at teams and small businesses of up to 200 seats. Team Standard starts at $20 per seat per month billed annually, or $25 billed monthly. Team Premium starts at $100 per seat per month billed annually, or $125 billed monthly, and Google describes it as 5x more usage. The prices we recorded are the United States ones, in USD.",
+        "Before this check our data held only Google's individual plans: AI Plus at $4.99, AI Pro at $19.99, AI Ultra 5x at $99.99 and AI Ultra 20x at $199.99 a month. For comparison, Team Standard is priced close to the individual AI Pro plan and Team Premium close to AI Ultra 5x.",
+        "The page words both prices as “starting at” and does not say what could change them."
+      ],
+      "impact": "Paying annually saves $5 per seat per month on Standard ($60 a year, 20%) and $25 per seat per month on Premium ($300 a year, 20%). For a team of 10, Standard costs $200 a month on annual billing or $250 on monthly billing, and Premium costs $1,000 or $1,250.",
+      "changes": [
+        {
+          "item": "Team Standard, annual, per seat per month",
+          "old": "not listed",
+          "new": "from $20"
+        },
+        {
+          "item": "Team Standard, monthly, per seat per month",
+          "old": "not listed",
+          "new": "$25"
+        },
+        {
+          "item": "Team Premium, annual, per seat per month",
+          "old": "not listed",
+          "new": "from $100"
+        },
+        {
+          "item": "Team Premium, monthly, per seat per month",
+          "old": "not listed",
+          "new": "$125"
+        }
+      ],
+      "alt": [
+        {
+          "type": "chat_plan",
+          "segment": "business",
+          "exclude": [
+            "google"
+          ],
+          "label": "Cheapest business chat plans from other providers (per seat per month)"
+        }
+      ],
+      "sources": [
+        {
+          "url": "https://gemini.google/subscriptions/",
+          "label": "Gemini subscriptions page"
+        }
+      ],
+      "related": [
+        {
+          "href": "/llm/chat-subscriptions/",
+          "name": "ChatGPT, Claude, Gemini and Perplexity subscription prices"
+        },
+        {
+          "href": "/llm/free/",
+          "name": "AI chat and LLM free plans compared"
+        }
+      ]
+    },
+    {
+      "slug": "gemini-4-cache-write-charges-start-january-2027",
+      "date": "2026-12-14",
+      "checked_at": "2026-12-14",
+      "tools": [
+        "google",
+        "gemini-4-hydrogen",
+        "gemini-4-neon",
+        "gemini-4-carbon"
+      ],
+      "category": "upcoming_change",
+      "headline": "Gemini 4 API will bill cache writes at 1.25x input from 12 January 2027",
+      "summary": "From 12 January 2027, Google charges 1.25x the base input price for cache writes on every Gemini 4 model. In return, cached context gets a guaranteed 5-minute minimum window at the 95% read discount. Cache reads stay at 0.05x input.",
+      "body": [
+        "Google's pricing and caching documentation, checked on 14 December 2026, says that starting 12 January 2027 cache writes on all Gemini 4 models cost 1.25x the service tier's base input rate. Eligible context (at least 4,096 input tokens) is written to the cache by default with a 5-minute minimum TTL. Today implicit caching has no guaranteed retention window. Google says you can opt out of cache writes ahead of time.",
+        "The write price per 1M tokens works out to $1.88 on Gemini 4 Hydrogen (input $1.50), $3.75 on Neon (input $3.00) and $5.00 on Carbon (input $4.00). Cached reads stay at $0.075, $0.15 and $0.20.",
+        "We have not recalculated our Gemini 4 cached-input figures for the new write charge, so the cost tables on RenderCost still show the current rates until the change takes effect."
+      ],
+      "impact": "The change hurts one-off prompts and helps repeated ones. A single 20,000-token prompt with a 1,000-token answer on Hydrogen costs $0.0375 today. If all of it is written to the cache once and never reused, it costs $0.045, which is 20% more. If the same prefix is read many times within the cache window, the 95% read discount still dominates. Our full workload comparison is in the linked article.",
+      "changes": [
+        {
+          "item": "Cache write price, Gemini 4 Hydrogen, per 1M tokens",
+          "old": "no separate write charge",
+          "new": "$1.875 (1.25x input)"
+        },
+        {
+          "item": "Cache write price, Gemini 4 Neon",
+          "old": "no separate write charge",
+          "new": "$3.75"
+        },
+        {
+          "item": "Cache write price, Gemini 4 Carbon",
+          "old": "no separate write charge",
+          "new": "$5.00"
+        },
+        {
+          "item": "Guaranteed cache window at the 95% read discount",
+          "old": "none",
+          "new": "5 minutes minimum"
+        },
+        {
+          "item": "Effective date",
+          "old": "not in force",
+          "new": "2027-01-12"
+        }
+      ],
+      "alt": [
+        {
+          "type": "llm",
+          "kind": "mid",
+          "exclude": [
+            "gemini-4-hydrogen"
+          ],
+          "label": "Cheapest mid-range LLM APIs (price for 1M input plus 1M output tokens)"
+        }
+      ],
+      "sources": [
+        {
+          "url": "https://ai.google.dev/gemini-api/docs/pricing",
+          "label": "Gemini API pricing"
+        },
+        {
+          "url": "https://ai.google.dev/gemini-api/docs/caching#gemini-4-caching-pricing-changes",
+          "label": "Gemini API caching documentation"
+        }
+      ],
+      "related": [
+        {
+          "href": "/articles/gemini-4-cache-write-pricing-january-2027/",
+          "name": "Article: what Gemini 4 cache writes cost in three workloads"
+        },
+        {
+          "href": "/llm/cheapest-api/",
+          "name": "Cheapest LLM API"
+        },
+        {
+          "href": "/calculators/llm-cost/",
+          "name": "LLM API cost calculator"
+        }
+      ]
+    },
+    {
+      "slug": "flux-3-1-video-pricing-december-2026",
+      "date": "2026-12-14",
+      "checked_at": "2026-12-14",
+      "tools": [
+        "flux-video",
+        "flux-bfl"
+      ],
+      "category": "new_model",
+      "headline": "FLUX 3.1 Video launches at $0.10 to $0.12 per second in HD, half price until 23 December",
+      "summary": "Black Forest Labs added FLUX 3.1 Video to its pricing page: $0.10 per second (Fast) and $0.12 per second (Quality) for HD text or image to video, both at 50% off until 23 December 2026. Higher resolutions cost more.",
+      "body": [
+        "FLUX 3.1 Video comes in two modes. Fast costs $0.10 per second for text or image to video at HD, $0.20 at FHD, $0.26 at QHD (2K) and $0.39 at UHD (4K). Quality costs $0.12, $0.22, $0.28 and $0.41 per second at the same resolutions. Reference to video is slightly dearer: $0.11 (Fast) and $0.13 (Quality) at HD.",
+        "The page marks both video models as 50% off until 23 December 2026. During the offer the HD prices are $0.05 per second for Fast and $0.06 for Quality. We rank list prices only, so the discount does not move FLUX 3.1 Video in our tables.",
+        "The same Black Forest Labs page also lists FLUX 3.1 Image at 50% off until 17 December 2026; see our deals calendar for both end dates."
+      ],
+      "impact": "At list price, a minute of HD video costs $6.00 on Fast and $7.20 on Quality, or $1.20 for a 10-second Quality clip. A minute at 4K Quality costs $24.60. During the offer a minute of HD is $3.00 on Fast and $3.60 on Quality. After 23 December the prices return to the list rates.",
+      "changes": [
+        {
+          "item": "FLUX 3.1 Video Fast, HD, per second",
+          "old": "not listed",
+          "new": "$0.10 ($0.05 until 23 Dec)"
+        },
+        {
+          "item": "FLUX 3.1 Video Quality, HD, per second",
+          "old": "not listed",
+          "new": "$0.12 ($0.06 until 23 Dec)"
+        },
+        {
+          "item": "FLUX 3.1 Video Quality, FHD / 2K / 4K, per second",
+          "old": "not listed",
+          "new": "$0.22 / $0.28 / $0.41"
+        },
+        {
+          "item": "Launch discount",
+          "old": "none",
+          "new": "50% off until 2026-12-23"
+        }
+      ],
+      "alt": [
+        {
+          "type": "unit",
+          "unit": "video_second",
+          "subtype": "generator",
+          "api": true,
+          "exclude": [
+            "flux-video"
+          ],
+          "label": "Cheapest AI video APIs per minute of video"
+        }
+      ],
+      "sources": [
+        {
+          "url": "https://bfl.ai/pricing",
+          "label": "Black Forest Labs pricing"
+        }
+      ],
+      "related": [
+        {
+          "href": "/ai-video/cheapest-api/",
+          "name": "Cheapest AI video API"
+        },
+        {
+          "href": "/ai-video/api-price-per-second/",
+          "name": "AI video API price per second"
+        },
+        {
+          "href": "/deals/",
+          "name": "AI tool deals and promo deadlines"
+        }
+      ]
+    },
+    {
+      "slug": "gemini-3-8-flash-prices-double-january-2027",
+      "date": "2026-12-06",
+      "checked_at": "2026-12-11",
+      "tools": [
+        "google",
+        "gemini-3-8-flash",
+        "google-tts"
+      ],
+      "category": "upcoming_change",
+      "headline": "Gemini 3.8 Flash API and TTS prices double on 1 January 2027",
+      "summary": "Google's Gemini API pricing page says paid prices for Gemini 3.8 Flash double on 1 January 2027: input from $0.75 to $1.50 and output from $3.75 to $7.50 per 1M tokens. Gemini 3.8 Flash TTS output also doubles, from $9 to $18 per 1M audio tokens.",
+      "body": [
+        "We first recorded the announced increase in early December 2026 and re-read the page on 11 December. Google's wording is “Input price: $0.75 through December 31, 2026. $1.50 starting January 1, 2027”, and the same pattern for output ($3.75, then $7.50) and context caching ($0.075, then $0.15 per 1M tokens). The free tier is listed as free of charge.",
+        "Text to speech doubles on the same date. Gemini 3.8 Flash TTS goes from $0.50 to $1.00 per 1M text input tokens and from $9.00 to $18.00 per 1M audio output tokens. Flash-Lite TTS output goes from $6.00 to $12.00 per 1M audio tokens. Google lists the audio output price as $0.00225 per 10 seconds until 31 December 2026 and $0.0045 after."
+      ],
+      "impact": "For a request with 2,000 input tokens and 500 output tokens, Gemini 3.8 Flash costs $0.003375 until the end of 2026 and $0.00675 from 1 January, or $3.38 versus $6.75 per 1,000 requests. For speech, audio output alone goes from $0.0135 to $0.027 per minute (text input tokens are extra). If you plan to keep using either model, budget for double from the new year.",
+      "changes": [
+        {
+          "item": "Gemini 3.8 Flash input per 1M tokens (until 2026-12-31 → from 2027-01-01)",
+          "old": "$0.75",
+          "new": "$1.50"
+        },
+        {
+          "item": "Gemini 3.8 Flash output per 1M tokens",
+          "old": "$3.75",
+          "new": "$7.50"
+        },
+        {
+          "item": "Gemini 3.8 Flash cached input per 1M tokens",
+          "old": "$0.075",
+          "new": "$0.15"
+        },
+        {
+          "item": "Gemini 3.8 Flash TTS audio output per 1M audio tokens",
+          "old": "$9.00",
+          "new": "$18.00"
+        },
+        {
+          "item": "Gemini 3.8 Flash TTS text input per 1M tokens",
+          "old": "$0.50",
+          "new": "$1.00"
+        },
+        {
+          "item": "Flash-Lite TTS audio output per 1M audio tokens",
+          "old": "$6.00",
+          "new": "$12.00"
+        }
+      ],
+      "alt": [
+        {
+          "type": "llm",
+          "kind": "small",
+          "exclude": [
+            "gemini-3-8-flash"
+          ],
+          "label": "Cheapest small LLM APIs (price for 1M input plus 1M output tokens)"
+        }
+      ],
+      "sources": [
+        {
+          "url": "https://ai.google.dev/gemini-api/docs/pricing",
+          "label": "Gemini API pricing"
+        }
+      ],
+      "related": [
+        {
+          "href": "/llm/cheapest-api/",
+          "name": "Cheapest LLM API"
+        },
+        {
+          "href": "/ai-voice/api-price-per-1k-characters/",
+          "name": "Text-to-speech API price per 1,000 characters"
+        },
+        {
+          "href": "/deals/",
+          "name": "AI tool deals and promo deadlines"
+        }
+      ]
+    },
+    {
+      "slug": "higgsfield-first-month-prices-cut-plus-ultra-team-december-2026",
+      "date": "2026-12-15",
+      "checked_at": "2026-12-15",
+      "tools": [
+        "higgsfield"
+      ],
+      "category": "promo",
+      "headline": "Higgsfield cuts first-month prices: Plus $47, Ultra 6,000 $150, Ultra 9,000 $225",
+      "summary": "Higgsfield's pricing page, read on 15 December 2026, shows lower first-month prices than our 5 December record: Plus $47 (was $59), Ultra 6,000 $150 (was $175), Ultra 9,000 $225 (was $259). Standard monthly prices are unchanged.",
+      "body": [
+        "Higgsfield's machine-readable pricing page, marked “Last updated: 2026-12-15” by the vendor, lists first-month offers on monthly billing. Plus (1,200 credits) is $47 for the first month, then $59 a month; on 5 December the page listed only $59. Ultra with 6,000 credits is $150 for the first month, then $250 (was $175). Ultra with 9,000 credits is $225 for the first month, then $375 (was $259).",
+        "The business Team plan, for 2 to 9 seats at 1,000 credits per seat, is now listed at $55 per seat per month on monthly billing against a $79 list price; on 5 December it read $60. The page does not say whether that price is for the first month only. We list seat plans only as a note, not in the plan table.",
+        "The Ultra 3,000 first month fell from $99 to $79 earlier, which we reported on 14 December. Recurring prices (Starter $19, Plus $59, Ultra 3,000 $129, Ultra 6,000 $250, Ultra 9,000 $375) and annual prices are unchanged. These first-month offers are one-off, so RenderCost keeps them out of rankings."
+      ],
+      "impact": "Per credit, the Plus first month costs $0.0392 ($47 for 1,200 credits) against $0.0492 at $59. Ultra 6,000 costs $0.0250 per credit in month one ($150 for 6,000 credits, was $0.0292) and $0.0417 from month two ($250 for 6,000). Ultra 9,000 costs $0.0250 in month one ($225 for 9,000, was $0.0288) and $0.0417 from month two ($375 for 9,000). The month-one savings against the old offers are $12 on Plus, $25 on Ultra 6,000 and $34 on Ultra 9,000. From month two all three plans return to their standard prices.",
+      "changes": [
+        {
+          "item": "Plus, first month (monthly billing)",
+          "old": "not listed ($59)",
+          "new": "$47"
+        },
+        {
+          "item": "Ultra 6,000, first month",
+          "old": "$175",
+          "new": "$150"
+        },
+        {
+          "item": "Ultra 9,000, first month",
+          "old": "$259",
+          "new": "$225"
+        },
+        {
+          "item": "Team, per seat per month (monthly billing)",
+          "old": "$60",
+          "new": "$55"
+        },
+        {
+          "item": "Recurring prices (Plus $59, Ultra 6,000 $250, Ultra 9,000 $375)",
+          "old": "as listed",
+          "new": "unchanged"
+        }
+      ],
+      "alt": [
+        {
+          "type": "unit",
+          "unit": "video_second",
+          "subtype": "generator",
+          "exclude": [
+            "higgsfield"
+          ],
+          "label": "Cheapest AI video generators per minute of video"
+        }
+      ],
+      "sources": [
+        {
+          "url": "https://higgsfield.ai/pricing.md",
+          "label": "Higgsfield pricing page (machine-readable)"
+        }
+      ],
+      "related": [
+        {
+          "href": "/deals/",
+          "name": "AI tool deals and promo deadlines"
+        },
+        {
+          "href": "/ai-video/cheapest/",
+          "name": "Cheapest AI video generator"
+        }
+      ]
+    },
+    {
+      "slug": "kling-api-adds-kling-4-5-preview-december-2026",
+      "date": "2026-12-16",
+      "checked_at": "2026-12-16",
+      "tools": [
+        "kling"
+      ],
+      "category": "new_model",
+      "headline": "Kling API adds Kling 4.5 Preview: $0.066 per second at 480p, $0.246 at 1080p (list)",
+      "summary": "Kling's API pricing page now lists Kling 4.5 Preview at $0.066 per second for 480p drafts and $0.246 per second for 1080p (list prices). A limited-time offer cuts these to $0.049 and $0.197 per second; the page gives no end date.",
+      "body": [
+        "Kling's official API video pricing page gained a new model on 16 December 2026: Kling 4.5 Preview. Without an input video it costs 0.42 units ($0.066) per second at 480p and 1.57 units ($0.246) per second at 1080p at list price. A second row, Draft to Video, turns a 480p draft into a 1080p video at the same $0.246 per second.",
+        "The page describes a two-step Draft Mode: generate a 480p draft at the 480p rate, then generate the 1080p video from that draft at the draft-to-video rate. Its own examples: a 6-second 480p draft costs $0.396 and a 6-second 1080p video from a draft costs $1.476, both at list prices.",
+        "Both rows are currently marked “Limited-Time Offer”: 0.31 units ($0.049) per second at 480p and 1.25 units ($0.197) per second at 1080p. The page does not say when the offer ends, so RenderCost lists the list prices and keeps the offer out of rankings. Kling 4.0 (from $0.157 per second at 720p) and the other API models are unchanged."
+      ],
+      "impact": "At list price a 10-second clip costs $0.66 at 480p and $2.46 at 1080p, or $3.96 and $14.76 per minute of video. With the current offer the same clips cost $0.49 and $1.97. Five 10-second 480p drafts plus one 10-second 1080p final cost $5.76 at list price ($4.42 with the offer). Runway's API lists kling_4_5 at the same list rates (6.6 and 24.6 credits per second at $0.01 per credit).",
+      "changes": [
+        {
+          "item": "Kling 4.5 Preview, 480p, per second (list)",
+          "old": "not listed",
+          "new": "$0.066"
+        },
+        {
+          "item": "Kling 4.5 Preview, 1080p, per second (list)",
+          "old": "not listed",
+          "new": "$0.246"
+        },
+        {
+          "item": "Kling 4.5 Preview, draft to 1080p video, per second (list)",
+          "old": "not listed",
+          "new": "$0.246"
+        },
+        {
+          "item": "Limited-time offer, 480p / 1080p per second",
+          "old": "not listed",
+          "new": "$0.049 / $0.197 (no end date given)"
+        }
+      ],
+      "alt": [
+        {
+          "type": "unit",
+          "unit": "video_second",
+          "subtype": "generator",
+          "api": true,
+          "exclude": [
+            "kling"
+          ],
+          "label": "Cheapest AI video APIs per minute of video"
+        }
+      ],
+      "sources": [
+        {
+          "url": "https://kling.ai/document-api/pricing/base/video.md",
+          "label": "Kling API video pricing"
+        }
+      ],
+      "related": [
+        {
+          "href": "/ai-video/cheapest-api/",
+          "name": "Cheapest AI video API"
+        },
+        {
+          "href": "/ai-video/api-price-per-second/",
+          "name": "AI video API price per second"
+        },
+        {
+          "href": "/calculators/video-cost/",
+          "name": "AI video cost calculator"
+        }
+      ]
+    },
+    {
+      "slug": "runway-api-adds-pixverse-v7-december-2026",
+      "date": "2026-12-16",
+      "checked_at": "2026-12-16",
+      "tools": [
+        "runway"
+      ],
+      "category": "new_model",
+      "headline": "Runway API adds PixVerse V7: from 3.552 credits ($0.036) per second at 480p",
+      "summary": "Runway's API pricing guide now lists pixverse_v7 at 3.552, 7.104, 14.208 and 26.64 credits per second for 480p, 720p, 1080p and 2K. At $0.01 per API credit that is about $0.036 to $0.266 per second of video.",
+      "body": [
+        "Runway's developer pricing guide added pixverse_v7 on 16 December 2026. It costs 3.552 credits per second at 480p, 7.104 at 720p (the default), 14.208 at 1080p and 26.64 at 2K. Each generation is rounded up to a whole credit, with minimums of 11, 22, 43 and 80 credits for a 3-second clip.",
+        "Reference video is billed too: output seconds and reference video seconds (including promptVideo on video to video) are charged at the same per-second rate, and the total reference duration rounds up once to a whole second. Image references, audio references and toggling audio add no charge. The page's example: a 5-second 720p video without reference video costs 36 credits ($0.36); adding 4.2 seconds of reference video makes it 72 credits ($0.72).",
+        "Runway sells API credits at $0.01 each. Other Runway API rates, including kling_4_5 (6.6 and 24.6 credits per second), and the subscription plans are unchanged."
+      ],
+      "impact": "Per minute of output without reference video, pixverse_v7 costs about $2.13 at 480p, $4.26 at 720p, $8.52 at 1080p and $15.98 at 2K (credits per second x 60 x $0.01, before per-generation rounding). Video-to-video jobs roughly double the bill when the reference clip is as long as the output. For comparison, PixVerse's own API lists V6 at 9 credits per second for 720p without audio, about $0.04 per second at its 225 credits per $1 reference rate.",
+      "changes": [
+        {
+          "item": "pixverse_v7 480p, credits per second",
+          "old": "not listed",
+          "new": "3.552 ($0.0355)"
+        },
+        {
+          "item": "pixverse_v7 720p (default)",
+          "old": "not listed",
+          "new": "7.104 ($0.071)"
+        },
+        {
+          "item": "pixverse_v7 1080p",
+          "old": "not listed",
+          "new": "14.208 ($0.142)"
+        },
+        {
+          "item": "pixverse_v7 2K",
+          "old": "not listed",
+          "new": "26.64 ($0.266)"
+        }
+      ],
+      "alt": [
+        {
+          "type": "unit",
+          "unit": "video_second",
+          "subtype": "generator",
+          "api": true,
+          "exclude": [
+            "runway"
+          ],
+          "label": "Cheapest AI video APIs per minute of video"
+        }
+      ],
+      "sources": [
+        {
+          "url": "https://docs.dev.runwayml.com/guides/pricing/",
+          "label": "Runway API pricing guide"
+        }
+      ],
+      "related": [
+        {
+          "href": "/ai-video/cheapest-api/",
+          "name": "Cheapest AI video API"
+        },
+        {
+          "href": "/ai-video/api-price-per-second/",
+          "name": "AI video API price per second"
+        },
+        {
+          "href": "/calculators/video-cost/",
+          "name": "AI video cost calculator"
+        }
+      ]
+    },
+    {
+      "slug": "higgsfield-raises-ultra-9000-annual-price-december-2026",
+      "date": "2026-12-16",
+      "checked_at": "2026-12-16",
+      "tools": [
+        "higgsfield"
+      ],
+      "category": "price_increase",
+      "headline": "Higgsfield raises Ultra 9,000 annual price from $115 to $119 a month",
+      "summary": "Higgsfield's pricing page, updated 16 December 2026, lists the Ultra plan with 9,000 credits at $119 a month billed annually ($1,428 a year), up from $115 ($1,380). Monthly billing and the other plans are unchanged.",
+      "body": [
+        "Higgsfield's machine-readable pricing page, marked “Last updated: 2026-12-16” by the vendor, now lists Ultra with 9,000 credits per month at $119 per month on annual billing, billed $1,428 a year. On 15 December the same row read $115 per month, billed $1,380 a year. The stated list price is still $387 per month.",
+        "Monthly billing for Ultra 9,000 is unchanged at $225 for the first month, then $375 a month. The other individual plans are also unchanged: Starter $19, Plus $30 a month billed annually ($59 monthly), Ultra 3,000 $45 a month billed annually and Ultra 6,000 $80 a month billed annually.",
+        "The same update changes which models come with free generations on some plans (for example Kling 4.5 free generations are added and some Happy Wan allowances are reduced). RenderCost does not track those per-model allowances."
+      ],
+      "impact": "On annual billing an Ultra 9,000 credit now costs about $0.0132 ($119 / 9,000), up from $0.0128 ($115 / 9,000). Over a year that is $48 more for the same 108,000 credits. Annual Ultra 9,000 is still far cheaper per credit than monthly billing after the first month ($375 / 9,000 = $0.0417). Ultra 6,000 on annual billing works out the same as before at $0.0133 per credit ($80 / 6,000), so it now costs about the same per credit as Ultra 9,000.",
+      "changes": [
+        {
+          "item": "Ultra 9,000, annual billing, per month",
+          "old": "$115",
+          "new": "$119"
+        },
+        {
+          "item": "Ultra 9,000, billed yearly",
+          "old": "$1,380",
+          "new": "$1,428"
+        },
+        {
+          "item": "Ultra 9,000, monthly billing",
+          "old": "$225 first month, then $375",
+          "new": "unchanged"
+        }
+      ],
+      "alt": [
+        {
+          "type": "unit",
+          "unit": "video_second",
+          "subtype": "generator",
+          "api": false,
+          "exclude": [
+            "higgsfield"
+          ],
+          "label": "Cheapest AI video generators per minute of video"
+        }
+      ],
+      "sources": [
+        {
+          "url": "https://higgsfield.ai/pricing.md",
+          "label": "Higgsfield pricing page (machine-readable)"
+        }
+      ],
+      "related": [
+        {
+          "href": "/ai-video/cheapest/",
+          "name": "Cheapest AI video generator"
+        },
+        {
+          "href": "/deals/",
+          "name": "AI tool deals and promo deadlines"
+        }
+      ]
+    },
+    {
+      "slug": "invideo-christmas-sale-max-annual-75-off-december-2026",
+      "date": "2026-12-16",
+      "checked_at": "2026-12-16",
+      "tools": [
+        "invideo"
+      ],
+      "category": "promo",
+      "headline": "InVideo AI Christmas sale: Max annual 75% off the first year, $37 per seat, ends 17 December",
+      "summary": "InVideo's annual Max plan (5,000 credits) is now 75% off for the first year: $37 per seat per month, $450 for the year, then $1,800 a year. On 15 December it was 50% off at $75. The offer data gives the end as 2026-12-17 12:24 UTC.",
+      "body": [
+        "On 16 December 2026 InVideo's pricing page tags the annual Max plan with 5,000 credits “75% off, Limited offer”. It shows $37 per seat per month, “$450 today for 1 year. Then $1,800/year”, against a $150 monthly price. On 15 December the same plan was 50% off: $75 per seat per month, $900 billed annually.",
+        "The page's Christmas sale banner has a countdown only. The offer data in the page source, named “Christmas 26 - Max & Ultra annual, 75% off the first year”, gives the end as 17 December 2026, 12:24 UTC. The Max 8,000 and 10,000 credit options are part of the offer, but the page text does not show their prices.",
+        "Annual Plus is unchanged at $30 per seat per month ($360 a year, 50% off $60) and annual Starter at $10 ($120 a year). Because the 75% price applies to the first year only, RenderCost shows it as a promo and uses the stated renewal price of $1,800 a year ($150 a month) for annual Max in its calculations."
+      ],
+      "impact": "In year one a Max credit costs about $0.0074 ($37 / 5,000) instead of $0.015 at $75. With Seedance 2.5 at 720p, which InVideo lists at about 56 credits per 5 seconds, that is roughly $0.083 per second or $4.97 per minute of video in the first year, versus $10.08 per minute at $75 and $20.16 per minute at the $150 renewal rate. Buying before the deadline saves $450 against last week's $900 annual price, but plan for the $1,800 renewal or cancel before it.",
+      "changes": [
+        {
+          "item": "Max (5,000 credits), annual, per seat per month",
+          "old": "$75 (50% off)",
+          "new": "$37 first year (75% off)"
+        },
+        {
+          "item": "Max (5,000 credits), billed for the first year",
+          "old": "$900",
+          "new": "$450"
+        },
+        {
+          "item": "Max, renewal after the first year",
+          "old": "not shown",
+          "new": "$1,800 per year"
+        },
+        {
+          "item": "Plus, annual, per seat per month",
+          "old": "$30",
+          "new": "$30 (unchanged)"
+        }
+      ],
+      "alt": [
+        {
+          "type": "unit",
+          "unit": "video_second",
+          "subtype": "editor",
+          "api": false,
+          "exclude": [
+            "invideo"
+          ],
+          "label": "Cheapest AI video editors per minute of video"
+        }
+      ],
+      "sources": [
+        {
+          "url": "https://invideo.io/pricing/",
+          "label": "InVideo AI pricing page"
+        }
+      ],
+      "related": [
+        {
+          "href": "/deals/",
+          "name": "AI tool deals and promo deadlines"
+        },
+        {
+          "href": "/ai-video/cheapest/",
+          "name": "Cheapest AI video generator"
+        }
+      ]
+    },
+    {
+      "slug": "luma-gpt-image-2-6-max-4k-179-credits-december-2026",
+      "date": "2026-12-16",
+      "checked_at": "2026-12-16",
+      "tools": [
+        "luma"
+      ],
+      "category": "price_increase",
+      "headline": "Luma raises GPT Image 2.6 Max-4K from 175 to 179 credits per image",
+      "summary": "Luma's pricing page now charges 179 credits for a GPT Image 2.6 image at Max quality and 4K, up from 175 credits on 15 December 2026. On the $30 Plus plan that is $0.537 per image instead of $0.525. All other GPT Image 2.6 sizes are unchanged.",
+      "body": [
+        "Luma's credit table for GPT Image 2.6 (Flare and Sunburst) changed in one cell on 16 December 2026: Create/Modify at Max quality and 4K resolution now costs 179 credits per image. On 15 December the page listed 175 credits.",
+        "Every other GPT Image 2.6 price is the same as the day before. At 1K the table still runs from 12 credits (Low) to 53 credits (Max); the other 4K settings still run from 24 credits (Low) to 80 credits (XHigh). Max at 2K stays at 94 credits. Luma's plans are also unchanged: Plus $30 a month for 10,000 credits ($25 a month on annual billing), Pro $90 for 40,000 credits and Ultra $300 for 150,000 credits.",
+        "The change is small, about 2.3%, and only affects the most expensive image setting. Ray3.2 video credits did not change."
+      ],
+      "impact": "Per Max-4K image the cost is now $0.537 on Plus monthly ($0.003 per credit, was $0.525), $0.448 on Plus annual ($0.0025 per credit, was $0.438), $0.403 on Pro ($0.00225 per credit, was $0.394) and $0.358 on Ultra ($0.002 per credit, was $0.350). A batch of 100 Max-4K images on Plus monthly costs $53.70 instead of $52.50. If 4K at Max quality is not essential, XHigh-4K at 80 credits costs $0.24 per image on Plus.",
+      "changes": [
+        {
+          "item": "GPT Image 2.6, Max quality, 4K, credits per image",
+          "old": "175",
+          "new": "179"
+        },
+        {
+          "item": "Cost per Max-4K image on Plus (monthly)",
+          "old": "$0.525",
+          "new": "$0.537"
+        },
+        {
+          "item": "Other GPT Image 2.6 sizes and plan prices",
+          "old": "as listed",
+          "new": "unchanged"
+        }
+      ],
+      "alt": [
+        {
+          "type": "unit",
+          "unit": "image",
+          "exclude": [
+            "luma"
+          ],
+          "label": "Cheapest AI image generators per image"
+        }
+      ],
+      "sources": [
+        {
+          "url": "https://lumalabs.ai/pricing",
+          "label": "Luma pricing page"
+        }
+      ],
+      "related": [
+        {
+          "href": "/ai-image/cheapest/",
+          "name": "Cheapest AI image generator"
+        },
+        {
+          "href": "/ai-image/cost-per-image/",
+          "name": "AI image cost per image"
+        },
+        {
+          "href": "/calculators/image-cost/",
+          "name": "AI image cost calculator"
+        }
+      ]
+    },
+    {
+      "slug": "flux-3-1-image-discount-25-off-december-2026",
+      "date": "2026-12-17",
+      "checked_at": "2026-12-17",
+      "tools": [
+        "flux-bfl"
+      ],
+      "category": "promo",
+      "headline": "FLUX 3.1 Image discount drops from 50% to 25% and now runs until 31 December",
+      "summary": "Black Forest Labs replaced the 50% launch discount on FLUX 3.1 Image Fast and Quality, which was due to end on 17 December, with a 25% discount until 31 December 2026. List prices are unchanged.",
+      "body": [
+        "On 17 December 2026 the Black Forest Labs pricing page lists both FLUX 3.1 Image models as “25% off until 31 Dec”. Our last accepted snapshot of the same page showed “50% off until 17 Dec”. The list prices did not change, so the discounted prices went up.",
+        "FLUX 3.1 Image Fast: 1K $0.0075 → $0.01125, 1.5K $0.012 → $0.018, 2K $0.02 → $0.03, 2.5K $0.033 → $0.0495, 3.5K $0.0445 → $0.06675 and 4K $0.055 → $0.0825 per image. FLUX 3.1 Image Quality: 1K $0.015 → $0.0225, 1.5K $0.021 → $0.0315, 2K $0.03 → $0.045, 2.5K $0.065 → $0.0975, 3.5K $0.1015 → $0.15225 and 4K $0.14 → $0.21 per image.",
+        "The list prices stay at $0.015 to $0.11 per image for Fast and $0.03 to $0.28 for Quality. FLUX 3 Image Klein (1K $0.009 per image) has no discount label. The FLUX 3.1 Video models are still listed at 50% off until 23 December. RenderCost ranks list prices, so the rankings do not change; the discounted prices are stored separately as promos."
+      ],
+      "impact": "At 1K, 1,000 FLUX 3.1 Image Fast images now cost $11.25 instead of $7.50, and 1,000 Quality images cost $22.50 instead of $15.00. After 31 December the list prices apply: $15.00 and $30.00 per 1,000 images. Even at the smaller discount, Fast at 1K ($0.01125) is still slightly above FLUX 3 Image Klein at 1K ($0.009).",
+      "changes": [
+        {
+          "item": "FLUX 3.1 Image Fast, 1K, per image (promo)",
+          "old": "$0.0075 (50% off until 17 Dec)",
+          "new": "$0.01125 (25% off until 31 Dec)"
+        },
+        {
+          "item": "FLUX 3.1 Image Quality, 1K, per image (promo)",
+          "old": "$0.015 (50% off until 17 Dec)",
+          "new": "$0.0225 (25% off until 31 Dec)"
+        },
+        {
+          "item": "FLUX 3.1 Image Fast, 4K, per image (promo)",
+          "old": "$0.055",
+          "new": "$0.0825"
+        },
+        {
+          "item": "FLUX 3.1 Image Quality, 4K, per image (promo)",
+          "old": "$0.14",
+          "new": "$0.21"
+        },
+        {
+          "item": "List prices",
+          "old": "unchanged",
+          "new": "unchanged"
+        }
+      ],
+      "alt": [
+        {
+          "type": "unit",
+          "unit": "image",
+          "subtype": "image",
+          "exclude": [
+            "flux-bfl"
+          ],
+          "label": "Cheapest AI image generators per image"
+        }
+      ],
+      "sources": [
+        {
+          "url": "https://bfl.ai/pricing",
+          "label": "Black Forest Labs pricing page"
+        }
+      ],
+      "related": [
+        {
+          "href": "/ai-image/flux-bfl/pricing/",
+          "name": "FLUX pricing"
+        },
+        {
+          "href": "/deals/",
+          "name": "AI tool deals and promo deadlines"
+        },
+        {
+          "href": "/ai-image/cheapest-api/",
+          "name": "Cheapest AI image API"
+        },
+        {
+          "href": "/calculators/image-cost/",
+          "name": "AI image cost calculator"
+        }
+      ]
+    },
+    {
+      "slug": "elevenlabs-first-month-dollar-extended-december-2026",
+      "date": "2026-12-17",
+      "checked_at": "2026-12-17",
+      "tools": [
+        "elevenlabs"
+      ],
+      "category": "promo",
+      "headline": "ElevenLabs extends its $1 first month on Starter to 29 December and adds seats",
+      "summary": "The ElevenLabs pricing page banner now says the “First month for $1” offer ends December 29; our earlier snapshot said December 15. The page also now gives every plan from Free to Business 11 Full seats plus 20 Basic seats. Plan prices are unchanged.",
+      "body": [
+        "On 17 December 2026 the ElevenLabs pricing page shows the banner “First month for $1: Get your first month for only $1. Ends December 29”. In our snapshot from 5 December the same banner said “Ends December 15”. The Starter plan is still listed as “$1 first month, then $6 per month” with 30,000 credits.",
+        "Seats changed too. The page now says: “Every plan from Free to Business includes 11 Full seats, yours among them, plus 20 Basic seats”, and teams that need more than 11 Full seats need Enterprise. Earlier the page gave Free to Pro 1 Full seat, Scale 3 seats and Business 10 seats. The FAQ also now names “Dubbing v2.5 / v2” at 13,500 credits per minute, the rate previously listed for Dubbing v2.",
+        "Plan prices and credit allowances are the same: Starter $6, Creator $22, Pro $99, Scale $299 and Business $990 per month, with Starter at $5 per month billed yearly. Creator is still listed at $11 for the first month."
+      ],
+      "impact": "For a new subscriber the first month of Starter stays $1 instead of $6, a saving of $5, and the offer now runs two weeks longer than the earlier date. From the second month Starter costs $6 for 30,000 credits, about 30 minutes of text to speech by the vendor's table, or $0.20 per minute. Teams on Scale or Business can now add more Full seats without moving to Enterprise, up to 11 Full seats.",
+      "changes": [
+        {
+          "item": "“First month for $1” offer (Starter), end date",
+          "old": "December 15",
+          "new": "December 29"
+        },
+        {
+          "item": "Starter, first month",
+          "old": "$1",
+          "new": "$1 (unchanged)"
+        },
+        {
+          "item": "Full seats, Free to Pro",
+          "old": "1",
+          "new": "11"
+        },
+        {
+          "item": "Full seats, Scale / Business",
+          "old": "3 / 10",
+          "new": "11 / 11"
+        }
+      ],
+      "alt": [
+        {
+          "type": "unit",
+          "unit": "audio_minute",
+          "subtype": "tts",
+          "exclude": [
+            "elevenlabs"
+          ],
+          "label": "Cheapest text-to-speech options per minute"
+        }
+      ],
+      "sources": [
+        {
+          "url": "https://elevenlabs.io/pricing",
+          "label": "ElevenLabs pricing page"
+        }
+      ],
+      "related": [
+        {
+          "href": "/ai-voice/elevenlabs/pricing/",
+          "name": "ElevenLabs pricing"
+        },
+        {
+          "href": "/deals/",
+          "name": "AI tool deals and promo deadlines"
+        },
+        {
+          "href": "/ai-voice/cheapest/",
+          "name": "Cheapest text to speech"
+        },
+        {
+          "href": "/calculators/voice-cost/",
+          "name": "Voice cost calculator"
+        }
+      ]
+    },
+    {
+      "slug": "captions-free-plan-200-credits-december-2026",
+      "date": "2026-12-17",
+      "checked_at": "2026-12-17",
+      "tools": [
+        "captions"
+      ],
+      "category": "new_plan",
+      "headline": "Captions redesigns its pricing page: free plan now lists up to 200 free credits",
+      "summary": "Captions rebuilt its pricing page. The free plan is now listed at $0 with “Up to 200 free credits to start”, which do not renew, and exporting needs a subscription. Max and Frontier prices and credits are unchanged.",
+      "body": [
+        "On 17 December 2026 the Captions pricing page has a new layout titled “Plans and pricing”. It shows a Free plan at $0: “Try the agent on your first video”, “Up to 200 free credits to start” and “Export needs a subscription”. The FAQ says: “Sign up without a credit card and get up to 200 free credits. These credits don’t renew. You’ll need a subscription to export your work.”",
+        "Our previous snapshot, from 5 December, described the free version differently: “The free plan includes basic tools like trimming, transitions and some media library assets”, and it recommended subscribing to use generative AI features.",
+        "Paid plans are unchanged: Max $29.99 per month with 500 credits and 2 seats, Frontier $69.99 with 1,400 credits and 3 seats, Frontier 2x $139.99 with 2,800 credits and 4 seats, and Frontier 4x $279.99 with 5,600 credits and 5 seats. The page says these are monthly iOS prices in USD. Subscribers can buy extra credits for 7 cents each. Unused subscription credits roll over up to two months' worth, the same limit as before."
+      ],
+      "impact": "Someone trying Captions can now use the AI agent with up to 200 one-time credits before paying, but cannot export without a subscription. On Max, 500 credits a month for $29.99 work out to about $0.06 per credit; the page does not say how many credits a video uses, so RenderCost still does not calculate a per-minute cost for Captions.",
+      "changes": [
+        {
+          "item": "Free plan",
+          "old": "basic tools (trimming, transitions, some media library assets)",
+          "new": "$0, up to 200 free credits to start (one-time); export needs a subscription"
+        },
+        {
+          "item": "Max, per month",
+          "old": "$29.99, 500 credits",
+          "new": "$29.99, 500 credits (unchanged)"
+        },
+        {
+          "item": "Frontier, per month",
+          "old": "$69.99, 1,400 credits",
+          "new": "$69.99, 1,400 credits (unchanged)"
+        },
+        {
+          "item": "Extra credits for subscribers",
+          "old": "not listed",
+          "new": "7 cents each"
+        }
+      ],
+      "alt": [
+        {
+          "type": "unit",
+          "unit": "video_minute",
+          "subtype": "avatar",
+          "exclude": [
+            "captions"
+          ],
+          "label": "Cheapest AI avatar video tools per minute of video"
+        }
+      ],
+      "sources": [
+        {
+          "url": "https://captions.ai/pricing",
+          "label": "Captions pricing page"
+        }
+      ],
+      "related": [
+        {
+          "href": "/ai-video/captions/pricing/",
+          "name": "Captions pricing"
+        },
+        {
+          "href": "/ai-video/free-avatar-video/",
+          "name": "Free AI avatar video tools"
+        },
+        {
+          "href": "/ai-video/captions-alternatives/",
+          "name": "Captions alternatives"
+        }
+      ]
+    },
+    {
+      "slug": "meta-model-api-removes-contributor-mode-december-2026",
+      "date": "2026-12-17",
+      "checked_at": "2026-12-17",
+      "tools": [
+        "meta",
+        "muse-spark-1-3"
+      ],
+      "category": "plan_removed",
+      "headline": "Meta removes Contributor mode from Model API: Muse Spark discount of $0.10 / $0.20 is gone",
+      "summary": "Meta's pricing docs say the Contributor-mode variants muse-spark-1.3-contributor and muse-spark-1.2-contributor were removed from Model API and Muse Code pay-as-you-go on 16 December 2026. They cost $0.10 input and $0.20 output per 1M tokens; Standard mode costs $1.25 and $4.25.",
+      "body": [
+        "Meta's pricing and rate limits page, read on 17 December 2026, states: “The Contributor-mode variants of Muse Spark, muse-spark-1.3-contributor and muse-spark-1.2-contributor, were removed from Model API and Muse Code pay-as-you-go on December 16, 2026, and requests to them fail.” Contributor mode let Meta train on your content in exchange for lower prices. It is now “available only in Muse Code, with a subscription”.",
+        "Our earlier snapshots listed the Contributor variants at $0.10 input, $0.002 cached input and $0.20 output per 1M tokens. Standard mode for Muse Spark 1.3, 1.2 and 1.1 is unchanged at $1.25 input, $0.15 cached and $4.25 output per 1M tokens. Meta points users who want a lower-cost model to Muse Ember 1.1 ($0.07 input, $0.35 output per 1M tokens). The free period for Muse Ember 1.1 ended on 15 December, and the page no longer shows that offer.",
+        "The same pages add Muse Video 2 at $0.08 per second of generated video and $0.08 per second of input video, and list Muse Image 2 at $0.01 per image, the same rate as Muse Image 1. RenderCost does not track Meta's image or video models yet."
+      ],
+      "impact": "A developer who used Contributor mode on Model API paid $0.30 for 1M input plus 1M output tokens. The same usage in Standard mode costs $5.50, about 18 times as much. Muse Ember 1.1 costs $0.42 for the same 1M + 1M tokens, but it is a different, smaller model. Requests sent to the Contributor model IDs now fail, so integrations have to switch model IDs.",
+      "changes": [
+        {
+          "item": "muse-spark-1.3-contributor / muse-spark-1.2-contributor on Model API",
+          "old": "$0.10 input / $0.20 output per 1M tokens",
+          "new": "removed (16 December 2026)"
+        },
+        {
+          "item": "Muse Spark 1.3 Standard mode, per 1M tokens",
+          "old": "$1.25 input / $4.25 output",
+          "new": "$1.25 input / $4.25 output (unchanged)"
+        },
+        {
+          "item": "Muse Video 2, per second",
+          "old": "not listed",
+          "new": "$0.08 generated video, $0.08 input video"
+        },
+        {
+          "item": "Muse Image 2, per image",
+          "old": "not listed",
+          "new": "$0.01"
+        }
+      ],
+      "alt": [
+        {
+          "type": "llm",
+          "kind": "mid",
+          "exclude": [
+            "muse-spark-1-3"
+          ],
+          "label": "Cheapest mid-range LLM APIs (1M input + 1M output tokens)"
+        }
+      ],
+      "sources": [
+        {
+          "url": "https://dev.meta.ai/docs/pricing-rate-limits",
+          "label": "Meta Model API pricing and rate limits"
+        },
+        {
+          "url": "https://dev.meta.ai/products/meta-model-api",
+          "label": "Meta Model API models and pricing"
+        }
+      ],
+      "related": [
+        {
+          "href": "/llm/meta/pricing/",
+          "name": "Meta (Muse) API pricing"
+        },
+        {
+          "href": "/llm/muse-spark-1-3-api-pricing/",
+          "name": "Muse Spark 1.3 API pricing"
+        },
+        {
+          "href": "/llm/cheapest-api/",
+          "name": "Cheapest LLM API"
+        }
+      ]
+    },
+    {
+      "slug": "pika-cuts-kling-4-0-credits-and-updates-gpt-image-rates-december-2026",
+      "date": "2026-12-17",
+      "checked_at": "2026-12-18",
+      "tools": [
+        "pika"
+      ],
+      "category": "price_decrease",
+      "headline": "Pika cuts Kling 4.0 1080p credits from 118 to 94 and adds free Kling Image 4.0 through Dec 20",
+      "summary": "Pika reduced Kling 4.0 1080p 5-second clips from 118 to 94 credits (-20.3%), added free Kling Image 4.0 on paid plans through December 20, and adjusted GPT Sunburst 1K image credit costs.",
+      "body": [
+        "Pika updated its pricing page (dated December 17, 2026) with several model credit changes while keeping subscription prices unchanged (Starter $10/month or $8/month annually for 600 credits, Creator $35/month for 2,600 credits, Fancy $95/month for 8,550 credits). Kling 4.0 1080p 5-second video dropped from 118 to 94 credits, raising Starter's monthly allowance from 5 to 6 clips and Fancy's from 72 to 90 clips.",
+        "In the same update, Pika changed its annual billing badge from 'Save up to 46%' to 'Save 20%', added Seedance 2.5 Draft 480p 5-second clips at 52 credits, and documented HappyWan Prime 4K pricing at 51 credits/second (59 credits/second in 4K HDR). For images, GPT 2.6 Sunburst (1K Medium) moved from 3 to 5 credits and GPT 2.5 Sunburst (1K Medium) moved from 1 to 2 credits. Paid plans also gain free Kling Image 4.0 access until December 20, 2026."
+      ],
+      "impact": "On Pika Starter ($10/month for 600 credits, or $0.0167 per credit), a 5-second Kling 4.0 1080p clip drops from $1.97 ($0.393/second) to $1.57 ($0.313/second), a 20.3% reduction. Pika's own Pika 2.5 720p (20 credits / 5s, $0.067/second) and Seedance 2.5 720p (116 credits / 5s) are unchanged.",
+      "changes": [
+        {
+          "item": "Kling 4.0 1080p · 5s",
+          "old": "118 credits",
+          "new": "94 credits"
+        },
+        {
+          "item": "GPT 2.6 Sunburst 1K (Medium)",
+          "old": "3 credits",
+          "new": "5 credits"
+        },
+        {
+          "item": "GPT 2.5 Sunburst 1K (Medium)",
+          "old": "1 credit",
+          "new": "2 credits"
+        },
+        {
+          "item": "Kling Image 4.0 on paid plans",
+          "old": "not listed",
+          "new": "Free until Dec 20, 2026"
+        }
+      ],
+      "alt": [
+        {
+          "type": "unit",
+          "unit": "video_second",
+          "subtype": "generator",
+          "api": false,
+          "exclude": [
+            "pika"
+          ],
+          "label": "Cheapest AI video generators per minute of video"
+        }
+      ],
+      "sources": [
+        {
+          "url": "https://pika.art/pricing",
+          "label": "Pika pricing page"
+        }
+      ],
+      "related": [
+        {
+          "href": "/ai-video/pika/pricing/",
+          "name": "Pika pricing"
+        },
+        {
+          "href": "/deals/",
+          "name": "AI tool deals and promo deadlines"
+        }
+      ]
+    },
+    {
+      "slug": "openai-publishes-long-context-rates-above-272k-tokens-december-2026",
+      "date": "2026-12-18",
+      "checked_at": "2026-12-18",
+      "tools": [
+        "openai",
+        "gpt-6-3-astra",
+        "gpt-6-2-sol"
+      ],
+      "category": "price_increase",
+      "headline": "OpenAI publishes Long-context API rates above 272K input tokens (2x input, 1.5x output)",
+      "summary": "OpenAI added explicit Short (up to 272K input tokens) and Long (>272K input tokens) rates to its GPT-6 API pricing tables, charging 2x input, 2x cached input, and 1.5x output on Long requests.",
+      "body": [
+        "On December 18, 2026, OpenAI updated its official API pricing tables to split every GPT-6 flagship model into Short and Long rates. Requests with up to 272,000 input tokens (including cached input) continue at existing Short rates. Once a request exceeds 272,000 input tokens, Long rates apply to all input and output tokens in that request.",
+        "On the Standard tier, GPT-6.3 Astra moves from $8.00 input / $40.00 output (Short) to $16.00 input / $60.00 output (Long), with cached input rising from $0.40 to $0.80 per 1M tokens. GPT-6.2 Sol moves from $2.00 / $10.00 to $4.00 / $15.00; GPT-6.1 Terra moves from $1.00 / $5.00 to $2.00 / $7.50; and GPT-6 Luna moves from $0.10 / $0.50 to $0.20 / $0.75. The same 2x input and 1.5x output multipliers apply to Batch, Priority, Ultrafast, and specialized domain configurations."
+      ],
+      "impact": "For workloads staying at or below 272,000 input tokens, OpenAI API costs do not change. For long-context requests over 272K tokens, a 1M input + 1M output workload on GPT-6.3 Astra rises from $48.00 to $76.00 (+58.3%), and on GPT-6.2 Sol from $12.00 to $19.00 (+58.3%).",
+      "changes": [
+        {
+          "item": "GPT-6.3 Astra Standard (>272K input / output per 1M)",
+          "old": "$8.00 / $40.00 (Short only)",
+          "new": "$16.00 / $60.00 (Long)"
+        },
+        {
+          "item": "GPT-6.2 Sol Standard (>272K input / output per 1M)",
+          "old": "$2.00 / $10.00 (Short only)",
+          "new": "$4.00 / $15.00 (Long)"
+        },
+        {
+          "item": "GPT-6.1 Terra Standard (>272K input / output per 1M)",
+          "old": "$1.00 / $5.00 (Short only)",
+          "new": "$2.00 / $7.50 (Long)"
+        },
+        {
+          "item": "GPT-6 Luna Standard (>272K input / output per 1M)",
+          "old": "$0.10 / $0.50 (Short only)",
+          "new": "$0.20 / $0.75 (Long)"
+        }
+      ],
+      "alt": [
+        {
+          "type": "llm",
+          "kind": "flagship",
+          "exclude": [
+            "gpt-6-3-astra",
+            "gpt-6-2-astra"
+          ],
+          "label": "Cheapest flagship LLM APIs per 1M input + 1M output tokens"
+        }
+      ],
+      "sources": [
+        {
+          "url": "https://platform.openai.com/docs/pricing",
+          "label": "OpenAI API pricing"
+        }
+      ],
+      "related": [
+        {
+          "href": "/llm/openai/pricing/",
+          "name": "OpenAI API pricing"
+        },
+        {
+          "href": "/llm/cheapest-api/",
+          "name": "Cheapest LLM APIs"
+        }
+      ]
+    },
+    {
+      "slug": "mistral-launches-mistral-5-nano-and-flash-api-pricing-december-2026",
+      "date": "2026-12-18",
+      "checked_at": "2026-12-18",
+      "tools": [
+        "mistral",
+        "mistral-5-nano",
+        "mistral-5-flash"
+      ],
+      "category": "new_model",
+      "headline": "Mistral adds Mistral 5 Nano ($0.105/$0.30) and Mistral 5 Flash ($0.21/$0.60) API pricing",
+      "summary": "Mistral published API pricing for two new open-weight 1M-context preview models: Mistral 5 Nano at $0.105 input / $0.30 output and Mistral 5 Flash at $0.21 input / $0.60 output per 1M tokens.",
+      "body": [
+        "Mistral added Mistral 5 Nano and Mistral 5 Flash to its Generalist models pricing table on December 18, 2026. Both models are in Public Preview with a 1M-token context window and 256K max output. Mistral 5 Nano (95.2B total, 6.7B active parameters) costs $0.105 per 1M input tokens, $0.0125 per 1M cached input tokens, and $0.30 per 1M output tokens on Standard tier.",
+        "Mistral 5 Flash (422.1B total, 24.1B active parameters) is priced at exactly double Nano: $0.21 per 1M input tokens, $0.025 per 1M cached input tokens, and $0.60 per 1M output tokens. Mistral Large 4 ($0.70 / $2.10) and Mistral Small 4 ($0.15 / $0.60) remain unchanged on the same table, while third-party GLM-5.4 cached input moved from $0.14 to $0.18 per 1M tokens."
+      ],
+      "impact": "Using a standard 1M input + 1M output benchmark, Mistral 5 Nano totals $0.405 ($0.105 + $0.30), cutting the cost of Mistral Small 4 ($0.75) by 46% while quadrupling the context window from 256K to 1M tokens. Mistral 5 Flash totals $0.81 per 1M in + 1M out, about 71% less than Mistral Large 4 ($2.80).",
+      "changes": [
+        {
+          "item": "Mistral 5 Nano (input / cached / output per 1M)",
+          "old": "not listed",
+          "new": "$0.105 / $0.0125 / $0.30"
+        },
+        {
+          "item": "Mistral 5 Flash (input / cached / output per 1M)",
+          "old": "not listed",
+          "new": "$0.21 / $0.025 / $0.60"
+        }
+      ],
+      "alt": [
+        {
+          "type": "llm",
+          "kind": "small",
+          "exclude": [
+            "mistral-5-nano"
+          ],
+          "label": "Cheapest small LLM APIs per 1M input + 1M output tokens"
+        }
+      ],
+      "sources": [
+        {
+          "url": "https://docs.mistral.ai/inference/pricing",
+          "label": "Mistral inference pricing"
+        },
+        {
+          "url": "https://docs.mistral.ai/models/mistral-5-nano",
+          "label": "Mistral 5 Nano documentation"
+        },
+        {
+          "url": "https://docs.mistral.ai/models/mistral-5-flash",
+          "label": "Mistral 5 Flash documentation"
+        }
+      ],
+      "related": [
+        {
+          "href": "/llm/mistral/pricing/",
+          "name": "Mistral API pricing"
+        },
+        {
+          "href": "/llm/cheapest-api/",
+          "name": "Cheapest LLM APIs"
+        }
+      ]
+    },
+    {
+      "slug": "luma-splits-gpt-image-2-6-create-modify-credits-adds-nano-banana-3-december-2026",
+      "date": "2026-12-18",
+      "checked_at": "2026-12-18",
+      "tools": [
+        "luma"
+      ],
+      "category": "price_increase",
+      "headline": "Luma splits GPT Image 2.6 into Create and Modify rates and adds Gemini Nano Banana 3",
+      "summary": "Luma Dream Machine split GPT Image 2.6 (Flare & Sunburst) into separate Create and Modify credit tables, raising most tiers by up to 55% while cutting Create Low-1K from 12 to 9 credits, and added Gemini Nano Banana 3.",
+      "body": [
+        "Luma Dream Machine replaced its single Create/Modify credit table for GPT Image 2.6 Flare and GPT Image 2.6 Sunburst with separate Create and Modify schedules. On Create, Low-1K dropped from 12 to 9 credits, Medium-1K dropped from 17 to 15, and High-1K dropped from 19 to 18. Higher resolutions and quality tiers rose sharply: Low-4K went from 24 to 29 credits, Medium-4K from 40 to 50, High-4K from 53 to 61, XHigh-4K from 80 to 108, and Max-4K from 179 to 241 credits.",
+        "Modify now carries a flat 9-credit surcharge over Create at every tier, pushing Low-1K from 12 to 18 credits, High-1K from 19 to 27 credits, and Max-4K from 179 to 250 credits. In the same update, Luma added Gemini Nano Banana 3 image generation starting at 13 credits (Minimal-1K) up to 121 credits (High-8K), plus 30 credits for SVG and 18/39/114 credits for 2K/4K/8K upscales. Subscription plan prices and Ray3.2 video credit rates did not change."
+      ],
+      "impact": "On Luma's Plus monthly plan ($30 for 10,000 credits, or $0.003 per credit), a GPT Image 2.6 Create Low-1K image drops from $0.036 to $0.027, while a Max-4K Create rises from $0.537 to $0.723 (+34.6%) and a Max-4K Modify reaches $0.750 (+39.7%). Gemini Nano Banana 3 starts at $0.039 per Minimal-1K image.",
+      "changes": [
+        {
+          "item": "GPT Image 2.6 Create Low-1K",
+          "old": "12 credits",
+          "new": "9 credits"
+        },
+        {
+          "item": "GPT Image 2.6 Modify Low-1K",
+          "old": "12 credits",
+          "new": "18 credits"
+        },
+        {
+          "item": "GPT Image 2.6 Create Max-4K",
+          "old": "179 credits",
+          "new": "241 credits"
+        },
+        {
+          "item": "GPT Image 2.6 Modify Max-4K",
+          "old": "179 credits",
+          "new": "250 credits"
+        },
+        {
+          "item": "Gemini Nano Banana 3 Minimal-1K",
+          "old": "not listed",
+          "new": "13 credits"
+        }
+      ],
+      "alt": [
+        {
+          "type": "unit",
+          "unit": "image",
+          "api": false,
+          "exclude": [
+            "luma"
+          ],
+          "label": "Cheapest AI image generators per image"
+        }
+      ],
+      "sources": [
+        {
+          "url": "https://lumalabs.ai/pricing",
+          "label": "Luma Dream Machine pricing page"
+        }
+      ],
+      "related": [
+        {
+          "href": "/ai-video/luma/pricing/",
+          "name": "Luma Dream Machine pricing"
+        },
+        {
+          "href": "/ai-image/cheapest/",
+          "name": "Cheapest AI image generators"
+        }
+      ]
+    },
+    {
+      "slug": "krea-cuts-max-and-business-annual-prices-december-2026",
+      "date": "2026-12-18",
+      "checked_at": "2026-12-18",
+      "tools": [
+        "krea"
+      ],
+      "category": "promo",
+      "headline": "Krea launches up to 70% off annual plans: Max 60k $63 to $42/mo, Business 80k $160 to $96/mo",
+      "summary": "Krea's pricing cards now advertise up to 70% off annual billing, cutting Max 40k from $42 to $28/mo, Max 60k from $63 to $42/mo, and Business 80k from $160 to $96/mo with no stated end date.",
+      "body": [
+        "On December 18, 2026, Krea updated its pricing page cards with a new annual discount banner ('Yearly 70% off'). Max 40k (40,000 compute units/month) dropped from $42/month to $28/month billed annually; Max 60k (60,000 compute units/month) dropped from $63/month to $42/month billed annually; and Business 80k (80,000 compute units/month) dropped from $160/month to $96/month billed annually (52% off $200).",
+        "Basic ($9/month monthly, $5/month yearly for 5,000 units) and Pro ($35/month monthly, $21/month yearly for 20,000 units) keep the same effective prices. Note one discrepancy on Krea's page: the cards show higher strikethrough list figures ($42 on Pro, $94 on Max 40k, $140 on Max 60k) and no promo end date, while the FAQ at the bottom of the same page still quotes the previous regular monthly and annual rates ($35/$21 Pro, $70/$42 Max 40k, $105/$63 Max 60k, $200/$160 Business 80k)."
+      ],
+      "impact": "At $42/month billed annually for 60,000 compute units, Max 60k drops from $1.05 to $0.70 per 1,000 compute units (-33.3%), saving $252 per year compared to the prior $63/month annual rate. On Business 80k, the cost falls from $2.00 to $1.20 per 1,000 units (-40%), saving $768 per year.",
+      "changes": [
+        {
+          "item": "Max 40k, annual (per month)",
+          "old": "$42",
+          "new": "$28"
+        },
+        {
+          "item": "Max 60k, annual (per month)",
+          "old": "$63",
+          "new": "$42"
+        },
+        {
+          "item": "Business 80k, annual (per month)",
+          "old": "$160",
+          "new": "$96"
+        }
+      ],
+      "alt": [
+        {
+          "type": "unit",
+          "unit": "image",
+          "api": false,
+          "exclude": [
+            "krea"
+          ],
+          "label": "Cheapest AI image generators per image"
+        }
+      ],
+      "sources": [
+        {
+          "url": "https://www.krea.ai/pricing",
+          "label": "Krea pricing page"
+        }
+      ],
+      "related": [
+        {
+          "href": "/ai-video/krea/pricing/",
+          "name": "Krea pricing"
+        },
+        {
+          "href": "/deals/",
+          "name": "AI tool deals and promo deadlines"
+        }
+      ]
+    },
+    {
+      "slug": "higgsfield-cuts-ultra-9000-annual-price-december-2026",
+      "date": "2026-12-18",
+      "checked_at": "2026-12-18",
+      "tools": [
+        "higgsfield"
+      ],
+      "category": "price_decrease",
+      "headline": "Higgsfield cuts Ultra 9,000 annual plan back from $119 to $115/mo",
+      "summary": "Higgsfield lowered its Ultra 9,000 annual plan from $119/mo ($1,428/year) back to $115/mo ($1,380/year), reversing its December 16 price increase while leaving all other plans unchanged.",
+      "body": [
+        "On December 18, 2026, Higgsfield updated its official pricing markdown to reduce the annual Ultra 9,000 plan from $119/month ($1,428 billed yearly) to $115/month ($1,380 billed yearly). The $4/month ($48/year) cut returns the top individual tier to the price it held before the December 16 increase.",
+        "Every other Higgsfield tier stayed unchanged: Starter remains $19/month (270 credits), Plus stays $30/month billed annually ($360/year, or $47 first month then $59/month monthly), Ultra 3,000 stays $45/month annually ($540/year), and Ultra 6,000 stays $80/month annually ($960/year). Monthly billing on Ultra 9,000 also stays $225 for the first month, then $375/month. The updated page also adds 7 days of free Muse Video 2 and Image 2 daily usage and trims Kling 4.5 free generations from 3 to 2 on Starter and from 6 to 4 on paid tiers."
+      ],
+      "impact": "At $115/month for 9,000 monthly credits, the effective cost drops from $13.22 to $12.78 per 1,000 credits ($0.0128 per credit), saving $48 per year compared to the December 16 rate. Because Higgsfield's pricing markdown does not publish credits per second of video, RenderCost does not compute a per-second video cost for Higgsfield.",
+      "changes": [
+        {
+          "item": "Ultra 9,000 credits, annual (per month)",
+          "old": "$119",
+          "new": "$115"
+        },
+        {
+          "item": "Ultra 9,000 credits, annual (billed yearly)",
+          "old": "$1,428",
+          "new": "$1,380"
+        }
+      ],
+      "alt": [
+        {
+          "type": "unit",
+          "unit": "video_second",
+          "subtype": "generator",
+          "api": false,
+          "exclude": [
+            "higgsfield"
+          ],
+          "label": "Cheapest AI video generators per minute of video"
+        }
+      ],
+      "sources": [
+        {
+          "url": "https://higgsfield.ai/pricing.md",
+          "label": "Higgsfield pricing markdown"
+        }
+      ],
+      "related": [
+        {
+          "href": "/ai-video/higgsfield/pricing/",
+          "name": "Higgsfield pricing"
+        },
+        {
+          "href": "/ai-video/cheapest/",
+          "name": "Cheapest AI video generators"
+        }
+      ]
+    },
+    {
+      "slug": "runway-api-adds-seedance-2-6-happywan-4k-krea-image-3-december-2026",
+      "date": "2026-12-19",
+      "checked_at": "2026-12-19",
+      "tools": [
+        "runway"
+      ],
+      "category": "new_model",
+      "headline": "Runway API adds Seedance 2.6, HappyWan Prime 4K, Krea Image 3, and Fish Audio",
+      "summary": "Runway added Seedance 2.6 ($0.32–$1.17/sec output), HappyWan Prime 4K SDR/HDR ($0.51/$0.59/sec), Krea Image 3 ($0.06/image), and Fish Audio TTS ($0.04/1K chars) to its API pricing.",
+      "body": [
+        "On 19 December 2026, Runway updated its developer API pricing table ($0.01 per credit) with four sets of new third-party model rates. Seedance 2.6 is priced at 32 credits per second of output at 720p, 72 credits/sec at 1080p, and 117 credits/sec at 4K, plus 16, 36, and 61 credits/sec respectively for input and reference video (combined video capped at 30 seconds). Every Seedance 2.6 call carries a 128-credit ($1.28) minimum, reference images and audio are free, and draft mode is not available.",
+        "HappyWan Prime gained 4K output tiers: 51 credits/sec for 4K SDR (the default) and 59 credits/sec for 4K HDR, plus 31 credits/sec of input video. Runway's documentation notes that five output seconds with two seconds of input video cost 317 credits ($3.17) in SDR or 357 credits ($3.57) in HDR. For images, krea_image_3 is priced at 6 credits ($0.06) per image across any ratio, thinking mode, or variant with no charge for reference images. In audio, fish_s2_1_pro and fish_drama_3 cost 4 credits ($0.04) per 1,000 characters (1 credit per 250 characters, minimum 1 credit).",
+        "Runway's subscription plan prices (Standard $15/mo, Pro $35/mo, Max $95/mo monthly) and Gen-4.5 rate (12 credits/sec) are unchanged; the web pricing showcase now highlights Seedance 2.6 720p (128 credits/4s) and Kling 4.5 Preview 1080p (123 credits/5s)."
+      ],
+      "impact": "At Runway's $0.01 API credit price (output-only, no input video), Seedance 2.6 works out to $19.20 per minute at 720p ($0.32/sec), $43.20/min at 1080p ($0.72/sec), and $70.20/min at 4K ($1.17/sec), with a $1.28 floor per clip. HappyWan Prime 4K runs $30.60/min in SDR ($0.51/sec) and $35.40/min in HDR ($0.59/sec). Krea Image 3 is $0.06 per image, and Fish Audio TTS is $0.04 per 1,000 characters.",
+      "changes": [
+        {
+          "item": "API seedance2_6 720p (output + input video)",
+          "old": "not listed",
+          "new": "32 cr/s ($0.32) + 16 cr/s in, 128 cr min"
+        },
+        {
+          "item": "API seedance2_6 1080p (output + input video)",
+          "old": "not listed",
+          "new": "72 cr/s ($0.72) + 36 cr/s in, 128 cr min"
+        },
+        {
+          "item": "API seedance2_6 4K (output + input video)",
+          "old": "not listed",
+          "new": "117 cr/s ($1.17) + 61 cr/s in, 128 cr min"
+        },
+        {
+          "item": "API happywan_prime 4K SDR / HDR (output + input)",
+          "old": "not listed",
+          "new": "51 / 59 cr/s ($0.51 / $0.59) + 31 cr/s in"
+        },
+        {
+          "item": "API krea_image_3",
+          "old": "not listed",
+          "new": "6 credits ($0.06) per image"
+        },
+        {
+          "item": "API fish_s2_1_pro & fish_drama_3",
+          "old": "not listed",
+          "new": "4 credits ($0.04) per 1,000 chars"
+        }
+      ],
+      "alt": [
+        {
+          "type": "unit",
+          "unit": "video_second",
+          "subtype": "generator",
+          "api": true,
+          "exclude": [
+            "runway"
+          ],
+          "label": "Cheapest AI video generator APIs per minute"
+        }
+      ],
+      "sources": [
+        {
+          "url": "https://docs.dev.runwayml.com/guides/pricing/",
+          "label": "Runway API pricing docs"
+        },
+        {
+          "url": "https://runwayml.com/pricing",
+          "label": "Runway pricing page"
+        }
+      ],
+      "related": [
+        {
+          "href": "/ai-video/runway/pricing/",
+          "name": "Runway pricing"
+        },
+        {
+          "href": "/ai-video/",
+          "name": "AI video generator pricing comparison"
+        }
+      ]
+    },
+    {
+      "slug": "luma-adds-kling-4-5-preview-seedance-2-6-and-4k-video-rates-december-2026",
+      "date": "2026-12-19",
+      "checked_at": "2026-12-19",
+      "tools": [
+        "luma"
+      ],
+      "category": "new_model",
+      "headline": "Luma adds Kling 4.5 Preview, Seedance 2.6, and Seedance 2.5 4K video credit rates",
+      "summary": "Luma Dream Machine added Kling 4.5 Preview (22–82 credits/sec), Seedance 2.6 (82–327 credits/sec T2V/I2V), and a 4K tier for Seedance 2.5 (307 credits/sec) to its pricing table.",
+      "body": [
+        "On 19 December 2026, Luma Dream Machine expanded its third-party video model credit table with Kling 4.5 Preview, Seedance 2.6, and a new 4K resolution tier for Seedance 2.5. All new video entries include audio. Kling 4.5 Preview text-to-video and image-to-video cost 22 credits per second at 480p and 82 credits/sec at 1080p.",
+        "Seedance 2.6 is listed across three workflows and three resolutions: text-to-video and image-to-video cost 82 credits/sec at 720p, 203 credits/sec at 1080p, and 327 credits/sec at 4K. Video-to-video costs 50, 121, and 203 credits/sec of generated plus reference video, while Modify costs 100, 242, and 406 credits/sec at 720p, 1080p, and 4K respectively.",
+        "In the same update, Luma added 4K rates to Seedance 2.5: 307 credits/sec for text/image-to-video, 190 credits/sec of generated plus reference video for video-to-video, and 380 credits/sec for Modify. Subscription plan prices (Plus $30/mo for 10,000 credits, Pro $90/mo for 40,000, Ultra $300/mo for 150,000) and Ray3.2 rates did not change."
+      ],
+      "impact": "On Luma Plus monthly ($30 for 10,000 credits, or $0.003 per credit), Kling 4.5 Preview costs $0.066/sec ($3.96/min) at 480p and $0.246/sec ($14.76/min) at 1080p. Seedance 2.6 text/image-to-video works out to $0.246/sec ($14.76/min) at 720p, $0.609/sec ($36.54/min) at 1080p, and $0.981/sec ($58.86/min) at 4K; Seedance 2.5 4K is $0.921/sec ($55.26/min). On Ultra monthly ($0.002/credit), effective per-minute costs are one-third lower.",
+      "changes": [
+        {
+          "item": "Kling 4.5 Preview T2V/I2V (480p / 1080p, audio)",
+          "old": "not listed",
+          "new": "22 / 82 credits per sec"
+        },
+        {
+          "item": "Seedance 2.6 T2V/I2V (720p / 1080p / 4K, audio)",
+          "old": "not listed",
+          "new": "82 / 203 / 327 credits per sec"
+        },
+        {
+          "item": "Seedance 2.6 V2V (720p / 1080p / 4K, gen+ref)",
+          "old": "not listed",
+          "new": "50 / 121 / 203 credits per sec"
+        },
+        {
+          "item": "Seedance 2.6 Modify (720p / 1080p / 4K)",
+          "old": "not listed",
+          "new": "100 / 242 / 406 credits per sec"
+        },
+        {
+          "item": "Seedance 2.5 4K (T2V/I2V / V2V / Modify)",
+          "old": "not listed",
+          "new": "307 / 190 / 380 credits per sec"
+        }
+      ],
+      "alt": [
+        {
+          "type": "unit",
+          "unit": "video_second",
+          "subtype": "generator",
+          "api": false,
+          "exclude": [
+            "luma"
+          ],
+          "label": "Cheapest AI video generators per minute of video"
+        }
+      ],
+      "sources": [
+        {
+          "url": "https://lumalabs.ai/pricing",
+          "label": "Luma Dream Machine pricing page"
+        }
+      ],
+      "related": [
+        {
+          "href": "/ai-video/luma/pricing/",
+          "name": "Luma Dream Machine pricing"
+        },
+        {
+          "href": "/ai-video/",
+          "name": "AI video generator pricing comparison"
+        }
+      ]
+    },
+    {
+      "slug": "openai-adds-gpt-live-1-2-audio-and-video-session-pricing-december-2026",
+      "date": "2026-12-19",
+      "checked_at": "2026-12-19",
+      "tools": [
+        "openai"
+      ],
+      "category": "new_model",
+      "headline": "OpenAI adds GPT-Live 1.2 session pricing with $0.07/min active audio and video",
+      "summary": "OpenAI added gpt-live-1.2 to its API pricing table: active audio stays $0.05/min and standby stays $0.02/min, while a new active audio and video tier costs $0.07/min.",
+      "body": [
+        "On 19 December 2026, OpenAI updated the GPT-Live session pricing table in its official API documentation to add gpt-live-1.2 alongside gpt-live-1.1 and gpt-live-1. The table now splits active usage into two columns: Active audio and Active audio and video.",
+        "For gpt-live-1.2, active audio remains $0.05 per minute and standby remains $0.02 per minute — the same session rates as gpt-live-1.1 and gpt-live-1. Active audio and video is priced at $0.07 per minute on gpt-live-1.2 (neither older version lists a video rate). OpenAI states that sessions are billed per second and that the $0.07/min rate combines $0.05 for audio with $0.02 for video, with the extra $0.02/min applied only while the caller shares video.",
+        "OpenAI notes that GPT-Live session fees cover live session duration only; any backend model and tool charges must be added separately. Flagship GPT-6 token rates and ChatGPT subscription plans did not change in this update."
+      ],
+      "impact": "An hour of active audio-only GPT-Live 1.2 session time costs $3.00 ($0.05/min x 60), identical to gpt-live-1.1. Sharing video throughout an hour adds $1.20, bringing session time to $4.20 per hour ($0.07/min x 60), plus backend model and tool usage. Standby time costs $1.20 per hour ($0.02/min x 60).",
+      "changes": [
+        {
+          "item": "gpt-live-1.2 Active audio",
+          "old": "not listed",
+          "new": "$0.05 / minute"
+        },
+        {
+          "item": "gpt-live-1.2 Active audio and video",
+          "old": "not listed",
+          "new": "$0.07 / minute (+$0.02/min while sharing video)"
+        },
+        {
+          "item": "gpt-live-1.2 Standby",
+          "old": "not listed",
+          "new": "$0.02 / minute"
+        }
+      ],
+      "alt": [
+        {
+          "type": "llm",
+          "kind": "mid",
+          "exclude": [
+            "gpt-6-2-sol",
+            "gpt-6-1-terra"
+          ],
+          "label": "Cheapest mid-tier LLM APIs per 1M input + 1M output tokens"
+        }
+      ],
+      "sources": [
+        {
+          "url": "https://platform.openai.com/docs/pricing.md",
+          "label": "OpenAI API pricing documentation"
+        }
+      ],
+      "related": [
+        {
+          "href": "/llm/openai/pricing/",
+          "name": "OpenAI LLM API pricing"
+        },
+        {
+          "href": "/llm/",
+          "name": "LLM API pricing comparison"
+        }
+      ]
+    }
+  ]
+}

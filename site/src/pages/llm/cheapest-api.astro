@@ -1,0 +1,44 @@
+---
+import Base from '../../layouts/Base.astro';
+import Faq from '../../components/Faq.astro';
+import LlmTable from '../../components/LlmTable.astro';
+import { monthYear, ART_CHATBOT, ART_ROUNDUP } from '../../lib/seo';
+import { llmModels,  LLM_CHECKED, usdTok, usdAmt, modelUrl } from '../../lib/llm';
+const byBlend = [...llmModels].sort((a, b) => a.blended_1m - b.blended_1m);
+const byWords = [...llmModels].sort((a, b) => a.cost_1k_words - b.cost_1k_words);
+const byIn = [...llmModels].sort((a, b) => a.input - b.input);
+const flag = byBlend.filter((m) => m.kind === 'flagship');
+const mid = byBlend.filter((m) => m.kind === 'mid');
+const small = byBlend.filter((m) => m.kind === 'small');
+const faq = [
+  { q: 'What is the cheapest LLM API?', a: `${byBlend[0].provider_name} ${byBlend[0].name} at ${usdTok(byBlend[0].blended_1m)} per 1M tokens on a 75/25 input/output mix (input ${usdTok(byBlend[0].input)}, output ${usdTok(byBlend[0].output)}). Checked ${byBlend[0].checked_at}.` },
+  { q: 'Which LLM API is cheapest for writing long text?', a: `${byWords[0].provider_name} ${byWords[0].name}: about ${usdAmt(byWords[0].cost_1k_words)} per 1,000 words written from a 200-word brief.` },
+  { q: 'Which LLM has the cheapest input tokens?', a: `${byIn[0].provider_name} ${byIn[0].name} at ${usdTok(byIn[0].input)} per 1M input tokens, useful for summarising or classifying large volumes of text.` },
+  { q: 'What is the cheapest flagship model?', a: `${flag[0].provider_name} ${flag[0].name} at ${usdTok(flag[0].blended_1m)} per 1M tokens (3:1 mix). Flagship = the provider’s most capable tier in our list.` },
+];
+---
+<Base title={`Cheapest LLM API (${monthYear(LLM_CHECKED)}): from ${usdTok(byBlend[0].blended_1m)} per 1M tokens`} description={`Cheapest LLM API, ${monthYear(LLM_CHECKED)}: ${byBlend.slice(0, 3).map((m) => m.name).join(', ')} lead from ${usdTok(byBlend[0].blended_1m)} per 1M tokens. Official prices, sources and dates.`} crumbs={[{ name: 'Text / LLM', href: '/llm/' }, { name: 'Cheapest LLM API', href: '/llm/cheapest-api/' }]} ogSlug="llm" dateModified={LLM_CHECKED} jsonld={[{ '@context': 'https://schema.org', '@type': 'FAQPage', mainEntity: faq.map((f) => ({ '@type': 'Question', name: f.q, acceptedAnswer: { '@type': 'Answer', text: f.a } })) }]}>
+  <h1>Cheapest LLM API</h1>
+  <p class="lead">Ranked by the cost of 1M tokens at a 75% input / 25% output mix, the shape of most chat and RAG workloads. The cheapest model is <a href={modelUrl(byBlend[0])}>{byBlend[0].name}</a> at {usdTok(byBlend[0].blended_1m)}. Models whose price we could not confirm are left out.</p>
+  <h2>Small and fast models</h2>
+  <LlmTable rows={small} />
+  <h2>Mid-range models</h2>
+  <LlmTable rows={mid} />
+  <h2>Flagship models</h2>
+  <LlmTable rows={flag} />
+  <h2>Cheapest for writing (output-heavy)</h2>
+  <ol>{byWords.slice(0, 5).map((m) => <li><a href={modelUrl(m)}>{m.provider_name} {m.name}</a>: {usdAmt(m.cost_1k_words)} per 1,000 words</li>)}</ol>
+  <p class="mut">Cheap is not the same as good enough: smaller models fail more often on hard tasks, and a retry costs money too. Test two or three candidates on your own prompts. Also check the <a href="/calculators/llm-cost/">LLM cost calculator</a> with your real token counts.</p>
+  <Faq items={faq} />
+  <h2>Related pricing pages</h2>
+  <ul class="related-links">
+    <li><a href={modelUrl(byBlend[0])}>{byBlend[0].name} API pricing</a></li>
+    <li><a href="/llm/claude-fable-5-2-api-pricing/">Claude Fable 5.2 API pricing</a></li>
+    <li><a href="/llm/perplexity-sonar-api-pricing/">Perplexity API pricing (Sonar)</a></li>
+    <li><a href="/llm/google/pricing/">Google Gemini cost: API and plans</a></li>
+    <li><a href="/llm/chat-subscriptions/">ChatGPT, Claude, Gemini and Perplexity subscription prices</a></li>
+    <li><a href="/calculators/llm-cost/">LLM API cost calculator</a></li>
+    <li><a href={ART_CHATBOT.href}>{ART_CHATBOT.name}</a></li>
+    <li><a href={ART_ROUNDUP.href}>{ART_ROUNDUP.name}</a></li>
+  </ul>
+</Base>

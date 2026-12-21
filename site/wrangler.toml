@@ -1,0 +1,10 @@
+# Cloudflare Pages config (read by `wrangler pages deploy dist`). Bindings here apply to the Functions in functions/.
+name = "rendercost"
+pages_build_output_dir = "dist"
+compatibility_date = "2026-12-06"
+
+[[d1_databases]]
+binding = "DB"
+database_name = "rendercost-subscribers"
+database_id = "ed9c59b7-aec7-4975-b726-a2dfbd505338"
+migrations_dir = "migrations"

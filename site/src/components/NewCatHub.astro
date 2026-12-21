@@ -1,0 +1,40 @@
+---
+import Base from '../layouts/Base.astro';
+import CategoryBody from './CategoryBody.astro';
+import Faq from './Faq.astro';
+import { tools, CAT, CAT_UNITS, UNIT_LABEL, rowsForUnit, toolById, money, hasFree, catChecked, type CatKey } from '../lib/data';
+import { monthYear, faqLd } from '../lib/seo';
+import { HUB_COPY } from '../lib/newcats';
+const { cat } = Astro.props as { cat: CatKey };
+const C = CAT[cat]; const copy = HUB_COPY[cat]; const checked = catChecked(cat); const my = monthYear(checked);
+const list = tools.filter((t) => t.categories.includes(cat));
+const unit = CAT_UNITS[cat][0];
+const rows = rowsForUnit(unit, (t) => t.categories.includes(cat)).filter((c) => c.currency === 'USD').sort((a, b) => a.value - b.value);
+const best = rows.find((c) => !c.promo) || rows[0];
+const bestPromo = rows[0] && rows[0].promo ? rows[0] : null;
+const free = list.filter((t) => hasFree(t));
+const notPriced = list.filter((t) => t.status === 'missing');
+const cheapestPlan = list.flatMap((t) => t.plans.filter((p) => !p.under_review && p.billing === 'monthly' && p.price && p.price > 0 && p.currency === 'USD').map((p) => ({ t, p: p.price as number, n: p.name }))).sort((a, b) => a.p - b.p)[0];
+const a: string[] = [];
+if (best) a.push(`Lowest verified cost ${C.unitLabel}: ${toolById(best.tool_id)!.name}, ${best.label}, at ${best.approx ? 'about ' : ''}${money(best.value, best.currency)} ${UNIT_LABEL[best.unit]}.`);
+if (bestPromo && bestPromo !== best) a.push(`A limited promo rate is lower: ${toolById(bestPromo.tool_id)!.name} ${bestPromo.label} at ${money(bestPromo.value, bestPromo.currency)}.`);
+if (cheapestPlan && cat !== 'coding') a.push(`Cheapest paid plan billed monthly: ${cheapestPlan.t.name} ${cheapestPlan.n} at ${money(cheapestPlan.p)}/month.`);
+if (free.length) a.push(`Free plans: ${free.map((t) => t.name).join(', ')}.`);
+const answer = a.join(' ');
+const faq = [
+  { q: copy.q1, a: best ? `${toolById(best.tool_id)!.name} (${best.label}) at ${best.approx ? '~' : ''}${money(best.value, best.currency)} ${UNIT_LABEL[best.unit]}, by our math from official pages checked ${checked}. Formula: ${best.formula}.` : 'No verified figure yet.' },
+  { q: `Which ${copy.plural} have a free plan?`, a: free.length ? `${free.map((t) => t.name).join(', ')} list a $0 plan on their pricing pages (checked ${checked}). Free plans have tight limits; see each tool page.` : 'None of the tools we track lists a $0 plan.' },
+  { q: copy.qHow, a: copy.aHow },
+  ...(notPriced.length ? [{ q: 'Why do some tools show no price?', a: `${notPriced.map((t) => t.name).join(', ')}: the official pricing page could not be read reliably on ${checked} (JavaScript-only or blocked), so we show no number rather than guess. Their pages list what we could confirm.` }] : []),
+];
+---
+<Base title={`${copy.title} (${my}): ${copy.titleTail}`} description={`${copy.desc} Checked ${checked}.`} crumbs={[{ name: C.name, href: `/${C.slug}/` }]} ogSlug={copy.og} dateModified={checked} jsonld={[faqLd(faq)]}>
+  <h1>{copy.h1}</h1>
+  <p class="answer"><strong>Quick answer:</strong> {answer} <span class="mut">Prices from each vendor's official page, checked {checked}.</span></p>
+  <p class="lead">{copy.lead}</p>
+  <p><a class="btn btn-ghost" href={`/${C.slug}/cheapest/`}>{copy.cheapestLink} →</a></p>
+  <CategoryBody cat={cat} />
+  <Faq items={faq} />
+  <h2>Related pricing pages</h2>
+  <ul class="related-links">{copy.related.map((l) => <li><a href={l.href}>{l.name}</a></li>)}</ul>
+</Base>

@@ -1,0 +1,13 @@
+---
+import Base from '../../layouts/Base.astro';
+import CostTable from '../../components/CostTable.astro';
+import { videoRows, rowsForUnit, CHECKED } from '../../lib/data';
+import { monthYear } from '../../lib/seo';
+const api = videoRows().filter((c) => c.method.startsWith('api'));
+---
+<Base title={`AI Video API Price per Second (${monthYear(CHECKED)}): Full Table`} description={`Pay-as-you-go AI video API prices per second of output, copied from official API pricing pages. Last checked ${CHECKED}.`} crumbs={[{name:'AI Video',href:'/ai-video/'},{name:'API price per second',href:'/ai-video/api-price-per-second/'}]} ogSlug="video" dateModified={CHECKED} jsonld={[{'@context':'https://schema.org','@type':'ItemList',name:'AI video API price per second',numberOfItems:api.length}]}>
+  <h1>AI video API price per second</h1>
+  <p class="lead">Only official pay-as-you-go rates. Resolution, audio and input-video surcharges are documented on each tool’s pricing page. Last checked {CHECKED}.</p>
+  <CostTable rows={api} unit="video_second" />
+  <p><a href="/ai-video/cheapest-api/">Cheapest AI video API, ranked</a> · <a href="/ai-video/cheapest/">cheapest AI video generator</a> · <a href="/ai-video/cost-per-second/">All cost-per-second rows</a> · <a href="/calculators/plan-vs-api/">Plan vs API calculator</a></p>
+</Base>

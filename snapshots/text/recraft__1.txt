@@ -1,0 +1,248 @@
+Recraft API Pricing: Cost per Image and Request - Recraft 
+ Documentation Index
+ Fetch the complete documentation index at: /docs/llms.txt 
+ Use this file to discover all available pages before exploring further.
+ Skip to main content 
+ Assistant 
+ Responses are generated using AI and may contain mistakes.
+ Recraft home page 
+ Search...
+ ⌘ K Ask Assistant ⌘ I 
+ Sign in 
+ Sign in 
+ Search... 
+ Navigation 
+ Reference 
+ Recraft API Pricing: Cost per Image and Request
+ API 
+ Recraft models 
+ Recraft Studio 
+ MCP 
+ Trust and security 
+ Prompt engineering guide 
+ Support and FAQ 
+ Get started 
+ Introduction 
+ Quickstart 
+ API Portal 
+ Recraft API for AI agents 
+ Use with AI tools 
+ Clients and SDKs 
+ Models 
+ All models 
+ Recraft V4.1 Flash V2 New 
+ Recraft V4 Styles 
+ Recraft V4.1 Default 
+ Recraft V4 
+ Recraft V3 
+ Recraft V2 
+ Tools 
+ Vectorize 
+ Remove background 
+ Erase region 
+ Upscale 
+ Enhance details 
+ Remix image 
+ Image to image 
+ Inpainting 
+ Outpainting 
+ Replace and generate background 
+ Enhance prompt 
+ Reference 
+ Pricing 
+ Examples 
+ Endpoints 
+ Errors 
+ Image inputs and results 
+ Zero data retention 
+ Styles 
+ Limits and sizes 
+ OpenAPI 
+ On this page 
+ Back to top Text-to-image models Recraft V4 Styles 
+ Recraft V4.1 
+ Recraft V4 
+ Recraft V3 
+ Recraft V2 
+ Image editing models Raster 
+ Vector 
+ More tools 
+ Reference
+ Recraft API Pricing: Cost per Image and Request
+ Copy page Copy page 
+ Recraft API unit packages and the price of every model and operation, per image or per request.
+ Copy page Copy page 
+ The Recraft API costs from $0.007 per image (V4.1 Flash V2) to $0.30 per Pro vector image, and tools cost from $0.002 to $0.25 per request. There is no subscription: you buy API units in advance, each request deducts its cost, and the credits field of every response shows how many units it used. 
+ $1 = 1,000 units. Buy any number of packages.
+ No expiry. Purchased units don’t expire.
+ No free units. New API accounts start with a zero balance.
+ Commercial use. You own the images you create with the API and can use them commercially, except to train AI models. See Ownership . Recraft Studio’s Free plan has different terms.
+ API unit packages are non-cancellable and non-refundable. All tokens of one account share the same balance; check it with Get user information . 
+ Text-to-image models 
+ Price per image. 
+ Recraft V4 Styles 
+ Generates images in a style built from 1–10 of your reference images. 
+ Model
+ Price
+ API units
+ V4 Styles 
+ $0.035
+ 35
+ V4 Styles Vector
+ $0.05
+ 50
+ V4 Styles Pro
+ $0.10
+ 100
+ V4 Styles Pro Vector
+ $0.12
+ 120
+ Generating with style references also creates a style, which adds $0.005 per request. 
+ Recraft V4.1 
+ Advanced model family with built-in visual taste. Fast, cost-efficient, and optimized for everyday creative workflows. 
+ Model
+ Price
+ API units
+ V4.1 
+ $0.035
+ 35
+ V4.1 Pro
+ $0.21
+ 210
+ V4.1 Flash V2 
+ $0.007
+ 7
+ V4.1 Vector
+ $0.08
+ 80
+ V4.1 Pro Vector
+ $0.30
+ 300
+ V4.1 Utility
+ $0.035
+ 35
+ V4.1 Utility Pro
+ $0.21
+ 210
+ V4.1 Utility Vector
+ $0.08
+ 80
+ V4.1 Utility Pro Vector
+ $0.30
+ 300
+ Recraft V4 
+ Advanced model with built-in visual taste and exceptional prompt understanding. 
+ Model
+ Price
+ API units
+ V4 
+ $0.04
+ 40
+ V4 Vector
+ $0.08
+ 80
+ V4 Pro
+ $0.25
+ 250
+ V4 Pro Vector
+ $0.30
+ 300
+ Recraft V3 
+ Previous generation: curated styles, negative prompts, and text layout, and the only line with inpainting, outpainting, and background operations. 
+ Model
+ Price
+ API units
+ V3 
+ $0.04
+ 40
+ V3 Vector
+ $0.08
+ 80
+ Recraft V2 
+ Lower-cost model tuned for specific creative styles. 
+ Model
+ Price
+ API units
+ V2 
+ $0.022
+ 22
+ V2 Vector
+ $0.044
+ 44
+ Image editing models 
+ Price per image or request. Inpainting, outpainting, and background operations use Recraft V3. The image-to-image price is for V3. 
+ Raster 
+ Operation
+ Price
+ API units
+ Image to image 
+ $0.04
+ 40
+ Inpainting 
+ $0.04
+ 40
+ Replace background 
+ $0.04
+ 40
+ Generate background 
+ $0.04
+ 40
+ Style creation 
+ $0.005
+ 5
+ Vectorization 
+ $0.01
+ 10
+ Background removal 
+ $0.01
+ 10
+ Crisp upscale 
+ $0.004
+ 4
+ Creative upscale 
+ $0.25
+ 250
+ Erase region 
+ $0.002
+ 2
+ Vector 
+ Operation
+ Price
+ API units
+ Image to image 
+ $0.08
+ 80
+ Inpainting 
+ $0.08
+ 80
+ Replace background 
+ $0.08
+ 80
+ Generate background 
+ $0.08
+ 80
+ More tools 
+ Operation
+ Price
+ API units
+ Outpainting , raster / vector
+ $0.04 / $0.08
+ 40 / 80
+ Vectorize image (Vectorizer Pro) 
+ $0.04
+ 40
+ Enhance prompt 
+ $0.01
+ 10
+ Remix image 
+ $0.04
+ 40
+ Enhance details (V4.1 Pro)
+ $0.21
+ 210
+ Enhance prompt
+ Examples
+ instagram github linkedin 
+ Powered by This documentation is built and hosted on Mintlify, a developer documentation platform 
+ {"docsConfig":{"theme":"mint","$schema":"https://mintlify.com/docs.json","name":"Recraft","colors":{"primary":"#6a3eff","light":"#9175ff","dark":"#6a3eff"},"logo":{"light":"https://mintcdn.com/recraft/fZI97QJ1Olgx-I7K/logo/recraft-docs-light.svg?fit=max\u0026auto=format\u0026n=fZI97QJ1Olgx-I7K\u0026q=85\u0026s=7bf43c710378a83bc311d3613660ba4b","dark":"https://mintcdn.com/recraft/fZI97QJ1Olgx-I7K/logo/recraft-docs-dark.svg?fit=max\u0026auto=format\u0026n=fZI97QJ1Olgx-I7K\u0026q=85\u0026s=baa5f6cf6902e24118c55891c40f3c7a"},"favicon":{"light":"https://mintcdn.com/recraft/XhNLS_RBRXuDJbD8/images/faviconiconwhite.svg?fit=max\u0026auto=format\u0026n=XhNLS_RBRXuDJbD8\u0026q=85\u0026s=1c43f8ca28983c27e4c122bfd76dba25","dark":"https://mintcdn.com/recraft/XhNLS_RBRXuDJbD8/images/faviconiconwhite.svg?fit=max\u0026auto=format\u0026n=XhNLS_RBRXuDJbD8\u0026q=85\u0026s=1c43f8ca28983c27e4c122bfd76dba25"},"api":{"openapi":"api-reference/openapi.json"},"appearance":{"default":"system","strict":false},"background":{"color":{"light":"#ffffff","dark":"#070707"}},"navbar":{"primary":{"type":"button","label":"Sign in","href":"https://www.recraft.ai/auth/login"}},"footer":{"socials":{"instagram":"https://www.instagram.com/recraftai","github":"https://github.com/recraft-ai/ComfyUI-RecraftAI","linkedin":"https://www.linkedin.com/company/recraftai"}},"fonts":{"heading":{"family":"Geist","weight":580,"source":"https://static.recraft.ai/fonts/Geist-Variable.woff2","format":"woff2"},"body":{"family":"Geist","weight":450,"source":"https://static.recraft.ai/fonts/Geist-Variable.woff2","format":"woff2"}},"styling":{"eyebrows":"breadcrumbs","latex":false},"integrations":{"gtm":{"tagId":"GTM-W4P2RDT"}},"contextual":{"options":["copy","view","chatgpt","claude","perplexity","mcp","cursor","vscode"],"display":"header"},"navigation":{"pages":[]}},"deployment":{"deploymentMetadataValue":{"subdomain":"recraft","hasAudioNarration":false,"actualSubdomain":"recraft","customDomains":["www.recraft.ai"],"gitSource":{"type":"github","owner":"recraft-ai","repo":"docs","deployBranch":"main","contentDirectory":"","isPrivate":true,"mountPath":"","label":"","_id":"6b10ba3e9ffae5051c402602"},"entitlements":{"AI_CHAT":{"status":"ENABLED"},"WEB_MCP":{"status":"ENABLED"},"NARRATION":{"status":"ENABLED"}},"buildId":"6b12925cfbab6d15d8a6703c","clientVersion":"0.0.4453","searchFilterCounts":[{"language":"default","tag":"Recraft Studio","count":77},{"language":"default","tag":"Using Recraft Studio","count":60},{"language":"default","tag":"API","count":33},{"language":"default","tag":"Prompt engineering guide","count":18},{"language":"default","tag":"Image generation","count":16},{"language":"default","tag":"Recraft models","count":16},{"language":"default","tag":"Support and FAQ","count":12},{"language":"default","tag":"Trust and security","count":12},{"language":"default","tag":"Tools","count":11},{"language":"default","tag":"Reference","count":9}]},"assistantConfig":{},"basePath":"/docs","hasChatPermissions":true,"hasWebMcpPermissions":true,"toggles":[{"name":"kill-isr","enabled":true,"variant":{"name":"disabled","enabled":false,"feature_enabled":true},"impressionData":false},{"name":"agent-mintlify-slack","enabled":true,"variant":{"name":"disabled","enabled":false,"feature_enabled":true},"impressionData":false},{"name":"agent-integrations-settings","enabled":true,"variant":{"name":"disabled","enabled":false,"feature_enabled":true},"impressionData":false},{"name":"rbac-expansion","enabled":true,"variant":{"name":"disabled","enabled":false,"feature_enabled":true},"impressionData":false},{"name":"automations-pr-grouping","enabled":true,"variant":{"name":"disabled","enabled":false,"feature_enabled":true},"impressionData":false},{"name":"custom-prefix","enabled":true,"variant":{"name":"disabled","enabled":false,"feature_enabled":true},"impressionData":false},{"name":"analytics-v7","enabled":true,"variant":{"name":"disabled","enabled":false,"feature_enabled":true},"impressionData":false},{"name":"user-flows-analytics","enabled":true,"variant":{"name":"disabled","enabled":false,"feature_enabled":true},"impressionData":false},{"name":"no-publish-flow","enabled":true,"variant":{"name":"disabled","enabled":false,"feature_enabled":true},"impressionData":false},{"name":"snapshot-serving-live","enabled":true,"variant":{"name":"disabled","enabled":false,"feature_enabled":true},"impressionData":false},{"name":"stripTemperatureMiddleware","enabled":true,"variant":{"name":"disabled","enabled":false,"feature_enabled":true},"impressionData":false},{"name":"support-platform-pylon-zendesk","enabled":true,"variant":{"name":"disabled","enabled":false,"feature_enabled":true},"impressionData":false},{"name":"snapshot-serving","enabled":true,"variant":{"name":"disabled","enabled":false,"feature_enabled":true},"impressionData":false},{"name":"instant-rollback","enabled":true,"variant":{"name":"disabled","enabled":false,"feature_enabled":true},"impressionData":false},{"name":"granular-notifications-server","enabled":true,"variant":{"name":"disabled","enabled":false,"feature_enabled":true},"impressionData":false},{"name":"granular-notifications","enabled":true,"variant":{"name":"disabled","enabled":false,"feature_enabled":true},"impressionData":false},{"name":"automations-fable","enabled":true,"variant":{"name":"disabled","enabled":false,"feature_enabled":true},"impressionData":false},{"name":"fixed-ai-action-pricing","enabled":true,"variant":{"name":"disabled","enabled":false,"feature_enabled":true},"impressionData":false},{"name":"automation-resolve-merge-conflict","enabled":true,"variant":{"name":"disabled","enabled":false,"feature_enabled":true},"impressionData":false},{"name":"scoped-publishing","enabled":true,"variant":{"name":"disabled","enabled":false,"feature_enabled":true},"impressionData":false},{"name":"mintql","enabled":true,"variant":{"name":"disabled","enabled":false,"feature_enabled":true},"impressionData":false},{"name":"page-level-analytics","enabled":true,"variant":{"name":"disabled","enabled":false,"feature_enabled":true},"impressionData":false},{"name":"editor-version-history-v2","enabled":true,"variant":{"name":"disabled","enabled":false,"feature_enabled":true},"impressionData":false},{"name":"billing-page-v2","enabled":true,"variant":{"name":"disabled","enabled":false,"feature_enabled":true},"impressionData":false},{"name":"full-page-search","enabled":true,"variant":{"name":"disabled","enabled":false,"feature_enabled":true},"impressionData":false},{"name":"workspace-projects","enabled":true,"variant":{"name":"disabled","enabled":false,"feature_enabled":true},"impressionData":false},{"name":"fork-pr-previews","enabled":true,"variant":{"name":"disabled","enabled":false,"feature_enabled":true},"impressionData":false},{"name":"revalidation-jwt","enabled":true,"variant":{"name":"disabled","enabled":false,"feature_enabled":true},"impressionData":false},{"name":"hobby-abuse-scan","enabled":true,"variant":{"name":"disabled","enabled":false,"feature_enabled":true},"impressionData":false},{"name":"dashboard-inbox","enabled":true,"variant":{"name":"disabled","enabled":false,"feature_enabled":true},"impressionData":false},{"name":"turbopuffer-dual-write","enabled":true,"variant":{"name":"disabled","enabled":false,"feature_enabled":true},"impressionData":false},{"name":"approve-review-flow","enabled":true,"variant":{"name":"disabled","enabled":false,"feature_enabled":true},"impressionData":false},{"name":"editor-metadata","enabled":true,"variant":{"name":"disabled","enabled":false,"feature_enabled":true},"impressionData":false},{"name":"turbopuffer-serve","enabled":true,"variant":{"name":"disabled","enabled":false,"feature_enabled":true},"impressionData":false},{"name":"live-agents","enabled":true,"variant":{"name":"disabled","enabled":false,"feature_enabled":true},"impressionData":false},{"name":"starter-pricing","enabled":true,"variant":{"name":"control","enabled":true,"payload":{"type":"string","value":"control"},"feature_enabled":true},"impressionData":false},{"name":"llms-txt-v2","enabled":true,"variant":{"name":"disabled","enabled":false,"feature_enabled":true},"impressionData":false},{"name":"auth-vite-origin","enabled":true,"variant":{"name":"disabled","enabled":false,"feature_enabled":true},"impressionData":false}],"starterQuestions":[],"googleFontsInlined":false},"customCss":[{"filePath":"style.css","content":"@font-face{font-family:GeistMono;src:url(https://static.recraft.ai/fonts/GeistMono-Variable.woff2) format(\"woff2\");font-weight:100 900;font-display:swap}code,pre,kbd{font-family:GeistMono, ui-monospace, SFMono-Regular, Menlo, monospace!important;font-feature-settings:normal}body{font-weight:450;font-feature-settings:\"case\", \"dlig\", \"ss01\", \"ss03\";-webkit-font-smoothing:antialiased;-moz-osx-font-smoothing:grayscale}strong,b,th,.font-semibold:not(h1,h2,h3),.font-bold:not(h1,h2,h3){font-weight:550!important}h1,h2,h3{font-weight:580;letter-spacing:-0.03em}#navbar-transition{background-color:#f2f2f2!important;border-bottom:1px solid rgb(17 17 17 / 0.08)!important;backdrop-filter:none!important}.dark #navbar-transition{background-color:#1b1b1b!important;border-bottom-color:rgb(255 255 255 / 0.08)!important}img[src*=\"/icons/\"]{opacity:0.8}.dark img[src*=\"/icons/\"]{filter:invert(1)}#content-area [data-badge]{margin:0 6px 6px 0}"}]} 
+ {"page":{"pagePath":"api-reference/pricing","slug":"/api-reference/pricing","pageMetadata":{"title":"Recraft API Pricing: Cost per Image and Request","sidebarTitle":"Pricing","description":"Recraft API unit packages and the price of every model and operation, per image or per request.","href":"/api-reference/pricing"},"description":{"compiledSource":"\"use strict\";\nconst {jsx: _jsx} = arguments[0];\nconst {useMDXComponents: _provideComponents} = arguments[0];\nfunction _createMdxContent(props) {\n const _components = {\n p: \"p\",\n ..._provideComponents(),\n ...props.components\n };\n return _jsx(_components.p, {\n children: \"Recraft API unit packages and the price of every model and operation, per image or per request.\"\n });\n}\nfunction MDXContent(props = {}) {\n const {wrapper: MDXLayout} = {\n ..._provideComponents(),\n ...props.components\n };\n return MDXLayout ? _jsx(MDXLayout, {\n ...props,\n children: _jsx(_createMdxContent, {\n ...props\n })\n }) : _createMdxContent(props);\n}\nreturn {\n default: MDXContent\n};\n","frontmatter":{},"scope":{}},"pageType":"default","mdx":{"mdxSource":{"compiledSource":"\"use strict\";const{Fragment:_Fragment,jsx:_jsx,jsxs:_jsxs}=arguments[0];const{useMDXComponents:_provideComponents}=arguments[0];function _createMdxContent(props){const _components={a:`a`,code:`code`,li:`li`,p:`p`,strong:`strong`,tbody:`tbody`,td:`td`,th:`th`,thead:`thead`,tr:`tr`,ul:`ul`,..._provideComponents(),...props.components},{Heading,Table}=_components;if(!Heading)_missingMdxReference(`Heading`,true);if(!Table)_missingMdxReference(`Table`,true);return _jsxs(_Fragment,{children:[_jsxs(_components.p,{children:[`The Recraft API costs from $0.007 per image (V4.1 Flash V2) to $0.30 per Pro vector image, and tools cost from $0.002 to $0.25 per request. There is no subscription: you buy API units in advance, each request deducts its cost, and the `,_jsx(_components.code,{children:`credits`}),` field of every response shows how many units it used.`]}),`\n`,_jsxs(_components.ul,{children:[`\n`,_jsxs(_components.li,{children:[_jsx(_components.strong,{children:`$1 = 1,000 units.`}),` Buy any number of packages.`]}),`\n`,_jsxs(_components.li,{children:[_jsx(_components.strong,{children:`No expiry.`}),` Purchased units don’t expire.`]}),`\n`,_jsxs(_components.li,{children:[_jsx(_components.strong,{children:`No free units.`}),` New API accounts start with a zero balance.`]}),`\n`,_jsxs(_components.li,{children:[_jsx(_components.strong,{children:`Commercial use.`}),` You own the images you create with the API and can use them commercially, except to train AI models. See `,_jsx(_components.a,{href:`/trust-and-security/ownership`,children:`Ownership`}),`. Recraft Studio’s Free plan has different terms.`]}),`\n`]}),`\n`,_jsxs(_components.p,{children:[`API unit packages are non-cancellable and non-refundable. All tokens of one account share the same balance; check it with `,_jsx(_components.a,{href:`/api-reference/endpoints#get-user-information`,children:`Get user information`}),`.`]}),`\n`,_jsx(Heading,{level:`2`,id:`text-to-image-models`,children:`Text-to-image models`}),`\n`,_jsx(_components.p,{children:`Price per image.`}),`\n`,_jsx(Heading,{level:`3`,id:`recraft-v4-styles`,children:`Recraft V4 Styles`}),`\n`,_jsx(_components.p,{children:`Generates images in a style built from 1–10 of your reference images.`}),`\n`,_jsxs(Table,{children:[_jsx(_components.thead,{children:_jsxs(_components.tr,{children:[_jsx(_components.th,{children:`Model`}),_jsx(_components.th,{children:`Price`}),_jsx(_components.th,{children:`API units`})]})}),_jsxs(_components.tbody,{children:[_jsxs(_components.tr,{children:[_jsx(_components.td,{children:_jsx(_components.a,{href:`/api-reference/models/recraft-v4-styles`,children:`V4 Styles`})}),_jsx(_components.td,{\"data-numeric\":`true`,children:`$0.035`}),_jsx(_components.td,{\"data-numeric\":`true`,children:`35`})]}),_jsxs(_components.tr,{children:[_jsx(_components.td,{children:`V4 Styles Vector`}),_jsx(_components.td,{\"data-numeric\":`true`,children:`$0.05`}),_jsx(_components.td,{\"data-numeric\":`true`,children:`50`})]}),_jsxs(_components.tr,{children:[_jsx(_components.td,{children:`V4 Styles Pro`}),_jsx(_components.td,{\"data-numeric\":`true`,children:`$0.10`}),_jsx(_components.td,{\"data-numeric\":`true`,children:`100`})]}),_jsxs(_components.tr,{children:[_jsx(_components.td,{children:`V4 Styles Pro Vector`}),_jsx(_components.td,{\"data-numeric\":`true`,children:`$0.12`}),_jsx(_components.td,{\"data-numeric\":`true`,children:`120`})]})]})]}),`\n`,_jsx(_components.p,{children:`Generating with style references also creates a style, which adds $0.005 per request.`}),`\n`,_jsx(Heading,{level:`3`,id:`recraft-v4-1`,children:`Recraft V4.1`}),`\n`,_jsx(_components.p,{children:`Advanced model family with built-in visual taste. Fast, cost-efficient, and optimized for everyday creative workflows.`}),`\n`,_jsxs(Table,{children:[_jsx(_components.thead,{children:_jsxs(_components.tr,{children:[_jsx(_components.th,{children:`Model`}),_jsx(_components.th,{children:`Price`}),_jsx(_components.th,{children:`API units`})]})}),_jsxs(_components.tbody,{children:[_jsxs(_components.tr,{children:[_jsx(_components.td,{\"data-numeric\":`true`,children:_jsx(_components.a,{href:`/api-reference/models/recraft-v4-1`,children:`V4.1`})}),_jsx(_components.td,{\"data-numeric\":`true`,children:`$0.035`}),_jsx(_components.td,{\"data-numeric\":`true`,children:`35`})]}),_jsxs(_components.tr,{children:[_jsx(_components.td,{children:`V4.1 Pro`}),_jsx(_components.td,{\"data-numeric\":`true`,children:`$0.21`}),_jsx(_components.td,{\"data-numeric\":`true`,children:`210`})]}),_jsxs(_components.tr,{children:[_jsx(_components.td,{children:_jsx(_components.a,{href:`/api-reference/models/recraft-v4-1-flash-v2`,children:`V4.1 Flash V2`})}),_jsx(_components.td,{\"data-numeric\":`true`,children:`$0.007`}),_jsx(_components.td,{\"data-numeric\":`true`,children:`7`})]}),_jsxs(_components.tr,{children:[_jsx(_components.td,{children:`V4.1 Vector`}),_jsx(_components.td,{\"data-numeric\":`true`,children:`$0.08`}),_jsx(_components.td,{\"data-numeric\":`true`,children:`80`})]}),_jsxs(_components.tr,{children:[_jsx(_components.td,{children:`V4.1 Pro Vector`}),_jsx(_components.td,{\"data-numeric\":`true`,children:`$0.30`}),_jsx(_components.td,{\"data-numeric\":`true`,children:`300`})]}),_jsxs(_components.tr,{children:[_jsx(_components.td,{children:`V4.1 Utility`}),_jsx(_components.td,{\"data-numeric\":`true`,children:`$0.035`}),_jsx(_components.td,{\"data-numeric\":`true`,children:`35`})]}),_jsxs(_components.tr,{children:[_jsx(_components.td,{children:`V4.1 Utility Pro`}),_jsx(_components.td,{\"data-numeric\":`true`,children:`$0.21`}),_jsx(_components.td,{\"data-numeric\":`true`,children:`210`})]}),_jsxs(_components.tr,{children:[_jsx(_components.td,{children:`V4.1 Utility Vector`}),_jsx(_components.td,{\"data-numeric\":`true`,children:`$0.08`}),_jsx(_components.td,{\"data-numeric\":`true`,children:`80`})]}),_jsxs(_components.tr,{children:[_jsx(_components.td,{children:`V4.1 Utility Pro Vector`}),_jsx(_components.td,{\"data-numeric\":`true`,children:`$0.30`}),_jsx(_components.td,{\"data-numeric\":`true`,children:`300`})]})]})]}),`\n`,_jsx(Heading,{level:`3`,id:`recraft-v4`,children:`Recraft V4`}),`\n`,_jsx(_components.p,{children:`Advanced model with built-in visual taste and exceptional prompt understanding.`}),`\n`,_jsxs(Table,{children:[_jsx(_components.thead,{children:_jsxs(_components.tr,{children:[_jsx(_components.th,{children:`Model`}),_jsx(_components.th,{children:`Price`}),_jsx(_components.th,{children:`API units`})]})}),_jsxs(_components.tbody,{children:[_jsxs(_components.tr,{children:[_jsx(_components.td,{\"data-numeric\":`true`,children:_jsx(_components.a,{href:`/api-reference/models/recraft-v4`,children:`V4`})}),_jsx(_components.td,{\"data-numeric\":`true`,children:`$0.04`}),_jsx(_components.td,{\"data-numeric\":`true`,children:`40`})]}),_jsxs(_components.tr,{children:[_jsx(_components.td,{children:`V4 Vector`}),_jsx(_components.td,{\"data-numeric\":`true`,children:`$0.08`}),_jsx(_components.td,{\"data-numeric\":`true`,children:`80`})]}),_jsxs(_components.tr,{children:[_jsx(_components.td,{children:`V4 Pro`}),_jsx(_components.td,{\"data-numeric\":`true`,children:`$0.25`}),_jsx(_components.td,{\"data-numeric\":`true`,children:`250`})]}),_jsxs(_components.tr,{children:[_jsx(_components.td,{children:`V4 Pro Vector`}),_jsx(_components.td,{\"data-numeric\":`true`,children:`$0.30`}),_jsx(_components.td,{\"data-numeric\":`true`,children:`300`})]})]})]}),`\n`,_jsx(Heading,{level:`3`,id:`recraft-v3`,children:`Recraft V3`}),`\n`,_jsx(_components.p,{children:`Previous generation: curated styles, negative prompts, and text layout, and the only line with inpainting, outpainting, and background operations.`}),`\n`,_jsxs(Table,{children:[_jsx(_components.thead,{children:_jsxs(_components.tr,{children:[_jsx(_components.th,{children:`Model`}),_jsx(_components.th,{children:`Price`}),_jsx(_components.th,{children:`API units`})]})}),_jsxs(_components.tbody,{children:[_jsxs(_components.tr,{children:[_jsx(_components.td,{\"data-numeric\":`true`,children:_jsx(_components.a,{href:`/api-reference/models/recraft-v3`,children:`V3`})}),_jsx(_components.td,{\"data-numeric\":`true`,children:`$0.04`}),_jsx(_components.td,{\"data-numeric\":`true`,children:`40`})]}),_jsxs(_components.tr,{children:[_jsx(_components.td,{children:`V3 Vector`}),_jsx(_components.td,{\"data-numeric\":`true`,children:`$0.08`}),_jsx(_components.td,{\"data-numeric\":`true`,children:`80`})]})]})]}),`\n`,_jsx(Heading,{level:`3`,id:`recraft-v2`,children:`Recraft V2`}),`\n`,_jsx(_components.p,{children:`Lower-cost model tuned for specific creative styles.`}),`\n`,_jsxs(Table,{children:[_jsx(_components.thead,{children:_jsxs(_components.tr,{children:[_jsx(_components.th,{children:`Model`}),_jsx(_components.th,{children:`Price`}),_jsx(_components.th,{children:`API units`})]})}),_jsxs(_components.tbody,{children:[_jsxs(_components.tr,{children:[_jsx(_components.td,{\"data-numeric\":`true`,children:_jsx(_components.a,{href:`/api-reference/models/recraft-v2`,children:`V2`})}),_jsx(_components.td,{\"data-numeric\":`true`,children:`$0.022`}),_jsx(_components.td,{\"data-numeric\":`true`,children:`22`})]}),_jsxs(_components.tr,{children:[_jsx(_components.td,{children:`V2 Vector`}),_jsx(_components.td,{\"data-numeric\":`true`,children:`$0.044`}),_jsx(_components.td,{\"data-numeric\":`true`,children:`44`})]})]})]}),`\n`,_jsx(Heading,{level:`2`,id:`image-editing-models`,children:`Image editing models`}),`\n`,_jsx(_components.p,{children:`Price per image or request. Inpainting, outpainting, and background operations use Recraft V3. The image-to-image price is for V3.`}),`\n`,_jsx(Heading,{level:`3`,id:`raster`,children:`Raster`}),`\n`,_jsxs(Table,{children:[_jsx(_components.thead,{children:_jsxs(_components.tr,{children:[_jsx(_components.th,{children:`Operation`}),_jsx(_components.th,{children:`Price`}),_jsx(_components.th,{children:`API units`})]})}),_jsxs(_components.tbody,{children:[_jsxs(_components.tr,{children:[_jsx(_components.td,{children:_jsx(_components.a,{href:`/api-reference/tools/image-to-image`,children:`Image to image`})}),_jsx(_components.td,{\"data-numeric\":`true`,children:`$0.04`}),_jsx(_components.td,{\"data-numeric\":`true`,children:`40`})]}),_jsxs(_components.tr,{children:[_jsx(_components.td,{children:_jsx(_components.a,{href:`/api-reference/tools/inpainting`,children:`Inpainting`})}),_jsx(_components.td,{\"data-numeric\":`true`,children:`$0.04`}),_jsx(_components.td,{\"data-numeric\":`true`,children:`40`})]}),_jsxs(_components.tr,{children:[_jsx(_components.td,{children:_jsx(_components.a,{href:`/api-reference/tools/background`,children:`Replace background`})}),_jsx(_components.td,{\"data-numeric\":`true`,children:`$0.04`}),_jsx(_components.td,{\"data-numeric\":`true`,children:`40`})]}),_jsxs(_components.tr,{children:[_jsx(_components.td,{children:_jsx(_components.a,{href:`/api-reference/tools/background#generate-background`,children:`Generate background`})}),_jsx(_components.td,{\"data-numeric\":`true`,children:`$0.04`}),_jsx(_components.td,{\"data-numeric\":`true`,children:`40`})]}),_jsxs(_components.tr,{children:[_jsx(_components.td,{children:_jsx(_components.a,{href:`/api-reference/endpoints#create-style`,children:`Style creation`})}),_jsx(_components.td,{\"data-numeric\":`true`,children:`$0.005`}),_jsx(_components.td,{\"data-numeric\":`true`,children:`5`})]}),_jsxs(_components.tr,{children:[_jsx(_components.td,{children:_jsx(_components.a,{href:`/api-reference/tools/vectorize`,children:`Vectorization`})}),_jsx(_components.td,{\"data-numeric\":`true`,children:`$0.01`}),_jsx(_components.td,{\"data-numeric\":`true`,children:`10`})]}),_jsxs(_components.tr,{children:[_jsx(_components.td,{children:_jsx(_components.a,{href:`/api-reference/tools/remove-background`,children:`Background removal`})}),_jsx(_components.td,{\"data-numeric\":`true`,children:`$0.01`}),_jsx(_components.td,{\"data-numeric\":`true`,children:`10`})]}),_jsxs(_components.tr,{children:[_jsx(_components.td,{children:_jsx(_components.a,{href:`/api-reference/tools/upscale`,children:`Crisp upscale`})}),_jsx(_components.td,{\"data-numeric\":`true`,children:`$0.004`}),_jsx(_components.td,{\"data-numeric\":`true`,children:`4`})]}),_jsxs(_components.tr,{children:[_jsx(_components.td,{children:_jsx(_components.a,{href:`/api-reference/tools/upscale#creative-upscale`,children:`Creative upscale`})}),_jsx(_components.td,{\"data-numeric\":`true`,children:`$0.25`}),_jsx(_components.td,{\"data-numeric\":`true`,children:`250`})]}),_jsxs(_components.tr,{children:[_jsx(_components.td,{children:_jsx(_components.a,{href:`/api-reference/tools/erase-region`,children:`Erase region`})}),_jsx(_components.td,{\"data-numeric\":`true`,children:`$0.002`}),_jsx(_components.td,{\"data-numeric\":`true`,children:`2`})]})]})]}),`\n`,_jsx(Heading,{level:`3`,id:`vector`,children:`Vector`}),`\n`,_jsxs(Table,{children:[_jsx(_components.thead,{children:_jsxs(_components.tr,{children:[_jsx(_components.th,{children:`Operation`}),_jsx(_components.th,{children:`Price`}),_jsx(_components.th,{children:`API units`})]})}),_jsxs(_components.tbody,{children:[_jsxs(_components.tr,{children:[_jsx(_components.td,{children:_jsx(_components.a,{href:`/api-reference/tools/image-to-image`,children:`Image to image`})}),_jsx(_components.td,{\"data-numeric\":`true`,children:`$0.08`}),_jsx(_components.td,{\"data-numeric\":`true`,children:`80`})]}),_jsxs(_components.tr,{children:[_jsx(_components.td,{children:_jsx(_components.a,{href:`/api-reference/tools/inpainting`,children:`Inpainting`})}),_jsx(_components.td,{\"data-numeric\":`true`,children:`$0.08`}),_jsx(_components.td,{\"data-numeric\":`true`,children:`80`})]}),_jsxs(_components.tr,{children:[_jsx(_components.td,{children:_jsx(_components.a,{href:`/api-reference/tools/background`,children:`Replace background`})}),_jsx(_components.td,{\"data-numeric\":`true`,children:`$0.08`}),_jsx(_components.td,{\"data-numeric\":`true`,children:`80`})]}),_jsxs(_components.tr,{children:[_jsx(_components.td,{children:_jsx(_components.a,{href:`/api-reference/tools/background#generate-background`,children:`Generate background`})}),_jsx(_components.td,{\"data-numeric\":`true`,children:`$0.08`}),_jsx(_components.td,{\"data-numeric\":`true`,children:`80`})]})]})]}),`\n`,_jsx(Heading,{level:`2`,id:`more-tools`,children:`More tools`}),`\n`,_jsxs(Table,{children:[_jsx(_components.thead,{children:_jsxs(_components.tr,{children:[_jsx(_components.th,{children:`Operation`}),_jsx(_components.th,{children:`Price`}),_jsx(_components.th,{children:`API units`})]})}),_jsxs(_components.tbody,{children:[_jsxs(_components.tr,{children:[_jsxs(_components.td,{children:[_jsx(_components.a,{href:`/api-reference/tools/outpainting`,children:`Outpainting`}),`, raster / vector`]}),_jsx(_components.td,{\"data-numeric\":`true`,children:`$0.04 / $0.08`}),_jsx(_components.td,{\"data-numeric\":`true`,children:`40 / 80`})]}),_jsxs(_components.tr,{children:[_jsx(_components.td,{children:_jsx(_components.a,{href:`/api-reference/tools/vectorize`,children:`Vectorize image (Vectorizer Pro)`})}),_jsx(_components.td,{\"data-numeric\":`true`,children:`$0.04`}),_jsx(_components.td,{\"data-numeric\":`true`,children:`40`})]}),_jsxs(_components.tr,{children:[_jsx(_components.td,{children:_jsx(_components.a,{href:`/api-reference/tools/enhance-prompt`,children:`Enhance prompt`})}),_jsx(_components.td,{\"data-numeric\":`true`,children:`$0.01`}),_jsx(_components.td,{\"data-numeric\":`true`,children:`10`})]}),_jsxs(_components.tr,{children:[_jsx(_components.td,{children:_jsx(_components.a,{href:`/api-reference/tools/remix`,children:`Remix image`})}),_jsx(_components.td,{\"data-numeric\":`true`,children:`$0.04`}),_jsx(_components.td,{\"data-numeric\":`true`,children:`40`})]}),_jsxs(_components.tr,{children:[_jsxs(_components.td,{children:[_jsx(_components.a,{href:`/api-reference/tools/enhance-details`,children:`Enhance details`}),` (V4.1 Pro)`]}),_jsx(_components.td,{\"data-numeric\":`true`,children:`$0.21`}),_jsx(_components.td,{\"data-numeric\":`true`,children:`210`})]})]})]})]})}function MDXContent(props={}){const{wrapper:MDXLayout}={..._provideComponents(),...props.components};return MDXLayout?_jsx(MDXLayout,{...props,children:_jsx(_createMdxContent,{...props})}):_createMdxContent(props)}return{default:MDXContent};function _missingMdxReference(id,component){throw new Error(`Expected `+(component?`component`:`object`)+\" `\"+id+\"` to be defined: you likely forgot to import, pass, or provide it.\")}","frontmatter":{},"scope":{"config":{},"pageMetadata":{"title":"Recraft API Pricing: Cost per Image and Request","sidebarTitle":"Pricing","description":"Recraft API unit packages and the price of every model and operation, per image or per request.","href":"/api-reference/pricing"}}},"mdxSourceWithNoJs":null},"mdxExtracts":{"tableOfContents":[{"title":"Text-to-image models","slug":"text-to-image-models","depth":2,"children":[{"title":"Recraft V4 Styles","slug":"recraft-v4-styles","depth":3,"children":[]},{"title":"Recraft V4.1","slug":"recraft-v4-1","depth":3,"children":[]},{"title":"Recraft V4","slug":"recraft-v4","depth":3,"children":[]},{"title":"Recraft V3","slug":"recraft-v3","depth":3,"children":[]},{"title":"Recraft V2","slug":"recraft-v2","depth":3,"children":[]}]},{"title":"Image editing models","slug":"image-editing-models","depth":2,"children":[{"title":"Raster","slug":"raster","depth":3,"children":[]},{"title":"Vector","slug":"vector","depth":3,"children":[]}]},{"title":"More tools","slug":"more-tools","depth":2,"children":[]}],"codeExamples":{}},"jsLinks":["/docs/_mintlify/custom/recraft/9c6d797c92d94652/auth-widget.js"],"subdomain":"recraft","siteName":"Recraft","title":"Recraft API Pricing: Cost per Image and Request - Recraft","contextualStarterQuestions":[],"navMaps":{"firstHrefInVersion":{},"firstHrefInLanguage":{}},"lastModified":"2026-11-26T09:32:48.993Z","originalFileLocation":"api-reference/pricing.mdx"},"headHtml":"\u003cscript data-mint-head>(function(){var d=document.documentElement,p=null;if(!p){try{p=localStorage.getItem(\"isDarkMode\")}catch(e){}if(p==='true')p='dark';else if(p==='false')p='light';if(p!=='light'\u0026\u0026p!=='dark'\u0026\u0026p!=='system')p=\"system\"}var r=p==='system'?(matchMedia(\"(prefers-color-scheme: dark)\").matches?'dark':'light'):p;d.classList.remove(r==='dark'?'light':'dark');d.classList.add(r);d.setAttribute(\"data-theme-preference\",p)})();\u003c/script>\u003cmeta data-mint-head name=\"description\" content=\"Recraft API unit packages and the price of every model and operation, per image or per request.\">\u003cmeta data-mint-head name=\"application-name\" content=\"Recraft\">\u003cmeta data-mint-head name=\"generator\" content=\"Mintlify\">\u003clink data-mint-head rel=\"icon\" type=\"image/png\" sizes=\"192x192\" href=\"/docs/mintlify-assets/_mintlify/favicons/recraft/uXszUNClpfbE6nQ_/_generated/favicon/android-chrome-192x192.png\" media=\"(prefers-color-scheme: light)\">\u003clink data-mint-head rel=\"apple-touch-icon\" type=\"image/png\" sizes=\"180x180\" href=\"/docs/mintlify-assets/_mintlify/favicons/recraft/uXszUNClpfbE6nQ_/_generated/favicon/apple-touch-icon.png\">\u003clink data-mint-head rel=\"icon\" type=\"image/png\" sizes=\"16x16\" href=\"/docs/mintlify-assets/_mintlify/favicons/recraft/uXszUNClpfbE6nQ_/_generated/favicon/favicon-16x16.png\" media=\"(prefers-color-scheme: light)\">\u003clink data-mint-head rel=\"icon\" type=\"image/png\" sizes=\"32x32\" href=\"/docs/mintlify-assets/_mintlify/favicons/recraft/uXszUNClpfbE6nQ_/_generated/favicon/favicon-32x32.png\" media=\"(prefers-color-scheme: light)\">\u003clink data-mint-head rel=\"shortcut icon\" type=\"image/x-icon\" href=\"/docs/mintlify-assets/_mintlify/favicons/recraft/uXszUNClpfbE6nQ_/_generated/favicon/favicon.ico\" media=\"(prefers-color-scheme: light)\">\u003clink data-mint-head rel=\"icon\" type=\"image/png\" sizes=\"192x192\" href=\"/docs/mintlify-assets/_mintlify/favicons/recraft/uXszUNClpfbE6nQ_/_generated/favicon-dark/android-chrome-192x192.png\" media=\"(prefers-color-scheme: dark)\">\u003clink data-mint-head rel=\"icon\" type=\"image/png\" sizes=\"16x16\" href=\"/docs/mintlify-assets/_mintlify/favicons/recraft/uXszUNClpfbE6nQ_/_generated/favicon-dark/favicon-16x16.png\" media=\"(prefers-color-scheme: dark)\">\u003clink data-mint-head rel=\"icon\" type=\"image/png\" sizes=\"32x32\" href=\"/docs/mintlify-assets/_mintlify/favicons/recraft/uXszUNClpfbE6nQ_/_generated/favicon-dark/favicon-32x32.png\" media=\"(prefers-color-scheme: dark)\">\u003clink data-mint-head rel=\"shortcut icon\" type=\"image/x-icon\" href=\"/docs/mintlify-assets/_mintlify/favicons/recraft/uXszUNClpfbE6nQ_/_generated/favicon-dark/favicon.ico\" media=\"(prefers-color-scheme: dark)\">\u003cmeta data-mint-head property=\"og:title\" content=\"Recraft API Pricing: Cost per Image and Request - Recraft\">\u003cmeta data-mint-head property=\"og:description\" content=\"Recraft API unit packages and the price of every model and operation, per image or per request.\">\u003cmeta data-mint-head property=\"og:site_name\" content=\"Recraft\">\u003cmeta data-mint-head property=\"og:url\" content=\"https://www.recraft.ai/docs/api-reference/pricing\">\u003cmeta data-mint-head property=\"og:type\" content=\"website\">\u003cmeta data-mint-head property=\"og:image\" content=\"https://recraft.mintlify.site/docs/_mintlify/api/og/v2?division=Reference\u0026amp;title=Recraft+API+Pricing%3A+Cost+per+Image+and+Request\u0026amp;description=Recraft+API+unit+packages+and+the+price+of+every+model+and+operation%2C+per+image+or+per+request.\u0026amp;theme=8a2b0798b8d8412a8431a161\u0026amp;signature=f94876cfd55d41767f67e2cf3cc6ef22eeeef4d99d1eb2ef92ddc3cc65af0288\">\u003cmeta data-mint-head property=\"og:image:width\" content=\"1200\">\u003cmeta data-mint-head property=\"og:image:height\" content=\"630\">\u003cmeta data-mint-head name=\"twitter:card\" content=\"summary_large_image\">\u003cmeta data-mint-head name=\"twitter:title\" content=\"Recraft API Pricing: Cost per Image and Request - Recraft\">\u003cmeta data-mint-head name=\"twitter:description\" content=\"Recraft API unit packages and the price of every model and operation, per image or per request.\">\u003cmeta data-mint-head name=\"twitter:image\" content=\"https://recraft.mintlify.site/docs/_mintlify/api/og/v2?division=Reference\u0026amp;title=Recraft+API+Pricing%3A+Cost+per+Image+and+Request\u0026amp;description=Recraft+API+unit+packages+and+the+price+of+every+model+and+operation%2C+per+image+or+per+request.\u0026amp;theme=8a2b0798b8d8412a8431a161\u0026amp;signature=f94876cfd55d41767f67e2cf3cc6ef22eeeef4d99d1eb2ef92ddc3cc65af0288\">\u003cmeta data-mint-head name=\"twitter:image:width\" content=\"1200\">\u003cmeta data-mint-head name=\"twitter:image:height\" content=\"630\">\u003cmeta data-mint-head name=\"msapplication-config\" content=\"/docs/mintlify-assets/_mintlify/favicons/recraft/uXszUNClpfbE6nQ_/_generated/favicon/browserconfig.xml\">\u003cmeta data-mint-head name=\"apple-mobile-web-app-title\" content=\"Recraft\">\u003cmeta data-mint-head name=\"msapplication-TileColor\" content=\"#6a3eff\">\u003clink data-mint-head rel=\"canonical\" href=\"https://www.recraft.ai/docs/api-reference/pricing\">\u003clink data-mint-head rel=\"alternate\" type=\"application/xml\" href=\"/docs/sitemap.xml\">\u003clink data-mint-head rel=\"alternate\" type=\"text/markdown\" href=\"/docs/api-reference/pricing.md\">\u003cscript data-mint-head type=\"application/ld+json\">{\"@context\":\"https://schema.org\",\"@graph\":[{\"@type\":\"Organization\",\"@id\":\"https://www.recraft.ai/#organization\",\"name\":\"Recraft\",\"url\":\"https://www.recraft.ai\",\"logo\":{\"@type\":\"ImageObject\",\"url\":\"https://mintcdn.com/recraft/fZI97QJ1Olgx-I7K/logo/recraft-docs-light.svg?fit=max\u0026auto=format\u0026n=fZI97QJ1Olgx-I7K\u0026q=85\u0026s=7bf43c710378a83bc311d3613660ba4b\"}},{\"@type\":\"WebSite\",\"@id\":\"https://www.recraft.ai/docs#website\",\"name\":\"Recraft\",\"url\":\"https://www.recraft.ai/docs\",\"publisher\":{\"@id\":\"https://www.recraft.ai/#organization\"}},{\"@type\":\"WebPage\",\"@id\":\"https://www.recraft.ai/docs/api-reference/pricing#webpage\",\"url\":\"https://www.recraft.ai/docs/api-reference/pricing\",\"name\":\"Recraft API Pricing: Cost per Image and Request\",\"description\":\"Recraft API unit packages and the price of every model and operation, per image or per request.\",\"dateModified\":\"2026-11-26T09:32:48.993Z\",\"isPartOf\":{\"@id\":\"https://www.recraft.ai/docs#website\"},\"breadcrumb\":{\"@id\":\"https://www.recraft.ai/docs/api-reference/pricing#breadcrumb\"}},{\"@type\":\"BreadcrumbList\",\"@id\":\"https://www.recraft.ai/docs/api-reference/pricing#breadcrumb\",\"itemListElement\":[{\"@type\":\"ListItem\",\"position\":1,\"name\":\"Recraft\",\"item\":\"https://www.recraft.ai/docs\"},{\"@type\":\"ListItem\",\"position\":2,\"name\":\"Recraft API Pricing: Cost per Image and Request\",\"item\":\"https://www.recraft.ai/docs/api-reference/pricing\"}]},{\"@type\":[\"Article\",\"TechArticle\"],\"@id\":\"https://www.recraft.ai/docs/api-reference/pricing#article\",\"headline\":\"Recraft API Pricing: Cost per Image and Request\",\"name\":\"Recraft API Pricing: Cost per Image and Request\",\"description\":\"Recraft API unit packages and the price of every model and operation, per image or per request.\",\"url\":\"https://www.recraft.ai/docs/api-reference/pricing\",\"mainEntityOfPage\":{\"@id\":\"https://www.recraft.ai/docs/api-reference/pricing#webpage\"},\"dateModified\":\"2026-11-26T09:32:48.993Z\",\"publisher\":{\"@id\":\"https://www.recraft.ai/#organization\"},\"isPartOf\":{\"@id\":\"https://www.recraft.ai/docs#website\"}}]}\u003c/script>\u003cscript data-mint-head type=\"application/ld+json\">{\"@context\":\"https://schema.org\",\"@type\":\"WebSite\",\"name\":\"Recraft\",\"publisher\":{\"@type\":\"Organization\",\"name\":\"Recraft\"},\"provider\":{\"@type\":\"Organization\",\"name\":\"Mintlify\",\"url\":\"https://mintlify.com\"}}\u003c/script>","agentPointerHref":"/docs/api-reference/pricing.md","siteName":"Recraft","nav":{"global":null,"tabs":[{"tab":"API","groups":[{"group":"Get started","pages":[{"title":"Recraft API: Image and Vector Generation API","sidebarTitle":"Introduction","href":"/api-reference/introduction"},{"title":"Recraft API Quickstart: Get a Key, Make an Image","sidebarTitle":"Quickstart","href":"/api-reference/getting-started"},{"title":"Recraft API Portal: Tokens, Usage, and Billing","sidebarTitle":"API Portal","href":"/api-reference/api-portal"},{"title":"Recraft API for AI Agents and LLMs","sidebarTitle":"Recraft API for AI agents","href":"/api-reference/agents"},{"title":"Use the Recraft API with Claude, ChatGPT, Cursor","sidebarTitle":"Use with AI tools","href":"/api-reference/ai-tools"},{"title":"Recraft API Clients and SDKs (OpenAI-Compatible)","sidebarTitle":"Clients and SDKs","href":"/api-reference/clients"}]},{"group":"Models","pages":[{"title":"Recraft API Models: Compare Prices and Use Cases","sidebarTitle":"All models","href":"/api-reference/models/overview"},{"title":"Recraft V4.1 Flash V2","tag":"New","href":"/api-reference/models/recraft-v4-1-flash-v2"},{"title":"Recraft V4 Styles API: Style-Consistent Images","sidebarTitle":"Recraft V4 Styles","href":"/api-reference/models/recraft-v4-styles"},{"title":"Recraft V4.1 API: Model IDs, Prices, and Examples","sidebarTitle":"Recraft V4.1","tag":"Default","href":"/api-reference/models/recraft-v4-1"},{"title":"Recraft V4 API: Model IDs, Prices, and Examples","sidebarTitle":"Recraft V4","href":"/api-reference/models/recraft-v4"},{"title":"Recraft V3 API: Model IDs, Prices, and Examples","sidebarTitle":"Recraft V3","href":"/api-reference/models/recraft-v3"},{"title":"Recraft V2 API: Model IDs, Prices, and Examples","sidebarTitle":"Recraft V2","href":"/api-reference/models/recraft-v2"}]},{"group":"Tools","pages":[{"title":"Vectorize Image API: Convert PNG or JPG to SVG","sidebarTitle":"Vectorize","href":"/api-reference/tools/vectorize"},{"title":"Background Removal API: Cut Out the Subject","sidebarTitle":"Remove background","href":"/api-reference/tools/remove-background"},{"title":"Erase Region API: Remove Objects from an Image","sidebarTitle":"Erase region","href":"/api-reference/tools/erase-region"},{"title":"Image Upscaling API: Crisp and Creative Upscale","sidebarTitle":"Upscale","href":"/api-reference/tools/upscale"},{"title":"Enhance Details API: Sharper Textures, V4.1 Pro","sidebarTitle":"Enhance details","href":"/api-reference/tools/enhance-details"},{"title":"Remix Image API: Variations without a Prompt","sidebarTitle":"Remix image","href":"/api-reference/tools/remix"},{"title":"Image-to-Image API: Transform Images by Prompt","sidebarTitle":"Image to image","href":"/api-reference/tools/image-to-image"},{"title":"Inpainting API: Regenerate Part of an Image","sidebarTitle":"Inpainting","href":"/api-reference/tools/inpainting"},{"title":"Outpainting API: Extend an Image's Borders","sidebarTitle":"Outpainting","href":"/api-reference/tools/outpainting"},{"title":"Replace Background API: New Backgrounds by Prompt","sidebarTitle":"Replace and generate background","href":"/api-reference/tools/background"},{"title":"Enhance Prompt API: Expand Short Image Prompts","sidebarTitle":"Enhance prompt","description":"Expand a short prompt into a richer description with visual context, style cues, and composition details for $0.01 per request.","href":"/api-reference/tools/enhance-prompt"}]},{"group":"Reference","pages":[{"title":"Recraft API Pricing: Cost per Image and Request","sidebarTitle":"Pricing","href":"/api-reference/pricing"},{"title":"Recraft API Examples: Generate, Edit, Vectorize","sidebarTitle":"Examples","description":"Ready-to-run Recraft API examples for generation, styles, editing, vectorizing, upscaling, and prompt enhancement.","href":"/api-reference/examples"},{"title":"Recraft API Endpoints and Parameters Reference","sidebarTitle":"Endpoints","href":"/api-reference/endpoints"},{"title":"Recraft API Errors: Status Codes and Retries","sidebarTitle":"Errors","href":"/api-reference/error-handling"},{"title":"Image Inputs and Results: Files, URLs, and Base64","sidebarTitle":"Image inputs and results","href":"/api-reference/image-inputs-and-results"},{"title":"Zero data retention","href":"/api-reference/zero-data-retention"},{"title":"Recraft API Styles: Brand-Consistent Images","sidebarTitle":"Styles","href":"/api-reference/styles"},{"title":"Recraft API Rate Limits, Sizes, and Prompt Length","sidebarTitle":"Limits and sizes","href":"/api-reference/appendix"},{"title":"Recraft API OpenAPI Specification","sidebarTitle":"OpenAPI","href":"/api-reference/swagger"}]}]},{"tab":"Recraft models","pages":[{"title":"Recraft models","href":"/recraft-models/introduction"}]},{"tab":"Recraft Studio","pages":[{"title":"Recraft Studio","href":"/recraft-studio/overview"}]},{"tab":"MCP","pages":[{"title":"MCP","href":"/mcp-reference/getting-started"}]},{"tab":"Trust and security","pages":[{"title":"Trust and security","href":"/trust-and-security/compliance-and-certifications"}]},{"tab":"Prompt engineering guide","pages":[{"title":"Prompt engineering guide","href":"/prompt-engineering-guide/introduction"}]},{"tab":"Support and FAQ","pages":[{"title":"Support and FAQ","href":"/support-and-faq/contact-support"}]}]},"basePath":"","title":"Recraft API Pricing: Cost per Image and Request - Recraft","deploymentId":"dpl_2Ja9WRbxdgSB12oQLm2PJEkKFtyF","buildId":"dpl_2Ja9WRbxdgSB12oQLm2PJEkKFtyF","dynamics":[],"chunks":[]}

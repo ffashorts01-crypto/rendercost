@@ -1,0 +1,30 @@
+---
+import Base from '../../layouts/Base.astro';
+import Faq from '../../components/Faq.astro';
+import { tools, toolUrl, hasFree, CHECKED, STATUS_LABEL, minPlanPrice, money } from '../../lib/data';
+const list = tools.filter((t) => t.subtype === 'avatar' && hasFree(t));
+const trials = tools.filter((t) => t.subtype === 'avatar' && !hasFree(t) && t.plans.some((p) => p.billing === 'trial'));
+const faq = [
+  { q: 'Is there a free AI avatar video tool without a watermark?', a: 'Among the avatar tools we track, the free plans we could verify carry a watermark or a small allowance; the quoted wording is in the table. A trial is not a free plan, so trials are listed separately.' },
+  { q: 'What is the difference between a free plan and a free trial?', a: 'A free plan has no end date. A trial expires, for example after 14 days. We list them separately and quote each vendor’s own wording.' },
+];
+const w = (e: string) => /watermark/i.test(e);
+---
+<Base title={`Free AI avatar video tools (${CHECKED.slice(0,4)}): free plans, trials and watermarks`} description={`Which AI avatar video tools publish a free plan or a free trial, with the vendor’s own wording on watermarks and limits. Checked ${CHECKED}.`} crumbs={[{ name: 'AI Video', href: '/ai-video/' }, { name: 'Free avatar video', href: '/ai-video/free-avatar-video/' }]} ogSlug="video" dateModified={CHECKED}
+  jsonld={[{ '@context': 'https://schema.org', '@type': 'FAQPage', mainEntity: faq.map((f) => ({ '@type': 'Question', name: f.q, acceptedAnswer: { '@type': 'Answer', text: f.a } })) }]}>
+  <h1>Free AI avatar video tools</h1>
+  <p class="lead">Avatar video tools turn a script into a presenter video. Their free tiers are small and almost always watermarked. This page quotes each vendor’s own wording, checked {CHECKED}, and separates permanent free plans from time-limited trials.</p>
+  <h2>Free plans</h2>
+  <div class="scroll"><table><thead><tr><th scope="col">Tool</th><th scope="col">Data</th><th scope="col">What the free plan page says</th><th scope="col" class="num">Cheapest paid plan</th></tr></thead>
+    <tbody>{list.map((t) => { const f = t.plans.find((p) => p.price === 0 && p.billing !== 'trial')!; const mp = minPlanPrice(t); return (
+      <tr><td><a href={toolUrl(t)}>{t.name}</a></td><td><span class={`badge b-${t.status}`}>{STATUS_LABEL[t.status]}</span></td><td class="mut">“{f.evidence}”{w(f.evidence || '') && <span class="badge b-promo">Watermark</span>}</td><td class="num">{mp ? money(mp) + '/mo' : '—'}</td></tr>); })}</tbody></table></div>
+  {trials.length > 0 && <>
+    <h2>Free trials (time-limited)</h2>
+    <div class="scroll"><table><thead><tr><th scope="col">Tool</th><th scope="col">What the page says</th></tr></thead>
+      <tbody>{trials.map((t) => { const f = t.plans.find((p) => p.billing === 'trial')!; return <tr><td><a href={toolUrl(t)}>{t.name}</a></td><td class="mut">“{f.evidence}”</td></tr>; })}</tbody></table></div>
+  </>}
+  <p class="mut">A free plan is not the same as “no watermark” or “commercial use allowed.” Read the vendor’s license wording before you publish anything.</p>
+  <h2>Related</h2>
+  <ul><li><a href="/ai-video/avatars/">All AI avatar tools</a></li><li><a href="/ai-video/free/">Free AI video generators</a></li><li><a href="/ai-video/cheapest-avatar/">Cheapest AI avatar video</a></li></ul>
+  <Faq items={faq} />
+</Base>

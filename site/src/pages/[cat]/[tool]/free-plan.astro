@@ -1,0 +1,63 @@
+---
+import Base from '../../../layouts/Base.astro';
+import Faq from '../../../components/Faq.astro';
+import Icon from '../../../components/Icon.astro';
+import { tools, CAT, SUB, toolById, toolUrl, altUrl, hasAltPage, altThin, minPlanPrice, money, VS_PAIRS, vsSlug, vsThin } from '../../../lib/data';
+import { freePages, freePageUrl, freeFor, FLAG_LABEL, FREE_CHECKED, type FreeEntry } from '../../../lib/free';
+import { monthYear, fit, faqLd } from '../../../lib/seo';
+import { pricedService, priceOffer } from '../../../lib/schema';
+export function getStaticPaths() {
+  return freePages.map((e) => { const t = toolById(e.id)!; return { params: { cat: CAT[t.category].slug, tool: t.id }, props: { e } }; });
+}
+const { e } = Astro.props as { e: FreeEntry };
+const t = toolById(e.id)!; const cat = CAT[t.category];
+const my = monthYear(e.checked_at);
+const title = fit(60, `${e.name} Free Plan Limits (${my})`, `${t.name} Free Plan Limits (${my})`, `${t.name} Free Plan (${my})`);
+const mp = minPlanPrice(t);
+const verb = (k: 'watermark' | 'commercial' | 'card') => { const f = e[k]; return f.v === 'n/s' ? 'not stated on the official page' : (FLAG_LABEL[k][f.v] + (f.t ? ' (' + f.t + ')' : '')).replace(/\.$/, ''); };
+const answer = `The ${e.name} free plan (${e.plan_name}, ${e.price_text}) includes: ${e.allowance}`.replace(/\.$/, '') + `. Watermark: ${verb('watermark')}. Commercial use: ${verb('commercial')}. Credit card: ${verb('card')}.`;
+const description = fit(155, `${e.name} free plan, ${my}: ${(e.allowance || '').split(/;|\. /)[0]}. Watermark, commercial use and card terms from the official page.`, `${e.name} free plan limits, ${my}: what you get, watermark and commercial use, with source and check date.`);
+const stated = (k: 'watermark' | 'commercial' | 'card') => e[k].v !== 'n/s';
+const faq: { q: string; a: string }[] = [
+  { q: `What are the ${e.name} free plan limits?`, a: `${e.allowance.replace(/\.$/, '')}. Official page checked ${e.checked_at}.` + (e.other.length ? ' ' + e.other.join(' ') : '') },
+  { q: `Does the ${e.name} free plan have a watermark?`, a: e.watermark.v === 'n/s' ? `The official pricing page does not say, so we do not claim either way.` : `${FLAG_LABEL.watermark[e.watermark.v]}. ${e.watermark.t}`.trim() },
+  { q: `Can I use ${e.name} free plan output commercially?`, a: e.commercial.v === 'n/s' ? `The official pricing page does not state this, so we do not claim either way. Check ${e.name}'s terms before you publish free output commercially.` : `${FLAG_LABEL.commercial[e.commercial.v]}. ${e.commercial.t}`.trim() },
+  { q: `Do I need a credit card for the ${e.name} free plan?`, a: e.card.v === 'n/s' ? `The official pricing page does not state this, so we do not claim either way.` : `${FLAG_LABEL.card[e.card.v]}. ${e.card.t}`.trim() },
+];
+if (mp) faq.push({ q: `How much is ${e.name} after the free plan?`, a: `Paid plans on our price table start at ${money(mp)} per month (annual-billing equivalents included). See the full ${t.name} plan table, cost per unit and sources on the pricing page.` });
+const peers = freeFor(e.category).filter((x) => x.page && x.id !== e.id && x.categories.includes(e.category)).slice(0, 6);
+const vs = VS_PAIRS.filter(([a, b]) => a === t.id || b === t.id).filter(([a, b]) => !vsThin(toolById(a)!, toolById(b)!));
+const sources = [{ url: e.source_url, label: 'Official pricing page', checked_at: e.checked_at }, ...e.extra_sources.map((x) => ({ url: x.url, label: x.label, checked_at: x.checked_at }))];
+const jsonld: any[] = [faqLd(faq), pricedService({ name: `${e.name} free plan`, description: `${e.name} free plan limits, watermark, commercial-use and card terms, copied from the official page (checked ${e.checked_at}).`, pagePath: freePageUrl(e), category: SUB[t.subtype], serviceType: `${SUB[t.subtype]} free plan`, provider: { name: t.name, url: t.website }, vendorUrl: t.website, offers: [priceOffer({ name: e.plan_name || 'Free', price: 0, currency: 'USD', url: e.source_url })] })];
+const catHub = cat.slug + '/free/';
+---
+<Base title={title} description={description} jsonld={jsonld} crumbs={[{ name: cat.name, href: `/${cat.slug}/` }, { name: 'Free plans', href: `/${catHub}` }, { name: `${t.name} free plan`, href: freePageUrl(e) }]} ogSlug={t.id} dateModified={e.checked_at}>
+  <h1>{e.name} free plan: limits, watermark and commercial use</h1>
+  <div class="chips"><span class="chip"><Icon name="cal" size={12} />Checked {e.checked_at}</span><span class="chip">{SUB[t.subtype]}</span></div>
+  <p class="answer"><strong>Quick answer:</strong> {answer} <span class="mut">Source: <a href={e.source_url} rel="nofollow noopener" target="_blank">official page</a>.</span></p>
+  <div class="scroll"><table>
+    <tbody>
+      <tr><th scope="row">Plan</th><td>{e.plan_name} · {e.price_text}</td></tr>
+      <tr><th scope="row">What you get</th><td>{e.allowance}</td></tr>
+      <tr><th scope="row">Watermark</th><td>{FLAG_LABEL.watermark[e.watermark.v]}{e.watermark.t && <span class="sub">{e.watermark.t}</span>}</td></tr>
+      <tr><th scope="row">Commercial use</th><td>{FLAG_LABEL.commercial[e.commercial.v]}{e.commercial.t && <span class="sub">{e.commercial.t}</span>}</td></tr>
+      <tr><th scope="row">Credit card</th><td>{FLAG_LABEL.card[e.card.v]}{e.card.t && <span class="sub">{e.card.t}</span>}</td></tr>
+      {e.other.map((o) => <tr><th scope="row">Also stated</th><td>{o}</td></tr>)}
+      <tr><th scope="row">Official wording</th><td class="mut">“{e.quote}”</td></tr>
+    </tbody>
+  </table></div>
+  <p class="mut">“Not stated” means the official page does not say. We never fill gaps from third-party sites or memory.</p>
+  <p><a class="btn btn-ghost" href={toolUrl(t)}>{t.name} full pricing and cost per unit <Icon name="arrow" size={16} /></a> <a class="btn btn-ghost" href={e.source_url} rel="nofollow noopener" target="_blank">Official page <Icon name="ext" size={16} /></a></p>
+  <Faq items={faq} />
+  <h2>Sources</h2>
+  <ul>{sources.map((s) => <li><a href={s.url} rel="nofollow noopener" target="_blank">{s.label}</a> <span class="mut">checked {s.checked_at}</span></li>)}</ul>
+  <h2>Related pages</h2>
+  <ul class="related-links">
+    <li><a href={toolUrl(t)}>{t.name} pricing</a></li>
+    {vs.map(([a, b]) => { const o = toolById(a === t.id ? b : a)!; return <li><a href={`/${cat.slug}/${vsSlug(a, b)}/`}>{t.name} vs {o.name} pricing</a></li>; })}
+    {hasAltPage(t) && !altThin(t) && <li><a href={altUrl(t)}>{t.name} alternatives</a></li>}
+    <li><a href={`/${catHub}`}>{cat.slug === 'ai-voice' ? 'Free text to speech and AI voice generators' : cat.slug === 'ai-video' ? 'Free AI video generators' : 'Free AI image generators'}</a></li>
+    {peers.map((p) => <li><a href={freePageUrl(p)}>{p.name} free plan limits</a></li>)}
+    <li><a href="/deals/">AI tool deals and promo deadlines</a></li>
+  </ul>
+</Base>

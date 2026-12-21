@@ -1,0 +1,178 @@
+---
+import Base from '../../layouts/Base.astro';
+import Faq from '../../components/Faq.astro';
+import Icon from '../../components/Icon.astro';
+import { articleBySlug } from '../../lib/articles';
+import { toolById, toolUrl, type Tool } from '../../lib/data';
+
+/* Cost question answered from data/tools.json (official pages, checked on each row's checked_at).
+   The build fails if a plan price, credit allowance or rate changes, disappears, or its tool goes under review / partial.
+   Every figure below matched the official page again on RE_CHECKED (page captures in notes/article-2026-12-18/).
+   Figures not stored in data/ (allowances in tracks, download caps, licence labels, Udio's disabled downloads,
+   Eleven Music's 5-minute limit and Starter+ licensing, Mubert's 10/25/60-minute track limits) were read on RE_CHECKED
+   from the official pages cited below. */
+const a = articleBySlug('ai-music-generation-cost-100-tracks');
+const RE_CHECKED = '2026-12-18';
+const N = 100;
+const need = <T,>(x: T | undefined | null, what: string): T => { if (x === undefined || x === null) throw new Error(`music article: missing ${what}`); return x; };
+const tool = (id: string): Tool => {
+  const t = need(toolById(id), id);
+  if (t.under_review || t.status !== 'verified') throw new Error(`music article: ${id} is ${t.under_review ? 'under review' : t.status}`);
+  return t;
+};
+const plan = (tid: string, pid: string, price: number, credits?: number) => {
+  const p: any = need(tool(tid).plans.find((x: any) => x.id === pid), `${tid}/${pid}`);
+  if (p.under_review) throw new Error(`music article: ${tid}/${pid} is under review`);
+  if (p.price !== price || (credits !== undefined && p.credits_per_month !== credits)) throw new Error(`music article: ${tid}/${pid} is ${p.price} / ${p.credits_per_month} credits, page showed ${price} on ${RE_CHECKED}`);
+  return p;
+};
+const suno = tool('suno'), udio = tool('udio'), sa = tool('stable-audio'), mu = tool('mubert'), em = tool('eleven-music');
+const SUNO = 'https://suno.com/pricing', UDIO = 'https://www.udio.com/pricing', UDIO_HELP = 'https://help.udio.com/en/articles/10739134-credits-and-credit-limits';
+const UDIO_UMG = 'https://help.udio.com/en/articles/12683565-changes-associated-with-the-universal-music-group-umg-partnership';
+const SA = 'https://stableaudio.com/pricing', MU = 'https://mubert.com/render/pricing', ELAPI = 'https://elevenlabs.io/pricing/api';
+
+// Plan prices (monthly and annual billing), checked against data/tools.json.
+const P = {
+  sunoProM: plan('suno', 'pro_m', 10, 2500), sunoProA: plan('suno', 'pro_a', 8, 2500),
+  sunoPremM: plan('suno', 'premier_m', 30, 10000), sunoPremA: plan('suno', 'premier_a', 24, 10000),
+  sunoPlatM: plan('suno', 'platinum_m', 120, 15000), sunoPlatA: plan('suno', 'platinum_a', 100, 15000),
+  udioStdM: plan('udio', 'standard_m', 10, 2400), udioStdA: plan('udio', 'standard_a', 8, 2400),
+  udioProM: plan('udio', 'pro_m', 30, 6000), udioProA: plan('udio', 'pro_a', 24, 6000),
+  saSolo: plan('stable-audio', 'solo', 12, 660), saSession: plan('stable-audio', 'session', 30, 1800),
+  muCreatorM: plan('mubert', 'creator_m', 14), muCreatorA: plan('mubert', 'creator_a', 11.67),
+  muProM: plan('mubert', 'pro_m', 39), muProA: plan('mubert', 'pro_a', 32.49),
+  muUltraM: plan('mubert', 'ultra_m', 89), muUltraA: plan('mubert', 'ultra_a', 62.5),
+};
+// Udio: 2 credits per 130-second song (help center, in data).
+const udioSong = need(udio.rates.find((r) => r.id === 'song130'), 'udio/song130');
+if (udioSong.credits !== 2) throw new Error('music article: Udio credits per song changed');
+const UDIO_CR = udioSong.credits!;
+// Eleven Music API: $0.15 per minute of generated music.
+const emRate = need(em.rates.find((r) => r.id === 'music_min'), 'eleven-music/music_min');
+if (emRate.money !== 0.15 || emRate.per !== 'minute') throw new Error('music article: Eleven Music rate changed');
+const EM_MIN = emRate.money!;
+
+// Allowances stated by the vendors (read on RE_CHECKED).
+const UDIO_STD_SONGS = P.udioStdM.credits_per_month / UDIO_CR;      // 1,200
+const UDIO_PRO_SONGS = P.udioProM.credits_per_month / UDIO_CR;      // 3,000
+const UDIO_SONGS_100 = N * UDIO_CR;                                  // 200 credits
+const SA_SOLO_MIX = 165, SA_SOLO_MULTI = 110, SA_SESSION_MULTI = 300;
+const MU_CREATOR_TRACKS = 100, MU_CREATOR_DL = 50, MU_PRO_TRACKS = 500;
+const SUNO_DL = { pro: 20, premier: 60, platinum: 120 };
+const TRACK_SECONDS = 130;                                          // Udio's full-length song, "about 2 minutes"
+const TRACK_MIN = TRACK_SECONDS / 60;
+const emTrack = EM_MIN * TRACK_MIN, em100 = emTrack * N;
+const EM_MAX_MIN = 5;
+
+type Row = { t: Tool; name: string; m: number; ann: number | null; allowance: string; dl: string; rights: string; note?: string; checked: string };
+const gen: Row[] = [
+  { t: udio, name: 'Udio Standard', m: P.udioStdM.price, ann: P.udioStdA.price, allowance: `${UDIO_STD_SONGS.toLocaleString('en-US')} songs of 130 s (${P.udioStdM.credits_per_month.toLocaleString('en-US')} credits ÷ ${UDIO_CR})`, dl: 'Downloads disabled', rights: 'Not stated on the pricing page', note: 'Generation only', checked: P.udioStdM.checked_at },
+  { t: sa, name: 'Stable Audio Solo', m: P.saSolo.price, ann: null, allowance: `About ${SA_SOLO_MIX} full-mix generations (vendor estimate), up to 6 minutes`, dl: 'Unlimited', rights: 'Commercial license', checked: P.saSolo.checked_at },
+  { t: mu, name: 'Mubert Creator', m: P.muCreatorM.price, ann: P.muCreatorA.price, allowance: `${MU_CREATOR_TRACKS} tracks, up to 10 minutes`, dl: `${MU_CREATOR_DL} a month`, rights: 'Non-commercial', checked: P.muCreatorM.checked_at },
+].sort((x, y) => x.m - y.m);
+
+type Dl = { t: Tool; name: string; m: number; ann: number | null; why: string; rights: string };
+const dls: Dl[] = [
+  { t: sa, name: 'Stable Audio Solo', m: P.saSolo.price, ann: null, why: `About ${SA_SOLO_MIX} full-mix generations, unlimited downloads`, rights: 'Commercial license' },
+  { t: mu, name: 'Mubert Pro', m: P.muProM.price, ann: P.muProA.price, why: `${MU_PRO_TRACKS} tracks, unlimited downloads (Creator allows only ${MU_CREATOR_DL} downloads)`, rights: 'Monetized content & ads' },
+  { t: suno, name: 'Suno Platinum', m: P.sunoPlatM.price, ann: P.sunoPlatA.price, why: `${SUNO_DL.platinum} song downloads a month (Pro ${SUNO_DL.pro}, Premier ${SUNO_DL.premier})`, rights: 'Commercial use rights' },
+].sort((x, y) => x.m - y.m);
+
+const fmt = (v: number) => '$' + v.toLocaleString('en-US', { minimumFractionDigits: 2, maximumFractionDigits: 2 });
+const fmtA = (v: number | null) => (v === null ? '—' : fmt(v));
+const n = (v: number) => v.toLocaleString('en-US');
+const dates = [...new Set(gen.map((r) => r.checked).concat([emRate.checked_at]))].sort();
+const cheapGen = gen[0], cheapDl = dls[0];
+
+const faq = [
+  { q: 'What is the cheapest way to generate 100 AI music tracks a month?', a: `For generation alone, Udio Standard at ${fmt(P.udioStdM.price)} a month (${fmt(P.udioStdA.price)} billed annually) covers 100 songs of 130 seconds, which use ${UDIO_SONGS_100} of its ${n(P.udioStdM.credits_per_month)} monthly credits. But Udio's help center says downloading audio, video and stems is disabled, so if you need files, Stable Audio Solo at ${fmt(P.saSolo.price)} a month is the cheapest plan that covers about ${SA_SOLO_MIX} full-mix generations with unlimited downloads and a commercial license.` },
+  { q: 'How much do 100 AI music tracks cost on the Eleven Music API?', a: `Eleven Music is ${fmt(EM_MIN)} per minute of generated music. If every track is ${TRACK_SECONDS} seconds (${TRACK_MIN.toFixed(3)} minutes), one track costs ${fmt(emTrack)} and 100 tracks cost ${fmt(em100)}, with no subscription. Each generation can be up to ${EM_MAX_MIN} minutes long.` },
+  { q: 'Why is Suno more expensive for 100 downloadable songs?', a: `Suno's paid plans cap downloads: ${SUNO_DL.pro} songs a month on Pro, ${SUNO_DL.premier} on Premier and ${SUNO_DL.platinum} on Platinum. Getting 100 downloadable songs in one month needs Platinum, at ${fmt(P.sunoPlatM.price)} a month or ${fmt(P.sunoPlatA.price)} a month billed annually.` },
+];
+const ld = [{ '@context': 'https://schema.org', '@type': 'Article', headline: a.title, description: a.description, datePublished: a.date_published, dateModified: a.date_modified, inLanguage: 'en', author: { '@type': 'Organization', name: 'RenderCost' }, publisher: { '@type': 'Organization', name: 'RenderCost' }, mainEntityOfPage: new URL(`/articles/${a.slug}/`, Astro.site).href, citation: [UDIO, UDIO_HELP, UDIO_UMG, SA, MU, SUNO, ELAPI] },
+  { '@context': 'https://schema.org', '@type': 'FAQPage', mainEntity: faq.map((f) => ({ '@type': 'Question', name: f.q, acceptedAnswer: { '@type': 'Answer', text: f.a } })) }];
+const ext = { rel: 'nofollow noopener', target: '_blank' };
+---
+<Base title={a.title} description={a.description} crumbs={[{ name: 'Articles', href: '/articles/' }, { name: 'AI music generation cost for 100 tracks', href: `/articles/${a.slug}/` }]} ogSlug={`article-${a.slug}`} ogType="article" datePublished={a.date_published} dateModified={a.date_modified} jsonld={ld}>
+  <h1>{a.h1}</h1>
+  <div class="chips"><span class="chip"><Icon name="cal" size={12} />Published {a.date_published}</span><span class="chip">Prices in our data checked {dates.join(', ')}</span><span class="chip">Re-checked on official pages {RE_CHECKED}</span><span class="chip">Cost question</span></div>
+  <p class="lead">AI music tools mostly sell monthly plans with a credit or track allowance, and they count different things: songs generated, tracks generated, or songs downloaded. That makes “cost per song” hard to compare. Below we price one concrete job, 100 tracks in a month, on Udio, Stable Audio, Mubert, Suno and the Eleven Music API, using only the vendors’ official pages, and we separate generating tracks from being able to download them.</p>
+
+  <h2>Short answer</h2>
+  <p>For generating 100 tracks, the cheapest paid plan is <a href={toolUrl(udio)}>Udio</a> Standard at <strong>{fmt(P.udioStdM.price)} a month</strong> ({fmt(P.udioStdA.price)} billed annually): 100 songs of 130 seconds use {UDIO_SONGS_100} of its {n(P.udioStdM.credits_per_month)} credits. The catch is that Udio’s help center says downloading audio, video and stems is disabled. If you need files you can use in a video, podcast or game, the cheapest plan that covers 100 tracks with downloads is <a href={toolUrl(sa)}>Stable Audio</a> Solo at <strong>{fmt(P.saSolo.price)} a month</strong> (about {SA_SOLO_MIX} full-mix generations, unlimited downloads, commercial license). On the <a href={toolUrl(em)}>Eleven Music API</a>, 100 tracks of {TRACK_SECONDS} seconds cost <strong>{fmt(em100)}</strong> pay as you go.</p>
+
+  <h2>Formula and assumptions</h2>
+  <p><strong>Formula:</strong> monthly cost = the price of the cheapest plan whose monthly allowance covers 100 tracks. For credit plans, tracks covered = monthly credits ÷ credits per track. For the API, cost = 100 × track length in minutes × price per minute.</p>
+  <ul>
+    <li>100 tracks in one calendar month, one generation per track. Extra takes and discarded versions use credits too, so real usage is higher if you iterate.</li>
+    <li>List prices in USD, no taxes. Annual prices are the monthly equivalent when billed for a year.</li>
+    <li>Where a vendor gives its own estimate of generations per month (“about 165”), we use that figure and mark it as the vendor’s estimate.</li>
+    <li>For the API we use Udio’s full-length song, {TRACK_SECONDS} seconds (“about 2 minutes”), as the track length, because the other plans do not tie their allowance to one length.</li>
+  </ul>
+
+  <h2>Generating 100 tracks: cheapest plan per tool</h2>
+  <p>Suno is not in this table: its pricing page lists song credits per plan (2,500 on Pro) but does not say how many credits one song uses, so we cannot tell which plan covers 100 generated songs. Its download caps are covered below.</p>
+  <div class="scroll"><table><thead><tr><th scope="col">Plan</th><th scope="col" class="num">Monthly billing</th><th scope="col" class="num">Annual billing</th><th scope="col">Monthly allowance</th><th scope="col">Downloads</th><th scope="col">Rights on this plan</th></tr></thead><tbody>
+    {gen.map((r) => <tr><td><a href={toolUrl(r.t)}>{r.name}</a>{r.note && <><br /><span class="mut">{r.note}</span></>}</td><td class="num"><span class="val">{fmt(r.m)}</span></td><td class="num">{fmtA(r.ann)}</td><td>{r.allowance}</td><td>{r.dl}</td><td>{r.rights}</td></tr>)}
+    <tr><td><a href={toolUrl(em)}>Eleven Music API</a><br /><span class="mut">Pay as you go</span></td><td class="num"><span class="val">{fmt(em100)}</span></td><td class="num">—</td><td>No allowance: {fmt(EM_MIN)} per minute × {TRACK_MIN.toFixed(3)} min × 100</td><td>Files via API</td><td>Commercial use licensing on Starter+ plans</td></tr>
+  </tbody></table></div>
+  <p class="mut">Sources: <a href={UDIO} {...ext}>Udio pricing</a>, <a href={UDIO_HELP} {...ext}>Udio credits help</a>, <a href={SA} {...ext}>Stable Audio pricing</a>, <a href={MU} {...ext}>Mubert pricing</a>, <a href={SUNO} {...ext}>Suno pricing</a>, <a href={ELAPI} {...ext}>ElevenLabs API pricing</a>. Plan prices are from our dataset (checked {dates.join(', ')}) and matched the official pages again on {RE_CHECKED}.</p>
+
+  <h2>Downloading changes the ranking</h2>
+  <p>A generated track is only useful outside the app if you can download it. The vendors set very different download rules:</p>
+  <ul>
+    <li><strong>Udio:</strong> its help center article on the Universal Music Group partnership (dated February 17, 2026) says “downloading of audio, video, and stems has been disabled”. Udio is the cheapest way to generate songs, but not a source of audio files (<a href={UDIO_UMG} {...ext}>Udio help center</a>).</li>
+    <li><strong>Mubert:</strong> Creator generates {MU_CREATOR_TRACKS} tracks but allows only {MU_CREATOR_DL} downloads a month, so 100 downloadable tracks need Pro ({MU_PRO_TRACKS} tracks, unlimited downloads) at {fmt(P.muProM.price)} a month ({fmt(P.muProA.price)} billed annually).</li>
+    <li><strong>Suno:</strong> paid plans include {SUNO_DL.pro} (Pro), {SUNO_DL.premier} (Premier) or {SUNO_DL.platinum} (Platinum) song downloads a month. Premier at {fmt(P.sunoPremM.price)} covers only {SUNO_DL.premier}, so 100 downloads need Platinum at {fmt(P.sunoPlatM.price)} a month ({fmt(P.sunoPlatA.price)} billed annually). Suno lets paid users buy additional downloads.</li>
+    <li><strong>Stable Audio:</strong> every plan, including Free, lists unlimited downloads.</li>
+  </ul>
+  <div class="scroll"><table><thead><tr><th scope="col">Cheapest plan for 100 downloadable tracks</th><th scope="col" class="num">Monthly billing</th><th scope="col" class="num">Annual billing</th><th scope="col">Why this plan</th><th scope="col">Rights on this plan</th></tr></thead><tbody>
+    {dls.map((r) => <tr><td><a href={toolUrl(r.t)}>{r.name}</a></td><td class="num"><span class="val">{fmt(r.m)}</span></td><td class="num">{fmtA(r.ann)}</td><td>{r.why}</td><td>{r.rights}</td></tr>)}
+  </tbody></table></div>
+  <p>Udio is left out of this table because downloads are disabled. With downloads counted, Stable Audio Solo is {fmt(dls[1].m - cheapDl.m)} a month cheaper than the next option, and Suno Platinum costs {(P.sunoPlatM.price / cheapDl.m).toFixed(0)}× as much as Stable Audio Solo.</p>
+
+  <h2>Licences: commercial use is not the same on every plan</h2>
+  <ul>
+    <li><strong>Stable Audio</strong> lists a commercial license on every plan, including Free, and says you own what you create. Companies making over $1M a year are asked to contact Stability about an enterprise license.</li>
+    <li><strong>Suno</strong> includes commercial use rights on every paid plan; its Free plan has no commercial rights and no monthly song downloads.</li>
+    <li><strong>Mubert</strong> Creator is non-commercial. Pro covers monetized content and ads, and Ultra covers client work, apps and games. Mubert says its tracks cannot be sold, published on streaming platforms, registered in Content ID or distributed through stock libraries.</li>
+    <li><strong>Eleven Music</strong> lists commercial use licensing on Starter+ plans.</li>
+  </ul>
+  <p>So for monetized videos, Mubert’s {fmt(P.muCreatorM.price)} Creator plan does not qualify; the commercial Mubert option for 100 tracks is Pro. Stable Audio Solo includes a commercial license at {fmt(P.saSolo.price)}.</p>
+
+  <h2>Paying per minute: the Eleven Music API</h2>
+  <p>Eleven Music is billed per minute of generated music at {fmt(EM_MIN)}, plus {fmt(1.5)} per finetune. The cost therefore depends on track length:</p>
+  <div class="scroll"><table><thead><tr><th scope="col">Track length</th><th scope="col" class="num">Per track</th><th scope="col" class="num">100 tracks</th></tr></thead><tbody>
+    <tr><td>{TRACK_SECONDS} seconds (Udio’s full-length song)</td><td class="num">{fmt(emTrack)}</td><td class="num"><span class="val">{fmt(em100)}</span></td></tr>
+    <tr><td>{EM_MAX_MIN} minutes (Eleven Music’s duration limit per generation)</td><td class="num">{fmt(EM_MIN * EM_MAX_MIN)}</td><td class="num"><span class="val">{fmt(EM_MIN * EM_MAX_MIN * N)}</span></td></tr>
+  </tbody></table></div>
+  <p>At {fmt(em100)} for {TRACK_SECONDS}-second tracks, the API costs more than the cheapest subscriptions for 100 tracks, but you pay only for what you generate and there is no monthly plan to keep. It suits apps and automated pipelines that call music generation from code.</p>
+
+  <h2>Track length limits</h2>
+  <ul>
+    <li><strong>Udio:</strong> full-length songs are 130 seconds (2:10); 32-second songs cost 1 credit each.</li>
+    <li><strong>Stable Audio:</strong> Solo generations can be any length up to 6 minutes.</li>
+    <li><strong>Mubert:</strong> up to 10 minutes on Creator, 25 on Pro and 60 on Ultra.</li>
+    <li><strong>Eleven Music:</strong> 5 minute duration limit per generation.</li>
+  </ul>
+
+  <h2>Free plans for testing</h2>
+  <ul>
+    <li><strong>Suno Free:</strong> 50 song credits per day, no monthly song downloads, no commercial rights.</li>
+    <li><strong>Udio Free:</strong> 10 credits per day and 100 credits per month, at most 3 full-length songs a day.</li>
+    <li><strong>Stable Audio Free:</strong> 50 credits a month, about 12 full-mix generations, commercial license.</li>
+    <li><strong>Mubert Ambassador:</strong> free, 25 tracks and 5 MP3 downloads a month, non-commercial.</li>
+  </ul>
+  <p>None of the free plans covers 100 tracks a month.</p>
+
+  <h2>What this does not include</h2>
+  <ul>
+    <li>Extra takes: every discarded generation uses credits, so plan for more than 100 generations if you iterate.</li>
+    <li>Top-ups and add-on credits, enterprise deals and taxes.</li>
+    <li>Promotional prices. Mubert’s page advertises a Christmas sale on December 24 only; we use list prices.</li>
+    <li>Sound quality or style, which we do not score.</li>
+  </ul>
+  <p>Related: <a href="/ai-music/cheapest/">cheapest AI music generator</a>, <a href="/ai-music/">AI music generator pricing</a>, <a href="/cheapest-ai-for/background-music/">cheapest AI music for video background music</a> (20 tracks a month), <a href="/ai-music/suno-vs-udio/">Suno vs Udio</a>, <a href="/ai-music/mubert-vs-stable-audio/">Mubert vs Stable Audio</a>, <a href="/ai-music/stable-audio-vs-udio/">Stable Audio vs Udio</a>. Vendor pages: <a href={toolUrl(udio)}>Udio</a>, <a href={toolUrl(sa)}>Stable Audio</a>, <a href={toolUrl(mu)}>Mubert</a>, <a href={toolUrl(suno)}>Suno</a>, <a href={toolUrl(em)}>Eleven Music</a>. Data rules: <a href="/methodology/">methodology</a>.</p>
+
+  <Faq items={faq} />
+</Base>

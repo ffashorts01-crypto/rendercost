@@ -1,0 +1,216 @@
+Tripo Developers — AI 3D Generation API 
+ Docs Models Pricing MCP & CLI Developers Blog Cookbook Showcase Collaboration Program Events 
+ EN 
+ Sign up 
+ 3D Generation API
+ Build End-to-End 
+AI 3D Workflows
+with Tripo API
+ Power 3D generation, processing, rigging, and animation 
+with a single API.
+ Get Started 
+ Get Started 
+ POST /v3/generation/text-to-model 200 OK 
+ import requests
+url = "https://openapi.tripo3d.ai/v3/generation/text-to-model" 
+headers = {
+ "Content-Type" : "application/json" ,
+ "Authorization" : "Bearer {api_key}" 
+}
+payload = {
+ "prompt" : "A cat wearing a spacesuit" ,
+ "model" : "v3.5-20261108" ,
+ "texture" : True ,
+ "pbr" : True ,
+ "texture_quality" : "detailed" 
+} 
+ One prompt to connect your Agent to Tripo
+ AI Agent install Recommended Manual install 
+ Let your AI Agent handle the install
+ Copy the prompt into Codex, Claude Code or Cursor — CLI install, sign-in and environment checks all happen automatically. Beginner-friendly — no coding skills required.
+ Please install Tripo CLI and sign me in: check that Node.js is 20 or later, then run npm install -g tripo-cli . Next run tripo login --region ov --no-wait , send me the URL and code it prints, and after I reply “authorized”, run the same command again. Finally run tripo doctor to check the setup and tripo docs --llm to read the full usage guide. Never ask me to paste an API key into the chat. Copy 
+ View the full documentation guide See setup for every AI tool 
+ Any Image. Any Prompt. Instant 3D.
+ From generation to post-processing, every step has an endpoint you can compose into your workflow.
+ Text to 3D Image to 3D Multi-Views to 3D AI Texture Auto Segmentation Retopology Auto Rig & Animations 
+ Text to 3D
+ Generate high-quality 3D assets from a single text prompt in seconds.
+ Production-ready mesh in seconds
+ Full PBR materials included
+ Fine-grained face limit control
+ Get Started View Docs 
+ text_to_3d.py Copy 
+ import requests
+url = "https://openapi.tripo3d.ai/v3/generation/text-to-model" 
+headers = {
+ "Content-Type" : "application/json" ,
+ "Authorization" : "Bearer {api_key}" 
+}
+payload = {
+ "prompt" : "A cat wearing a spacesuit" ,
+ "model" : "v3.5-20261108" ,
+ "texture" : True ,
+ "pbr" : True ,
+ "texture_quality" : "detailed" 
+}
+response = requests.post(url, headers=headers, json=payload)
+print(response.json()) 
+ Experiment With the Latest Models
+ Explore our latest models, optimized for different workflows and use cases.
+ Tripo H3.5
+ Designed to maximize visual accuracy and structural precision 
+ Tripo P2.0
+ Native quad topology built for games and real-time pipelines 
+ AI Texture
+ Extreme photoreal fidelity with true 8K quality 
+ Segmentation V2
+ Precise part segmentation for editing 
+ Tripo H3.5
+ Designed to maximize visual accuracy and structural precision 
+ Tripo P2.0
+ Native quad topology built for games and real-time pipelines 
+ AI Texture
+ Extreme photoreal fidelity with true 8K quality 
+ Segmentation V2
+ Precise part segmentation for editing 
+ Tripo H3.5
+ Designed to maximize visual accuracy and structural precision 
+ Tripo P2.0
+ Native quad topology built for games and real-time pipelines 
+ AI Texture
+ Extreme photoreal fidelity with true 8K quality 
+ Segmentation V2
+ Precise part segmentation for editing 
+ Tripo H3.5
+ Designed to maximize visual accuracy and structural precision 
+ Tripo P2.0
+ Native quad topology built for games and real-time pipelines 
+ AI Texture
+ Extreme photoreal fidelity with true 8K quality 
+ Segmentation V2
+ Precise part segmentation for editing 
+ Tripo H3.5
+ Designed to maximize visual accuracy and structural precision 
+ Tripo P2.0
+ Native quad topology built for games and real-time pipelines 
+ AI Texture
+ Extreme photoreal fidelity with true 8K quality 
+ Segmentation V2
+ Precise part segmentation for editing 
+ Use Cases Powered by Tripo
+ From game assets to flexible manufacturing — see how teams put one API to work across industries.
+ Gaming
+ Rapidly generate high-quality 3D assets at scale
+ Film & Animation
+ Bring cinematic characters and scenes to life
+ 3D Printing
+ Create and Customize print-ready models in minutes
+ Product Design
+ Prototype and iterate product concepts faster
+ Architecture & Interior
+ Transform concepts into spatial 3D visualizations
+ AR & VR
+ Instantly create 3D assets for immersive experiences
+ Built for Production
+ Not just models — a full infrastructure stack that runs reliably in production.
+ Concurrency & Rate Limits
+ Independent concurrency quotas for each task type, so peak loads never compete.
+ Webhook Callbacks
+ Results are pushed when tasks complete — no polling required.
+ Multi-Format Output
+ GLB, FBX, OBJ, USDZ and other mainstream formats, ready to drop in.
+ Data & Compliance
+ Enterprise-grade security and compliant data storage, so enterprises can integrate with confidence.
+ Pricing
+ Simple usage-based pricing. Pay only for what you use.
+ H Series P Series 
+ Create ultra-detailed 3D models with up to 2 million polygons.
+ Image Generation
+ $0.05 / image 
+ Generate and edit concept images before going 3D.
+ View Pricing Page 
+ Text to Image $0.05 
+ Generate Image $0.05–$0.10 
+ Image to Multiview $0.10 
+ Edit Multiview $0.05 / image 
+ 3D Generation
+ $0.10 / model 
+ Text, image and multiview to production-ready 3D assets.
+ View Pricing Page 
+ Text to 3D $0.10–$0.20 
+ Image to 3D $0.20–$0.30 
+ Multiview to 3D $0.20–$0.30 
+ Advanced Setup From $0.05 
+ Model Processing
+ $0.05 / task 
+ Texture, convert, retopology and post-process any mesh.
+ View Pricing Page 
+ Texture $0.10–$0.30 
+ Format Convert $0.05–$0.10 
+ Retopology $0.10–$0.40 
+ Segmentation & Completion $0.30–$0.50 
+ Animation
+ $0.10 / animation 
+ Auto-rig various types and apply 100+ preset motions.
+ View Pricing Page 
+ Rig Check Free 
+ Auto Rig $0.25 
+ Animation Retarget $0.10 / animation 
+ *100+ preset motions, batch up to 5
+ Partners
+ Tencent
+ ByteDance
+ Alibaba
+ Sony
+ NetEase Games
+ Unity
+ Unreal Engine
+ Bambu Lab
+ Haier
+ SAIC
+ HTC
+ Blender
+ Stability AI
+ Creality
+ AgiBot
+ Replit
+ Manus
+ Anycubic
+ Cocos
+ Civitai
+ Stratasys
+ HeyGears
+ fal
+ Lovart
+ Comfy
+ OpenArt
+ Magnific
+ Scenario
+ Layer AI
+ Makeronline
+ Virtual Flow
+ STYLY
+ Nilo
+ Customuse
+ Intangible
+ Metatailor
+ Style 3D
+ TRYX
+ Find answers to technical specifications, pricing system, and our data security protocols.
+ Frequently Asked Questions
+ Contact Us 
+ Contact Us business@tripo3d.ai 
+ Do you offer an Enterprise Pricing Plan for the API? 
+ Yes. We provide customized pricing and volume discounts for enterprise customers with large-scale usage needs. For more information, please contact business@tripo3d.ai
+ How long is my purchased balance valid? 
+ Will the input data and generated models submitted through the API be used for model training? 
+ Are the generation results from Tripo API and Tripo Studio the same? 
+ Will I be charged if my task fails? 
+ If I have a Tripo Studio subscription, can I use the API service? 
+ Products
+ Tripo Studio Tripo API MCP & CLI 
+ Company
+ Pricing Terms of Service Privacy Policy Status 
+ Resources
+ Docs Cookbook Showcase Events Blog TripoSR (Open source) Documentation index (llms.txt) 
+ © 2023 - 2026 Tripo. All rights reserved.

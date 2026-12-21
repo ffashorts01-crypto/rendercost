@@ -1,0 +1,33 @@
+---
+import { embedSnippets } from '../lib/embed';
+interface Props { kind: 'tool' | 'category'; id: string; href: string; anchor: string; label: string }
+const { kind, id, href, anchor, label } = Astro.props;
+const s = embedSnippets(kind, id, href, anchor, Astro.site!.origin);
+const uid = `emb-${kind}-${id}`.replace(/[^a-z0-9-]/gi, '-');
+---
+<section class="embed-this" aria-labelledby={`${uid}-h`}>
+  <h2 id={`${uid}-h`}>Embed this on your site</h2>
+  <details>
+    <summary>Copy the free {label} widget code</summary>
+    <p class="mut">A small card with verified prices and check dates. Free with attribution: keep the “Data: rendercost.com” link. No cookies, no third-party code. <a href="/embed/">Options and terms</a>.</p>
+    <label for={`${uid}-js`}><strong>Script (auto height)</strong></label>
+    <textarea id={`${uid}-js`} readonly rows="3" style="width:100%;font:13px/1.4 ui-monospace,Menlo,Consolas,monospace;padding:10px;border:1px solid var(--line-2);border-radius:10px;background:var(--surface-2);color:var(--fg)">{s.script}</textarea>
+    <p><button type="button" class="btn btn-ghost" data-copy-target={`${uid}-js`}>Copy script code</button></p>
+    <label for={`${uid}-if`}><strong>Iframe only</strong></label>
+    <textarea id={`${uid}-if`} readonly rows="3" style="width:100%;font:13px/1.4 ui-monospace,Menlo,Consolas,monospace;padding:10px;border:1px solid var(--line-2);border-radius:10px;background:var(--surface-2);color:var(--fg)">{s.iframe}</textarea>
+    <p><button type="button" class="btn btn-ghost" data-copy-target={`${uid}-if`}>Copy iframe code</button> <span class="mut" role="status" data-copied></span></p>
+  </details>
+  <script is:inline>
+  (function () {
+    document.querySelectorAll('[data-copy-target]').forEach(function (b) {
+      if (b.__rc) return; b.__rc = 1;
+      b.addEventListener('click', function () {
+        var t = document.getElementById(b.getAttribute('data-copy-target')); if (!t) return; t.select();
+        var st = b.parentNode.querySelector('[data-copied]') || b;
+        var done = function () { if (st !== b) { st.textContent = 'Copied'; setTimeout(function () { st.textContent = ''; }, 2000); } };
+        if (navigator.clipboard) navigator.clipboard.writeText(t.value).then(done, function () { document.execCommand('copy'); done(); }); else { document.execCommand('copy'); done(); }
+      });
+    });
+  })();
+  </script>
+</section>

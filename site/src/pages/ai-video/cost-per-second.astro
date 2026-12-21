@@ -1,0 +1,16 @@
+---
+import Base from '../../layouts/Base.astro';
+import CostTable from '../../components/CostTable.astro';
+import { videoRows, rowsForUnit, CHECKED } from '../../lib/data';
+const all = videoRows();
+const plans = all.filter((c) => !c.method.startsWith('api'));
+const api = all.filter((c) => c.method.startsWith('api'));
+const itemList = { '@context':'https://schema.org','@type':'ItemList', name:'AI video cost per second', numberOfItems: all.length };
+---
+<Base title={`AI video cost per second (${CHECKED.slice(0,4)}): official prices compared`} description={`Cost per second of AI-generated video from official pricing pages. Subscriptions and APIs listed separately. Last checked ${CHECKED}.`} crumbs={[{name:'AI Video',href:'/ai-video/'},{name:'Cost per second',href:'/ai-video/cost-per-second/'}]} ogSlug="video" dateModified={CHECKED} jsonld={[itemList]}>
+  <h1>AI video: cost per second</h1>
+  <p class="lead">Every row uses a conversion the vendor itself published (credits per second, or a stated API price). Different models and resolutions stay on different rows. Last checked {CHECKED}.</p>
+  {plans.length > 0 && <><h2>Subscriptions</h2><CostTable rows={plans} unit="video_second" /></>}
+  {api.length > 0 && <><h2>Pay-as-you-go APIs</h2><CostTable rows={api} unit="video_second" /></>}
+  <p>See also: <a href="/ai-video/cheapest/">cheapest generators</a> · <a href="/ai-video/api-price-per-second/">API only</a> · <a href="/calculators/video-cost/">calculator</a> · <a href="/methodology/">methodology</a></p>
+</Base>

@@ -1,0 +1,43 @@
+---
+import Base from '../layouts/Base.astro';
+import CostTable from './CostTable.astro';
+import Faq from './Faq.astro';
+import { tools, CAT, CAT_UNITS, UNIT_LABEL, rowsForUnit, toolById, toolUrl, money, hasFree, catChecked, type CatKey } from '../lib/data';
+import { monthYear, faqLd } from '../lib/seo';
+import { HUB_COPY } from '../lib/newcats';
+const { cat } = Astro.props as { cat: CatKey };
+const C = CAT[cat]; const copy = HUB_COPY[cat]; const checked = catChecked(cat); const my = monthYear(checked);
+const f = (t: any) => t.categories.includes(cat);
+const units = CAT_UNITS[cat];
+const rows = rowsForUnit(units[0], f).filter((c) => c.currency === 'USD').sort((a, b) => a.value - b.value);
+const sub = rows.filter((r) => !r.method.startsWith('api'));
+const api = rows.filter((r) => r.method.startsWith('api'));
+const listRows = rows.filter((r) => !r.promo);
+const best = listRows[0]; const bestSub = sub.filter((r) => !r.promo)[0]; const bestApi = api.filter((r) => !r.promo)[0];
+const seen = new Set<string>(); const top = listRows.filter((r) => !seen.has(r.tool_id) && seen.add(r.tool_id)).slice(0, 3);
+const extra = units.slice(1).map((u) => ({ u, rows: rowsForUnit(u, f) })).filter((x) => x.rows.length);
+const free = tools.filter((t) => f(t) && hasFree(t));
+const name = (id: string) => toolById(id)!.name;
+const answer = best ? `${name(best.tool_id)} is cheapest at ${best.approx ? 'about ' : ''}${money(best.value, best.currency)} ${UNIT_LABEL[best.unit]} (${best.label}). Next: ${top.slice(1).map((r) => `${name(r.tool_id)} (${r.label}) ${r.approx ? '~' : ''}${money(r.value, r.currency)}`).join(', ') || 'none'}. Promo rates are listed but not ranked first.` : 'No verified figures yet.';
+const faq = [
+  { q: copy.q1, a: best ? answer + ` Checked ${checked} on the vendors' own pricing pages.` : 'No verified data yet.' },
+  ...(bestSub && bestApi ? [{ q: copy.qSubApi, a: `Cheapest subscription figure: ${name(bestSub.tool_id)}, ${bestSub.label}, ${bestSub.approx ? '~' : ''}${money(bestSub.value, bestSub.currency)}. Cheapest pay-as-you-go: ${name(bestApi.tool_id)}, ${bestApi.label}, ${money(bestApi.value, bestApi.currency)} ${UNIT_LABEL[bestApi.unit]}.` }] : []),
+  ...(free.length ? [{ q: `Is there a free ${copy.singular}?`, a: `${free.map((t) => t.name).join(', ')} list a $0 plan (checked ${checked}). Limits are tight; see each tool page.` }] : []),
+  { q: copy.qHow, a: copy.aHow },
+];
+---
+<Base title={`${copy.cheapTitle} (${my})${copy.cheapTail}`} description={`${copy.cheapDesc} Formulas, sources and check dates (${checked}).`} crumbs={[{ name: C.name, href: `/${C.slug}/` }, { name: 'Cheapest', href: `/${C.slug}/cheapest/` }]} ogSlug={copy.og} dateModified={checked} jsonld={[faqLd(faq)]}>
+  <h1>{copy.cheapH1}</h1>
+  <p class="answer"><strong>Quick answer:</strong> {answer} <span class="mut">Checked {checked}.</span></p>
+  <p class="lead">Sorted by cost {C.unitLabel}, computed only from numbers on each vendor's own pricing page. Every row shows the formula and its assumptions. Rows marked Promo are limited offers; tools whose figures are unclear are marked under review and left out.</p>
+  {sub.length > 0 && <><h2>{cat === 'coding' ? 'Subscription plans' : 'Subscriptions'}</h2><CostTable rows={sub} unit={units[0]} /></>}
+  {api.length > 0 && <><h2>Pay-as-you-go APIs</h2><CostTable rows={api} unit={units[0]} /></>}
+  {extra.map((x) => <><h2>Also priced {UNIT_LABEL[x.u]}</h2><CostTable rows={x.rows} unit={x.u} /></>)}
+  <Faq items={faq} />
+  <h2>Pricing pages</h2>
+  <ul class="related-links">
+    {tools.filter(f).map((t) => <li><a href={toolUrl(t)}>{t.name} pricing</a></li>)}
+    <li><a href={`/${C.slug}/`}>{copy.title}</a></li>
+    {copy.related.map((l) => <li><a href={l.href}>{l.name}</a></li>)}
+  </ul>
+</Base>

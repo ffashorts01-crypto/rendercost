@@ -1,0 +1,2032 @@
+{
+ "schema_version": 1,
+ "checked_at": "2026-12-11",
+ "entries": [
+  {
+   "id": "runway",
+   "tool_id": "runway",
+   "category": "video",
+   "categories": [
+    "video"
+   ],
+   "subgroup": "generator",
+   "name": "Runway",
+   "status": "verified",
+   "plan_name": "Free",
+   "price_text": "$0 / month",
+   "allowance": "125 credits (one time), a selection of generative models, 5GB asset storage",
+   "has_numbers": true,
+   "watermark": {
+    "v": "n/s",
+    "t": ""
+   },
+   "commercial": {
+    "v": "n/s",
+    "t": ""
+   },
+   "card": {
+    "v": "n/s",
+    "t": ""
+   },
+   "other": [
+    "The pricing page does not say whether Free exports carry a watermark (its “No watermarks” line is listed under the paid Standard plan)."
+   ],
+   "quote": "Free forever. For people looking to explore Runway's AI Tools. $0 /month. Includes 125 credits (one time)",
+   "source_url": "https://runwayml.com/pricing",
+   "extra_sources": [],
+   "checked_at": "2026-12-11",
+   "reason": null,
+   "page": true,
+   "brief": "125 credits, one time"
+  },
+  {
+   "id": "pika",
+   "tool_id": "pika",
+   "category": "video",
+   "categories": [
+    "video"
+   ],
+   "subgroup": "generator",
+   "name": "Pika",
+   "status": "verified",
+   "plan_name": "Free",
+   "price_text": "$0",
+   "allowance": "All models; 2 video and 2 image generations in parallel. The pricing page does not show a monthly credit amount for Free.",
+   "has_numbers": false,
+   "watermark": {
+    "v": "no",
+    "t": "Listed as “Included: No watermark”"
+   },
+   "commercial": {
+    "v": "no",
+    "t": "Listed as “Not included: Commercial license”"
+   },
+   "card": {
+    "v": "n/s",
+    "t": ""
+   },
+   "other": [],
+   "quote": "Free — Included: All models; Included: 2 video · 2 image + audio in parallel; Included: No watermark; Not included: Commercial license",
+   "source_url": "https://pika.art/pricing",
+   "extra_sources": [],
+   "checked_at": "2026-12-11",
+   "reason": null,
+   "page": true,
+   "brief": "no watermark, no commercial license"
+  },
+  {
+   "id": "higgsfield",
+   "tool_id": "higgsfield",
+   "category": "video",
+   "categories": [
+    "video"
+   ],
+   "subgroup": "generator",
+   "name": "Higgsfield",
+   "status": "verified",
+   "plan_name": "Free",
+   "price_text": "$0",
+   "allowance": "Limited access to selected models, no monthly credits, one generation at a time",
+   "has_numbers": false,
+   "watermark": {
+    "v": "n/s",
+    "t": ""
+   },
+   "commercial": {
+    "v": "n/s",
+    "t": ""
+   },
+   "card": {
+    "v": "n/s",
+    "t": ""
+   },
+   "other": [],
+   "quote": "Higgsfield offers a Free plan with limited access to selected AI models, no monthly credits, and one generation at a time.",
+   "source_url": "https://higgsfield.ai/pricing.md",
+   "extra_sources": [],
+   "checked_at": "2026-12-11",
+   "reason": null,
+   "page": true,
+   "brief": "selected models, no monthly credits"
+  },
+  {
+   "id": "google-flow",
+   "tool_id": "google-flow",
+   "category": "video",
+   "categories": [
+    "video"
+   ],
+   "subgroup": "generator",
+   "name": "Google Flow",
+   "status": "verified",
+   "plan_name": "Free (Gemini plan, with a Google Account)",
+   "price_text": "$0 / month",
+   "allowance": "Google Flow credits: 100 per month + 50 per day",
+   "has_numbers": true,
+   "watermark": {
+    "v": "n/s",
+    "t": ""
+   },
+   "commercial": {
+    "v": "n/s",
+    "t": ""
+   },
+   "card": {
+    "v": "n/s",
+    "t": ""
+   },
+   "other": [],
+   "quote": "Free $0/mo — Google Flow Credits: 100/mo + 50/day; $0 per month with Google Account",
+   "source_url": "https://gemini.google/subscriptions/",
+   "extra_sources": [],
+   "checked_at": "2026-12-11",
+   "reason": null,
+   "page": true,
+   "brief": "100 credits a month plus 50 a day"
+  },
+  {
+   "id": "dreamina",
+   "tool_id": "dreamina",
+   "category": "video",
+   "categories": [
+    "video"
+   ],
+   "subgroup": "generator",
+   "name": "Dreamina (CapCut)",
+   "status": "verified",
+   "plan_name": "Free",
+   "price_text": "$0",
+   "allowance": "Not stated: the page says free allowances and model access vary by region",
+   "has_numbers": false,
+   "watermark": {
+    "v": "n/s",
+    "t": ""
+   },
+   "commercial": {
+    "v": "n/s",
+    "t": ""
+   },
+   "card": {
+    "v": "n/s",
+    "t": ""
+   },
+   "other": [],
+   "quote": "Dreamina has a free option for trying eligible AI creation tools with the credits available in your account. Free allowances and model access can vary by region.",
+   "source_url": "https://dreamina.capcut.com/pricing/dreamina-price",
+   "extra_sources": [],
+   "checked_at": "2026-12-11",
+   "reason": null,
+   "page": false,
+   "brief": "allowance varies by region"
+  },
+  {
+   "id": "krea",
+   "tool_id": "krea",
+   "category": "video",
+   "categories": [
+    "video",
+    "image"
+   ],
+   "subgroup": "generator",
+   "name": "Krea",
+   "status": "verified",
+   "plan_name": "Free",
+   "price_text": "$0 / month",
+   "allowance": "100 compute units per day",
+   "has_numbers": true,
+   "watermark": {
+    "v": "n/s",
+    "t": ""
+   },
+   "commercial": {
+    "v": "no",
+    "t": "Listed under “Not included: Commercial license”"
+   },
+   "card": {
+    "v": "no",
+    "t": "“No credit card required”"
+   },
+   "other": [],
+   "quote": "Free — 100 units / day — $0/month — No credit card required. Not included: Commercial license",
+   "source_url": "https://www.krea.ai/pricing",
+   "extra_sources": [],
+   "checked_at": "2026-12-11",
+   "reason": null,
+   "page": true,
+   "brief": "100 compute units a day, no card needed"
+  },
+  {
+   "id": "hailuo",
+   "tool_id": "hailuo",
+   "category": "video",
+   "categories": [
+    "video"
+   ],
+   "subgroup": "generator",
+   "name": "Hailuo AI",
+   "status": "verified",
+   "plan_name": "Free",
+   "price_text": "$0",
+   "allowance": "No monthly credits; one-time trial credits; Hailuo models only",
+   "has_numbers": false,
+   "watermark": {
+    "v": "n/s",
+    "t": ""
+   },
+   "commercial": {
+    "v": "n/s",
+    "t": ""
+   },
+   "card": {
+    "v": "n/s",
+    "t": ""
+   },
+   "other": [],
+   "quote": "Free $0, 0 credits monthly, one-time trial credits, Hailuo models only. (our dated record of the official page; the page could not be re-read on 2026-12-11)",
+   "source_url": "https://hailuoai.video/subscribe",
+   "extra_sources": [],
+   "checked_at": "2026-12-06",
+   "reason": null,
+   "page": false,
+   "brief": "one-time trial credits"
+  },
+  {
+   "id": "vidu",
+   "tool_id": "vidu",
+   "category": "video",
+   "categories": [
+    "video"
+   ],
+   "subgroup": "generator",
+   "name": "Vidu",
+   "status": "verified",
+   "plan_name": "Free",
+   "price_text": "$0 / month",
+   "allowance": "Q4 540P at 2 credits/sec; 10 references per month",
+   "has_numbers": true,
+   "watermark": {
+    "v": "paid",
+    "t": "No-watermark download is listed on Standard, Premium and Ultimate"
+   },
+   "commercial": {
+    "v": "paid",
+    "t": "Commercial use is listed on Standard, Premium and Ultimate"
+   },
+   "card": {
+    "v": "n/s",
+    "t": ""
+   },
+   "other": [],
+   "quote": "Free $0/month. Q4 540P 2 credits/sec. 10 references/month. (our dated record of the official page)",
+   "source_url": "https://www.vidu.com/pricing",
+   "extra_sources": [],
+   "checked_at": "2026-12-06",
+   "reason": null,
+   "page": true,
+   "brief": "540P at 2 credits/sec, 10 references a month, no commercial use"
+  },
+  {
+   "id": "wan",
+   "tool_id": "wan",
+   "category": "video",
+   "categories": [
+    "video"
+   ],
+   "subgroup": "generator",
+   "name": "Wan (create.wan.video)",
+   "status": "verified",
+   "plan_name": "Free",
+   "price_text": "$0",
+   "allowance": "Daily check-in credits; 1 concurrent generation",
+   "has_numbers": false,
+   "watermark": {
+    "v": "n/s",
+    "t": ""
+   },
+   "commercial": {
+    "v": "n/s",
+    "t": ""
+   },
+   "card": {
+    "v": "n/s",
+    "t": ""
+   },
+   "other": [],
+   "quote": "Free $0: daily check-in credits, 1 concurrent. (our dated record of the official page)",
+   "source_url": "https://create.wan.video/pricing",
+   "extra_sources": [],
+   "checked_at": "2026-12-06",
+   "reason": null,
+   "page": false,
+   "brief": "daily check-in credits"
+  },
+  {
+   "id": "ltx-studio",
+   "tool_id": "ltx-studio",
+   "category": "video",
+   "categories": [
+    "video"
+   ],
+   "subgroup": "generator",
+   "name": "LTX Studio",
+   "status": "verified",
+   "plan_name": "Free",
+   "price_text": "$0",
+   "allowance": "800 credits (one time)",
+   "has_numbers": true,
+   "watermark": {
+    "v": "n/s",
+    "t": ""
+   },
+   "commercial": {
+    "v": "no",
+    "t": "“Personal use license … Cannot be used for business, marketing, or paid work.”"
+   },
+   "card": {
+    "v": "n/s",
+    "t": ""
+   },
+   "other": [],
+   "quote": "Free — 800 credits (one time) — Personal use license",
+   "source_url": "https://ltx.io/studio/pricing",
+   "extra_sources": [],
+   "checked_at": "2026-12-11",
+   "reason": null,
+   "page": true,
+   "brief": "800 credits, one time, personal use only"
+  },
+  {
+   "id": "kling",
+   "tool_id": "kling",
+   "category": "video",
+   "categories": [
+    "video"
+   ],
+   "subgroup": "generator",
+   "name": "Kling",
+   "status": "not_verified",
+   "plan_name": null,
+   "price_text": null,
+   "allowance": null,
+   "has_numbers": false,
+   "watermark": {
+    "v": "n/s",
+    "t": ""
+   },
+   "commercial": {
+    "v": "n/s",
+    "t": ""
+   },
+   "card": {
+    "v": "n/s",
+    "t": ""
+   },
+   "other": [],
+   "quote": null,
+   "source_url": "https://kling.ai/app/membership/membership-plans",
+   "extra_sources": [],
+   "checked_at": "2026-12-11",
+   "reason": "The membership page lists paid tiers (Standard, Pro, Premier) and mentions daily free credits for subscribers and some free-use promotions. It does not describe a free plan or its allowance, so we claim nothing.",
+   "page": false,
+   "brief": ""
+  },
+  {
+   "id": "pixverse",
+   "tool_id": "pixverse",
+   "category": "video",
+   "categories": [
+    "video"
+   ],
+   "subgroup": "generator",
+   "name": "PixVerse",
+   "status": "not_verified",
+   "plan_name": null,
+   "price_text": null,
+   "allowance": null,
+   "has_numbers": false,
+   "watermark": {
+    "v": "n/s",
+    "t": ""
+   },
+   "commercial": {
+    "v": "n/s",
+    "t": ""
+   },
+   "card": {
+    "v": "n/s",
+    "t": ""
+   },
+   "other": [],
+   "quote": null,
+   "source_url": "https://app.pixverse.ai/subscribe",
+   "extra_sources": [],
+   "checked_at": "2026-12-11",
+   "reason": "The plan table's first column (“Basic”) shows 60 initial credits and 30 daily credits, but the page text we could read does not label it as a $0 or free plan, so we do not list it as one.",
+   "page": false,
+   "brief": ""
+  },
+  {
+   "id": "luma",
+   "tool_id": "luma",
+   "category": "video",
+   "categories": [
+    "video"
+   ],
+   "subgroup": "generator",
+   "name": "Luma Dream Machine",
+   "status": "none_listed",
+   "plan_name": null,
+   "price_text": null,
+   "allowance": null,
+   "has_numbers": false,
+   "watermark": {
+    "v": "n/s",
+    "t": ""
+   },
+   "commercial": {
+    "v": "n/s",
+    "t": ""
+   },
+   "card": {
+    "v": "n/s",
+    "t": ""
+   },
+   "other": [],
+   "quote": null,
+   "source_url": "https://lumalabs.ai/pricing",
+   "extra_sources": [],
+   "checked_at": "2026-12-11",
+   "reason": "The pricing page lists Plus, Pro and Ultra plans and no free plan.",
+   "page": false,
+   "brief": ""
+  },
+  {
+   "id": "hedra",
+   "tool_id": "hedra",
+   "category": "video",
+   "categories": [
+    "video"
+   ],
+   "subgroup": "generator",
+   "name": "Hedra",
+   "status": "not_verified",
+   "plan_name": null,
+   "price_text": null,
+   "allowance": null,
+   "has_numbers": false,
+   "watermark": {
+    "v": "n/s",
+    "t": ""
+   },
+   "commercial": {
+    "v": "n/s",
+    "t": ""
+   },
+   "card": {
+    "v": "n/s",
+    "t": ""
+   },
+   "other": [],
+   "quote": null,
+   "source_url": "https://www.hedra.com/pricing",
+   "extra_sources": [],
+   "checked_at": "2026-12-11",
+   "reason": "Hedra does not show consumer prices in a form we could read, so we claim nothing about a free plan.",
+   "page": false,
+   "brief": ""
+  },
+  {
+   "id": "heygen",
+   "tool_id": "heygen",
+   "category": "video",
+   "categories": [
+    "video"
+   ],
+   "subgroup": "avatar",
+   "name": "HeyGen",
+   "status": "verified",
+   "plan_name": "Free",
+   "price_text": "$0 / month",
+   "allowance": "3 videos a month, up to 1 minute each; Avatar 6 and Video Agent; one Custom Video Avatar plus 500+ ready-made presenters; 30+ languages",
+   "has_numbers": true,
+   "watermark": {
+    "v": "yes",
+    "t": "“3 videos a month, watermarked”"
+   },
+   "commercial": {
+    "v": "n/s",
+    "t": ""
+   },
+   "card": {
+    "v": "n/s",
+    "t": ""
+   },
+   "other": [],
+   "quote": "Free $0/mo. For trying it out. 3 videos a month, watermarked. Videos up to 1 minute each",
+   "source_url": "https://www.heygen.com/pricing",
+   "extra_sources": [],
+   "checked_at": "2026-12-11",
+   "reason": null,
+   "page": true,
+   "brief": "3 watermarked videos a month, up to 1 minute each"
+  },
+  {
+   "id": "synthesia",
+   "tool_id": "synthesia",
+   "category": "video",
+   "categories": [
+    "video"
+   ],
+   "subgroup": "avatar",
+   "name": "Synthesia",
+   "status": "verified",
+   "plan_name": "Basic (free)",
+   "price_text": "$0 / month",
+   "allowance": "10 minutes of Studio video creation or dubbing per month, plus 1 Syren video (limited promo, capped at 3 minutes)",
+   "has_numbers": true,
+   "watermark": {
+    "v": "yes",
+    "t": "“Videos carry a Synthesia watermark”"
+   },
+   "commercial": {
+    "v": "n/s",
+    "t": ""
+   },
+   "card": {
+    "v": "n/s",
+    "t": ""
+   },
+   "other": [],
+   "quote": "$0 /month. Free allowance: 1 Syren video - limited promo; 10 minutes of Studio video creation or dubbing. Videos carry a Synthesia watermark",
+   "source_url": "https://www.synthesia.io/pricing",
+   "extra_sources": [],
+   "checked_at": "2026-12-11",
+   "reason": null,
+   "page": true,
+   "brief": "10 minutes of Studio video a month, watermarked"
+  },
+  {
+   "id": "colossyan",
+   "tool_id": "colossyan",
+   "category": "video",
+   "categories": [
+    "video"
+   ],
+   "subgroup": "avatar",
+   "name": "Colossyan",
+   "status": "verified",
+   "plan_name": "Starter (free)",
+   "price_text": "$0 (shown as a $27/mo value)",
+   "allowance": "20 min/mo with NEO; access to all Colossyan AI avatars",
+   "has_numbers": true,
+   "watermark": {
+    "v": "paid",
+    "t": "Watermark removal is listed as a Professional-plan feature"
+   },
+   "commercial": {
+    "v": "n/s",
+    "t": ""
+   },
+   "card": {
+    "v": "no",
+    "t": "“No credit card required”"
+   },
+   "other": [],
+   "quote": "Free $27/mo. No credit card required. Access to all Colossyan AI avatars. Video Minutes 20 min/mo with NEO",
+   "source_url": "https://www.colossyan.com/pricing/",
+   "extra_sources": [],
+   "checked_at": "2026-12-11",
+   "reason": null,
+   "page": true,
+   "brief": "20 minutes a month with NEO, no card needed"
+  },
+  {
+   "id": "d-id",
+   "tool_id": "d-id",
+   "category": "video",
+   "categories": [
+    "video"
+   ],
+   "subgroup": "avatar",
+   "name": "D-ID",
+   "status": "trial",
+   "plan_name": "Trial",
+   "price_text": "$0, 14 days",
+   "allowance": "3 minutes of Videos/Agents/Video Translate and API for 14 days",
+   "has_numbers": false,
+   "watermark": {
+    "v": "yes",
+    "t": "Full-screen watermark on the Trial"
+   },
+   "commercial": {
+    "v": "no",
+    "t": "Personal license"
+   },
+   "card": {
+    "v": "n/s",
+    "t": ""
+   },
+   "other": [],
+   "quote": "Trial $0, 14-day. 3 minutes of Videos/Agents/Video Translate & API. Full-screen watermark. Personal license. (our dated record of the official page)",
+   "source_url": "https://www.d-id.com/pricing/studio/",
+   "extra_sources": [],
+   "checked_at": "2026-12-06",
+   "reason": null,
+   "page": false,
+   "brief": ""
+  },
+  {
+   "id": "captions",
+   "tool_id": "captions",
+   "category": "video",
+   "categories": [
+    "video"
+   ],
+   "subgroup": "avatar",
+   "name": "Captions",
+   "status": "verified",
+   "plan_name": "Free",
+   "price_text": "$0",
+   "allowance": "Up to 200 free credits to start (one-time, not renewed); export needs a subscription",
+   "has_numbers": true,
+   "watermark": {
+    "v": "n/s",
+    "t": ""
+   },
+   "commercial": {
+    "v": "n/s",
+    "t": ""
+   },
+   "card": {
+    "v": "no",
+    "t": "“Sign up without a credit card”"
+   },
+   "other": [],
+   "quote": "Free $0. Try the agent on your first video. Up to 200 free credits to start. Export needs a subscription. Is Captions free to try? Yes. Sign up without a credit card and get up to 200 free credits. These credits don’t renew.",
+   "source_url": "https://captions.ai/pricing",
+   "extra_sources": [],
+   "checked_at": "2026-12-17",
+   "reason": null,
+   "page": true,
+   "brief": "up to 200 one-time free credits"
+  },
+  {
+   "id": "fliki",
+   "tool_id": "fliki",
+   "category": "video",
+   "categories": [
+    "video",
+    "voice"
+   ],
+   "subgroup": "editor",
+   "name": "Fliki",
+   "status": "verified",
+   "plan_name": "Free",
+   "price_text": "$0",
+   "allowance": "3 credits per month; 720p HD videos; 300 voices across 80+ languages",
+   "has_numbers": true,
+   "watermark": {
+    "v": "yes",
+    "t": "“Includes Fliki watermark”"
+   },
+   "commercial": {
+    "v": "n/s",
+    "t": ""
+   },
+   "card": {
+    "v": "no",
+    "t": "“No credit card required”"
+   },
+   "other": [],
+   "quote": "Free forever. Free — No credit card required — 3 credits per month — 300 voices across 80+ languages — HD - 720p videos — Includes Fliki watermark",
+   "source_url": "https://fliki.ai/pricing",
+   "extra_sources": [],
+   "checked_at": "2026-12-11",
+   "reason": null,
+   "page": true,
+   "brief": "3 credits a month, watermarked, no card needed"
+  },
+  {
+   "id": "opusclip",
+   "tool_id": "opusclip",
+   "category": "video",
+   "categories": [
+    "video"
+   ],
+   "subgroup": "editor",
+   "name": "OpusClip",
+   "status": "verified",
+   "plan_name": "Free",
+   "price_text": "$0 / month",
+   "allowance": "60 credits per month; up to 1080p rendered clips; clips stop being exportable after 3 days; no editing",
+   "has_numbers": true,
+   "watermark": {
+    "v": "yes",
+    "t": "“Has watermark”"
+   },
+   "commercial": {
+    "v": "n/s",
+    "t": ""
+   },
+   "card": {
+    "v": "n/s",
+    "t": ""
+   },
+   "other": [],
+   "quote": "Free forever. $0 USD/mo. 60 credits per month. Up to 1080p rendered clips. Has watermark. No editing. After 3 days, the clips will no longer be exportable",
+   "source_url": "https://www.opus.pro/pricing",
+   "extra_sources": [],
+   "checked_at": "2026-12-11",
+   "reason": null,
+   "page": true,
+   "brief": "60 credits a month, watermarked"
+  },
+  {
+   "id": "capcut",
+   "tool_id": "capcut",
+   "category": "video",
+   "categories": [
+    "video"
+   ],
+   "subgroup": "editor",
+   "name": "CapCut",
+   "status": "verified",
+   "plan_name": "Free",
+   "price_text": "USD 0",
+   "allowance": "Free templates and basic editing tools (no credit amount)",
+   "has_numbers": false,
+   "watermark": {
+    "v": "n/s",
+    "t": ""
+   },
+   "commercial": {
+    "v": "n/s",
+    "t": ""
+   },
+   "card": {
+    "v": "n/s",
+    "t": ""
+   },
+   "other": [
+    "A separate 7-day free trial of CapCut Pro is offered; the page says no credit card is required to begin the trial."
+   ],
+   "quote": "Free — USD 0 — Start for free with the basics you need to create. Free templates to start fast; Basic editing tools",
+   "source_url": "https://www.capcut.com/pricing",
+   "extra_sources": [],
+   "checked_at": "2026-12-11",
+   "reason": null,
+   "page": false,
+   "brief": "basic editing tools"
+  },
+  {
+   "id": "pictory",
+   "tool_id": "pictory",
+   "category": "video",
+   "categories": [
+    "video"
+   ],
+   "subgroup": "editor",
+   "name": "Pictory",
+   "status": "trial",
+   "plan_name": "Free trial",
+   "price_text": "$0, 14 days",
+   "allowance": "300 generative AI credits (up to 10 minutes); videos up to 5 minutes",
+   "has_numbers": false,
+   "watermark": {
+    "v": "n/s",
+    "t": ""
+   },
+   "commercial": {
+    "v": "n/s",
+    "t": ""
+   },
+   "card": {
+    "v": "n/s",
+    "t": ""
+   },
+   "other": [],
+   "quote": "Free trial 14 days free — Generative AI credits: 300 credits, up to 10 mins — maximum video length: 5 mins",
+   "source_url": "https://pictory.ai/pricing",
+   "extra_sources": [],
+   "checked_at": "2026-12-11",
+   "reason": null,
+   "page": false,
+   "brief": ""
+  },
+  {
+   "id": "invideo",
+   "tool_id": "invideo",
+   "category": "video",
+   "categories": [
+    "video"
+   ],
+   "subgroup": "editor",
+   "name": "invideo AI",
+   "status": "not_verified",
+   "plan_name": null,
+   "price_text": null,
+   "allowance": null,
+   "has_numbers": false,
+   "watermark": {
+    "v": "n/s",
+    "t": ""
+   },
+   "commercial": {
+    "v": "n/s",
+    "t": ""
+   },
+   "card": {
+    "v": "n/s",
+    "t": ""
+   },
+   "other": [],
+   "quote": null,
+   "source_url": "https://invideo.io/pricing/",
+   "extra_sources": [],
+   "checked_at": "2026-12-11",
+   "reason": "The pricing text we could read does not describe a free plan or its limits, so we claim nothing.",
+   "page": false,
+   "brief": ""
+  },
+  {
+   "id": "veed",
+   "tool_id": "veed",
+   "category": "video",
+   "categories": [
+    "video"
+   ],
+   "subgroup": "editor",
+   "name": "VEED",
+   "status": "not_verified",
+   "plan_name": null,
+   "price_text": null,
+   "allowance": null,
+   "has_numbers": false,
+   "watermark": {
+    "v": "n/s",
+    "t": ""
+   },
+   "commercial": {
+    "v": "n/s",
+    "t": ""
+   },
+   "card": {
+    "v": "n/s",
+    "t": ""
+   },
+   "other": [],
+   "quote": null,
+   "source_url": "https://www.veed.io/pricing",
+   "extra_sources": [],
+   "checked_at": "2026-12-11",
+   "reason": "The page says “Start for free” but the text we could read does not list a free plan's allowance, watermark or license, so we claim nothing.",
+   "page": false,
+   "brief": ""
+  },
+  {
+   "id": "elevenlabs",
+   "tool_id": "elevenlabs",
+   "category": "voice",
+   "categories": [
+    "voice"
+   ],
+   "subgroup": "tts",
+   "name": "ElevenLabs",
+   "status": "verified",
+   "plan_name": "Free",
+   "price_text": "$0 / month",
+   "allowance": "10,000 credits per month. Text to Speech uses 1 credit per character on the website (so 10,000 characters per month); via the API the Turbo, Flash and v3 Conversational models use 0.5 credit per character. Free also includes 3 Projects in Studio and images only, up to 3 per day. Free credits do not roll over.",
+   "has_numbers": true,
+   "watermark": {
+    "v": "n/s",
+    "t": "The pricing page does not mention a watermark on Free"
+   },
+   "commercial": {
+    "v": "no",
+    "t": "“The free plan does not include a commercial license and cannot be used for any commercial purpose.”"
+   },
+   "card": {
+    "v": "n/s",
+    "t": ""
+   },
+   "other": [
+    "Attribution: if you publish content made on the free plan you must credit ElevenLabs by including “elevenlabs.io” or “11.ai” in the title (Eleven Music on Free: reference “Eleven Music”).",
+    "Paid plans include a commercial license, except for Beta Services."
+   ],
+   "quote": "On ElevenCreative, Free is $0 with 10,000 credits. … Text to Speech uses 1 credit per character. … Rollover … does not apply to Free.",
+   "source_url": "https://elevenlabs.io/pricing",
+   "extra_sources": [
+    {
+     "url": "https://elevenlabs.io/docs/help-center/legal/can-i-publish-the-content-i-generate-on-the-platform",
+     "label": "ElevenLabs help: Can I publish the content I generate?",
+     "checked_at": "2026-12-11"
+    }
+   ],
+   "checked_at": "2026-12-11",
+   "reason": null,
+   "page": true,
+   "brief": "10,000 credits a month, no commercial license"
+  },
+  {
+   "id": "murf",
+   "tool_id": "murf",
+   "category": "voice",
+   "categories": [
+    "voice"
+   ],
+   "subgroup": "tts",
+   "name": "Murf",
+   "status": "verified",
+   "plan_name": "Free",
+   "price_text": "$0",
+   "allowance": "10 minutes of voice generation",
+   "has_numbers": true,
+   "watermark": {
+    "v": "n/s",
+    "t": ""
+   },
+   "commercial": {
+    "v": "no",
+    "t": "“No commercial rights”"
+   },
+   "card": {
+    "v": "n/s",
+    "t": ""
+   },
+   "other": [],
+   "quote": "Free $0. 10 minutes voice. No commercial rights. (our dated record of the official page)",
+   "source_url": "https://murf.ai/pricing",
+   "extra_sources": [],
+   "checked_at": "2026-12-06",
+   "reason": null,
+   "page": true,
+   "brief": "10 minutes of voice, no commercial rights"
+  },
+  {
+   "id": "speechify",
+   "tool_id": "speechify",
+   "category": "voice",
+   "categories": [
+    "voice"
+   ],
+   "subgroup": "tts",
+   "name": "Speechify",
+   "status": "verified",
+   "plan_name": "Free",
+   "price_text": "$0",
+   "allowance": "Listen to any text, doc or webpage with 10 standard voices at up to 1.5x speed; upload up to 5 files; voice typing",
+   "has_numbers": true,
+   "watermark": {
+    "v": "n/s",
+    "t": ""
+   },
+   "commercial": {
+    "v": "n/s",
+    "t": ""
+   },
+   "card": {
+    "v": "no",
+    "t": "“no credit card needed”"
+   },
+   "other": [],
+   "quote": "Free lets you listen to any text, doc or webpage with 10 standard voices at up to 1.5x speed. You can upload up to 5 files and use voice typing … with no credit card needed.",
+   "source_url": "https://speechify.com/pricing/",
+   "extra_sources": [],
+   "checked_at": "2026-12-11",
+   "reason": null,
+   "page": true,
+   "brief": "10 standard voices, up to 5 files, no card needed"
+  },
+  {
+   "id": "cartesia",
+   "tool_id": "cartesia",
+   "category": "voice",
+   "categories": [
+    "voice"
+   ],
+   "subgroup": "tts",
+   "name": "Cartesia",
+   "status": "verified",
+   "plan_name": "Free",
+   "price_text": "$0 / month",
+   "allowance": "20,000 credits per month for text to speech and speech to text, plus $1 for voice agents",
+   "has_numbers": true,
+   "watermark": {
+    "v": "n/s",
+    "t": ""
+   },
+   "commercial": {
+    "v": "no",
+    "t": "“Commercial use needs a paid plan, from $5 a month.”"
+   },
+   "card": {
+    "v": "n/s",
+    "t": ""
+   },
+   "other": [],
+   "quote": "Yes. The Free plan includes 20,000 credits a month for text to speech and speech to text, plus $1 for voice agents. Commercial use needs a paid plan, from $5 a month.",
+   "source_url": "https://www.cartesia.ai/pricing",
+   "extra_sources": [],
+   "checked_at": "2026-12-11",
+   "reason": null,
+   "page": true,
+   "brief": "20,000 credits a month, no commercial use"
+  },
+  {
+   "id": "google-tts",
+   "tool_id": "google-tts",
+   "category": "voice",
+   "categories": [
+    "voice"
+   ],
+   "subgroup": "tts",
+   "name": "Google Cloud Text-to-Speech",
+   "status": "verified",
+   "plan_name": "Monthly free usage (API)",
+   "price_text": "$0 up to the free limit",
+   "allowance": "Free characters per month: Standard 0 to 4 million; WaveNet 0 to 4 million; Neural2 0 to 1 million; Polyglot (Preview) 0 to 1 million; Studio 0 to 1 million; Chirp 3: HD 0 to 1 million. Gemini-TTS 3.8 Flash (Preview): no free usage on this page.",
+   "has_numbers": true,
+   "watermark": {
+    "v": "n/s",
+    "t": ""
+   },
+   "commercial": {
+    "v": "n/s",
+    "t": ""
+   },
+   "card": {
+    "v": "yes",
+    "t": "“You must enable billing … and will be automatically charged if your usage exceeds the number of free characters allowed per month.”"
+   },
+   "other": [],
+   "quote": "Free usage limit — Standard voices: 0 to 4 million characters; Neural2: 0 to 1 million characters; Chirp 3: HD voices: 0 to 1 million characters",
+   "source_url": "https://cloud.google.com/text-to-speech/pricing",
+   "extra_sources": [],
+   "checked_at": "2026-12-11",
+   "reason": null,
+   "page": true,
+   "brief": "1 to 4 million free characters a month depending on voice type, billing must be enabled"
+  },
+  {
+   "id": "amazon-polly",
+   "tool_id": "amazon-polly",
+   "category": "voice",
+   "categories": [
+    "voice"
+   ],
+   "subgroup": "tts",
+   "name": "Amazon Polly",
+   "status": "verified",
+   "plan_name": "AWS Free Tier (API)",
+   "price_text": "$0 up to the free limit",
+   "allowance": "Per month: Standard voices 5 million characters; Neural 1 million (first 12 months); Long-Form 500 thousand (first 12 months); Generative 100 thousand (first 12 months)",
+   "has_numbers": true,
+   "watermark": {
+    "v": "n/s",
+    "t": ""
+   },
+   "commercial": {
+    "v": "n/s",
+    "t": ""
+   },
+   "card": {
+    "v": "n/s",
+    "t": ""
+   },
+   "other": [
+    "New AWS customers also receive up to $200 in AWS Free Tier credits (the page describes a free plan lasting 6 months after account creation)."
+   ],
+   "quote": "For Amazon Polly's Standard voices, the free tier includes 5 million characters per month … For Neural voices, 1 million characters per month, for the first 12 months.",
+   "source_url": "https://aws.amazon.com/polly/pricing/",
+   "extra_sources": [],
+   "checked_at": "2026-12-11",
+   "reason": null,
+   "page": true,
+   "brief": "5 million Standard-voice characters a month"
+  },
+  {
+   "id": "gemini-api-tts",
+   "tool_id": "google-tts",
+   "category": "voice",
+   "categories": [
+    "voice"
+   ],
+   "subgroup": "tts",
+   "name": "Gemini API text to speech (Google AI Studio)",
+   "status": "verified",
+   "plan_name": "Free tier (API)",
+   "price_text": "Free of charge",
+   "allowance": "Gemini 3.8 Flash TTS, 3.8 Flash-Lite TTS and 3.1 Flash TTS Preview list “Free of charge” input and output on the Free tier. The pricing page does not state rate limits.",
+   "has_numbers": false,
+   "watermark": {
+    "v": "n/s",
+    "t": ""
+   },
+   "commercial": {
+    "v": "n/s",
+    "t": ""
+   },
+   "card": {
+    "v": "n/s",
+    "t": ""
+   },
+   "other": [
+    "The Gemini API page says free-tier content may be used to improve Google's products."
+   ],
+   "quote": "Gemini 3.8 Flash TTS — Input price: Free of charge (Free Tier); Output price: Free of charge (Free Tier)",
+   "source_url": "https://ai.google.dev/gemini-api/docs/pricing",
+   "extra_sources": [],
+   "checked_at": "2026-12-11",
+   "reason": null,
+   "page": false,
+   "brief": "free of charge on the Gemini API Free tier, limits not stated"
+  },
+  {
+   "id": "wellsaid",
+   "tool_id": "wellsaid",
+   "category": "voice",
+   "categories": [
+    "voice"
+   ],
+   "subgroup": "tts",
+   "name": "WellSaid",
+   "status": "none_listed",
+   "plan_name": null,
+   "price_text": null,
+   "allowance": null,
+   "has_numbers": false,
+   "watermark": {
+    "v": "n/s",
+    "t": ""
+   },
+   "commercial": {
+    "v": "n/s",
+    "t": ""
+   },
+   "card": {
+    "v": "n/s",
+    "t": ""
+   },
+   "other": [],
+   "quote": null,
+   "source_url": "https://www.wellsaid.io/ai-voice-pricing",
+   "extra_sources": [],
+   "checked_at": "2026-12-11",
+   "reason": "WellSaid's pricing page says: “WellSaid doesn't offer a free plan.”",
+   "page": false,
+   "brief": ""
+  },
+  {
+   "id": "openai-tts",
+   "tool_id": "openai-tts",
+   "category": "voice",
+   "categories": [
+    "voice"
+   ],
+   "subgroup": "tts",
+   "name": "OpenAI text to speech API",
+   "status": "not_verified",
+   "plan_name": null,
+   "price_text": null,
+   "allowance": null,
+   "has_numbers": false,
+   "watermark": {
+    "v": "n/s",
+    "t": ""
+   },
+   "commercial": {
+    "v": "n/s",
+    "t": ""
+   },
+   "card": {
+    "v": "n/s",
+    "t": ""
+   },
+   "other": [],
+   "quote": null,
+   "source_url": "https://platform.openai.com/docs/pricing",
+   "extra_sources": [],
+   "checked_at": "2026-12-11",
+   "reason": "We did not read any free-tier terms for the OpenAI API, so we claim nothing.",
+   "page": false,
+   "brief": ""
+  },
+  {
+   "id": "leonardo",
+   "tool_id": "leonardo",
+   "category": "image",
+   "categories": [
+    "image"
+   ],
+   "subgroup": "image",
+   "name": "Leonardo AI",
+   "status": "verified",
+   "plan_name": "Free",
+   "price_text": "$0 / month",
+   "allowance": "150 fast tokens per day",
+   "has_numbers": true,
+   "watermark": {
+    "v": "n/s",
+    "t": ""
+   },
+   "commercial": {
+    "v": "yes",
+    "t": "Free-only generations are owned by Leonardo, but you get “a perpetual, worldwide, royalty-free licence to use, reproduce, modify and distribute it, including for commercial purposes.”"
+   },
+   "card": {
+    "v": "n/s",
+    "t": ""
+   },
+   "other": [],
+   "quote": "FREE $0 /month. Fast Tokens 150 / daily. Free Generations: If you make something using only free daily tokens, without an active paid subscription, … Leonardo.Ai owns it.",
+   "source_url": "https://leonardo.ai/pricing/",
+   "extra_sources": [],
+   "checked_at": "2026-12-11",
+   "reason": null,
+   "page": true,
+   "brief": "150 fast tokens a day"
+  },
+  {
+   "id": "recraft",
+   "tool_id": "recraft",
+   "category": "image",
+   "categories": [
+    "image"
+   ],
+   "subgroup": "image",
+   "name": "Recraft",
+   "status": "verified",
+   "plan_name": "Free",
+   "price_text": "$0",
+   "allowance": "Limited credits (amount not stated); 3 generations per style per day",
+   "has_numbers": true,
+   "watermark": {
+    "v": "n/s",
+    "t": ""
+   },
+   "commercial": {
+    "v": "no",
+    "t": "“not licensed for commercial use”"
+   },
+   "card": {
+    "v": "n/s",
+    "t": ""
+   },
+   "other": [
+    "Free-plan images are owned by Recraft and publicly visible in the community gallery."
+   ],
+   "quote": "Images generated on the Free plan are owned by Recraft. They are publicly visible in the community gallery and are not licensed for commercial use.",
+   "source_url": "https://www.recraft.ai/pricing",
+   "extra_sources": [
+    {
+     "url": "https://www.recraft.ai/pricing",
+     "label": "allowance wording: our dated record of the official page, 2026-12-06 (“limited credits, 3 generations per style per day”)",
+     "checked_at": "2026-12-06"
+    }
+   ],
+   "checked_at": "2026-12-11",
+   "reason": null,
+   "page": true,
+   "brief": "limited credits, 3 generations per style per day, no commercial use"
+  },
+  {
+   "id": "adobe-firefly",
+   "tool_id": "adobe-firefly",
+   "category": "image",
+   "categories": [
+    "image"
+   ],
+   "subgroup": "image",
+   "name": "Adobe Firefly",
+   "status": "verified",
+   "plan_name": "Firefly Free",
+   "price_text": "$0",
+   "allowance": "Limited free daily generations for images and video; generative credits: “Limited” (no number)",
+   "has_numbers": false,
+   "watermark": {
+    "v": "n/s",
+    "t": ""
+   },
+   "commercial": {
+    "v": "n/s",
+    "t": ""
+   },
+   "card": {
+    "v": "n/s",
+    "t": ""
+   },
+   "other": [],
+   "quote": "Firefly Free — Get free daily generations to quickly create images, video, and audio. Limited free daily generations for images and video",
+   "source_url": "https://www.adobe.com/products/firefly/plans.html",
+   "extra_sources": [],
+   "checked_at": "2026-12-11",
+   "reason": null,
+   "page": false,
+   "brief": "limited free daily generations"
+  },
+  {
+   "id": "ideogram",
+   "tool_id": "ideogram",
+   "category": "image",
+   "categories": [
+    "image"
+   ],
+   "subgroup": "image",
+   "name": "Ideogram",
+   "status": "verified",
+   "plan_name": "Free",
+   "price_text": "$0",
+   "allowance": "Not stated on the pricing page; its FAQ confirms a free plan exists",
+   "has_numbers": false,
+   "watermark": {
+    "v": "n/s",
+    "t": ""
+   },
+   "commercial": {
+    "v": "n/s",
+    "t": ""
+   },
+   "card": {
+    "v": "n/s",
+    "t": ""
+   },
+   "other": [
+    "On the free plan, images you generate are public."
+   ],
+   "quote": "On the free plan, images you generate are public. With credit packs and on Plus, Pro, Max, Team and Enterprise, new images stay private until you publish them.",
+   "source_url": "https://ideogram.ai/pricing",
+   "extra_sources": [],
+   "checked_at": "2026-12-11",
+   "reason": null,
+   "page": false,
+   "brief": "images are public"
+  },
+  {
+   "id": "midjourney",
+   "tool_id": "midjourney",
+   "category": "image",
+   "categories": [
+    "image"
+   ],
+   "subgroup": "image",
+   "name": "Midjourney",
+   "status": "none_listed",
+   "plan_name": null,
+   "price_text": null,
+   "allowance": null,
+   "has_numbers": false,
+   "watermark": {
+    "v": "n/s",
+    "t": ""
+   },
+   "commercial": {
+    "v": "n/s",
+    "t": ""
+   },
+   "card": {
+    "v": "n/s",
+    "t": ""
+   },
+   "other": [],
+   "quote": null,
+   "source_url": "https://docs.midjourney.com/hc/en-us/articles/27870484040333-Comparing-Midjourney-Plans",
+   "extra_sources": [],
+   "checked_at": "2026-12-11",
+   "reason": "Midjourney's plan comparison says it offers four subscription tiers: Basic, Standard, Pro and Mega. No free plan is listed.",
+   "page": false,
+   "brief": ""
+  },
+  {
+   "id": "gemini-image",
+   "tool_id": "gemini-image",
+   "category": "image",
+   "categories": [
+    "image"
+   ],
+   "subgroup": "image",
+   "name": "Gemini API image models",
+   "status": "none_listed",
+   "plan_name": null,
+   "price_text": null,
+   "allowance": null,
+   "has_numbers": false,
+   "watermark": {
+    "v": "n/s",
+    "t": ""
+   },
+   "commercial": {
+    "v": "n/s",
+    "t": ""
+   },
+   "card": {
+    "v": "n/s",
+    "t": ""
+   },
+   "other": [],
+   "quote": null,
+   "source_url": "https://ai.google.dev/gemini-api/docs/pricing",
+   "extra_sources": [],
+   "checked_at": "2026-12-11",
+   "reason": "On the Gemini API pricing page the image models Nano Banana 3, Nano Banana 2.1, Gemini 3.1 Flash Image and Gemini 3.1 Flash Lite Image show Free Tier: “Not available”.",
+   "page": false,
+   "brief": ""
+  },
+  {
+   "id": "flux-bfl",
+   "tool_id": "flux-bfl",
+   "category": "image",
+   "categories": [
+    "image"
+   ],
+   "subgroup": "image",
+   "name": "FLUX (Black Forest Labs)",
+   "status": "not_verified",
+   "plan_name": null,
+   "price_text": null,
+   "allowance": null,
+   "has_numbers": false,
+   "watermark": {
+    "v": "n/s",
+    "t": ""
+   },
+   "commercial": {
+    "v": "n/s",
+    "t": ""
+   },
+   "card": {
+    "v": "n/s",
+    "t": ""
+   },
+   "other": [],
+   "quote": null,
+   "source_url": "https://bfl.ai/pricing",
+   "extra_sources": [],
+   "checked_at": "2026-12-11",
+   "reason": "The pricing page is pay-as-you-go; we did not find a free-tier statement on it, so we claim nothing.",
+   "page": false,
+   "brief": ""
+  },
+  {
+   "id": "gpt-image",
+   "tool_id": "gpt-image",
+   "category": "image",
+   "categories": [
+    "image"
+   ],
+   "subgroup": "image",
+   "name": "OpenAI GPT Image",
+   "status": "not_verified",
+   "plan_name": null,
+   "price_text": null,
+   "allowance": null,
+   "has_numbers": false,
+   "watermark": {
+    "v": "n/s",
+    "t": ""
+   },
+   "commercial": {
+    "v": "n/s",
+    "t": ""
+   },
+   "card": {
+    "v": "n/s",
+    "t": ""
+   },
+   "other": [],
+   "quote": null,
+   "source_url": "https://platform.openai.com/docs/pricing",
+   "extra_sources": [],
+   "checked_at": "2026-12-11",
+   "reason": "We did not read any free-tier terms for the OpenAI API, so we claim nothing.",
+   "page": false,
+   "brief": ""
+  },
+  {
+   "id": "chatgpt",
+   "tool_id": "openai",
+   "category": "llm",
+   "categories": [
+    "llm"
+   ],
+   "subgroup": "consumer",
+   "name": "ChatGPT",
+   "status": "verified",
+   "plan_name": "Free",
+   "price_text": "$0 / month",
+   "allowance": "Message and usage limits are not stated on the pricing page",
+   "has_numbers": false,
+   "watermark": {
+    "v": "n/s",
+    "t": ""
+   },
+   "commercial": {
+    "v": "n/s",
+    "t": ""
+   },
+   "card": {
+    "v": "n/s",
+    "t": ""
+   },
+   "other": [],
+   "quote": "Free — Intelligence for everyday tasks (chatgpt.com/pricing)",
+   "source_url": "https://chatgpt.com/pricing",
+   "extra_sources": [],
+   "checked_at": "2026-12-11",
+   "reason": null,
+   "page": false,
+   "brief": "limits not stated on the pricing page"
+  },
+  {
+   "id": "claude",
+   "tool_id": "anthropic",
+   "category": "llm",
+   "categories": [
+    "llm"
+   ],
+   "subgroup": "consumer",
+   "name": "Claude",
+   "status": "verified",
+   "plan_name": "Free",
+   "price_text": "$0",
+   "allowance": "Limited usage every 5 hours and every week; chat on web, desktop and mobile; web search, file creation and code execution; memory across conversations; connect apps and tools; Artifacts",
+   "has_numbers": false,
+   "watermark": {
+    "v": "n/s",
+    "t": ""
+   },
+   "commercial": {
+    "v": "n/s",
+    "t": ""
+   },
+   "card": {
+    "v": "n/s",
+    "t": ""
+   },
+   "other": [],
+   "quote": "Free — Try Claude — $0 — Free for everyone — Limited usage every 5 hours and every week",
+   "source_url": "https://claude.com/pricing",
+   "extra_sources": [],
+   "checked_at": "2026-12-11",
+   "reason": null,
+   "page": false,
+   "brief": "limited usage every 5 hours and every week"
+  },
+  {
+   "id": "gemini-app",
+   "tool_id": "google",
+   "category": "llm",
+   "categories": [
+    "llm"
+   ],
+   "subgroup": "consumer",
+   "name": "Gemini",
+   "status": "verified",
+   "plan_name": "Free",
+   "price_text": "$0 per month with a Google Account",
+   "allowance": "Access to Gemini with “Limited” usage limits; 15 GB of cloud storage; Google Flow credits 100/mo + 50/day",
+   "has_numbers": true,
+   "watermark": {
+    "v": "n/s",
+    "t": ""
+   },
+   "commercial": {
+    "v": "n/s",
+    "t": ""
+   },
+   "card": {
+    "v": "n/s",
+    "t": ""
+   },
+   "other": [],
+   "quote": "Free — Try Gemini for everyday questions, writing, and ideas. $0 per month with a Google Account. Includes: Access to Gemini; 15 GB of cloud storage",
+   "source_url": "https://gemini.google/subscriptions/",
+   "extra_sources": [],
+   "checked_at": "2026-12-11",
+   "reason": null,
+   "page": false,
+   "brief": "limited usage, Flow credits 100 a month plus 50 a day"
+  },
+  {
+   "id": "mistral-chat",
+   "tool_id": "mistral",
+   "category": "llm",
+   "categories": [
+    "llm"
+   ],
+   "subgroup": "consumer",
+   "name": "Mistral Vibe",
+   "status": "verified",
+   "plan_name": "Free",
+   "price_text": "$0",
+   "allowance": "Limited messages and web searches; limited coding sessions; basic image generation and editing; 100+ connectors",
+   "has_numbers": false,
+   "watermark": {
+    "v": "n/s",
+    "t": ""
+   },
+   "commercial": {
+    "v": "n/s",
+    "t": ""
+   },
+   "card": {
+    "v": "n/s",
+    "t": ""
+   },
+   "other": [],
+   "quote": "Free — Limited messages and web searches. Limited coding sessions. Basic image generation and editing.",
+   "source_url": "https://mistral.ai/pricing",
+   "extra_sources": [],
+   "checked_at": "2026-12-11",
+   "reason": null,
+   "page": false,
+   "brief": "limited messages and web searches"
+  },
+  {
+   "id": "grok-chat",
+   "tool_id": "xai",
+   "category": "llm",
+   "categories": [
+    "llm"
+   ],
+   "subgroup": "consumer",
+   "name": "Grok",
+   "status": "verified",
+   "plan_name": "Free",
+   "price_text": "$0 / month",
+   "allowance": "Limits not stated in our record of the page",
+   "has_numbers": false,
+   "watermark": {
+    "v": "n/s",
+    "t": ""
+   },
+   "commercial": {
+    "v": "n/s",
+    "t": ""
+   },
+   "card": {
+    "v": "n/s",
+    "t": ""
+   },
+   "other": [],
+   "quote": "Free $ 0 /month (our dated record of the official page; the page could not be re-read on 2026-12-11)",
+   "source_url": "https://x.ai/grok",
+   "extra_sources": [],
+   "checked_at": "2026-12-06",
+   "reason": null,
+   "page": false,
+   "brief": "limits not stated"
+  },
+  {
+   "id": "perplexity-app",
+   "tool_id": "perplexity",
+   "category": "llm",
+   "categories": [
+    "llm"
+   ],
+   "subgroup": "consumer",
+   "name": "Perplexity",
+   "status": "not_verified",
+   "plan_name": null,
+   "price_text": null,
+   "allowance": null,
+   "has_numbers": false,
+   "watermark": {
+    "v": "n/s",
+    "t": ""
+   },
+   "commercial": {
+    "v": "n/s",
+    "t": ""
+   },
+   "card": {
+    "v": "n/s",
+    "t": ""
+   },
+   "other": [],
+   "quote": null,
+   "source_url": "https://www.perplexity.ai/pro",
+   "extra_sources": [],
+   "checked_at": "2026-12-11",
+   "reason": "We could not load Perplexity's plan page on 2026-12-11 and our data lists only Pro and Max, so we claim nothing about a free plan.",
+   "page": false,
+   "brief": ""
+  },
+  {
+   "id": "gemini-api",
+   "tool_id": "google",
+   "category": "llm",
+   "categories": [
+    "llm"
+   ],
+   "subgroup": "api",
+   "name": "Gemini API (Google AI Studio)",
+   "status": "verified",
+   "plan_name": "Free tier",
+   "price_text": "Free of charge (limited access to certain models)",
+   "allowance": "Free input and output tokens on Gemini 4 Hydrogen, Gemini 3.8 Flash and Gemini 3.5 Flash-Lite. Not available on the Free tier: Gemini 4 Carbon, Gemini 4 Neon. The pricing page does not state rate limits.",
+   "has_numbers": false,
+   "watermark": {
+    "v": "n/s",
+    "t": ""
+   },
+   "commercial": {
+    "v": "n/s",
+    "t": ""
+   },
+   "card": {
+    "v": "n/s",
+    "t": ""
+   },
+   "other": [
+    "Content on the Free tier is used to improve Google's products (the Paid tier is not)."
+   ],
+   "quote": "Free — For developers and small projects getting started with the Gemini API. Limited access to certain models. Free input & output tokens. Google AI Studio access. Content used to improve our products.",
+   "source_url": "https://ai.google.dev/gemini-api/docs/pricing",
+   "extra_sources": [],
+   "checked_at": "2026-12-11",
+   "reason": null,
+   "page": false,
+   "brief": "free tokens on Gemini 4 Hydrogen, Gemini 3.8 Flash and Gemini 3.5 Flash-Lite"
+  },
+  {
+   "id": "cohere-api",
+   "tool_id": "cohere",
+   "category": "llm",
+   "categories": [
+    "llm"
+   ],
+   "subgroup": "api",
+   "name": "Cohere (Trial API key)",
+   "status": "verified",
+   "plan_name": "Trial API key",
+   "price_text": "Free calls, rate limited",
+   "allowance": "Free API calls with a Trial key; rate limited (limits not shown on the page text we read)",
+   "has_numbers": false,
+   "watermark": {
+    "v": "n/s",
+    "t": ""
+   },
+   "commercial": {
+    "v": "no",
+    "t": "“not permitted to be used for production or commercial purposes”"
+   },
+   "card": {
+    "v": "n/s",
+    "t": ""
+   },
+   "other": [],
+   "quote": "API calls made from a Trial API key are free. However, trial keys are rate limited and are not permitted to be used for production or commercial purposes.",
+   "source_url": "https://cohere.com/pricing",
+   "extra_sources": [],
+   "checked_at": "2026-12-11",
+   "reason": null,
+   "page": false,
+   "brief": "Trial key: free but rate limited, no production or commercial use"
+  },
+  {
+   "id": "openai-api",
+   "tool_id": "openai-api",
+   "category": "llm",
+   "categories": [
+    "llm"
+   ],
+   "subgroup": "api",
+   "name": "OpenAI API",
+   "status": "not_verified",
+   "plan_name": null,
+   "price_text": null,
+   "allowance": null,
+   "has_numbers": false,
+   "watermark": {
+    "v": "n/s",
+    "t": ""
+   },
+   "commercial": {
+    "v": "n/s",
+    "t": ""
+   },
+   "card": {
+    "v": "n/s",
+    "t": ""
+   },
+   "other": [],
+   "quote": null,
+   "source_url": "https://rendercost.com/llm/",
+   "extra_sources": [],
+   "checked_at": "2026-12-11",
+   "reason": "We have not read this provider's free-tier terms, so we claim nothing.",
+   "page": false,
+   "brief": ""
+  },
+  {
+   "id": "anthropic-api",
+   "tool_id": "anthropic-api",
+   "category": "llm",
+   "categories": [
+    "llm"
+   ],
+   "subgroup": "api",
+   "name": "Anthropic API",
+   "status": "not_verified",
+   "plan_name": null,
+   "price_text": null,
+   "allowance": null,
+   "has_numbers": false,
+   "watermark": {
+    "v": "n/s",
+    "t": ""
+   },
+   "commercial": {
+    "v": "n/s",
+    "t": ""
+   },
+   "card": {
+    "v": "n/s",
+    "t": ""
+   },
+   "other": [],
+   "quote": null,
+   "source_url": "https://rendercost.com/llm/",
+   "extra_sources": [],
+   "checked_at": "2026-12-11",
+   "reason": "We have not read this provider's free-tier terms, so we claim nothing.",
+   "page": false,
+   "brief": ""
+  },
+  {
+   "id": "xai-api",
+   "tool_id": "xai-api",
+   "category": "llm",
+   "categories": [
+    "llm"
+   ],
+   "subgroup": "api",
+   "name": "xAI API",
+   "status": "not_verified",
+   "plan_name": null,
+   "price_text": null,
+   "allowance": null,
+   "has_numbers": false,
+   "watermark": {
+    "v": "n/s",
+    "t": ""
+   },
+   "commercial": {
+    "v": "n/s",
+    "t": ""
+   },
+   "card": {
+    "v": "n/s",
+    "t": ""
+   },
+   "other": [],
+   "quote": null,
+   "source_url": "https://rendercost.com/llm/",
+   "extra_sources": [],
+   "checked_at": "2026-12-11",
+   "reason": "We have not read this provider's free-tier terms, so we claim nothing.",
+   "page": false,
+   "brief": ""
+  },
+  {
+   "id": "mistral-api",
+   "tool_id": "mistral-api",
+   "category": "llm",
+   "categories": [
+    "llm"
+   ],
+   "subgroup": "api",
+   "name": "Mistral API",
+   "status": "not_verified",
+   "plan_name": null,
+   "price_text": null,
+   "allowance": null,
+   "has_numbers": false,
+   "watermark": {
+    "v": "n/s",
+    "t": ""
+   },
+   "commercial": {
+    "v": "n/s",
+    "t": ""
+   },
+   "card": {
+    "v": "n/s",
+    "t": ""
+   },
+   "other": [],
+   "quote": null,
+   "source_url": "https://rendercost.com/llm/",
+   "extra_sources": [],
+   "checked_at": "2026-12-11",
+   "reason": "We have not read this provider's free-tier terms, so we claim nothing.",
+   "page": false,
+   "brief": ""
+  },
+  {
+   "id": "deepseek-api",
+   "tool_id": "deepseek-api",
+   "category": "llm",
+   "categories": [
+    "llm"
+   ],
+   "subgroup": "api",
+   "name": "DeepSeek API",
+   "status": "not_verified",
+   "plan_name": null,
+   "price_text": null,
+   "allowance": null,
+   "has_numbers": false,
+   "watermark": {
+    "v": "n/s",
+    "t": ""
+   },
+   "commercial": {
+    "v": "n/s",
+    "t": ""
+   },
+   "card": {
+    "v": "n/s",
+    "t": ""
+   },
+   "other": [],
+   "quote": null,
+   "source_url": "https://rendercost.com/llm/",
+   "extra_sources": [],
+   "checked_at": "2026-12-11",
+   "reason": "We have not read this provider's free-tier terms, so we claim nothing.",
+   "page": false,
+   "brief": ""
+  },
+  {
+   "id": "meta-api",
+   "tool_id": "meta-api",
+   "category": "llm",
+   "categories": [
+    "llm"
+   ],
+   "subgroup": "api",
+   "name": "Meta Llama API",
+   "status": "not_verified",
+   "plan_name": null,
+   "price_text": null,
+   "allowance": null,
+   "has_numbers": false,
+   "watermark": {
+    "v": "n/s",
+    "t": ""
+   },
+   "commercial": {
+    "v": "n/s",
+    "t": ""
+   },
+   "card": {
+    "v": "n/s",
+    "t": ""
+   },
+   "other": [],
+   "quote": null,
+   "source_url": "https://rendercost.com/llm/",
+   "extra_sources": [],
+   "checked_at": "2026-12-11",
+   "reason": "We have not read this provider's free-tier terms, so we claim nothing.",
+   "page": false,
+   "brief": ""
+  },
+  {
+   "id": "qwen-api",
+   "tool_id": "qwen-api",
+   "category": "llm",
+   "categories": [
+    "llm"
+   ],
+   "subgroup": "api",
+   "name": "Alibaba Qwen API",
+   "status": "not_verified",
+   "plan_name": null,
+   "price_text": null,
+   "allowance": null,
+   "has_numbers": false,
+   "watermark": {
+    "v": "n/s",
+    "t": ""
+   },
+   "commercial": {
+    "v": "n/s",
+    "t": ""
+   },
+   "card": {
+    "v": "n/s",
+    "t": ""
+   },
+   "other": [],
+   "quote": null,
+   "source_url": "https://rendercost.com/llm/",
+   "extra_sources": [],
+   "checked_at": "2026-12-11",
+   "reason": "We have not read this provider's free-tier terms, so we claim nothing.",
+   "page": false,
+   "brief": ""
+  }
+ ]
+}

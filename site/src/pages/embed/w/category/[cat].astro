@@ -1,0 +1,7 @@
+---
+import EmbedCard from '../../../../components/EmbedCard.astro';
+import { embedCats, catEmbed } from '../../../../lib/embed';
+export function getStaticPaths() { return embedCats.map((cat) => ({ params: { cat }, props: { cat } })); }
+const { cat } = Astro.props; const d = catEmbed(cat);
+---
+<EmbedCard {...d} origin={Astro.site!.href} />
