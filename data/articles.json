@@ -67,6 +67,17 @@
       "date_modified": "2026-12-18",
       "og_kicker": "Cost question",
       "og_title": "100 AI music tracks: what it costs"
+    },
+    {
+      "slug": "ai-video-cost-per-minute-api-price",
+      "type": "cost_question",
+      "title": "AI video cost per minute: API price per second compared (Dec 2026)",
+      "h1": "How much does 1 minute (and 10 minutes) of AI video cost?",
+      "description": "Compare the real API cost to generate 1 and 10 minutes of AI video. We calculate prices per second for Kling, Hailuo, Runway, Luma, Pika, Google Flow, and FLUX Video based on official rates.",
+      "date_published": "2026-12-21",
+      "date_modified": "2026-12-21",
+      "og_kicker": "Cost question",
+      "og_title": "AI video cost: 1 min vs 10 min"
     }
   ]
 }
