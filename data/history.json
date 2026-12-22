@@ -5251,6 +5251,30 @@
    "currency": "USD",
    "source_url": "https://lumalabs.ai/pricing",
    "change": "first_seen"
+  },
+  {
+   "date": "2026-12-22",
+   "tool_id": "runway",
+   "kind": "rate",
+   "item": "api_muse_vid2_720",
+   "field": "credits",
+   "old": null,
+   "new": 8,
+   "currency": "USD",
+   "source_url": "https://docs.dev.runwayml.com/guides/pricing/",
+   "change": "first_seen"
+  },
+  {
+   "date": "2026-12-22",
+   "tool_id": "runway",
+   "kind": "rate",
+   "item": "api_muse_img2",
+   "field": "credits",
+   "old": null,
+   "new": 1,
+   "currency": "USD",
+   "source_url": "https://docs.dev.runwayml.com/guides/pricing/",
+   "change": "first_seen"
   }
  ]
 }

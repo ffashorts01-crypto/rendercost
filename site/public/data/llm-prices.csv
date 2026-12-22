@@ -5,7 +5,9 @@ OpenAI,GPT-6.2 Sol,gpt-6.2-sol,2.0,10.0,0.1,1.0,5.0,50,1050000,short context (up
 OpenAI,GPT-6.1 Terra,gpt-6.1-terra,1.0,5.0,0.05,0.5,2.5,50,1050000,short context (up to 272K input tokens),2.0,0.006933,0.75,https://platform.openai.com/docs/pricing,2026-12-14
 OpenAI,GPT-6 Luna,gpt-6-luna,0.1,0.5,0.01,0.05,0.25,50,1050000,short context (up to 272K input tokens),0.2,0.000693,0.75,https://platform.openai.com/docs/pricing,2026-12-14
 Anthropic,Claude Fable 5.2,,8,40,0.2,4,20,50,1000000,,16.0,0.074955,0.555,https://docs.anthropic.com/en/docs/about-claude/pricing,2026-12-06
+Anthropic,Claude Opus 5.6,,4,20,0.2,2,10,50,1000000,,8.0,0.037477,0.555,https://docs.anthropic.com/en/docs/about-claude/pricing,2026-12-22
 Anthropic,Claude Opus 5.5,,4,20,0.2,2,10,50,1000000,,8.0,0.037477,0.555,https://docs.anthropic.com/en/docs/about-claude/pricing,2026-12-06
+Anthropic,Claude Sonnet 5.6,,2,10,0.1,1,5,50,1000000,,4.0,0.018739,0.555,https://docs.anthropic.com/en/docs/about-claude/pricing,2026-12-22
 Anthropic,Claude Sonnet 5.5,,2,10,0.1,1,5,50,1000000,,4.0,0.018739,0.555,https://docs.anthropic.com/en/docs/about-claude/pricing,2026-12-06
 Anthropic,Claude Haiku 5.5,,0.1,0.5,0.01,0.05,0.25,50,1000000,"prompts up to 100,000 tokens",0.2,0.000937,0.555,https://docs.anthropic.com/en/docs/about-claude/pricing,2026-12-06
 Google Gemini,Gemini 4 Carbon,gemini-4-carbon,4.0,20.0,0.2,,,50,,,8.0,0.027733,0.75,https://ai.google.dev/gemini-api/docs/pricing,2026-12-06

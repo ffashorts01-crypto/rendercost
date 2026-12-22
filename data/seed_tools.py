@@ -12,6 +12,7 @@ D6 = "2026-12-16"          # collector-review pass 2026-12-16: only the records 
 D7 = "2026-12-17"          # collector-review pass 2026-12-17: only the records that changed carry this date
 D8 = "2026-12-18"          # collector-review pass 2026-12-18: only the records that changed carry this date
 D9 = "2026-12-19"          # collector-review pass 2026-12-19: only the records that changed carry this date
+D10 = "2026-12-22"         # collector-review pass 2026-12-22: only the records that changed carry this date
 SITE_CHECKED = D2           # date label of the index point written by build_data.py; the site-wide "data last checked" date is computed from the newest recorded check date (see build_data.py)
 
 def P(id, name, price, currency="USD", billing="monthly", credits=None, credit_unit="credits",
@@ -87,7 +88,11 @@ T(id="runway", name="Runway", category="video", subtype="generator", website="ht
          R("api_happywan_4k_hdr","API happywan_prime 4K HDR (output)","second",credits=59,src=UA,model="HappyWan Prime",resolution="4K",checked=D9,
            ev="happywan_prime (4K HDR) 59 credits per second of output, plus 31 credits per second of input video"),
          R("api_krea_img3","API krea_image_3","image",credits=6,src=UA,model="Krea Image 3",checked=D9,
-           ev="krea_image_3 6 credits per image, any ratio, thinking mode or variant. Reference images add no charge")],
+           ev="krea_image_3 6 credits per image, any ratio, thinking mode or variant. Reference images add no charge"),
+         R("api_muse_vid2_720","API muse_video_2 720p","second",credits=8,src=UA,model="Muse Video 2",resolution="720p",checked=D10,
+           ev="muse_video_2 (720p) 8 credits per second of output, with no additional charge for image, video, or audio references"),
+         R("api_muse_img2","API muse_image_2","image",credits=1,src=UA,model="Muse Image 2",checked=D10,
+           ev="muse_image_2 1 credit per image, multiplied by outputCount; reference images add no charge")],
   calcs=[C("gen45_std_m","Gen-4.5, Standard plan (monthly)","video_second","plan_credits",plan="standard_m",rate="gen45",headline=True,
            assumptions="All plan credits spent on Gen-4.5; failed/re-rolled generations not counted."),
          C("gen45_max_a","Gen-4.5, Max plan (annual)","video_second","plan_credits",plan="max_a",rate="gen45"),
@@ -96,6 +101,7 @@ T(id="runway", name="Runway", category="video", subtype="generator", website="ht
            G("Free plan credits are a one-time 125-credit deposit, not monthly.",U),
            G("API pixverse_v7 bills output seconds and reference video seconds (including promptVideo on video to video) at the same per-second rate; image and audio references add no charge. Example from the page: 5 s at 720p without reference video costs 36 credits ($0.36), with 4.2 s of reference video 72 credits ($0.72).",UA,checked=D6),
            G("API seedance2_6 has a 128-credit ($1.28) minimum per generation and no draft mode; input/reference video adds 16/36/61 credits per second at 720p/1080p/4K (capped at 30s), while image and audio references are free. HappyWan Prime 4K defaults to SDR (51 cr/s output, 59 cr/s HDR, plus 31 cr/s input video). Runway API also lists fish_s2_1_pro and fish_drama_3 audio generation at 4 credits per 1,000 characters (1 credit per 250, min 1 credit).",UA,checked=D9),
+           G("API also lists tripo3d_h3_5 3D mesh generation at 30 credits ($0.30) without textures, 40 ($0.40, default) standard, 50 ($0.50) detailed, or 60 ($0.60) extreme textures, plus 15 credits ($0.15) for detailed geometry (max 75 credits / $0.75 per mesh; same for text and image input), and ace_music_v1 at 12 credits ($0.12) per song.",UA,checked=D10),
            G("Extra credits: minimum purchase 1,000 credits; purchased credits never expire.",U)],
   affiliate={"allowed": True, "url": None, "note": "Runway Rewards: one-off payout per canvas notes - low value"})
 
@@ -115,21 +121,18 @@ T(id="kling", name="Kling AI", category="video", subtype="generator", website="h
          R("api_k4flash_720","API Kling 4.0 Flash, 720p","second",money=0.094,src=UA,model="Kling 4.0 Flash",resolution="720p",ev="Kling 4.0 Flash No Input Video 0.6 Units ($0.094) /s",checked=D5),
          R("api_k30_720","API Kling 3.0, 720p, no audio","second",money=0.084,src=UA,model="Kling 3.0",resolution="720p",audio=False,ev="Kling 3.0 | No Native Audio | 0.6 Units ($0.084) /s",checked=D5),
          R("api_k25t_720","API Kling 2.5 Turbo, 720p","second",money=0.042,src=UA,model="Kling 2.5 Turbo",resolution="720p",audio=False,ev="Kling 2.5 Turbo | No Native Audio | 0.3 Units ($0.042) /s",checked=D5),
-         R("api_k45p_480","API Kling 4.5 Preview, 480p draft (list price)","second",money=0.066,src=UA,model="Kling 4.5 Preview",resolution="480p",checked=D6,
-           ev="Kling 4.5 Preview | No Input Video | 0.31 Units ($0.049) /s (Limited-Time Offer) (list price 0.42 Units ($0.066) /s) (480p)"),
-         R("api_k45p_1080","API Kling 4.5 Preview, 1080p (list price)","second",money=0.246,src=UA,model="Kling 4.5 Preview",resolution="1080p",checked=D6,
-           ev="Kling 4.5 Preview | No Input Video | 1.25 Units ($0.197) /s (Limited-Time Offer) (list price 1.57 Units ($0.246) /s) (1080p)"),
-         R("api_k45p_d2v_1080","API Kling 4.5 Preview, draft to 1080p video (list price)","second",money=0.246,src=UA,model="Kling 4.5 Preview",resolution="1080p",checked=D6,
-           ev="Kling 4.5 Preview | Draft to Video | 1.25 Units ($0.197) /s (Limited-Time Offer) (list price 1.57 Units ($0.246) /s) (1080p)")],
-  promos=[dict(rate="api_k45p_480", promo_money=0.049, ends=None, source_url=UA),
-          dict(rate="api_k45p_1080", promo_money=0.197, ends=None, source_url=UA),
-          dict(rate="api_k45p_d2v_1080", promo_money=0.197, ends=None, source_url=UA)],
+         R("api_k45p_480","API Kling 4.5 Preview, 480p draft","second",money=0.066,src=UA,model="Kling 4.5 Preview",resolution="480p",checked=D10,
+           ev="Kling 4.5 Preview | No Input Video | 0.42 Units ($0.066) /s (480p)"),
+         R("api_k45p_1080","API Kling 4.5 Preview, 1080p","second",money=0.246,src=UA,model="Kling 4.5 Preview",resolution="1080p",checked=D10,
+           ev="Kling 4.5 Preview | No Input Video | 1.57 Units ($0.246) /s (1080p)"),
+         R("api_k45p_d2v_1080","API Kling 4.5 Preview, draft to 1080p video","second",money=0.246,src=UA,model="Kling 4.5 Preview",resolution="1080p",checked=D10,
+           ev="Kling 4.5 Preview | Draft to Video | 1.57 Units ($0.246) /s (1080p)")],
   calcs=[C("api_k4_720","Kling 4.0 API, 720p (audio included)","video_second","api_direct",rate="api_k4_720",headline=True),
          C("api_k30_720","Kling 3.0 API, 720p, no audio","video_second","api_direct",rate="api_k30_720"),
          C("api_k25t_720","Kling 2.5 Turbo API, 720p","video_second","api_direct",rate="api_k25t_720")],
   gotchas=[G("Each plan card shows a one-off first-month price (30% off, 'First-purchase offer available once') and then the recurring price ('Then $8.8/month' for Standard); we list the recurring price and show the first-month price as a promo. The page's '100 Credits = $1.06' style figures match the first-month price (for example $6.99 / 660 x 100), so the recurring cost per credit is higher.",U,checked=D5),
            G("App credits per second of video are not listed on the public plans page, so subscription cost per second is not computed.",U),
-           G("API Kling 4.5 Preview is billed in two steps in Draft Mode: a 480p draft at the 480p rate, then the 1080p video from the draft at the 1080p draft-to-video rate. The page shows a 'Limited-Time Offer' ($0.049/s at 480p, $0.197/s at 1080p) without an end date; we list the list prices ($0.066 and $0.246 per second).",UA,checked=D6),
+           G("API Kling 4.5 Preview is billed in two steps in Draft Mode: a 480p draft at 0.42 Units ($0.066)/s, then the 1080p video from the draft at 1.57 Units ($0.246)/s (combined $0.312/s). The earlier Limited-Time Offer ($0.049/s at 480p, $0.197/s at 1080p) ended by 2026-12-22.",UA,checked=D10),
            G("API: with an input video, billed duration doubles (price x output x 2) or input+output seconds.",UA)],
   affiliate={"allowed": True, "url": None, "note": "Only in-app referral credits per canvas notes"})
 

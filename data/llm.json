@@ -1,6 +1,6 @@
 {
  "meta": {
-  "checked_at": "2026-12-18",
+  "checked_at": "2026-12-22",
   "tasks": {
    "words_1k": {
     "label": "Write 1,000 words from a 200-word brief",
@@ -396,7 +396,7 @@
     }
    ],
    "notes": [
-    "Batch API requests are 50% off. Prompt cache reads cost 10% of the base input price (2.5% on Fable 5.2, 5% on Opus 5.5 and Sonnet 5.5).",
+    "Batch API requests are 50% off. Prompt cache reads cost 10% of the base input price (2.5% on Fable 5.2, 5% on Opus 5.6, Opus 5.5, Sonnet 5.6 and Sonnet 5.5).",
     "US-only inference (inference_geo: \"us\") applies a 1.1x multiplier on Claude 4.6 and later models.",
     "Claude 4.7 and later models use a newer tokenizer that produces about 30 percent more tokens for the same text."
    ],
@@ -404,7 +404,9 @@
    "browser_needed": [],
    "model_ids": [
     "claude-fable-5-2",
+    "claude-opus-5-6",
     "claude-opus-5-5",
+    "claude-sonnet-5-6",
     "claude-sonnet-5-5",
     "claude-haiku-5-5"
    ]
@@ -1338,6 +1340,38 @@
    "provider_name": "Anthropic"
   },
   {
+   "id": "claude-opus-5-6",
+   "name": "Claude Opus 5.6",
+   "provider": "anthropic",
+   "api_id": null,
+   "input": 4,
+   "output": 20,
+   "cached_input": 0.2,
+   "batch_input": 2,
+   "batch_output": 10,
+   "batch_discount_pct": 50,
+   "context": 1000000,
+   "context_evidence": "Context window | 1M tokens | 1M tokens | 1M tokens | 1M tokens",
+   "context_source": "https://docs.anthropic.com/en/docs/about-claude/models/overview",
+   "tier": null,
+   "kind": "flagship",
+   "currency": "USD",
+   "source_url": "https://docs.anthropic.com/en/docs/about-claude/pricing",
+   "evidence": "Claude Opus 5.6 | $4 / MTok input | cache hits $0.2 / MTok | $20 / MTok output; Batch $2 / $10",
+   "checked_at": "2026-12-22",
+   "under_review": false,
+   "review_reason": null,
+   "notes": [
+    "Fast mode (up to 2.5x higher output tokens per second across the full 1M context window): $8 input / $40 output per 1M tokens (2x base). Prompt caching and US-only data residency multipliers stack on top; not available with Batch API. Source: https://platform.claude.com/docs/en/about-claude/pricing, checked 2026-12-22."
+   ],
+   "words_per_token": 0.555,
+   "words_per_token_source": "https://docs.anthropic.com/en/docs/about-claude/models/overview",
+   "blended_1m": 8.0,
+   "cost_1k_words": 0.037477,
+   "cost_chatbot_10k": 120.0,
+   "provider_name": "Anthropic"
+  },
+  {
    "id": "claude-opus-5-5",
    "name": "Claude Opus 5.5",
    "provider": "anthropic",
@@ -1365,6 +1399,36 @@
    "blended_1m": 8.0,
    "cost_1k_words": 0.037477,
    "cost_chatbot_10k": 120.0,
+   "provider_name": "Anthropic"
+  },
+  {
+   "id": "claude-sonnet-5-6",
+   "name": "Claude Sonnet 5.6",
+   "provider": "anthropic",
+   "api_id": null,
+   "input": 2,
+   "output": 10,
+   "cached_input": 0.1,
+   "batch_input": 1,
+   "batch_output": 5,
+   "batch_discount_pct": 50,
+   "context": 1000000,
+   "context_evidence": "Context window | 1M tokens | 1M tokens | 1M tokens | 1M tokens",
+   "context_source": "https://docs.anthropic.com/en/docs/about-claude/models/overview",
+   "tier": null,
+   "kind": "mid",
+   "currency": "USD",
+   "source_url": "https://docs.anthropic.com/en/docs/about-claude/pricing",
+   "evidence": "Claude Sonnet 5.6 | $2 / MTok input | cache hits $0.1 / MTok | $10 / MTok output; Batch $1 / $5",
+   "checked_at": "2026-12-22",
+   "under_review": false,
+   "review_reason": null,
+   "notes": [],
+   "words_per_token": 0.555,
+   "words_per_token_source": "https://docs.anthropic.com/en/docs/about-claude/models/overview",
+   "blended_1m": 4.0,
+   "cost_1k_words": 0.018739,
+   "cost_chatbot_10k": 60.0,
    "provider_name": "Anthropic"
   },
   {

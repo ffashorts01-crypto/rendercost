@@ -1,5 +1,5 @@
 {
- "date": "2026-12-19",
+ "date": "2026-12-22",
  "series": {
   "video_second": {
    "label": "AI video generators, USD per second of video",
@@ -42,14 +42,14 @@
   },
   "llm_1m": {
    "label": "Text / LLM APIs, USD per 1M tokens (75% input / 25% output)",
-   "median": 1.625,
-   "n": 34,
+   "median": 1.83375,
+   "n": 36,
    "min": 0.14,
    "max": 16.0,
    "n_approx": 0,
    "published": true,
-   "api_median": 1.625,
-   "api_n": 34,
+   "api_median": 1.83375,
+   "api_n": 36,
    "plan_median": null,
    "plan_n": 0
   }
@@ -589,6 +589,17 @@
     "source_url": "https://platform.openai.com/docs/pricing"
    },
    {
+    "tool_id": "llm:claude-sonnet-5-6",
+    "tool": "Anthropic Claude Sonnet 5.6",
+    "href": "/llm/claude-sonnet-5-6-api-pricing/",
+    "api": true,
+    "approx": false,
+    "value": 4.0,
+    "cost_id": "claude-sonnet-5-6",
+    "label": "Claude Sonnet 5.6 API, 75% input / 25% output",
+    "source_url": "https://docs.anthropic.com/en/docs/about-claude/pricing"
+   },
+   {
     "tool_id": "llm:claude-sonnet-5-5",
     "tool": "Anthropic Claude Sonnet 5.5",
     "href": "/llm/claude-sonnet-5-5-api-pricing/",
@@ -609,6 +620,17 @@
     "cost_id": "gemini-4-neon",
     "label": "Gemini 4 Neon API, 75% input / 25% output",
     "source_url": "https://ai.google.dev/gemini-api/docs/pricing"
+   },
+   {
+    "tool_id": "llm:claude-opus-5-6",
+    "tool": "Anthropic Claude Opus 5.6",
+    "href": "/llm/claude-opus-5-6-api-pricing/",
+    "api": true,
+    "approx": false,
+    "value": 8.0,
+    "cost_id": "claude-opus-5-6",
+    "label": "Claude Opus 5.6 API, 75% input / 25% output",
+    "source_url": "https://docs.anthropic.com/en/docs/about-claude/pricing"
    },
    {
     "tool_id": "llm:claude-opus-5-5",

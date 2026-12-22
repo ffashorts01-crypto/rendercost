@@ -2335,6 +2335,194 @@
           "name": "LLM API pricing comparison"
         }
       ]
+    },
+    {
+      "slug": "kling-4-5-preview-api-promo-ends-december-2026",
+      "date": "2026-12-22",
+      "checked_at": "2026-12-22",
+      "tools": [
+        "kling"
+      ],
+      "category": "price_increase",
+      "headline": "Kling 4.5 Preview API promo ends: 480p draft rises to $0.066/s, 1080p to $0.246/s",
+      "summary": "Kling AI ended its Limited-Time Offer on Kling 4.5 Preview API video rates by December 22, 2026, reverting to list prices: 480p draft rises from $0.049/s to $0.066/s (+34.7%) and 1080p from $0.197/s to $0.246/s (+24.9%).",
+      "body": [
+        "On December 22, 2026, Kling AI's official video API pricing document removed the Limited-Time Offer labels from all Kling 4.5 Preview Draft Mode rows and reverted them to list pricing. Standard 480p generation with no input video moved from 0.31 Units ($0.049) per second to 0.42 Units ($0.066) per second.",
+        "Both 1080p rows — direct No Input Video generation and Draft to Video enhancement — increased from 1.25 Units ($0.197) per second to 1.57 Units ($0.246) per second. Other Kling API models on the same page were unchanged, including Kling 4.0 (720p at $0.157/s, 1080p at $0.235/s, 4K at $0.549/s), Kling 4.0 Flash (720p at $0.094/s), and Kling 3.0 (720p without audio at $0.084/s)."
+      ],
+      "impact": "Per minute of output video, Kling 4.5 Preview 480p draft now costs $3.96/min (up from $2.94/min), and 1080p direct or Draft-to-Video runs $14.76/min (up from $11.82/min). Running the full two-step Draft Mode workflow (480p draft followed by 1080p enhancement on the same duration) totals $0.312/s or $18.72/min, compared with $0.246/s ($14.76/min) during the promo.",
+      "changes": [
+        {
+          "item": "Kling 4.5 Preview, 480p (No Input Video)",
+          "old": "0.31 Units ($0.049)/s",
+          "new": "0.42 Units ($0.066)/s"
+        },
+        {
+          "item": "Kling 4.5 Preview, 1080p (No Input Video)",
+          "old": "1.25 Units ($0.197)/s",
+          "new": "1.57 Units ($0.246)/s"
+        },
+        {
+          "item": "Kling 4.5 Preview, 1080p (Draft to Video)",
+          "old": "1.25 Units ($0.197)/s",
+          "new": "1.57 Units ($0.246)/s"
+        }
+      ],
+      "alt": [
+        {
+          "type": "unit",
+          "unit": "video_second",
+          "subtype": "generator",
+          "api": true,
+          "exclude": [
+            "kling"
+          ],
+          "label": "Cheapest AI video generator APIs per minute"
+        }
+      ],
+      "sources": [
+        {
+          "url": "https://kling.ai/document-api/pricing/base/video.md",
+          "label": "Kling API video pricing"
+        }
+      ],
+      "related": [
+        {
+          "href": "/ai-video/kling/pricing/",
+          "name": "Kling AI pricing"
+        },
+        {
+          "href": "/ai-video/",
+          "name": "AI video generator pricing comparison"
+        }
+      ]
+    },
+    {
+      "slug": "anthropic-launches-claude-opus-5-6-and-sonnet-5-6-api-pricing-december-2026",
+      "date": "2026-12-22",
+      "checked_at": "2026-12-22",
+      "tools": [
+        "anthropic",
+        "claude-opus-5-6",
+        "claude-sonnet-5-6"
+      ],
+      "category": "new_model",
+      "headline": "Anthropic adds Claude Opus 5.6 ($4/$20) and Claude Sonnet 5.6 ($2/$10) API pricing",
+      "summary": "Anthropic published API pricing for Claude Opus 5.6 at $4 input / $20 output and Claude Sonnet 5.6 at $2 input / $10 output per 1M tokens, matching 5.5 rates with 1M context and a new $8/$40 Fast mode for Opus 5.6.",
+      "body": [
+        "On December 22, 2026, Anthropic added Claude Opus 5.6 and Claude Sonnet 5.6 to its official Claude API pricing table. Claude Opus 5.6 is priced at $4 per 1M input tokens and $20 per 1M output tokens, with 5-minute prompt cache writes at $5, 1-hour cache writes at $8, and cache reads at $0.20 per 1M tokens (0.05x base input). Batch API rates are 50% off at $2 input and $10 output.",
+        "Claude Sonnet 5.6 is priced at $2 per 1M input tokens and $10 per 1M output tokens, with cache writes at $2.50 (5-minute) or $4 (1-hour), cache reads at $0.10 (0.05x), and Batch API at $1 input and $5 output. Both models include the full 1M-token context window at standard pricing with no long-context surcharge. Anthropic also listed Fast mode for Claude Opus 5.6 (up to 2.5x higher output speed across the full context window) at $8 input and $40 output per 1M tokens (2x base). Claude Opus 5.5 and Sonnet 5.5 remain on the table at the same base rates."
+      ],
+      "impact": "On a 1M input + 1M output benchmark, Claude Opus 5.6 totals $24.00 ($12.00 on Batch, $48.00 in Fast mode) and Claude Sonnet 5.6 totals $12.00 ($6.00 on Batch). Both keep the exact per-token cost of the 5.5 generation while offering 95% off input tokens on prompt cache hits.",
+      "changes": [
+        {
+          "item": "Claude Opus 5.6 (input / cache read / output per 1M)",
+          "old": "not listed",
+          "new": "$4 / $0.20 / $20"
+        },
+        {
+          "item": "Claude Opus 5.6 Fast mode (input / output per 1M)",
+          "old": "not listed",
+          "new": "$8 / $40"
+        },
+        {
+          "item": "Claude Sonnet 5.6 (input / cache read / output per 1M)",
+          "old": "not listed",
+          "new": "$2 / $0.10 / $10"
+        }
+      ],
+      "alt": [
+        {
+          "type": "llm",
+          "kind": "flagship",
+          "exclude": [
+            "claude-opus-5-6"
+          ],
+          "label": "Cheapest flagship LLM APIs per 1M input + 1M output tokens"
+        }
+      ],
+      "sources": [
+        {
+          "url": "https://platform.claude.com/docs/en/about-claude/pricing",
+          "label": "Anthropic Claude API pricing"
+        }
+      ],
+      "related": [
+        {
+          "href": "/llm/anthropic/pricing/",
+          "name": "Anthropic API pricing"
+        },
+        {
+          "href": "/llm/cheapest-api/",
+          "name": "Cheapest LLM APIs"
+        }
+      ]
+    },
+    {
+      "slug": "runway-api-adds-muse-video-2-muse-image-2-tripo-h3-5-ace-music-december-2026",
+      "date": "2026-12-22",
+      "checked_at": "2026-12-22",
+      "tools": [
+        "runway"
+      ],
+      "category": "new_model",
+      "headline": "Runway API adds Muse Video 2, Muse Image 2, Tripo H3.5 3D, and ACE Music v1",
+      "summary": "Runway added four models to its API pricing docs on December 22, 2026: Muse Video 2 720p at 8 credits/sec ($0.08/s), Muse Image 2 at 1 credit/image ($0.01), Tripo H3.5 3D at 30-75 credits/mesh, and ACE Music v1 at 12 credits/song.",
+      "body": [
+        "On December 22, 2026, Runway expanded its developer API pricing guide with four new endpoints across video, image, 3D mesh, and music generation. For video, muse_video_2 (720p) costs 8 credits per second of output, with no extra charge for image, video, or audio reference inputs.",
+        "For images, muse_image_2 costs 1 credit per image multiplied by outputCount, with reference images included at no charge. For 3D, tripo3d_h3_5 bills the same for text and image input: 30 credits without textures, 40 credits for standard textures (default), 50 credits for detailed textures, and 60 credits for extreme textures, plus 15 credits for detailed geometry (75 credits maximum). For audio, ace_music_v1 costs 12 credits per song. Existing Runway subscription plans and API credit pricing ($0.01 per credit) did not change."
+      ],
+      "impact": "At Runway's $0.01 API credit rate, muse_video_2 (720p) works out to $0.08 per second or $4.80 per minute of video — well below Seedance 2.6 720p ($19.20/min) on the same API. Muse Image 2 is $0.01 per image, ACE Music v1 is $0.12 per song, and Tripo H3.5 runs $0.40 per default textured mesh ($0.30 untextured, up to $0.75 with extreme textures and detailed geometry).",
+      "changes": [
+        {
+          "item": "API muse_video_2 (720p)",
+          "old": "not listed",
+          "new": "8 credits/sec ($0.08/s)"
+        },
+        {
+          "item": "API muse_image_2",
+          "old": "not listed",
+          "new": "1 credit/image ($0.01)"
+        },
+        {
+          "item": "API tripo3d_h3_5 (3D mesh)",
+          "old": "not listed",
+          "new": "30-75 credits ($0.30-$0.75, default $0.40)"
+        },
+        {
+          "item": "API ace_music_v1",
+          "old": "not listed",
+          "new": "12 credits/song ($0.12)"
+        }
+      ],
+      "alt": [
+        {
+          "type": "unit",
+          "unit": "video_second",
+          "subtype": "generator",
+          "api": true,
+          "exclude": [
+            "runway"
+          ],
+          "label": "Cheapest AI video generator APIs per minute"
+        }
+      ],
+      "sources": [
+        {
+          "url": "https://docs.dev.runwayml.com/guides/pricing/",
+          "label": "Runway API pricing docs"
+        }
+      ],
+      "related": [
+        {
+          "href": "/ai-video/runway/pricing/",
+          "name": "Runway pricing"
+        },
+        {
+          "href": "/ai-video/",
+          "name": "AI video generator pricing comparison"
+        }
+      ]
     }
   ]
 }

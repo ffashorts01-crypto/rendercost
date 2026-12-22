@@ -1,71 +1,89 @@
-Mubert Subscription - Buy Royalty-Free Music | Mubert Render Products 
+Mubert Subscription - Buy Royalty-Free Music | Mubert Render Christmas Sale December 24 only How to join 
+ Products 
  Pricing Blog FAQ What's New 
  Eng 
  Log In Sign Up 
- Create Generate Chat to Music From an image By reference Music catalog Genres Moods BPM Playlists Themes Instruments 
- Your audio Vocal Remover New Stem Splitter New Copyright Checker Cast podcast editor Fuse music for video 
- Library My Tracks Splits 
+ Generate Chat to Music Music catalog Genres Moods BPM Playlists Themes Instruments 
+ Library 
+ Models Mubert MiniMax New Seed Audio New 
+ Your audio Christmas New Vocal Remover Stem Splitter Copyright Checker Audio Converter 
+ Other products Cast podcast editor Fuse music for video 
  API Premium - 29 % 
  Pricing
- Monthly Annual -29% 
- Ambassador Non-commercial 
+ Christmas Sale: December 24 only
+ Sign up, make a track and join the sale. We'll email you a reminder when it starts.
+ Sign up Monthly Annual -29% 
+ Ambassador Explore & Experiment 
  Free 
- Chat2Music AI v2 Limited 
- MusicGen AI v1 
+ Song creation: 
+ Vocal & Lyrics 
+ Instrumental music • Mubert Models: 
  25 tracks/mo 
  Fixed duration 
+ Downloads and usage: 
  5 MP3 downloads/mo 
- Track Editor trial 
  Commercial Usage 
  FREE BONUS: 
- Copyright Checker 
+ Track Editor Trial 
+ Copyright Check 
  Stem splitter · 20 min/mo 
  Start free 
- Creator Non-commercial 
+ Creator Create Music 
  $ 11 . 67 /mo $ 14 
  / month Billed $140 
- Chat2Music AI v2 Full 
- MusicGen AI v1 
+ Song creation: 
+ Up to 65 songs/mo 
+ Vocal & Lyrics 
+ Up to 2 min 
+ MiniMax Music 3 
+ Instrumental music • Mubert Models: 
  100 tracks/mo 
  Up to 10 min 
+ Downloads and usage: 
  50 downloads/mo 
- Track Editor trial 
  Commercial Usage 
  FREE BONUS: 
- Copyright Checker 
+ Track Editor Trial 
+ Copyright Check Extended 
  Stem splitter · 200 min/mo 
  Get Creator 
- Pro Monetized content & ads 
+ Pro Create & monetize 
  $ 32 . 49 /mo $ 39 
  / month Billed $390 
- Chat2Music AI v2 Full 
- MusicGen AI v1 
+ Song creation: 
+ Up to 200 songs/mo 
+ Vocal & Lyrics 
+ Up to 3 min 
+ All AI music models 
+ Instrumental music • Mubert Models: 
  500 tracks/mo 
  Up to 25 min 
+ Downloads and usage: 
  ∞ downloads 
- Full Track Editor 
  Commercial Usage 
  FREE BONUS: 
- Copyright Checker 
+ Track Editor 
+ Copyright Check Extended 
  Stem splitter · 600 min/mo 
- Podcast Editor Trial 
- Video Finisher Trial 
  Get Pro 
- Ultra Clients, apps & games 
+ Ultra For professional projects 
  $ 62 . 50 /mo $ 89 
  / month Billed $750 
- Chat2Music AI v2 Full 
- MusicGen AI v1 
+ Song creation: 
+ Up to 500 songs/mo 
+ Vocal & Lyrics 
+ Up to 4 min 
+ All AI music models 
+ Instrumental music • Mubert Models: 
  1,000 tracks/mo 
  Up to 60 min 
+ Downloads and usage: 
  ∞ downloads 
- Full Track Editor 
  Commercial Usage 
  FREE BONUS: 
- Copyright Checker 
+ Track Editor 
+ Copyright Check Extended 
  Stem splitter · 1,400 min/mo 
- Podcast Editor Trial 
- Video Finisher Trial 
  Get Ultra 
  Music API For App Developers & Enterprise 
  Explore API 
@@ -82,82 +100,81 @@ Mubert Subscription - Buy Royalty-Free Music | Mubert Render Products
  Compare plans
  Choose your plan according to your monetization and scale
  Ambassador
- Non-commercial
+ Explore & Experiment
  Free
  Start free 
  Creator
- Non-commercial
+ Create Music
  $ 14 $ 11 . 67 /mo 
  / month 
  Get Creator 
  Pro
- Monetized content & ads
+ Create & monetize
  $ 39 $ 32 . 49 /mo 
  / month 
  Get Pro 
  Ultra
- Clients, apps & games
+ For professional projects
  $ 89 $ 62 . 50 /mo 
  / month 
  Get Ultra 
- Limits & workflow
+ Song creation
+ Songs with vocals
+ Not included 
+ Included 
+ Included 
+ Included 
+ AI-generated lyrics
+ Not included 
+ Included 
+ Included 
+ Included 
+ Custom lyrics
+ Not included 
+ Included 
+ Included 
+ Included 
+ MiniMax Music 3
+ Not included 
+ Included 
+ Included 
+ Included 
+ Seed Audio 1.5
+ Not included 
+ Not included 
+ Included 
+ Included 
+ Song allowance / month
+ Not included 
+ Up to 65 songs
+ Up to 200 songs
+ Up to 500 songs
+ Max song length
+ Not included 
+ Up to 2 min
+ Up to 3 min
+ Up to 4 min
+ Duration control
+ Not included 
+ Included 
+ Included 
+ Included 
  Commercial usage
  Not included 
  Not included 
  Included 
  Included 
- Generations / month
+ Mubert background music
+ Tracks gens / month
  25
  100
  500
  1,000
- Generations / day
- 30 min/day
- No daily limit
- No daily limit
- No daily limit
- Music downloads / month
- 5
- 50
- Included, unlimited 
- Included, unlimited 
- Simultaneous music downloads
- Not included 
- Included 
- Included 
- Included 
- Max generated track length
+ Max track length
  Fixed presets
  Up to 10 min
  Up to 25 min
  Up to 60 min
- Music download queue
- Not included 
- Fast
- Priority
- Priority
- License certificate
- Included 
- Included 
- Included 
- Included 
- Audible watermark
- Included 
- Not included 
- Not included 
- Not included 
- Music export & audio quality
- Music download formats
- MP3
- WAV (lossless) + MP3
- WAV (lossless) + MP3
- WAV (lossless) + MP3
- Attribution required
- Included 
- Not included 
- Not included 
- Not included 
- Generation & library
  Staff Picks Library
  12,000 tracks
  12,000 tracks
@@ -183,7 +200,38 @@ Mubert Subscription - Buy Royalty-Free Music | Mubert Render Products
  Included 
  Included 
  Included 
- Track editing
+ Music export
+ Music downloads / month
+ 5
+ 50
+ Included, unlimited 
+ Included, unlimited 
+ Simultaneous downloads
+ Not included 
+ Included 
+ Included 
+ Included 
+ License certificate
+ Included 
+ Included 
+ Included 
+ Included 
+ Audible watermark
+ Included 
+ Not included 
+ Not included 
+ Not included 
+ Music download formats
+ MP3
+ WAV (lossless) + MP3
+ WAV (lossless) + MP3
+ WAV (lossless) + MP3
+ Attribution required
+ Included 
+ Not included 
+ Not included 
+ Not included 
+ Track editing · Mubert gens only
  Quick Remix
  Included 
  Included 
@@ -244,80 +292,6 @@ Mubert Subscription - Buy Royalty-Free Music | Mubert Render Products
  Trial
  Included 
  Included 
- Vocal Remover & Stem Splitter
- Vocal Remover / Acapella
- Vocals + instrumental
- Vocals + instrumental
- Vocals + instrumental
- Vocals + instrumental
- Remove or isolate stem
- Included 
- Included 
- Included 
- Included 
- Split the whole track · 4 stems
- Vocals, Drums, Bass, Other
- Vocals, Drums, Bass, Other
- Vocals, Drums, Bass, Other
- Vocals, Drums, Bass, Other
- Split the whole track · 6 stems
- Not included 
- Not included 
- Vocals, Drums, Bass, Guitar, Piano, Other
- Vocals, Drums, Bass, Guitar, Piano, Other
- Audio processing / month
- 20 min/month
- 200 min/month
- 600 min/month
- 1,400 min/month
- Max uploaded audio length
- 10 min
- 20 min
- 30 min
- 60 min
- Download full results
- Included 
- Included 
- Included 
- Included 
- Accepted audio uploads
- MP3, WAV, FLAC, M4A
- MP3, WAV, FLAC, M4A
- MP3, WAV, FLAC, M4A
- MP3, WAV, FLAC, M4A
- Splitter export formats
- MP3
- MP3, WAV
- MP3, WAV
- MP3, WAV
- Source and results available for
- 24 hours
- 7 days
- 7 days
- 7 days
- Tools & one-time bonuses
- Copyright Checker
- Included
- Included
- Included
- Included
- Video Finisher (Fuse)
- Not included
- Not included
- Tools Plus
- Tools Max
- Podcast Editor (Cast)
- Not included
- Not included
- Tools Plus
- Tools Max
- One-time Tools bonus period
- Not included
- Not included
- 30 days monthly
-90 days annual
- 30 days monthly
-90 days annual
  Licensing for Render music
  Personal use, non-commercial
  Included 
@@ -384,6 +358,73 @@ Mubert Subscription - Buy Royalty-Free Music | Mubert Render Products
  Not included 
  Not included 
  Not included 
+ Vocal Remover & Stem Splitter
+ Audio processing / month
+ 20 min/month
+ 200 min/month
+ 600 min/month
+ 1,400 min/month
+ Max uploaded audio length
+ 10 min
+ 20 min
+ 30 min
+ 60 min
+ Vocal Remover / Acapella
+ Vocals + instrumental
+ Vocals + instrumental
+ Vocals + instrumental
+ Vocals + instrumental
+ Remove or isolate stem
+ Included 
+ Included 
+ Included 
+ Included 
+ Split the whole track · 4 stems
+ Vocals, Drums, Bass, Other
+ Vocals, Drums, Bass, Other
+ Vocals, Drums, Bass, Other
+ Vocals, Drums, Bass, Other
+ Split the whole track · 6 stems
+ Not included 
+ Not included 
+ Vocals, Drums, Bass, Guitar, Piano, Other
+ Vocals, Drums, Bass, Guitar, Piano, Other
+ Download full results
+ Included 
+ Included 
+ Included 
+ Included 
+ Splitter export formats
+ MP3
+ MP3, WAV
+ MP3, WAV
+ MP3, WAV
+ Source and results available for
+ 24 hours
+ 7 days
+ 7 days
+ 7 days
+ Audio Converter & Copyright Checker
+ Extract Audio from Video
+ Included 
+ Included 
+ Included 
+ Included 
+ Audio Converter
+ Included 
+ Included 
+ Included 
+ Included 
+ Quick Check · 22 mln tracks
+ Included 
+ Included 
+ Included 
+ Included 
+ Extended Check · 160 mln tracks
+ 3 trial checks
+ 50 checks / mo
+ 250 checks / mo
+ 1,000 checks / mo
  Support
  Email support
  Not included 
@@ -412,9 +453,9 @@ Mubert Subscription - Buy Royalty-Free Music | Mubert Render Products
  Choose by the tools, volume and rights you need. Free lets you try music generation and audio separation. Creator adds higher limits and WAV exports. Pro adds more processing, the full Track Editor and commercial rights for Mubert-generated music. Ultra adds the largest allowances and rights for client work, apps and games. For uploaded audio, compare processing minutes and maximum file length; publishing rights depend on the recording you upload.
  What’s the difference between Creator and Pro? 
  Creator includes 100 generations, 50 music downloads and 10 editor trial versions per month, with generated tracks up to 10 minutes. It also includes 200 audio-processing minutes, uploaded files up to 20 minutes and four-stem separation. 
- Pro includes 500 generations, unlimited music downloads, generated tracks up to 25 minutes, the full Track Editor, 600 processing minutes, uploaded files up to 30 minutes and six-stem separation. Both plans include WAV exports. Pro also adds monetization and digital-ad rights for Mubert-generated music and a one-time Tools Plus bonus for Fuse and Cast .
+ Pro includes 500 generations, unlimited music downloads, generated tracks up to 25 minutes, the full Track Editor, 600 processing minutes, uploaded files up to 30 minutes and six-stem separation. Both plans include WAV exports. Pro also adds monetization and digital-ad rights for Mubert-generated music.
  What does Ultra add to Pro? 
- Ultra increases monthly generations to 1,000 and audio processing to 1,400 minutes. Both generated tracks and uploaded files can be up to 60 minutes long. It also adds rights for client and agency work and music in finished apps or games, plus a one-time Fuse + Cast Max bonus.
+ Ultra increases monthly generations to 1,000 and audio processing to 1,400 minutes. Both generated tracks and uploaded files can be up to 60 minutes long. It also adds rights for client and agency work and music in finished apps or games.
  How is AI Music Chat different from Text → Music? 
  Text2Music generates music from a single prompt. AI Music Chat better interprets the context of your brief, offers two demos to compare, and lets you develop your chosen direction through feedback without repeating the original request.
  Can I use AI Music Chat for free? 
@@ -429,21 +470,14 @@ Mubert Subscription - Buy Royalty-Free Music | Mubert Render Products
  Yes. Monthly processing allowances are 20 minutes on Free , 200 on Creator , 600 on Pro and 1,400 on Ultra . All plans include four-stem separation; Pro and Ultra also include six stems. Free exports MP3; paid plans also support WAV exports. Processed results remain available for 24 hours on Free and seven days on paid plans. Uploaded source files are removed from active processing storage after processing.
  Can I try the full Track Editor before paying? 
  Yes. On Ambassador, registered users can create 3 trial versions per month. Creator includes 10 per month. You can change the structure, sections, stems, duration, BPM and key. Each generated trial version also uses one generation from your monthly allowance. Your original track stays unchanged.
- What is the Fuse + Cast bonus? 
- Pro includes one-time access to Tools Plus; Ultra includes Tools Max. The bonus lasts 30 days with a monthly Render purchase or 90 days with an annual purchase. One Tools plan covers both Fuse and Cast , with its own features, credits, limits and licence, separate from Render.
  Can I use Mubert music commercially? 
  Creator is intended for non-commercial content. Commercial usage and monetization require Pro or Ultra depending on the use case.
  Can I publish generated tracks to Spotify or other music streaming services? 
  No. Mubert tracks cannot be redistributed as standalone music or registered in Content ID systems. They can be licensed as music used within eligible content and projects according to the selected plan.
  What happens if I cancel my subscription? 
  You cannot use previously generated tracks in new projects after the subscription ends. Projects published while the relevant subscription was active can remain published and continue to be monetized according to their existing license.
- When does the bonus start, and will I be charged? 
- The bonus starts when you activate it. There is no activation deadline, extra payment or additional payment-card requirement. The bonus does not automatically start or renew a paid Tools subscription.
- Will renewing or upgrading Render give me another bonus? 
- The bonus is once per account. Renewing Render does not restart it.
-If you upgrade from Pro to Ultra before activating the bonus, it changes to Max with the duration for your selected billing period. If the bonus is already active, Plus changes to Max for the remaining time; the end date stays the same. Upgrading after an expired bonus does not give you another one.
  Do annual Render plans have annual generation limits? 
- No. Music generations, music downloads, editor trial versions and audio processing allowances are monthly on annual plans too. The Fuse + Cast bonus is a single 90-day period.
+ No. Music generations, music downloads, editor trial versions and audio processing allowances are monthly on annual plans too.
  What if I receive a copyright claim? 
  Mubert music is royalty-free, but false-positive claims may occasionally happen. The license certificate supplied with the downloaded track can be used to confirm your right to use it.
  Are payments refundable? 
@@ -488,14 +522,14 @@ If you upgrade from Pro to Ultra before activating the bonus, it changes to Max 
  90 
  and more 
  Playlists 
- GTA VI — Background Music 
- GTA VI — Tension, Suspense & Stealth 
- GTA VI — Action & Chases 
  Beauty Vlogs 
  Music for Presentations 
- Soft Music 
+ Twitch Flow 
  Lo-Fi Vibes 
  Work Flow 
+ Love is in the Air 
+ Commercial Cuts 
+ Merry Christmas 
  Emotive Instrumentals 
  Background Music 
  and more 
@@ -535,7 +569,7 @@ If you upgrade from Pro to Ultra before activating the bonus, it changes to Max 
  Acoustic Guitar 
  Image to Music 
  Text to Music 
- Mubert Render Render Pricing License Use Cases How it works Track Editor 
+ Mubert Render Render Pricing License Use Cases How it works Track Editor AI Song Generator Lyrics to Song AI Jingle Maker 
  Mubert API API Pricing Documentation Use Cases 
  Tools Vocal Remover Acapella Extractor Instrumental Maker Karaoke Maker Stem Splitter Drum Remover Guitar Remover Bass Remover Isolate Drums Isolate Bass Isolate Piano Mubert Fuse Youtube Copyright Checker DMCA Twitch Checker Instagram Reels Checker TikTok Sound Checker Facebook Copyright Checker 
  Other Products Mubert for Streamers Mubert for Business 
@@ -546,7 +580,8 @@ If you upgrade from Pro to Ultra before activating the bonus, it changes to Max 
 Delaware US 19901
  business@mubert.com 
  Eng 
- © 2016 – 2026 , Mubert Inc. All music broadcasted on *.mubert.com domains is generated (created, composed, recorded) by Artificial Intelligence (algorithm, software, program) owned by Mubert® Inc and licensed by Mubert® Inc only for personal use. All rights are reserved. Public reproduction, recording, distribution of this music is prohibited.
+ © 2016– 2026 Mubert Inc. All rights reserved.
+Mubert provides AI-generated music and audio tools powered by proprietary and third-party technologies. Music usage rights are governed by the applicable license agreement. Unauthorized redistribution is prohibited.
  Terms of Use Privacy Policy DMCA Policy 
  We use cookies.
  Details OK

@@ -75,6 +75,7 @@ Log In
  On this page Overview 
  Video Generation Pricing Professional and HDR output formats 
  3D generation pricing Tripo H3.1 options 
+ Tripo H3.5 options 
  Hunyuan 3D 3.1 Pro options 
  Image Generation Pricing Grok Imagine Image 2 
  MiniMax H3 Image 
@@ -98,6 +99,7 @@ Log In
  Overview 
  Video Generation Pricing Professional and HDR output formats 
  3D generation pricing Tripo H3.1 options 
+ Tripo H3.5 options 
  Hunyuan 3D 3.1 Pro options 
  Image Generation Pricing Grok Imagine Image 2 
  MiniMax H3 Image 
@@ -128,6 +130,8 @@ apply depending on your location. Create an account to start building on Runway 
  Section titled “Video Generation Pricing” 
  Model
  Pricing
+ muse_video_2 (720p)
+ 8 credits per second of output, with no additional charge for image, video, or audio references
  kling2.5_turbo_pro 
  12 credits per second
  kling3.0_standard (no audio)
@@ -317,6 +321,8 @@ on Gen-4.5 and Aleph 2.0 — see
  25 at resolution: 512 , 30 at 1024 (default), 35 at 1536 
  tripo3d_h3_1 
  10 for text input or 20 for image input, plus texture and geometry options below
+ tripo3d_h3_5 
+ 30 without textures, or 40–60 with textures by texture quality, plus 15 for detailed geometry ( details )
  hunyuan_3d_3_1_pro 
  38, plus 15 for each enabled option below
  Trellis 2’s textureSize , decimationTarget , and remesh settings do not change the price.
@@ -335,6 +341,21 @@ on Gen-4.5 and Aleph 2.0 — see
  20
  texture and pbr both default to true ; PBR enables textures even when texture is false . Texture quality and geometry quality default to standard . Texture quality has no charge when both textures and PBR are disabled.
  Default requests cost 20 credits ($0.20) from text or 30 credits ($0.30) from images. Detailed textures and detailed geometry together cost 50 credits from text or 60 from images. Additional reference views do not add charges.
+ Tripo H3.5 options
+ Section titled “Tripo H3.5 options” 
+ Tripo H3.5 costs the same for text and image input:
+ Textures
+ Credits per mesh
+ No textures: texture: false and pbr: false 
+ 30
+ Standard textures: textureQuality: "standard" 
+ 40
+ Detailed textures: textureQuality: "detailed" 
+ 50
+ Extreme textures: textureQuality: "extreme" 
+ 60
+ Detailed geometry ( geometryQuality: "detailed" ) adds 15 credits. As with H3.1, texture and pbr both default to true , and texture quality has no charge when both are disabled. faceLimit , autoSize , upscale , and additional reference views do not change the price.
+ Default requests cost 40 credits ($0.40) . Extreme textures with detailed geometry cost the most, at 75 credits ($0.75).
  Hunyuan 3D 3.1 Pro options
  Section titled “Hunyuan 3D 3.1 Pro options” 
  Option
@@ -356,6 +377,8 @@ on Gen-4.5 and Aleph 2.0 — see
  2 credits per image, any resolution
  muse_image 
  1 credit per image, any resolution
+ muse_image_2 
+ 1 credit per image, multiplied by outputCount ; reference images add no charge
  grok_imagine_image_2 
  4–8 credits per image, by quality and resolution, plus 1 credit per reference image ( details )
  krea_image_3 
@@ -895,6 +918,8 @@ per second of output at the source’s own resolution.
  4 credits per 1,000 characters (1 credit per 250), rounded up to a whole credit per request (minimum 1 credit)
  fish_drama_3 
  4 credits per 1,000 characters (1 credit per 250), rounded up to a whole credit per request (minimum 1 credit)
+ ace_music_v1 
+ 12 credits per song
  mirelo_sfx_2_1 
  2 credits per second of audio per variant, rounded up to the next credit (minimum 1 credit)
  seed_audio 

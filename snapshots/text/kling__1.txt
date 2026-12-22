@@ -14,8 +14,8 @@ Kling 4.5 Preview Draft Mode: Step 1: Generate a draft video, billed at the 480p
 Examples are based on list prices.
 | Model | Features | Billing Type | Price (480p) | Price (720p) | Price (1080p) | Price (4K) |
 | --- | --- | --- | --- | --- | --- | --- |
-| Kling 4.5 Preview | No Input Video | Per second (Total duration = Output duration) | 0.31 Units ($0.049) /s (Limited-Time Offer) (list price 0.42 Units ($0.066) /s) | - | 1.25 Units ($0.197) /s (Limited-Time Offer) (list price 1.57 Units ($0.246) /s) | - |
-| Kling 4.5 Preview | Draft to Video | Per second (Total duration = Output duration) | - | - | 1.25 Units ($0.197) /s (Limited-Time Offer) (list price 1.57 Units ($0.246) /s) | - |
+| Kling 4.5 Preview | No Input Video | Per second (Total duration = Output duration) | 0.42 Units ($0.066) /s | - | 1.57 Units ($0.246) /s | - |
+| Kling 4.5 Preview | Draft to Video | Per second (Total duration = Output duration) | - | - | 1.57 Units ($0.246) /s | - |
 Kling 4.0 and Kling 4.0 Flash are billed based on total video duration in seconds. The total duration depends on whether input videos are provided, their duration, and the output video duration. Kling 4.0 supports HDR video output at 1080p and 4K resolutions. When HDR is enabled, an additional HDR fee is charged per second of the output video. 
 **Kling 4.0 and Kling 4.0 Flash Billing**
 **Video Generation Pricing**

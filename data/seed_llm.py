@@ -87,20 +87,23 @@ PR(id="anthropic", name="Anthropic", website="https://www.anthropic.com", consum
           PL("pro_a", "Pro", 17, billing="annual", src=UP, ev="$17 Per month with annual subscription discount ($200 billed up front)."),
           PL("max_m", "Max", 100, src=UP, ev="Max $100 ... Both plans are billed monthly. 5x Pro usage; $100 a month in API credits"),
           PL("ultra_m", "Ultra", 200, src=UP, ev="Ultra $200 ... Both plans are billed monthly. 10x Pro usage every week; $200 a month in API credits")],
-   notes=["Batch API requests are 50% off. Prompt cache reads cost 10% of the base input price (2.5% on Fable 5.2, 5% on Opus 5.5 and Sonnet 5.5).",
+   notes=["Batch API requests are 50% off. Prompt cache reads cost 10% of the base input price (2.5% on Fable 5.2, 5% on Opus 5.6, Opus 5.5, Sonnet 5.6 and Sonnet 5.5).",
           "US-only inference (inference_geo: \"us\") applies a 1.1x multiplier on Claude 4.6 and later models.",
           "Claude 4.7 and later models use a newer tokenizer that produces about 30 percent more tokens for the same text."],
    notes_src=U)
-for (mid, name, i, o, c, bi, bo, kind, tier) in [
-    ("claude-fable-5-2", "Claude Fable 5.2", 8, 40, 0.20, 4, 20, "flagship", None),
-    ("claude-opus-5-5", "Claude Opus 5.5", 4, 20, 0.20, 2, 10, "flagship", None),
-    ("claude-sonnet-5-5", "Claude Sonnet 5.5", 2, 10, 0.10, 1, 5, "mid", None),
-    ("claude-haiku-5-5", "Claude Haiku 5.5", 0.10, 0.50, 0.01, 0.05, 0.25, "small", "prompts up to 100,000 tokens")]:
+for (mid, name, i, o, c, bi, bo, kind, tier, chk, mnotes) in [
+    ("claude-fable-5-2", "Claude Fable 5.2", 8, 40, 0.20, 4, 20, "flagship", None, None, []),
+    ("claude-opus-5-6", "Claude Opus 5.6", 4, 20, 0.20, 2, 10, "flagship", None, "2026-12-22",
+     ["Fast mode (up to 2.5x higher output tokens per second across the full 1M context window): $8 input / $40 output per 1M tokens (2x base). Prompt caching and US-only data residency multipliers stack on top; not available with Batch API. Source: https://platform.claude.com/docs/en/about-claude/pricing, checked 2026-12-22."]),
+    ("claude-opus-5-5", "Claude Opus 5.5", 4, 20, 0.20, 2, 10, "flagship", None, None, []),
+    ("claude-sonnet-5-6", "Claude Sonnet 5.6", 2, 10, 0.10, 1, 5, "mid", None, "2026-12-22", []),
+    ("claude-sonnet-5-5", "Claude Sonnet 5.5", 2, 10, 0.10, 1, 5, "mid", None, None, []),
+    ("claude-haiku-5-5", "Claude Haiku 5.5", 0.10, 0.50, 0.01, 0.05, 0.25, "small", "prompts up to 100,000 tokens", None,
+     ["Prompts over 100,000 tokens cost $0.50 input / $2.50 output per MTok."])]:
     MODELS.append(M(mid, name, "anthropic", None, i, o, U,
                     f"{name}{' (for prompts up to 100,000 tokens)' if tier else ''} | ${i} / MTok input | cache hits ${c} / MTok | ${o} / MTok output; Batch ${bi} / ${bo}",
                     cached=c, batch_in=bi, batch_out=bo, batch_pct=50, context=1000000, context_ev="Context window | 1M tokens | 1M tokens | 1M tokens | 1M tokens",
-                    context_src=UM, tier=tier, kind=kind,
-                    notes=(["Prompts over 100,000 tokens cost $0.50 input / $2.50 output per MTok."] if tier else [])))
+                    context_src=UM, tier=tier, kind=kind, checked=chk or D, notes=mnotes))
 
 # ================================ Google Gemini ================================
 U = "https://ai.google.dev/gemini-api/docs/pricing"; UP = "https://gemini.google/subscriptions/"

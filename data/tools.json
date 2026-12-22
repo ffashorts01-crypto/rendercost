@@ -1,7 +1,7 @@
 {
  "schema_version": 1,
- "generated_at": "2026-12-19T07:38:23",
- "checked_at": "2026-12-19",
+ "generated_at": "2026-12-22T07:35:24",
+ "checked_at": "2026-12-22",
  "tools": [
   {
    "id": "runway",
@@ -406,6 +406,36 @@
      "source_url": "https://docs.dev.runwayml.com/guides/pricing/",
      "evidence": "krea_image_3 6 credits per image, any ratio, thinking mode or variant. Reference images add no charge",
      "checked_at": "2026-12-19"
+    },
+    {
+     "id": "api_muse_vid2_720",
+     "label": "API muse_video_2 720p",
+     "model": "Muse Video 2",
+     "resolution": "720p",
+     "audio": null,
+     "per": "second",
+     "credits": 8,
+     "money": null,
+     "currency": "USD",
+     "approx": false,
+     "source_url": "https://docs.dev.runwayml.com/guides/pricing/",
+     "evidence": "muse_video_2 (720p) 8 credits per second of output, with no additional charge for image, video, or audio references",
+     "checked_at": "2026-12-22"
+    },
+    {
+     "id": "api_muse_img2",
+     "label": "API muse_image_2",
+     "model": "Muse Image 2",
+     "resolution": null,
+     "audio": null,
+     "per": "image",
+     "credits": 1,
+     "money": null,
+     "currency": "USD",
+     "approx": false,
+     "source_url": "https://docs.dev.runwayml.com/guides/pricing/",
+     "evidence": "muse_image_2 1 credit per image, multiplied by outputCount; reference images add no charge",
+     "checked_at": "2026-12-22"
     }
    ],
    "gotchas": [
@@ -428,6 +458,11 @@
      "text": "API seedance2_6 has a 128-credit ($1.28) minimum per generation and no draft mode; input/reference video adds 16/36/61 credits per second at 720p/1080p/4K (capped at 30s), while image and audio references are free. HappyWan Prime 4K defaults to SDR (51 cr/s output, 59 cr/s HDR, plus 31 cr/s input video). Runway API also lists fish_s2_1_pro and fish_drama_3 audio generation at 4 credits per 1,000 characters (1 credit per 250, min 1 credit).",
      "source_url": "https://docs.dev.runwayml.com/guides/pricing/",
      "checked_at": "2026-12-19"
+    },
+    {
+     "text": "API also lists tripo3d_h3_5 3D mesh generation at 30 credits ($0.30) without textures, 40 ($0.40, default) standard, 50 ($0.50) detailed, or 60 ($0.60) extreme textures, plus 15 credits ($0.15) for detailed geometry (max 75 credits / $0.75 per mesh; same for text and image input), and ace_music_v1 at 12 credits ($0.12) per song.",
+     "source_url": "https://docs.dev.runwayml.com/guides/pricing/",
+     "checked_at": "2026-12-22"
     },
     {
      "text": "Extra credits: minimum purchase 1,000 credits; purchased credits never expire.",
@@ -634,7 +669,7 @@
     },
     {
      "id": "api_k45p_480",
-     "label": "API Kling 4.5 Preview, 480p draft (list price)",
+     "label": "API Kling 4.5 Preview, 480p draft",
      "model": "Kling 4.5 Preview",
      "resolution": "480p",
      "audio": null,
@@ -644,12 +679,12 @@
      "currency": "USD",
      "approx": false,
      "source_url": "https://kling.ai/document-api/pricing/base/video.md",
-     "evidence": "Kling 4.5 Preview | No Input Video | 0.31 Units ($0.049) /s (Limited-Time Offer) (list price 0.42 Units ($0.066) /s) (480p)",
-     "checked_at": "2026-12-16"
+     "evidence": "Kling 4.5 Preview | No Input Video | 0.42 Units ($0.066) /s (480p)",
+     "checked_at": "2026-12-22"
     },
     {
      "id": "api_k45p_1080",
-     "label": "API Kling 4.5 Preview, 1080p (list price)",
+     "label": "API Kling 4.5 Preview, 1080p",
      "model": "Kling 4.5 Preview",
      "resolution": "1080p",
      "audio": null,
@@ -659,12 +694,12 @@
      "currency": "USD",
      "approx": false,
      "source_url": "https://kling.ai/document-api/pricing/base/video.md",
-     "evidence": "Kling 4.5 Preview | No Input Video | 1.25 Units ($0.197) /s (Limited-Time Offer) (list price 1.57 Units ($0.246) /s) (1080p)",
-     "checked_at": "2026-12-16"
+     "evidence": "Kling 4.5 Preview | No Input Video | 1.57 Units ($0.246) /s (1080p)",
+     "checked_at": "2026-12-22"
     },
     {
      "id": "api_k45p_d2v_1080",
-     "label": "API Kling 4.5 Preview, draft to 1080p video (list price)",
+     "label": "API Kling 4.5 Preview, draft to 1080p video",
      "model": "Kling 4.5 Preview",
      "resolution": "1080p",
      "audio": null,
@@ -674,28 +709,8 @@
      "currency": "USD",
      "approx": false,
      "source_url": "https://kling.ai/document-api/pricing/base/video.md",
-     "evidence": "Kling 4.5 Preview | Draft to Video | 1.25 Units ($0.197) /s (Limited-Time Offer) (list price 1.57 Units ($0.246) /s) (1080p)",
-     "checked_at": "2026-12-16"
-    }
-   ],
-   "promos": [
-    {
-     "rate": "api_k45p_480",
-     "promo_money": 0.049,
-     "ends": null,
-     "source_url": "https://kling.ai/document-api/pricing/base/video.md"
-    },
-    {
-     "rate": "api_k45p_1080",
-     "promo_money": 0.197,
-     "ends": null,
-     "source_url": "https://kling.ai/document-api/pricing/base/video.md"
-    },
-    {
-     "rate": "api_k45p_d2v_1080",
-     "promo_money": 0.197,
-     "ends": null,
-     "source_url": "https://kling.ai/document-api/pricing/base/video.md"
+     "evidence": "Kling 4.5 Preview | Draft to Video | 1.57 Units ($0.246) /s (1080p)",
+     "checked_at": "2026-12-22"
     }
    ],
    "gotchas": [
@@ -710,9 +725,9 @@
      "checked_at": "2026-12-05"
     },
     {
-     "text": "API Kling 4.5 Preview is billed in two steps in Draft Mode: a 480p draft at the 480p rate, then the 1080p video from the draft at the 1080p draft-to-video rate. The page shows a 'Limited-Time Offer' ($0.049/s at 480p, $0.197/s at 1080p) without an end date; we list the list prices ($0.066 and $0.246 per second).",
+     "text": "API Kling 4.5 Preview is billed in two steps in Draft Mode: a 480p draft at 0.42 Units ($0.066)/s, then the 1080p video from the draft at 1.57 Units ($0.246)/s (combined $0.312/s). The earlier Limited-Time Offer ($0.049/s at 480p, $0.197/s at 1080p) ended by 2026-12-22.",
      "source_url": "https://kling.ai/document-api/pricing/base/video.md",
-     "checked_at": "2026-12-16"
+     "checked_at": "2026-12-22"
     },
     {
      "text": "API: with an input video, billed duration doubles (price x output x 2) or input+output seconds.",
