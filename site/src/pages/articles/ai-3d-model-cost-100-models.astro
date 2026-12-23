@@ -1,0 +1,85 @@
+---
+import Base from '../../layouts/Base.astro';
+import Faq from '../../components/Faq.astro';
+import Icon from '../../components/Icon.astro';
+import { articleBySlug } from '../../lib/articles';
+import { toolById, type Tool } from '../../lib/data';
+import costsJson from '../../../../data/costs.json';
+
+/* Auto-generated cost-question article (scripts/qwen_article.py, GitHub Actions "articles").
+   Every price is a placeholder resolved from data/*.json at build time; the build fails if a
+   referenced rate/plan/cost disappears or its tool goes under review. Metadata: data/articles.json. */
+const SLUG = "ai-3d-model-cost-100-models";
+const a = articleBySlug(SLUG);
+const costs: any[] = (costsJson as any).costs;
+const V: Record<string, number> = {};
+const SRC: Record<string, { url: string; checked: string; name: string }> = {};
+const need = <T,>(x: T | undefined | null, what: string): T => { if (x === undefined || x === null) throw new Error(`article ${SLUG}: missing ${what}`); return x; };
+const tool = (id: string): Tool => { const t = need(toolById(id), id); if (t.under_review) throw new Error(`article ${SLUG}: ${id} is under review`); return t; };
+{ const t = tool("meshy"); const c: any = need(costs.find((x: any) => x.tool_id === "meshy" && x.id === "gen_2k_latest_pro_m"), "cost:meshy:gen_2k_latest_pro_m"); V["cost:meshy:gen_2k_latest_pro_m"] = need(c.value, "cost:meshy:gen_2k_latest_pro_m"); SRC["cost:meshy:gen_2k_latest_pro_m"] = { url: c.source_url, checked: c.checked_at, name: t.name }; }
+{ const t = tool("meshy"); const c: any = need(costs.find((x: any) => x.tool_id === "meshy" && x.id === "gen_2k_latest_ultra_m"), "cost:meshy:gen_2k_latest_ultra_m"); V["cost:meshy:gen_2k_latest_ultra_m"] = need(c.value, "cost:meshy:gen_2k_latest_ultra_m"); SRC["cost:meshy:gen_2k_latest_ultra_m"] = { url: c.source_url, checked: c.checked_at, name: t.name }; }
+{ const t = tool("meshy"); const c: any = need(costs.find((x: any) => x.tool_id === "meshy" && x.id === "gen_2k_lite_premium_m"), "cost:meshy:gen_2k_lite_premium_m"); V["cost:meshy:gen_2k_lite_premium_m"] = need(c.value, "cost:meshy:gen_2k_lite_premium_m"); SRC["cost:meshy:gen_2k_lite_premium_m"] = { url: c.source_url, checked: c.checked_at, name: t.name }; }
+{ const t = tool("meshy"); const c: any = need(costs.find((x: any) => x.tool_id === "meshy" && x.id === "gen_2k_lite_pro_m"), "cost:meshy:gen_2k_lite_pro_m"); V["cost:meshy:gen_2k_lite_pro_m"] = need(c.value, "cost:meshy:gen_2k_lite_pro_m"); SRC["cost:meshy:gen_2k_lite_pro_m"] = { url: c.source_url, checked: c.checked_at, name: t.name }; }
+{ const t = tool("meshy"); const c: any = need(costs.find((x: any) => x.tool_id === "meshy" && x.id === "gen_2k_lite_ultra_m"), "cost:meshy:gen_2k_lite_ultra_m"); V["cost:meshy:gen_2k_lite_ultra_m"] = need(c.value, "cost:meshy:gen_2k_lite_ultra_m"); SRC["cost:meshy:gen_2k_lite_ultra_m"] = { url: c.source_url, checked: c.checked_at, name: t.name }; }
+{ const t = tool("rodin"); const c: any = need(costs.find((x: any) => x.tool_id === "rodin" && x.id === "business_a"), "cost:rodin:business_a"); V["cost:rodin:business_a"] = need(c.value, "cost:rodin:business_a"); SRC["cost:rodin:business_a"] = { url: c.source_url, checked: c.checked_at, name: t.name }; }
+{ const t = tool("rodin"); const c: any = need(costs.find((x: any) => x.tool_id === "rodin" && x.id === "business_m"), "cost:rodin:business_m"); V["cost:rodin:business_m"] = need(c.value, "cost:rodin:business_m"); SRC["cost:rodin:business_m"] = { url: c.source_url, checked: c.checked_at, name: t.name }; }
+{ const t = tool("rodin"); const c: any = need(costs.find((x: any) => x.tool_id === "rodin" && x.id === "creator_m"), "cost:rodin:creator_m"); V["cost:rodin:creator_m"] = need(c.value, "cost:rodin:creator_m"); SRC["cost:rodin:creator_m"] = { url: c.source_url, checked: c.checked_at, name: t.name }; }
+{ const t = tool("meshy"); const p: any = need(t.plans.find((x: any) => x.id === "ultra_m"), "credits:meshy:ultra_m"); V["credits:meshy:ultra_m"] = need(p.credits_per_month, "credits:meshy:ultra_m"); SRC["credits:meshy:ultra_m"] = { url: p.source_url, checked: p.checked_at, name: t.name }; }
+const fmt = (v: number) => { const a = Math.abs(v); if (a === 0) return '$0'; if (a >= 100) return '$' + (Math.abs(v - Math.round(v)) < 0.005 ? v.toLocaleString('en-US', { maximumFractionDigits: 0 }) : v.toLocaleString('en-US', { minimumFractionDigits: 2, maximumFractionDigits: 2 })); if (a >= 1) return '$' + v.toFixed(2); let s = v.toFixed(4).replace(/0+$/, ''); if (s.split('.')[1].length < 2) s = v.toFixed(2); return '$' + s; };
+const fmtc = (v: number) => (Math.abs(v - Math.round(v)) < 1e-9 ? Math.round(v).toLocaleString('en-US') : v.toLocaleString('en-US', { maximumFractionDigits: 2 }));
+const escHtml = (s: string) => s.replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
+const srcLinks = (keys: string[]) => { const seen = new Map<string, string[]>(); for (const k of keys) { const s = SRC[k]; if (!s || !s.url) continue; const arr = seen.get(s.url) || []; if (s.checked && !arr.includes(s.checked)) arr.push(s.checked); seen.set(s.url, arr); } return [...seen.entries()].map(([u, d]) => `<a href="${escHtml(u)}" rel="nofollow noopener" target="_blank">${escHtml(u.replace(/^https:\/\//, '').split('/')[0])}</a> (checked ${d.sort().join(', ')})`).join(', '); };
+const checkedDates = [...new Set(Object.values(SRC).map((s) => s.checked).filter(Boolean))].sort();
+const citations = [...new Set(Object.values(SRC).map((s) => s.url).filter(Boolean))];
+const faq = [
+  { q: `Which tool is cheapest for 100 3D models?`, a: `Meshy's Ultra plan with lite models at ${fmt(V["cost:meshy:gen_2k_lite_ultra_m"])} per model is the cheapest option, totaling about ${fmt(V["cost:meshy:gen_2k_lite_ultra_m"] * 100)} for 100 models. See our cheapest AI 3D tools for more options.` },
+  { q: `Do unused credits roll over?`, a: `No. On both Meshy and Rodin, subscription credits reset each billing cycle and do not roll over. Meshy notes that top-up credits (purchased separately) never expire, but subscription credits expire at the end of each cycle.` },
+  { q: `Can I use these models commercially?`, a: `Both Rodin Business and Meshy paid plans include commercial usage rights. Rodin's Free plan is for personal use only and cannot be used for business or paid work. Check each vendor's terms of service for specific licensing details.` }
+];
+const ld = [{ '@context': 'https://schema.org', '@type': 'Article', headline: a.title, description: a.description, datePublished: a.date_published, dateModified: a.date_modified, inLanguage: 'en', author: { '@type': 'Organization', name: 'RenderCost' }, publisher: { '@type': 'Organization', name: 'RenderCost' }, mainEntityOfPage: new URL(`/articles/${a.slug}/`, Astro.site).href, citation: citations },
+  { '@context': 'https://schema.org', '@type': 'FAQPage', mainEntity: faq.map((f) => ({ '@type': 'Question', name: f.q, acceptedAnswer: { '@type': 'Answer', text: f.a } })) }];
+---
+<Base title={a.title} description={a.description} crumbs={[{ name: 'Articles', href: '/articles/' }, { name: "AI 3D model cost", href: `/articles/${a.slug}/` }]}} ogSlug={`article-${a.slug}`} ogType="article" datePublished={a.date_published} dateModified={a.date_modified} jsonld={ld}>
+  <h1>{a.h1}</h1>
+  <div class="chips"><span class="chip"><Icon name="cal" size={12} />Published {a.date_published}</span><span class="chip">Prices in our data checked {checkedDates.join(', ')}</span><span class="chip">Cost question</span></div>
+  <p class="lead">If you need to generate 3D assets for games, product visualization, or AR experiences, AI 3D generators can speed up production. But pricing varies widely between tools and plans. This article compares the actual cost per 3D model on Rodin and Meshy using prices from official vendor pages, then calculates what 100 models would cost on each platform.</p>
+  <h2>Short answer</h2>
+  <p>The cheapest way to generate 100 AI 3D models is on Meshy's Ultra plan with lite models at {fmt(V["cost:meshy:gen_2k_lite_ultra_m"])} per model, totaling about {fmt(V["cost:meshy:gen_2k_lite_ultra_m"] * 100)} for 100 models. On Rodin, the Business annual plan costs {fmt(V["cost:rodin:business_a"])} per model, or about {fmt(V["cost:rodin:business_a"] * 100)} for 100 models. Prices range from {fmt(V["cost:meshy:gen_2k_lite_ultra_m"])} to {fmt(V["cost:meshy:gen_2k_latest_pro_m"])} per model depending on the tool, plan and model quality.</p>
+  <h2>Formula and assumptions</h2>
+  <p><strong>Formula:</strong> Total cost = Cost per model × Number of models. All prices below are derived from official pricing pages and represent the cost per generated 3D model on paid subscription plans.</p>
+  <ul><li>Prices are in USD and reflect recurring subscription billing (monthly or annual)</li><li>Cost per model is calculated by dividing plan price by included model allowance where stated, or using published per-generation rates</li><li>We compare like-with-like: 3D models with 2K textures where both tools offer this tier</li><li>Free plans are excluded because they have very low monthly limits unsuitable for batch production</li><li>All prices checked in December 2026; promo pricing noted where applicable</li></ul>
+  <h2>Cost per 3D model: Rodin vs Meshy</h2>
+  <div class="scroll"><table><thead><tr><th scope="col">Tool &amp; Plan</th><th scope="col" class="num">Cost per model</th><th scope="col" class="num">100 models</th><th scope="col">Billing</th></tr></thead><tbody>
+    <tr><td><a href="/ai-3d/rodin/pricing/">Rodin Creator</a><br /><span class="mut">Entry-level paid tier</span></td><td class="num">{fmt(V["cost:rodin:creator_m"])}</td><td class="num">{fmt(V["cost:rodin:creator_m"] * 100)}</td><td>Monthly</td></tr>
+    <tr><td><a href="/ai-3d/rodin/pricing/">Rodin Business</a><br /><span class="mut">Higher volume tier</span></td><td class="num">{fmt(V["cost:rodin:business_m"])}</td><td class="num">{fmt(V["cost:rodin:business_m"] * 100)}</td><td>Monthly</td></tr>
+    <tr><td><a href="/ai-3d/rodin/pricing/">Rodin Business (annual)</a><br /><span class="mut">Best value on Rodin</span></td><td class="num">{fmt(V["cost:rodin:business_a"])}</td><td class="num">{fmt(V["cost:rodin:business_a"] * 100)}</td><td>Annual</td></tr>
+    <tr><td><a href="/ai-3d/meshy/pricing/">Meshy Pro</a><br /><span class="mut">Lite models, 2K textures</span></td><td class="num">{fmt(V["cost:meshy:gen_2k_lite_pro_m"])}</td><td class="num">{fmt(V["cost:meshy:gen_2k_lite_pro_m"] * 100)}</td><td>Monthly</td></tr>
+    <tr><td><a href="/ai-3d/meshy/pricing/">Meshy Premium</a><br /><span class="mut">Lite models, 2K textures</span></td><td class="num">{fmt(V["cost:meshy:gen_2k_lite_premium_m"])}</td><td class="num">{fmt(V["cost:meshy:gen_2k_lite_premium_m"] * 100)}</td><td>Monthly</td></tr>
+    <tr><td><a href="/ai-3d/meshy/pricing/">Meshy Ultra</a><br /><span class="mut">Cheapest per model overall</span></td><td class="num">{fmt(V["cost:meshy:gen_2k_lite_ultra_m"])}</td><td class="num">{fmt(V["cost:meshy:gen_2k_lite_ultra_m"] * 100)}</td><td>Monthly</td></tr>
+    <tr><td><a href="/ai-3d/meshy/pricing/">Meshy Pro (latest)</a><br /><span class="mut">Latest models, 2K textures</span></td><td class="num">{fmt(V["cost:meshy:gen_2k_latest_pro_m"])}</td><td class="num">{fmt(V["cost:meshy:gen_2k_latest_pro_m"] * 100)}</td><td>Monthly</td></tr>
+    <tr><td><a href="/ai-3d/meshy/pricing/">Meshy Ultra (latest)</a><br /><span class="mut">Latest models, 2K textures</span></td><td class="num">{fmt(V["cost:meshy:gen_2k_latest_ultra_m"])}</td><td class="num">{fmt(V["cost:meshy:gen_2k_latest_ultra_m"] * 100)}</td><td>Monthly</td></tr>
+  </tbody></table></div>
+  <p class="mut">Sources: <Fragment set:html={srcLinks(["cost:rodin:creator_m", "cost:rodin:business_m", "cost:rodin:business_a", "cost:meshy:gen_2k_lite_pro_m", "cost:meshy:gen_2k_lite_premium_m", "cost:meshy:gen_2k_lite_ultra_m", "cost:meshy:gen_2k_latest_pro_m", "cost:meshy:gen_2k_latest_ultra_m"])} /> Prices are from our dataset; each source shows the date we checked it.</p>
+  <h2>Why Meshy is cheaper for high-volume 3D generation</h2>
+  <p>Meshy's Ultra plan offers the lowest per-model cost at {fmt(V["cost:meshy:gen_2k_lite_ultra_m"])} when using lite models with 2K textures. This is because Meshy includes {fmtc(V["credits:meshy:ultra_m"])} credits per month on the Ultra plan, and lite model generations consume fewer credits than latest-model generations. For teams generating 100+ models monthly, this translates to significant savings compared to Rodin's Business annual plan at {fmt(V["cost:rodin:business_a"])} per model.</p>
+  <p>However, if you need the latest generation models rather than lite versions, Meshy's Ultra plan costs {fmt(V["cost:meshy:gen_2k_latest_ultra_m"])} per model, still competitive but closer to Rodin's pricing. The choice between lite and latest models depends on your quality requirements - lite models are faster and cheaper but may have less detail.</p>
+  <h2>Rodin pricing: when it makes sense</h2>
+  <p>Rodin's Business annual plan at {fmt(V["cost:rodin:business_a"])} per model is competitive for teams that value Rodin's specific features. Rodin uses a pay-by-result model where you can preview results before confirming credit spend, which can reduce wasted generations on unsatisfactory outputs. This preview capability is not explicitly stated on Meshy's pricing page.</p>
+  <p>Rodin also offers a Creator plan at {fmt(V["cost:rodin:creator_m"])} per model for smaller teams or individual creators who don't need the Business tier's higher volume allowance. Note that Rodin's annual Creator plan has a promotional price of $12/month (regularly $24) until January 7, 2027, which would further reduce the per-model cost during the promo period.</p>
+  <h2>Hidden costs to consider</h2>
+  <p>Both platforms have important limitations that affect real-world costs. Meshy's pricing page states each plan's credits make 'up to' a certain number of assets per month - this is a best-case figure, so actual cost per model may be higher if your generations consume more credits than the baseline. Meshy also notes that the API requires a Pro plan or higher, so Free plan users cannot access programmatic generation.</p>
+  <p>On Rodin, direct (non-subscription) credits cost $1.50 per credit, which is significantly more expensive than subscription credits. If you exceed your monthly allowance, overage costs add up quickly. Subscription credits renew each billing cycle but do not roll over, so unused credits expire at the end of each period.</p>
+  <h2>Scaling from 100 to 1,000 models</h2>
+  <p>If you need to generate 1,000 models rather than 100, the per-model economics shift. On Meshy Ultra with lite models, 1,000 models would cost approximately {fmt(V["cost:meshy:gen_2k_lite_ultra_m"] * 1000)}. However, you would need to stack multiple months of subscription or upgrade to a higher tier, as the Ultra plan's {fmtc(V["credits:meshy:ultra_m"])} monthly credits may not cover 1,000 generations in a single month depending on the credit cost per generation.</p>
+  <p>Rodin's Business plan would cost about {fmt(V["cost:rodin:business_m"] * 1000)} for 1,000 models on monthly billing. For this volume, you should contact both vendors about enterprise pricing, as custom agreements often offer better rates than published subscription tiers.</p>
+  <h2>What this does not include</h2>
+  <p>This comparison covers subscription-based 3D model generation costs only. It does not include: API usage beyond subscription allowances, custom enterprise pricing, texture refinement or post-processing costs, storage fees for generated assets, or costs for additional features like rigging, animation, or format conversion. For a full breakdown of Meshy vs Rodin features, see our <a href="/ai-3d/meshy-vs-rodin/">Meshy vs Rodin comparison</a>.</p>
+  <h2>FAQ</h2>
+  <p><strong>Which tool is cheapest for 100 3D models?</strong> Meshy's Ultra plan with lite models at {fmt(V["cost:meshy:gen_2k_lite_ultra_m"])} per model is the cheapest option, totaling about {fmt(V["cost:meshy:gen_2k_lite_ultra_m"] * 100)} for 100 models. See our <a href="/ai-3d/cheapest/">cheapest AI 3D tools</a> for more options.</p>
+  <p><strong>Do unused credits roll over?</strong> No. On both Meshy and Rodin, subscription credits reset each billing cycle and do not roll over. Meshy notes that top-up credits (purchased separately) never expire, but subscription credits expire at the end of each cycle.</p>
+  <p><strong>Can I use these models commercially?</strong> Both Rodin Business and Meshy paid plans include commercial usage rights. Rodin's Free plan is for personal use only and cannot be used for business or paid work. Check each vendor's terms of service for specific licensing details.</p>
+
+  <p>More: <a href="/articles/">all articles</a>, the <a href="/changes/">price change log</a> and the <a href="/ai-price-index/">RenderCost AI Price Index</a>. Data rules: <a href="/methodology/">methodology</a>.</p>
+
+  <Faq items={faq} />
+</Base>

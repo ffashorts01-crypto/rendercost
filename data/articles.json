@@ -78,6 +78,17 @@
       "date_modified": "2026-12-21",
       "og_kicker": "Cost question",
       "og_title": "AI video cost: 1 min vs 10 min"
+    },
+    {
+      "slug": "ai-3d-model-cost-100-models",
+      "type": "cost_question",
+      "title": "How much does it cost to generate 100 AI 3D models? (December 2026)",
+      "h1": "How much does it cost to generate 100 AI 3D models?",
+      "description": "Compare the real cost of generating 100 AI 3D models across Rodin and Meshy. See per-model prices from $0.50 to $0.1875 per model.",
+      "date_published": "2026-12-23",
+      "date_modified": "2026-12-23",
+      "og_kicker": "Cost question",
+      "og_title": "100 AI 3D models: real cost"
     }
   ]
 }
