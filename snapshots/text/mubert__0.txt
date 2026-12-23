@@ -450,40 +450,50 @@ Mubert Subscription - Buy Royalty-Free Music | Mubert Render Christmas Sale Dece
  FAQ
  Choose your plan according to your monetization and scale
  Which plan should I choose? 
- Choose by the tools, volume and rights you need. Free lets you try music generation and audio separation. Creator adds higher limits and WAV exports. Pro adds more processing, the full Track Editor and commercial rights for Mubert-generated music. Ultra adds the largest allowances and rights for client work, apps and games. For uploaded audio, compare processing minutes and maximum file length; publishing rights depend on the recording you upload.
- What’s the difference between Creator and Pro? 
- Creator includes 100 generations, 50 music downloads and 10 editor trial versions per month, with generated tracks up to 10 minutes. It also includes 200 audio-processing minutes, uploaded files up to 20 minutes and four-stem separation. 
- Pro includes 500 generations, unlimited music downloads, generated tracks up to 25 minutes, the full Track Editor, 600 processing minutes, uploaded files up to 30 minutes and six-stem separation. Both plans include WAV exports. Pro also adds monetization and digital-ad rights for Mubert-generated music.
+ Choose based on what you want to create and where you plan to use it.
+ • Free lets you generate 25 background tracks a month, download 5 in MP3, try Track Editor and split audio into stems. For personal, non-monetized projects, credit Mubert and link to mubert.com .
+ • Creator is the first plan with song generation. Use MiniMax Music 3 to turn lyrics into songs, download background tracks in WAV and boost your own eligible social posts.
+ • Pro adds Seed Audio 1.5, WAV song downloads, unlimited music downloads and the full Track Editor for Mubert background tracks. Choose it for your own monetized videos, podcasts or digital ads.
+ • Ultra covers client and agency work, apps and games. It also gives you the highest monthly allowances and access to your entire song allowance from day one.
+ If you mainly work with uploaded audio, compare monthly processing minutes, maximum file length and the number of stems you need. You still need the rights to publish the recording you upload.
  What does Ultra add to Pro? 
- Ultra increases monthly generations to 1,000 and audio processing to 1,400 minutes. Both generated tracks and uploaded files can be up to 60 minutes long. It also adds rights for client and agency work and music in finished apps or games.
- How is AI Music Chat different from Text → Music? 
- Text2Music generates music from a single prompt. AI Music Chat better interprets the context of your brief, offers two demos to compare, and lets you develop your chosen direction through feedback without repeating the original request.
+ Ultra increases monthly allowances to up to 500 songs (compared with 200 on Pro), 1,000 background tracks (vs. 500) and 1,400 audio-processing minutes (vs. 600). Song length increases from 3 to 4 minutes, and both background tracks and uploaded audio can be up to 60 minutes long. Ultra also removes song cooldowns and adds usage rights for client and agency projects, apps and games.
+ What’s the difference between Creator and Pro? 
+ • Creator includes up to 65 MiniMax songs (up to 2 minutes), 100 background tracks (up to 10 minutes), 50 music downloads, 10 Track Editor trial versions and 200 audio-processing minutes per month. It covers non-monetized projects and eligible boosted posts.
+ • Pro includes up to 200 songs (up to 3 minutes), access to Seed Audio 1.5, 500 background tracks (up to 25 minutes), unlimited music downloads, WAV song exports, full Track Editor, six-stem separation and 600 processing minutes per month. It also covers your own monetized content and digital ads.
+ Song estimates are based on two-minute MiniMax tracks. Actual counts depend on model and duration.
+ How many songs can I generate each month? 
+ Creator includes up to 65 songs, Pro up to 200 and Ultra up to 500 per month, based on two-minute MiniMax songs. Actual counts depend on the selected model and duration. MiniMax and Seed Audio share one song allowance; Mubert background music has a separate generation allowance.
+ Do songs and background tracks share a download limit? 
+ Yes. Creator includes 50 music downloads per month across songs and background tracks. Pro and Ultra offer unlimited music downloads. Creator supports MP3 for songs, while Pro and Ultra also offer WAV. WAV downloads of Mubert background music are included on all paid plans.
+ How is AI Music Chat different from Text 2 Music? 
+ Text 2 Music generates music from a single prompt. AI Music Chat lets you describe your project, compare two demos and refine the result through conversation. Both use Mubert's background music models. To generate a song with lyrics, choose MiniMax or Seed Audio in the generator.
  Can I use AI Music Chat for free? 
  Yes, after signing up. Ambassador and paid plans use the same AI Music Chat system. On Ambassador, chat access has a limited allowance and a 5-hour cooldown once it is used up. Your monthly track and download limits still apply.
  Does AI Music Chat include every editing feature? 
  Available edits depend on your plan. Ambassador includes 3 Full Track Editor trial edits per month, and Creator includes 10. These allowances also apply when you request those edits in Chat. Pro and Ultra include Full Track Editor access within their generation limits.
  How do Chat demos and track generations count toward my limits? 
- The initial pair of demos uses your chat allowance without deducting track generations. Creating a standalone track or a new edited version uses one Render generation. Chat usage and monthly track and download limits are separate.
+ The initial two demos use your chat allowance without consuming background music generations. Creating a complete track or a new edited version uses one background music generation. Chat usage, music downloads and song generation have separate allowances.
  Does the 5-hour cooldown reset my monthly limits? 
  The cooldown restores free chat usage. Monthly track and download limits reset on their own schedule.
+ Can I try the full Track Editor before paying? 
+ Yes. Free includes 3 trial versions per month, and Creator includes 10. You can edit sections, stems, duration, BPM and key. Each generated version uses one background music generation; the original stays unchanged. Track Editor is available for compatible Mubert tracks, not MiniMax or Seed Audio songs yet.
  Are Vocal Remover and Stem Splitter included in my plan? 
  Yes. Monthly processing allowances are 20 minutes on Free , 200 on Creator , 600 on Pro and 1,400 on Ultra . All plans include four-stem separation; Pro and Ultra also include six stems. Free exports MP3; paid plans also support WAV exports. Processed results remain available for 24 hours on Free and seven days on paid plans. Uploaded source files are removed from active processing storage after processing.
- Can I try the full Track Editor before paying? 
- Yes. On Ambassador, registered users can create 3 trial versions per month. Creator includes 10 per month. You can change the structure, sections, stems, duration, BPM and key. Each generated trial version also uses one generation from your monthly allowance. Your original track stays unchanged.
  Can I use Mubert music commercially? 
- Creator is intended for non-commercial content. Commercial usage and monetization require Pro or Ultra depending on the use case.
+ Creator covers non-monetized projects and eligible promoted posts. Pro and Ultra cover your own monetized content and digital ads. Ultra also covers client and agency work, apps and games. Usage rights for songs and background tracks are defined by the license attached to the track.
  Can I publish generated tracks to Spotify or other music streaming services? 
- No. Mubert tracks cannot be redistributed as standalone music or registered in Content ID systems. They can be licensed as music used within eligible content and projects according to the selected plan.
+ No. Songs and background tracks generated in Render cannot be released as standalone music on Spotify, Apple Music or other streaming services, resold through stock libraries or registered in Content ID. You can use them within eligible projects under your track's license.
  What happens if I cancel my subscription? 
  You cannot use previously generated tracks in new projects after the subscription ends. Projects published while the relevant subscription was active can remain published and continue to be monetized according to their existing license.
  Do annual Render plans have annual generation limits? 
- No. Music generations, music downloads, editor trial versions and audio processing allowances are monthly on annual plans too.
+ No. Song and background music allowances, download limits, Track Editor trials and audio-processing minutes renew monthly, even with an annual subscription.
  What if I receive a copyright claim? 
- Mubert music is royalty-free, but false-positive claims may occasionally happen. The license certificate supplied with the downloaded track can be used to confirm your right to use it.
+ Copyright claims may occur even when you have a valid license. Check your track's license certificate and contact Support with the track ID, project link and claim details. We can help you review the claim, but cannot guarantee its removal.
  Are payments refundable? 
  Payments are generally non-refundable because access to digital content is provided immediately. If a user selected the wrong plan and wants to upgrade, they can contact Support.
  Do stem downloads use my music download allowance? 
- No. The music download allowance applies to Mubert music. Vocal Remover and Stem Splitter use processing minutes instead. Once a result is ready, you can download its parts or export them again during the storage period without using extra processing minutes or music downloads.
+ No. Music download limits apply to generated songs and background tracks. Vocal Remover and Stem Splitter use audio-processing minutes instead. Downloading a saved result again during its storage period does not consume additional minutes or music downloads.
  Royalty-free music catalog
  Genres 
  Disco Music 

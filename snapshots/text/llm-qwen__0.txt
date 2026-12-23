@@ -15,7 +15,7 @@ all-products-head
  Alibaba Cloud Model Studio:Model invocation price 
 Document Center
  Alibaba Cloud Model Studio:Model invocation price
-Last Updated:Dec 17, 2026
+Last Updated:Dec 23, 2026
  Model invocation uses the pay-as-you-go billing method by default, covering the billing rules and prices of various models.
  Note This article only shows the original model invocation prices. Go to the Model Studio console to view promotional offers. Actual discounts are subject to your bills.
  Note Some models support context cache (explicit cache and implicit cache). Input tokens that hit the cache and tokens used to create an explicit cache are billed at unit prices different from standard input (for example, explicit cache creation is billed at 125% of the standard input unit price, and cache hits are billed at 10%). The input unit prices in the price tables of this article do not include cache prices. For the billing rules, unit price discounts, and supported models of caching, see Context cache .
@@ -1958,7 +1958,7 @@ Last Updated:Dec 17, 2026
  $0.382
  Qwen Omni-Realtime 
  Billing rule: You are billed based on input tokens and output tokens. For the token calculation rules of different modalities, see Billing and rate limits .
- When generating speech output, the audio and the corresponding text of qwen3.8-omni-flash-realtime are billed at the audio output and text output unit prices respectively; the Qwen3.5-Omni-Realtime series only bills for audio, and the corresponding text is not billed.
+ When generating speech output, the audio and corresponding text of Qwen3.8-Omni-Flash-Realtime and Qwen3.5-Omni-Realtime series models are billed separately at the audio output and text output unit prices.
  Note The free quota indicated in the table applies only to the Singapore region; all other regions have no free quota.
  Singapore
  Unit price: USD/million tokens.
@@ -1985,8 +1985,7 @@ Last Updated:Dec 17, 2026
  Audio 
  Text 
  Multimodal input
- Text + Audio 
- Only audio is billed
+ Audio 
  qwen3.5-omni-plus-realtime
  Current capabilities are equivalent to qwen3.5-omni-plus-realtime-2026-03-15
  International
@@ -2061,8 +2060,7 @@ Last Updated:Dec 17, 2026
  Audio 
  Text 
  Multimodal input
- Text + Audio 
- Only audio is billed
+ Audio 
  qwen3.5-omni-plus-realtime
  Current capabilities are equivalent to qwen3.5-omni-plus-realtime-2026-03-15
  $1.38
@@ -2971,7 +2969,7 @@ Last Updated:Dec 17, 2026
  Text Generation-Third-Party Models 
  DeepSeek 
  Billing rule: Billed by input tokens and output tokens.
- Some models are billed by peak and off-peak pricing (see the peak and off-peak unit prices marked in the table below): Peak hours are 08:00 to 22:00 UTC+8, and off-peak hours are from 22:00 UTC+8 to 08:00 the next day.
+ Some models are billed by peak and off-peak pricing (see the peak and off-peak unit prices marked in the table below): Peak hours are 9:00–12:00 and 14:00–18:00, Monday to Friday (UTC+8); all other times are off-peak hours. Weekends (including makeup workdays) and Chinese public holidays are off-peak all day.
  Note The following models have a free quota only in the Singapore region; no free quota is available in other regions.
  Note DeepSeek-V4-Flash-0731 has been switched to peak and off-peak pricing since 00:00 on 2026-08-17. The unit prices after the adjustment are shown in the table below. For more information, see DeepSeek-V4-Flash-0731 model price increase notice .
  Singapore
@@ -4152,6 +4150,13 @@ Last Updated:Dec 17, 2026
  wan2.6-image
  Global
  $0.028671/image
+ Japan (Tokyo)
+ Model ID 
+ Service Deployment Scope 
+ Output unit price 
+ wan2.7-image
+ Global
+ $0.027504/image
  Wanx General Image Editing 
  Only output is billed. For billing rules, see Image Generation .
  Note The following models have no free quota in all regions.
@@ -5711,14 +5716,22 @@ Last Updated:Dec 17, 2026
  HappyOyster-World Exploration (Adventure) 
  Billing rule:
  World creation: You are billed based on the number of worlds created, Fee = Number of world creations × unit price .
- World experience: You are billed based on the duration of the output video in seconds, Fee = Video duration × unit price . Only 480P is supported.
- Failed requests are not charged.
- Note The following models have no free quota in all regions.
+ World experience: Cost = Output video duration (seconds) × Unit price . Adventure 1.5 supports 480p and 720p. Adventure 1.0 supports only 480p. Unit prices vary by resolution.
+ Failed requests incur no charges.
+ Note Neither Adventure 1.5 nor Adventure 1.0 offers a free quota in the following regions.
  Singapore
  Model ID 
  Service Deployment Scope 
  Billing item 
  Unit price 
+ happyoyster-1.5-adventure
+ International
+ World creation
+ $0.0077/Times
+ World experience (480p)
+ $0.0308/second
+ World experience (720p)
+ $0.0462/second
  happyoyster-1.0-adventure
  International
  World creation
@@ -5729,6 +5742,13 @@ Last Updated:Dec 17, 2026
  Model ID 
  Billing item 
  Unit price 
+ happyoyster-1.5-adventure
+ World creation
+ $0.007067/Times
+ World experience (480p)
+ $0.028267/second
+ World experience (720p)
+ $0.042400/second
  happyoyster-1.0-adventure
  World creation
  $0.007067/Times
@@ -5739,6 +5759,14 @@ Last Updated:Dec 17, 2026
  Service Deployment Scope 
  Billing item 
  Unit price 
+ happyoyster-1.5-adventure
+ Global
+ World creation
+ $0.007067/Times
+ World experience (480p)
+ $0.028267/second
+ World experience (720p)
+ $0.042400/second
  happyoyster-1.0-adventure
  Global
  World creation
@@ -5749,8 +5777,8 @@ Last Updated:Dec 17, 2026
  Billing rule:
  World creation: You are billed based on the number of worlds created, Fee = Number of world creations × unit price . Whether reference images are used affects the unit price: requests without reference images and those with reference images are billed at different rates.
  Instruction injection: You are billed based on the number of instructions injected, Fee = Number of instructions × unit price .
- World experience: You are billed based on the duration of the output video in seconds, Fee = Video duration × unit price . The unit price varies by resolution (480P/720P).
- Failed requests are not charged.
+ World experience: Cost = Output video duration (seconds) × Unit price . Unit prices vary by resolution.
+ Failed requests incur no charges.
  Note The following models have no free quota in all regions.
  Singapore
  Model ID 
@@ -5790,8 +5818,8 @@ Last Updated:Dec 17, 2026
  Billing rule:
  World creation: Billed based on the number of times worlds are created, Fee = Number of world creations × Unit price .
  Instruction injection: Billed based on the number of injected instructions, Fee = Number of instructions × Unit price .
- World experience: Billed based on the duration of output videos (in seconds), Fee = Video duration × Unit price . Unit prices vary across resolutions (480P/720P).
- Failed requests do not incur any fees.
+ World experience: Cost = Output video duration (seconds) × Unit price . Unit prices vary by resolution.
+ Failed requests incur no charges.
  Note The following models have no free quota in all regions.
  Singapore
  Model ID 

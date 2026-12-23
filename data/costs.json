@@ -1,7 +1,7 @@
 {
  "schema_version": 1,
- "generated_at": "2026-12-18T13:44:46",
- "checked_at": "2026-12-18",
+ "generated_at": "2026-12-23T07:31:04",
+ "checked_at": "2026-12-23",
  "costs": [
   {
    "id": "gen45_std_m",
@@ -5874,7 +5874,7 @@
    "minutes_included": null,
    "images_included": null,
    "headline": true,
-   "assumptions": "List price $0.12 per second of output; 50% launch price ($0.06/s) until Dec 23, 2026 stored separately. Quality is the default variant.",
+   "assumptions": "List price $0.12 per second of output; 25% off promo ($0.09/s) until Jan 6, 2027 stored separately. Quality is the default variant.",
    "promo": false,
    "approx": false,
    "tool_id": "flux-video",
@@ -5887,7 +5887,7 @@
    "plan_billing": null,
    "rate_label": "FLUX 3.1 Video Quality, Text/Image to Video, HD",
    "source_url": "https://bfl.ai/pricing",
-   "checked_at": "2026-12-14"
+   "checked_at": "2026-12-23"
   },
   {
    "id": "f_t2v_hd",
@@ -5900,7 +5900,7 @@
    "minutes_included": null,
    "images_included": null,
    "headline": false,
-   "assumptions": "List price $0.10 per second of output; 50% launch price ($0.05/s) until Dec 23, 2026 stored separately.",
+   "assumptions": "List price $0.10 per second of output; 25% off promo ($0.075/s) until Jan 6, 2027 stored separately.",
    "promo": false,
    "approx": false,
    "tool_id": "flux-video",
@@ -5913,7 +5913,7 @@
    "plan_billing": null,
    "rate_label": "FLUX 3.1 Video Fast, Text/Image to Video, HD",
    "source_url": "https://bfl.ai/pricing",
-   "checked_at": "2026-12-14"
+   "checked_at": "2026-12-23"
   },
   {
    "id": "q_t2v_fhd",
@@ -5926,7 +5926,7 @@
    "minutes_included": null,
    "images_included": null,
    "headline": false,
-   "assumptions": "List price $0.22 per second; 50% launch price ($0.11/s) until Dec 23, 2026.",
+   "assumptions": "List price $0.22 per second; 25% off promo ($0.165/s) until Jan 6, 2027.",
    "promo": false,
    "approx": false,
    "tool_id": "flux-video",
@@ -5939,7 +5939,7 @@
    "plan_billing": null,
    "rate_label": "FLUX 3.1 Video Quality, Text/Image to Video, FHD",
    "source_url": "https://bfl.ai/pricing",
-   "checked_at": "2026-12-14"
+   "checked_at": "2026-12-23"
   },
   {
    "id": "q_ref_hd",
@@ -5952,7 +5952,7 @@
    "minutes_included": null,
    "images_included": null,
    "headline": false,
-   "assumptions": "List price $0.13 per second; 50% launch price ($0.065/s) until Dec 23, 2026.",
+   "assumptions": "List price $0.13 per second; 25% off promo ($0.0975/s) until Jan 6, 2027.",
    "promo": false,
    "approx": false,
    "tool_id": "flux-video",
@@ -5965,7 +5965,7 @@
    "plan_billing": null,
    "rate_label": "FLUX 3.1 Video Quality, Reference to Video, HD",
    "source_url": "https://bfl.ai/pricing",
-   "checked_at": "2026-12-14"
+   "checked_at": "2026-12-23"
   },
   {
    "id": "api_mv2",

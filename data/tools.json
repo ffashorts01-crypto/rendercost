@@ -1,7 +1,7 @@
 {
  "schema_version": 1,
- "generated_at": "2026-12-22T07:35:24",
- "checked_at": "2026-12-22",
+ "generated_at": "2026-12-23T07:31:04",
+ "checked_at": "2026-12-23",
  "tools": [
   {
    "id": "runway",
@@ -1809,9 +1809,9 @@
      "kind": "plans",
      "fetch_method": "curl",
      "status": "ok",
-     "note": "machine-readable markdown, vendor 'Last updated: 2026-12-18'",
+     "note": "machine-readable markdown, vendor 'Last updated: 2026-12-23'",
      "snapshot": "higgsfield",
-     "checked_at": "2026-12-18"
+     "checked_at": "2026-12-23"
     }
    ],
    "plans": [
@@ -1955,7 +1955,7 @@
      "id": "ultra9k_a",
      "name": "Ultra 9,000",
      "billing": "annual",
-     "price": 115,
+     "price": 119,
      "currency": "USD",
      "list_price": null,
      "promo_price": null,
@@ -1964,8 +1964,8 @@
      "credits_per_month": 9000,
      "credit_unit": "credits",
      "source_url": "https://higgsfield.ai/pricing.md",
-     "evidence": "$115/mo, billed $1,380 yearly (list price $387/mo); was $119/mo ($1,428/yr) on 2026-12-16",
-     "checked_at": "2026-12-18",
+     "evidence": "$119/mo, billed $1,428 yearly (list price $387/mo); was $115/mo ($1,380/yr) on 2026-12-18",
+     "checked_at": "2026-12-23",
      "note": null
     }
    ],
@@ -9947,7 +9947,7 @@
      "status": "ok",
      "note": null,
      "snapshot": "bfl_2026-12-14",
-     "checked_at": "2026-12-14"
+     "checked_at": "2026-12-23"
     }
    ],
    "rates": [
@@ -9963,8 +9963,8 @@
      "currency": "USD",
      "approx": false,
      "source_url": "https://bfl.ai/pricing",
-     "evidence": "FLUX 3.1 Video Quality 50% off until 23 Dec | Text / Image -> Video, HD $0.12 $0.06 /s",
-     "checked_at": "2026-12-14"
+     "evidence": "FLUX 3.1 Video Quality 25% off until 6 Jan | Text / Image -> Video, HD $0.12 $0.09 /s",
+     "checked_at": "2026-12-23"
     },
     {
      "id": "q_t2v_fhd",
@@ -9978,8 +9978,8 @@
      "currency": "USD",
      "approx": false,
      "source_url": "https://bfl.ai/pricing",
-     "evidence": "Text / Image -> Video, FHD $0.22 $0.11 /s",
-     "checked_at": "2026-12-14"
+     "evidence": "Text / Image -> Video, FHD $0.22 $0.165 /s",
+     "checked_at": "2026-12-23"
     },
     {
      "id": "q_t2v_qhd",
@@ -9993,8 +9993,8 @@
      "currency": "USD",
      "approx": false,
      "source_url": "https://bfl.ai/pricing",
-     "evidence": "Text / Image -> Video, QHD (2K) $0.28 $0.14 /s",
-     "checked_at": "2026-12-14"
+     "evidence": "Text / Image -> Video, QHD (2K) $0.28 $0.21 /s",
+     "checked_at": "2026-12-23"
     },
     {
      "id": "q_t2v_uhd",
@@ -10008,8 +10008,8 @@
      "currency": "USD",
      "approx": false,
      "source_url": "https://bfl.ai/pricing",
-     "evidence": "Text / Image -> Video, UHD (4K) $0.41 $0.205 /s",
-     "checked_at": "2026-12-14"
+     "evidence": "Text / Image -> Video, UHD (4K) $0.41 $0.3075 /s",
+     "checked_at": "2026-12-23"
     },
     {
      "id": "q_ref_hd",
@@ -10023,8 +10023,8 @@
      "currency": "USD",
      "approx": false,
      "source_url": "https://bfl.ai/pricing",
-     "evidence": "Reference -> Video, HD $0.13 $0.065 /s",
-     "checked_at": "2026-12-14"
+     "evidence": "Reference -> Video, HD $0.13 $0.0975 /s",
+     "checked_at": "2026-12-23"
     },
     {
      "id": "q_ref_fhd",
@@ -10038,8 +10038,8 @@
      "currency": "USD",
      "approx": false,
      "source_url": "https://bfl.ai/pricing",
-     "evidence": "Reference -> Video, FHD $0.23 $0.115 /s",
-     "checked_at": "2026-12-14"
+     "evidence": "Reference -> Video, FHD $0.23 $0.1725 /s",
+     "checked_at": "2026-12-23"
     },
     {
      "id": "q_ref_qhd",
@@ -10053,8 +10053,8 @@
      "currency": "USD",
      "approx": false,
      "source_url": "https://bfl.ai/pricing",
-     "evidence": "Reference -> Video, QHD (2K) $0.30 $0.15 /s",
-     "checked_at": "2026-12-14"
+     "evidence": "Reference -> Video, QHD (2K) $0.30 $0.225 /s",
+     "checked_at": "2026-12-23"
     },
     {
      "id": "q_ref_uhd",
@@ -10068,8 +10068,8 @@
      "currency": "USD",
      "approx": false,
      "source_url": "https://bfl.ai/pricing",
-     "evidence": "Reference -> Video, UHD (4K) $0.44 $0.22 /s",
-     "checked_at": "2026-12-14"
+     "evidence": "Reference -> Video, UHD (4K) $0.44 $0.33 /s",
+     "checked_at": "2026-12-23"
     },
     {
      "id": "f_t2v_hd",
@@ -10083,8 +10083,8 @@
      "currency": "USD",
      "approx": false,
      "source_url": "https://bfl.ai/pricing",
-     "evidence": "FLUX 3.1 Video Fast 50% off until 23 Dec | Text / Image -> Video, HD $0.10 $0.05 /s",
-     "checked_at": "2026-12-14"
+     "evidence": "FLUX 3.1 Video Fast 25% off until 6 Jan | Text / Image -> Video, HD $0.10 $0.075 /s",
+     "checked_at": "2026-12-23"
     },
     {
      "id": "f_t2v_fhd",
@@ -10098,8 +10098,8 @@
      "currency": "USD",
      "approx": false,
      "source_url": "https://bfl.ai/pricing",
-     "evidence": "Text / Image -> Video, FHD $0.20 $0.10 /s",
-     "checked_at": "2026-12-14"
+     "evidence": "Text / Image -> Video, FHD $0.20 $0.15 /s",
+     "checked_at": "2026-12-23"
     },
     {
      "id": "f_t2v_qhd",
@@ -10113,8 +10113,8 @@
      "currency": "USD",
      "approx": false,
      "source_url": "https://bfl.ai/pricing",
-     "evidence": "Text / Image -> Video, QHD (2K) $0.26 $0.13 /s",
-     "checked_at": "2026-12-14"
+     "evidence": "Text / Image -> Video, QHD (2K) $0.26 $0.195 /s",
+     "checked_at": "2026-12-23"
     },
     {
      "id": "f_t2v_uhd",
@@ -10128,8 +10128,8 @@
      "currency": "USD",
      "approx": false,
      "source_url": "https://bfl.ai/pricing",
-     "evidence": "Text / Image -> Video, UHD (4K) $0.39 $0.195 /s",
-     "checked_at": "2026-12-14"
+     "evidence": "Text / Image -> Video, UHD (4K) $0.39 $0.2925 /s",
+     "checked_at": "2026-12-23"
     },
     {
      "id": "f_ref_hd",
@@ -10143,8 +10143,8 @@
      "currency": "USD",
      "approx": false,
      "source_url": "https://bfl.ai/pricing",
-     "evidence": "Reference -> Video, HD $0.11 $0.055 /s",
-     "checked_at": "2026-12-14"
+     "evidence": "Reference -> Video, HD $0.11 $0.0825 /s",
+     "checked_at": "2026-12-23"
     },
     {
      "id": "f_ref_fhd",
@@ -10158,8 +10158,8 @@
      "currency": "USD",
      "approx": false,
      "source_url": "https://bfl.ai/pricing",
-     "evidence": "Reference -> Video, FHD $0.21 $0.105 /s",
-     "checked_at": "2026-12-14"
+     "evidence": "Reference -> Video, FHD $0.21 $0.1575 /s",
+     "checked_at": "2026-12-23"
     },
     {
      "id": "f_ref_qhd",
@@ -10173,8 +10173,8 @@
      "currency": "USD",
      "approx": false,
      "source_url": "https://bfl.ai/pricing",
-     "evidence": "Reference -> Video, QHD (2K) $0.28 $0.14 /s",
-     "checked_at": "2026-12-14"
+     "evidence": "Reference -> Video, QHD (2K) $0.28 $0.21 /s",
+     "checked_at": "2026-12-23"
     },
     {
      "id": "f_ref_uhd",
@@ -10188,41 +10188,41 @@
      "currency": "USD",
      "approx": false,
      "source_url": "https://bfl.ai/pricing",
-     "evidence": "Reference -> Video, UHD (4K) $0.42 $0.21 /s",
-     "checked_at": "2026-12-14"
+     "evidence": "Reference -> Video, UHD (4K) $0.42 $0.315 /s",
+     "checked_at": "2026-12-23"
     }
    ],
    "promos": [
     {
      "rate": "q_t2v_hd",
-     "promo_money": 0.06,
-     "ends": "2026-12-23",
+     "promo_money": 0.09,
+     "ends": "2027-01-06",
      "source_url": "https://bfl.ai/pricing"
     },
     {
      "rate": "f_t2v_hd",
-     "promo_money": 0.05,
-     "ends": "2026-12-23",
+     "promo_money": 0.075,
+     "ends": "2027-01-06",
      "source_url": "https://bfl.ai/pricing"
     },
     {
      "rate": "q_t2v_fhd",
-     "promo_money": 0.11,
-     "ends": "2026-12-23",
+     "promo_money": 0.165,
+     "ends": "2027-01-06",
      "source_url": "https://bfl.ai/pricing"
     },
     {
      "rate": "q_ref_hd",
-     "promo_money": 0.065,
-     "ends": "2026-12-23",
+     "promo_money": 0.0975,
+     "ends": "2027-01-06",
      "source_url": "https://bfl.ai/pricing"
     }
    ],
    "gotchas": [
     {
-     "text": "Both FLUX 3.1 Video models are listed at 50% off until December 23, 2026; the table shows the list price next to the discounted price.",
+     "text": "Both FLUX 3.1 Video models are listed at 25% off until January 6, 2027 (down from 50% off until December 23, 2026); the table shows the list price next to the discounted price.",
      "source_url": "https://bfl.ai/pricing",
-     "checked_at": "2026-12-14"
+     "checked_at": "2026-12-23"
     },
     {
      "text": "Prices are per second of video output; partial seconds are rounded up to the next whole second.",

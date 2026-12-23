@@ -4,7 +4,7 @@ Extra rows come from vendor pages re-read on the check date; each has a quote, a
 Never invent a date or an amount: every date below appears on the cited page or in our dated history."""
 import json, os
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
-D = "2026-12-11"; D6 = "2026-12-06"; D14 = "2026-12-14"; D15 = "2026-12-15"; D16 = "2026-12-16"; D17 = "2026-12-17"; D18 = "2026-12-18"
+D = "2026-12-11"; D6 = "2026-12-06"; D14 = "2026-12-14"; D15 = "2026-12-15"; D16 = "2026-12-16"; D17 = "2026-12-17"; D18 = "2026-12-18"; D23 = "2026-12-23"
 hist = json.load(open(os.path.join(ROOT, "data", "history.json")))["entries"]
 llm = json.load(open(os.path.join(ROOT, "data", "llm.json")))
 tools = {t["id"]: t for t in json.load(open(os.path.join(ROOT, "data", "tools.json")))["tools"]}
@@ -48,9 +48,9 @@ for p in llm["providers"]:
                 source_url=pl["source_url"], evidence=pl["promo"], checked_at=pl["checked_at"])
 
 # 3) extra rows, read on the official pages on D
-add(id="flux-31-video-50-off", tool_id="flux-bfl", tool_name="FLUX (Black Forest Labs)", category="image", type="promo_ends", date="2026-12-23",
-    title="FLUX 3.1 Video Fast and Quality: 50% discount ends", detail="Both FLUX 3.1 video models are listed at 50% off until this date.",
-    source_url="https://bfl.ai/pricing", evidence="FLUX 3.1 Video Quality 50% off until 23 Dec; FLUX 3.1 Video Fast 50% off until 23 Dec", checked_at=D)
+add(id="flux-31-video-25-off", tool_id="flux-video", tool_name="FLUX 3.1 Video (Black Forest Labs)", category="video", type="promo_ends", date="2027-01-06",
+    title="FLUX 3.1 Video Fast and Quality: 25% discount ends", detail="Black Forest Labs replaced the 50% launch discount (which ended Dec 23, 2026) with a 25% discount on both FLUX 3.1 Video models through Jan 6, 2027.",
+    source_url="https://bfl.ai/pricing", evidence="FLUX 3.1 Video Quality 25% off until 6 Jan; FLUX 3.1 Video Fast 25% off until 6 Jan", checked_at=D23)
 add(id="gemini-38-flash-doubles", tool_id="google", tool_name="Gemini 3.8 Flash (API)", category="llm", type="price_change", date="2027-01-01",
     title="Gemini 3.8 Flash API: paid prices double",
     detail="Paid-tier input goes from $0.75 to $1.50 per 1M tokens and output from $3.75 to $7.50 per 1M tokens. Context caching goes from $0.075 to $0.15. The Free tier is listed as free of charge.",

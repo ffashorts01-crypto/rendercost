@@ -1,11 +1,11 @@
 # Higgsfield pricing
-Last updated: 2026-12-18
+Last updated: 2026-12-23
 Plans and prices for higgsfield.ai in US dollars, as offered to customers in the United States. Prices in other regions can differ; the price that applies to a customer is the one shown at https://higgsfield.ai/pricing.
 ## Best prices right now
 - Plus, 1,200 credits per month: $30/mo billed annually ($360 per year), or $47 for the first month on monthly billing, then $59/mo.
 - Ultra, 3,000 credits per month: $45/mo billed annually ($540 per year), or $79 for the first month on monthly billing, then $129/mo.
 - Ultra, 6,000 credits per month: $80/mo billed annually ($960 per year), or $150 for the first month on monthly billing, then $250/mo.
-- Ultra, 9,000 credits per month: $115/mo billed annually ($1,380 per year), or $225 for the first month on monthly billing, then $375/mo.
+- Ultra, 9,000 credits per month: $119/mo billed annually ($1,428 per year), or $225 for the first month on monthly billing, then $375/mo.
 ## Individual plans
 | Plan | Credits per month | Monthly billing | Annual billing |
 | --- | --- | --- | --- |
@@ -14,7 +14,7 @@ Plans and prices for higgsfield.ai in US dollars, as offered to customers in the
 | Plus | 1,200 | $47 first month, then $59/mo | $30/mo, billed $360 yearly (list price $59/mo) |
 | Ultra | 3,000 | $79 first month, then $129/mo | $45/mo, billed $540 yearly (list price $129/mo) |
 | Ultra | 6,000 | $150 first month, then $250/mo | $80/mo, billed $960 yearly (list price $258/mo) |
-| Ultra | 9,000 | $225 first month, then $375/mo | $115/mo, billed $1,380 yearly (list price $387/mo) |
+| Ultra | 9,000 | $225 first month, then $375/mo | $119/mo, billed $1,428 yearly (list price $387/mo) |
 ## Business plans
 | Plan | Seats | Credits per seat per month | Monthly billing, per seat | Annual billing, per seat |
 | --- | --- | --- | --- | --- |
@@ -40,11 +40,8 @@ Unlimited access and free generations are not available in MCP/CLI, Canvas, or S
 - Not included: Access to all features
 - Not included: Early access to advanced AI features
 ### Starter, monthly billing
-**Free daily usage**
-- 7 days of free Muse Video 2 & Image 2
 **Free generations**
 - Kling 4.5 (2 free gens): 2 drafts at 480p, up to 45 seconds each.
-- Nano Banana 3 (2K, 5 free gens): 5 free generations up to 2K.
 - Higgsfield Genjutsu (720p, 2 free gens): 2 free generations up to 720p.
 **Unlimited & free gens**
 - Nano Banana 3 (No unlimited)
@@ -63,11 +60,8 @@ Unlimited access and free generations are not available in MCP/CLI, Canvas, or S
 - Access to selected models & features
 - Not included: Early access to advanced AI features
 ### Starter, annual billing
-**Free daily usage**
-- 7 days of free Muse Video 2 & Image 2
 **Free generations**
 - Kling 4.5 (2 free gens): 2 drafts at 480p, up to 45 seconds each.
-- Nano Banana 3 (2K, 5 free gens): 5 free generations up to 2K.
 - Higgsfield Genjutsu (720p, 3 free gens): 3 free generations up to 720p.
 **Unlimited & free gens**
 - Nano Banana 3 (No unlimited)
@@ -86,11 +80,8 @@ Unlimited access and free generations are not available in MCP/CLI, Canvas, or S
 - Access to selected models only & features
 - Not included: Early access to advanced AI features
 ### Plus, monthly billing
-**Free daily usage**
-- 7 days of free Muse Video 2 & Image 2
 **Free generations**
 - Kling 4.5 (4 free gens): 4 drafts at 480p, up to 45 seconds each.
-- Nano Banana 3 (2K, 5 free gens): 5 free generations up to 2K.
 - Higgsfield Genjutsu (720p, 2 free gens): 2 free generations up to 720p.
 **Unlimited & free gens**
 - Nano Banana 3 (On annual plan only)
@@ -110,11 +101,8 @@ Unlimited access and free generations are not available in MCP/CLI, Canvas, or S
 - All models & features
 - Early access to advanced AI features
 ### Plus, annual billing
-**Free daily usage**
-- 7 days of free Muse Video 2 & Image 2
 **Free generations**
 - Kling 4.5 (4 free gens): 4 drafts at 480p, up to 45 seconds each.
-- Nano Banana 3 (2K, 5 free gens): 5 free generations up to 2K.
 - Higgsfield Genjutsu (720p, 3 free gens): 3 free generations up to 720p.
 **Unlimited & free gens**
 - Nano Banana 3 (2K, 7-day unlimited): Unlimited up to 2K for 7 days on web. Up to 2 generations at a time per active member, shared across all unlimited image models.
@@ -134,11 +122,8 @@ Unlimited access and free generations are not available in MCP/CLI, Canvas, or S
 - All models & features
 - Early access to advanced AI features
 ### Ultra, monthly billing
-**Free daily usage**
-- 7 days of free Muse Video 2 & Image 2
 **Free generations**
 - Kling 4.5 (4 free gens): 4 drafts at 480p, up to 45 seconds each.
-- Nano Banana 3 (2K, 5 free gens): 5 free generations up to 2K.
 - Higgsfield Genjutsu (720p, 2 free gens): 2 free generations up to 720p.
 **Unlimited & free gens**
 - Nano Banana 3 (2K, 7-day unlimited): Unlimited up to 2K for 7 days on web. Up to 2 generations at a time per active member, shared across all unlimited image models.
@@ -158,11 +143,8 @@ Unlimited access and free generations are not available in MCP/CLI, Canvas, or S
 - All models & features
 - Early access to advanced AI features
 ### Ultra, annual billing
-**Free daily usage**
-- 7 days of free Muse Video 2 & Image 2
 **Free generations**
 - Kling 4.5 (4 free gens): 4 drafts at 480p, up to 45 seconds each.
-- Nano Banana 3 (2K, 5 free gens): 5 free generations up to 2K.
 - Higgsfield Genjutsu (720p, 3 free gens): 3 free generations up to 720p.
 **Unlimited & free gens**
 - Nano Banana 3 (2K, 7-day unlimited): Unlimited up to 2K for 7 days on web. Up to 2 generations at a time per active member, shared across all unlimited image models.

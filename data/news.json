@@ -2523,6 +2523,201 @@
           "name": "AI video generator pricing comparison"
         }
       ]
+    },
+    {
+      "slug": "flux-3-1-video-discount-25-off-december-2026",
+      "date": "2026-12-23",
+      "checked_at": "2026-12-23",
+      "tools": [
+        "flux-video"
+      ],
+      "category": "promo",
+      "headline": "FLUX 3.1 Video discount drops from 50% to 25%, now runs until 6 January",
+      "summary": "Black Forest Labs replaced its 50% launch discount on FLUX 3.1 Video Quality and Fast (due to end 23 December) with a 25% discount running until 6 January 2027. List prices remain unchanged.",
+      "body": [
+        "On 23 December 2026, the Black Forest Labs pricing page switched both FLUX 3.1 Video Quality and FLUX 3.1 Video Fast from “50% off until 23 Dec” to “25% off until 6 Jan”. List prices did not change, so the discounted per-second API rates moved halfway back toward list.",
+        "For FLUX 3.1 Video Quality, Text/Image-to-Video promo rates rose from $0.06 to $0.09/s in HD (list $0.12), $0.11 to $0.165/s in FHD ($0.22), $0.14 to $0.21/s in QHD 2K ($0.28), and $0.205 to $0.3075/s in UHD 4K ($0.41). Reference-to-Video HD moved from $0.065 to $0.0975/s (list $0.13), and UHD 4K from $0.22 to $0.33/s (list $0.44).",
+        "For FLUX 3.1 Video Fast, Text/Image-to-Video HD rose from $0.05 to $0.075/s (list $0.10), FHD from $0.10 to $0.15/s ($0.20), QHD from $0.13 to $0.195/s ($0.26), and UHD 4K from $0.195 to $0.2925/s ($0.39). FLUX 3.1 Image remains 25% off until 31 December. RenderCost ranks list prices, so main rankings do not change; discounted rates are tracked as promos."
+      ],
+      "impact": "At HD Text/Image-to-Video, a 60-second video now costs $5.40 on FLUX 3.1 Video Quality (up from $3.60) and $4.50 on Fast (up from $3.00). At Full HD, one minute of Quality is $9.90 (up from $6.60). After 6 January 2027, list prices apply: $7.20/min for Quality HD and $6.00/min for Fast HD.",
+      "changes": [
+        {
+          "item": "FLUX 3.1 Video Quality, T2V HD (promo)",
+          "old": "$0.06/s (50% off until 23 Dec)",
+          "new": "$0.09/s (25% off until 6 Jan)"
+        },
+        {
+          "item": "FLUX 3.1 Video Fast, T2V HD (promo)",
+          "old": "$0.05/s (50% off until 23 Dec)",
+          "new": "$0.075/s (25% off until 6 Jan)"
+        },
+        {
+          "item": "FLUX 3.1 Video Quality, T2V FHD (promo)",
+          "old": "$0.11/s",
+          "new": "$0.165/s"
+        },
+        {
+          "item": "FLUX 3.1 Video Quality, Ref2V HD (promo)",
+          "old": "$0.065/s",
+          "new": "$0.0975/s"
+        },
+        {
+          "item": "List prices",
+          "old": "unchanged",
+          "new": "unchanged"
+        }
+      ],
+      "alt": [
+        {
+          "type": "unit",
+          "unit": "video_second",
+          "subtype": "generator",
+          "api": true,
+          "exclude": [
+            "flux-video"
+          ],
+          "label": "Cheapest AI video generator APIs per minute"
+        }
+      ],
+      "sources": [
+        {
+          "url": "https://bfl.ai/pricing",
+          "label": "Black Forest Labs pricing page"
+        }
+      ],
+      "related": [
+        {
+          "href": "/ai-video/flux-video/pricing/",
+          "name": "FLUX 3.1 Video pricing"
+        },
+        {
+          "href": "/deals/",
+          "name": "AI tool deals and promo deadlines"
+        },
+        {
+          "href": "/ai-video/cheapest/",
+          "name": "Cheapest AI video generators"
+        }
+      ]
+    },
+    {
+      "slug": "higgsfield-ultra-9000-annual-back-to-119-december-2026",
+      "date": "2026-12-23",
+      "checked_at": "2026-12-23",
+      "tools": [
+        "higgsfield"
+      ],
+      "category": "price_increase",
+      "headline": "Higgsfield raises Ultra 9,000 annual plan back from $115 to $119/mo",
+      "summary": "Higgsfield increased its Ultra 9,000 annual plan from $115/mo ($1,380/year) back to $119/mo ($1,428/year), reversing its December 18 cut, and removed two free-generation perks from paid plans.",
+      "body": [
+        "On 23 December 2026, Higgsfield updated its official pricing markdown (Last updated: 2026-12-23) to raise the annual Ultra 9,000 credits/month tier from $115/month ($1,380 billed yearly) back to $119/month ($1,428 billed yearly, list price $387/month). That $4/month ($48/year) increase reverses the December 18 reduction and returns the plan to its December 16 rate.",
+        "All other individual tiers are unchanged: Starter stays $19/month (270 credits), Plus stays $30/month billed annually ($360/year, or $47 first month then $59/month monthly), Ultra 3,000 stays $45/month annually ($540/year), and Ultra 6,000 stays $80/month annually ($960/year). Monthly billing on Ultra 9,000 remains $225 for the first month, then $375/month. The updated page also removes the “7 days of free Muse Video 2 & Image 2” daily usage perk and the 5 free Nano Banana 3 (2K) generations from Starter, Plus, and Ultra."
+      ],
+      "impact": "At $119/month for 9,000 monthly credits, the effective cost rises from $12.78 to $13.22 per 1,000 credits ($0.0132 per credit), adding $48 per year compared to the December 18 price. Because Higgsfield's pricing markdown does not list credits per second of video, RenderCost does not compute a per-second video cost for Higgsfield.",
+      "changes": [
+        {
+          "item": "Ultra 9,000 credits, annual (per month)",
+          "old": "$115",
+          "new": "$119"
+        },
+        {
+          "item": "Ultra 9,000 credits, annual (billed yearly)",
+          "old": "$1,380",
+          "new": "$1,428"
+        },
+        {
+          "item": "Paid plan free perks (Muse Video 2 & Image 2, Nano Banana 3)",
+          "old": "7 days free / 5 free gens",
+          "new": "removed"
+        }
+      ],
+      "alt": [
+        {
+          "type": "unit",
+          "unit": "video_second",
+          "subtype": "generator",
+          "api": false,
+          "exclude": [
+            "higgsfield"
+          ],
+          "label": "Cheapest AI video generators per minute of video"
+        }
+      ],
+      "sources": [
+        {
+          "url": "https://higgsfield.ai/pricing.md",
+          "label": "Higgsfield pricing markdown"
+        }
+      ],
+      "related": [
+        {
+          "href": "/ai-video/higgsfield/pricing/",
+          "name": "Higgsfield pricing"
+        },
+        {
+          "href": "/ai-video/cheapest/",
+          "name": "Cheapest AI video generators"
+        }
+      ]
+    },
+    {
+      "slug": "mistral-vibe-max-plan-74-99-december-2026",
+      "date": "2026-12-23",
+      "checked_at": "2026-12-23",
+      "tools": [
+        "mistral"
+      ],
+      "category": "new_plan",
+      "headline": "Mistral AI adds $74.99/mo Max plan to Mistral Vibe with 5x Pro usage",
+      "summary": "Mistral AI introduced a new Max subscription tier for Mistral Vibe at $74.99/month (excluding taxes), offering 5x Pro's usage across the web, CLI, and IDE plus priority peak-time access.",
+      "body": [
+        "On 23 December 2026, Mistral AI added a new Max plan to its official pricing page at $74.99 per month (excluding taxes). Positioned above Pro ($14.99/month), Max is aimed at heavy, all-day use of Mistral Vibe and includes everything in Pro, access to Mistral 5 Flash and Nano, faster responses, priority access at peak times, and 5x Pro's usage across the Vibe web app, CLI, and IDE.",
+        "Existing plans did not change in price: Free remains $0/month, Pro remains $14.99/month (excluding taxes), and Team remains $24.99/user/month (excluding taxes, with up to 30 GB of storage per user). The Enterprise card was removed from the main plan row on the pricing page, while Mistral's pay-as-you-go API token rates for Mistral Large 4, Small 4, and Mistral 5 Flash and Nano remain unchanged."
+      ],
+      "impact": "At $74.99/month, Mistral Vibe Max costs exactly 5x the $14.99/month Pro plan for 5x the Vibe usage allowance, keeping the effective per-unit usage cost flat while adding priority access at peak times. It sits well below $100–$200/month heavy-usage tiers from rival AI chat and coding providers.",
+      "changes": [
+        {
+          "item": "Mistral Vibe Max (monthly, excl. taxes)",
+          "old": "not listed",
+          "new": "$74.99/mo (5x Pro usage)"
+        },
+        {
+          "item": "Mistral Vibe Pro (monthly, excl. taxes)",
+          "old": "$14.99/mo",
+          "new": "$14.99/mo (unchanged)"
+        }
+      ],
+      "alt": [
+        {
+          "type": "chat_plan",
+          "segment": "consumer",
+          "exclude": [
+            "mistral"
+          ],
+          "label": "Cheapest paid consumer chat plans from other providers (per month)"
+        }
+      ],
+      "sources": [
+        {
+          "url": "https://mistral.ai/pricing",
+          "label": "Mistral AI pricing page"
+        }
+      ],
+      "related": [
+        {
+          "href": "/llm/mistral/pricing/",
+          "name": "Mistral AI pricing"
+        },
+        {
+          "href": "/llm/chat-subscriptions/",
+          "name": "ChatGPT, Claude, Gemini and Perplexity subscription prices"
+        },
+        {
+          "href": "/llm/free/",
+          "name": "AI chat and LLM free plans compared"
+        }
+      ]
     }
   ]
 }

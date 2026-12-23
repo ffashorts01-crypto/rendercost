@@ -44,46 +44,46 @@ Pricing | Black Forest Labs
  QHD 
  UHD 
  Description
- FLUX 3.1 Video Quality 50% off until 23 Dec 
- $0.12 $0.06 /s 
- $0.22 $0.11 /s 
- $0.28 $0.14 /s 
- $0.41 $0.205 /s 
- $0.13 $0.065 /s 
- $0.23 $0.115 /s 
- $0.30 $0.15 /s 
- $0.44 $0.22 /s 
+ FLUX 3.1 Video Quality 25% off until 6 Jan 
+ $0.12 $0.09 /s 
+ $0.22 $0.165 /s 
+ $0.28 $0.21 /s 
+ $0.41 $0.3075 /s 
+ $0.13 $0.0975 /s 
+ $0.23 $0.1725 /s 
+ $0.30 $0.225 /s 
+ $0.44 $0.33 /s 
  Best results, especially with references
- FLUX 3.1 Video Fast 50% off until 23 Dec 
- $0.10 $0.05 /s 
- $0.20 $0.10 /s 
- $0.26 $0.13 /s 
- $0.39 $0.195 /s 
- $0.11 $0.055 /s 
- $0.21 $0.105 /s 
- $0.28 $0.14 /s 
- $0.42 $0.21 /s 
+ FLUX 3.1 Video Fast 25% off until 6 Jan 
+ $0.10 $0.075 /s 
+ $0.20 $0.15 /s 
+ $0.26 $0.195 /s 
+ $0.39 $0.2925 /s 
+ $0.11 $0.0825 /s 
+ $0.21 $0.1575 /s 
+ $0.28 $0.21 /s 
+ $0.42 $0.315 /s 
  Same features, returns sooner
  Try now 
- FLUX 3.1 Video Quality 50% off until 23 Dec 
- Text / Image → Video, HD $0.12 $0.06 /s 
- Text / Image → Video, FHD $0.22 $0.11 /s 
- Text / Image → Video, QHD (2K) $0.28 $0.14 /s 
- Text / Image → Video, UHD (4K) $0.41 $0.205 /s 
- Reference → Video, HD $0.13 $0.065 /s 
- Reference → Video, FHD $0.23 $0.115 /s 
- Reference → Video, QHD (2K) $0.30 $0.15 /s 
- Reference → Video, UHD (4K) $0.44 $0.22 /s 
+ FLUX 3.1 Video Quality 25% off until 6 Jan 
+ Text / Image → Video, HD $0.12 $0.09 /s 
+ Text / Image → Video, FHD $0.22 $0.165 /s 
+ Text / Image → Video, QHD (2K) $0.28 $0.21 /s 
+ Text / Image → Video, UHD (4K) $0.41 $0.3075 /s 
+ Reference → Video, HD $0.13 $0.0975 /s 
+ Reference → Video, FHD $0.23 $0.1725 /s 
+ Reference → Video, QHD (2K) $0.30 $0.225 /s 
+ Reference → Video, UHD (4K) $0.44 $0.33 /s 
  Best results, especially with references
- FLUX 3.1 Video Fast 50% off until 23 Dec 
- Text / Image → Video, HD $0.10 $0.05 /s 
- Text / Image → Video, FHD $0.20 $0.10 /s 
- Text / Image → Video, QHD (2K) $0.26 $0.13 /s 
- Text / Image → Video, UHD (4K) $0.39 $0.195 /s 
- Reference → Video, HD $0.11 $0.055 /s 
- Reference → Video, FHD $0.21 $0.105 /s 
- Reference → Video, QHD (2K) $0.28 $0.14 /s 
- Reference → Video, UHD (4K) $0.42 $0.21 /s 
+ FLUX 3.1 Video Fast 25% off until 6 Jan 
+ Text / Image → Video, HD $0.10 $0.075 /s 
+ Text / Image → Video, FHD $0.20 $0.15 /s 
+ Text / Image → Video, QHD (2K) $0.26 $0.195 /s 
+ Text / Image → Video, UHD (4K) $0.39 $0.2925 /s 
+ Reference → Video, HD $0.11 $0.0825 /s 
+ Reference → Video, FHD $0.21 $0.1575 /s 
+ Reference → Video, QHD (2K) $0.28 $0.21 /s 
+ Reference → Video, UHD (4K) $0.42 $0.315 /s 
  Same features, returns sooner
  Try now 
  FLUX 3.1 Image

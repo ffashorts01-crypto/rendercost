@@ -157,9 +157,10 @@ MODELS += [
 # ================================ Mistral ================================
 U = "https://mistral.ai/pricing"; UL = "https://docs.mistral.ai/models/mistral-large-4-0"; US = "https://docs.mistral.ai/models/model-cards/mistral-small-4-0-26-03"
 PR(id="mistral", name="Mistral AI", website="https://mistral.ai", consumer="Mistral Vibe (formerly Le Chat)",
-   sources=[SRC(U, "plans", "curl"), SRC(UL, "api", "curl"), SRC(US, "api", "curl"), SRC("https://docs.mistral.ai/inference/pricing", "api", "curl")],
+   sources=[SRC(U, "plans", "curl", checked="2026-12-23"), SRC(UL, "api", "curl"), SRC(US, "api", "curl"), SRC("https://docs.mistral.ai/inference/pricing", "api", "curl")],
    plans=[PL("free", "Free", 0, src=U, ev="Free: Limited messages and web searches"),
           PL("pro", "Pro", 14.99, src=U, ev="Pro $14.99 /mo Excluding taxes", note="Excluding taxes. USD shown; the page also offers EUR. (An earlier read of this page also listed a $5.99 / month student price; the page no longer shows it as of 2026-12-14.)", method="browser"),
+          PL("max", "Max", 74.99, src=U, ev="Max - For heavy, all-day use of Vibe. $74.99 /mo Excluding taxes. 5x Pro's usage in Vibe, in the CLI, IDE, or on web.", note="Excluding taxes. Includes everything in Pro, Mistral 5 Flash and Nano, faster responses, priority access at peak times, and 5x Pro's usage in Vibe (CLI, IDE, or web).", checked="2026-12-23"),
           PL("team", "Team", 24.99, src=U, ev="Team – Secure, collaborative workspace for teams building with AI. $24.99 /user/mo Excluding taxes. Up to 30GB of storage /user",
              per="user", segment="business", method="browser",
              note="Excluding taxes. The same card also shows \"$50 /mo\" next to \"Users\" and the Get Team button, without saying how many seats that covers; the official per-user price is $24.99.")],
