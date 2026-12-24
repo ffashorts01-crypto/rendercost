@@ -82,13 +82,17 @@ def resolve(path):
 
 pages = {}
 embed_frames = []
+robots_by_path = {}  # every built HTML page, embed widget frames included: path -> robots meta contents
 for f in sorted(DIST.rglob("*.html")):
     p = P(); p.feed(f.read_text(encoding="utf-8", errors="replace"))
     if page_path(f).startswith("/embed/w/"):
         # widget frames: minimal documents by design; they must be noindex and are never in the sitemap
         if "noindex" not in p.meta.get("robots", ""): errors.append(f"{page_path(f)}: embed frame must be noindex")
         if "RenderCost" not in f.read_text(encoding="utf-8", errors="replace"): errors.append(f"{page_path(f)}: embed frame lacks the backlink text")
-        embed_frames.append(page_path(f)); continue
+        embed_frames.append(page_path(f))
+        robots_by_path[page_path(f)] = [p.meta.get("robots", ""), p.meta.get("googlebot", "")]
+        continue
+    robots_by_path[page_path(f)] = [p.meta.get("robots", ""), p.meta.get("googlebot", "")]
     pages[page_path(f)] = (f, p)
 if len(pages) < 50: errors.append(f"only {len(pages)} html pages found in {DIST} (expected 100+)")
 
@@ -179,6 +183,30 @@ if INDEXABLE and sm.is_file():
         if path in in_sitemap and noidx: errors.append(f"{path}: in sitemap but noindex")
         if path not in in_sitemap and not noidx: errors.append(f"{path}: indexable but missing from sitemap (thin page should be noindex)")
     print(f"indexable pages: {len([1 for pth,(f,p) in pages.items() if 'noindex' not in p.meta.get('robots','') and f.name!='404.html'])}, noindex pages: {len([1 for pth,(f,p) in pages.items() if 'noindex' in p.meta.get('robots','')])}")
+
+# Regression guard: no URL in any built sitemap may point to a page that renders noindex (robots or googlebot meta),
+# including embed widget frames (/embed/w/*), which the per-page loop above skips. Only runs when the build is
+# indexable; with PUBLIC_INDEXABLE=false every page is noindex by design.
+if INDEXABLE:
+    sm_files = [DIST / "sitemap.xml"] + sorted((DIST / "sitemaps").glob("*.xml"))
+    checked = 0
+    for smf in sm_files:
+        if not smf.is_file(): continue
+        txt = smf.read_text()
+        if "<sitemapindex" in txt: continue
+        for u in re.findall(r"<loc>([^<]+)</loc>", txt):
+            checked += 1
+            path = unquote(urlparse(u).path)
+            if path.endswith("/index.html"): path = path[: -len("index.html")]
+            cands = [path] if path in robots_by_path else [path + "index.html", path.rstrip("/") + "/index.html", path.rstrip("/")]
+            hit = next((c for c in cands if c in robots_by_path), None)
+            if hit is None:
+                errors.append(f"sitemap {smf.name} lists {u}, which is not a built HTML page")
+            elif any("noindex" in r.lower() for r in robots_by_path[hit]):
+                errors.append(f"sitemap {smf.name} lists a noindex page: {u}")
+            if urlparse(u).query:
+                errors.append(f"sitemap {smf.name} lists a URL with a query string: {u}")
+    print(f"sitemap noindex guard: {checked} sitemap urls checked against {len(robots_by_path)} built pages ({len(embed_frames)} embed frames)")
 
 rb = DIST / "robots.txt"
 if not rb.is_file(): errors.append("robots.txt missing")
