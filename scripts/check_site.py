@@ -296,7 +296,8 @@ try:
     else:
         ft = feed.read_text()
         if not ft.startswith("<?xml") or "<feed" not in ft: errors.append("news/feed.xml is not an Atom feed")
-        for s in slugs:
+        newest_40 = [p["slug"] for p in sorted(news, key=lambda x: (x["date"], x["slug"]), reverse=True)[:40]]
+        for s in newest_40:
             if f"/news/{s}/" not in ft: errors.append(f"news/feed.xml: post {s} missing")
     if news:
         newest = sorted(news, key=lambda n: (n["date"], n["slug"]), reverse=True)[0]

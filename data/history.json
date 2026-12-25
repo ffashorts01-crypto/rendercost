@@ -5288,6 +5288,66 @@
    "source_url": "https://higgsfield.ai/pricing.md",
    "change": "price_change",
    "note": "Ultra 9,000: price changed"
+  },
+  {
+   "date": "2026-12-25",
+   "tool_id": "invideo",
+   "kind": "rate",
+   "item": "seed26_720",
+   "field": "credits",
+   "old": null,
+   "new": 59,
+   "currency": "USD",
+   "source_url": "https://invideo.io/pricing/",
+   "change": "first_seen"
+  },
+  {
+   "date": "2026-12-25",
+   "tool_id": "invideo",
+   "kind": "rate",
+   "item": "seed26_1080",
+   "field": "credits",
+   "old": null,
+   "new": 145,
+   "currency": "USD",
+   "source_url": "https://invideo.io/pricing/",
+   "change": "first_seen"
+  },
+  {
+   "date": "2026-12-25",
+   "tool_id": "invideo",
+   "kind": "rate",
+   "item": "seed26_4k",
+   "field": "credits",
+   "old": null,
+   "new": 236,
+   "currency": "USD",
+   "source_url": "https://invideo.io/pricing/",
+   "change": "first_seen"
+  },
+  {
+   "date": "2026-12-25",
+   "tool_id": "invideo",
+   "kind": "rate",
+   "item": "nb3_2k",
+   "field": "credits",
+   "old": null,
+   "new": 2.41,
+   "currency": "USD",
+   "source_url": "https://invideo.io/pricing/",
+   "change": "first_seen"
+  },
+  {
+   "date": "2026-12-25",
+   "tool_id": "invideo",
+   "kind": "rate",
+   "item": "nb3_4k",
+   "field": "credits",
+   "old": null,
+   "new": 5.44,
+   "currency": "USD",
+   "source_url": "https://invideo.io/pricing/",
+   "change": "first_seen"
   }
  ]
 }

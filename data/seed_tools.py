@@ -14,6 +14,7 @@ D8 = "2026-12-18"          # collector-review pass 2026-12-18: only the records 
 D9 = "2026-12-19"          # collector-review pass 2026-12-19: only the records that changed carry this date
 D10 = "2026-12-22"         # collector-review pass 2026-12-22: only the records that changed carry this date
 D11 = "2026-12-23"         # collector-review pass 2026-12-23: only the records that changed carry this date
+D12 = "2026-12-25"         # collector-review pass 2026-12-25: only the records that changed carry this date
 SITE_CHECKED = D2           # date label of the index point written by build_data.py; the site-wide "data last checked" date is computed from the newest recorded check date (see build_data.py)
 
 def P(id, name, price, currency="USD", billing="monthly", credits=None, credit_unit="credits",
@@ -457,7 +458,7 @@ T(id="captions", name="Captions", category="video", subtype="avatar", website="h
 # ============================ VIDEO: EDITORS ============================
 U="https://invideo.io/pricing/"
 T(id="invideo", name="InVideo AI", category="video", subtype="editor", website="https://invideo.io", status="verified",
-  sources=[S(U,"plans","curl","ok",snapshot="invideo")],
+  sources=[S(U,"plans","curl","ok",snapshot="invideo",checked=D12)],
   plans=[P("starter_m","Starter",20,src=U,credits=400,ev="$20 $10 per seat/mo, billed annually; 400 credits per seat/mo",note="per seat"),
          P("starter_a","Starter",10,billing="annual",src=U,credits=400,ev="$10 per seat/mo billed annually ($120)"),
          P("plus_m","Plus",60,src=U,credits=2000,checked=D5,ev="Was $60. $30 per seat/mo, billed annually; 2,000 credits per seat/mo"),
@@ -466,10 +467,18 @@ T(id="invideo", name="InVideo AI", category="video", subtype="editor", website="
          P("max_m","Max",150,src=U,credits=5000,checked=D5,ev="Was $150. $75 per seat/mo, billed annually; 5,000 credits per seat/mo"),
          P("max_a","Max",150,billing="annual",list_price=150,promo_price=37,promo_ends="2026-12-17",promo_note="first year only: Christmas sale, 75% off ($450 for the first year, then $1,800/year); offer ends 2026-12-17 12:24 UTC per the page's countdown data",src=U,credits=5000,checked=D6,
            ev="Max 75% off, Limited offer. Was $150. $37 per seat/mo, billed annually. $450 billed annually for 1 seat.. $450 today for 1 year. Then $1,800/year")],
-  rates=[R("seed25_720","Seedance 2.5 720p","5s",credits=56,approx=True,src=U,model="Seedance 2.5",resolution="720p",ev="Seedance 2.5 720p ~56 credits/5s")],
-  calcs=[C("seed25_starter_m","Seedance 2.5 720p, Starter (monthly)","video_second","plan_credits",plan="starter_m",rate="seed25_720",
+  rates=[R("seed26_720","Seedance 2.6 720p","5s",credits=59,approx=True,src=U,model="Seedance 2.6",resolution="720p",checked=D12,ev="Seedance 2.6 720p ~59 credits/5s (33 videos on Plus, 84 on Max)"),
+         R("seed26_1080","Seedance 2.6 1080p","5s",credits=145,approx=True,src=U,model="Seedance 2.6",resolution="1080p",checked=D12,ev="Seedance 2.6 1080p ~145 credits/5s (13 videos on Plus, 34 on Max)"),
+         R("seed26_4k","Seedance 2.6 4K","5s",credits=236,approx=True,src=U,model="Seedance 2.6",resolution="4K",checked=D12,ev="Seedance 2.6 4K ~236 credits/5s (8 videos on Plus, 21 on Max)"),
+         R("nb3_2k","Nano Banana 3 2K","image",credits=2.41,approx=True,src=U,model="Nano Banana 3",resolution="2K",checked=D12,ev="Nano Banana 3 2K ~2.41 credits/image (165 images on Starter, 829 on Plus, 2,074 on Max)"),
+         R("nb3_4k","Nano Banana 3 4K","image",credits=5.44,approx=True,src=U,model="Nano Banana 3",resolution="4K",checked=D12,ev="Nano Banana 3 4K ~5.44 credits/image (73 images on Starter, 367 on Plus, 919 on Max)")],
+  calcs=[C("seed26_plus_m","Seedance 2.6 720p, Plus (monthly)","video_second","plan_credits",plan="plus_m",rate="seed26_720",
+           assumptions="Vendor rate is marked '~' (approximate). Starter does not include Seedance 2.6 or 2.5."),
+         C("seed26_1080_plus_m","Seedance 2.6 1080p, Plus (monthly)","video_second","plan_credits",plan="plus_m",rate="seed26_1080",
            assumptions="Vendor rate is marked '~' (approximate).")],
   gotchas=[G("Unused credits don't roll over to the next month.",U), G("Priced per seat.",U),
+           G("Starter does not include Seedance 2.6 or Seedance 2.5 (Plus and Max include Seedance 2.6 up to 4K).",U,checked=D12),
+           G("MiniMax H3 Image and MiniMax H3 Image Highspeed are unlimited until 31 December 2026 on Starter, Plus and Max (single generation at a time, shared across all workspace members).",U,checked=D12),
            G("Annual Plus and Starter are shown at 50% off the monthly price. Annual Max (5,000 credits) is in the 'Christmas sale': 75% off the first year ($37 per seat/mo, $450 today for 1 year, then $1,800/year); the page's offer data gives the end as 2026-12-17 12:24 UTC. On 2026-12-15 annual Max was shown at 50% off ($75 per seat/mo, $900 a year). The page text does not show prices for the Max 8,000 and 10,000 credit options.",U,checked=D6)])
 
 U="https://pictory.ai/pricing"
@@ -827,19 +836,20 @@ T(id="eleven-music", short="Eleven Music", name="Eleven Music (ElevenLabs API)",
 
 U = "https://mubert.com/render/pricing"
 T(id="mubert", name="Mubert", category="music", subtype="music", website="https://mubert.com", status="verified",
-  sources=[S(U, "plans", "curl", "ok", snapshot="nc_mubert", checked=D3)],
-  plans=[P("ambassador","Ambassador",0,src=U,ev="Ambassador Non-commercial, Free; 25 tracks/mo; 5 MP3 downloads/mo",checked=D3),
-         P("creator_m","Creator",14,src=U,ev="Creator Non-commercial $11.67/mo $14 / month, Billed $140; 100 tracks/mo; Up to 10 min; 50 downloads/mo",checked=D3),
-         P("creator_a","Creator",11.67,billing="annual",src=U,ev="$11.67/mo, Billed $140 (annual)",checked=D3),
-         P("pro_m","Pro",39,src=U,ev="Pro Monetized content & ads $32.49/mo $39 / month, Billed $390; 500 tracks/mo; Up to 25 min; unlimited downloads",checked=D3),
-         P("pro_a","Pro",32.49,billing="annual",src=U,ev="$32.49/mo, Billed $390 (annual)",checked=D3),
-         P("ultra_m","Ultra",89,src=U,ev="Ultra Clients, apps & games $62.50/mo $89 / month, Billed $750; 1,000 tracks/mo; Up to 60 min",checked=D3),
-         P("ultra_a","Ultra",62.5,billing="annual",src=U,ev="$62.50/mo, Billed $750 (annual)",checked=D3)],
+  sources=[S(U, "plans", "curl", "ok", snapshot="nc_mubert", checked=D12)],
+  plans=[P("ambassador","Ambassador",0,src=U,ev="Ambassador Non-commercial, Free; 25 tracks/mo; 5 MP3 downloads/mo; Mubert AIR radio unlimited",checked=D12),
+         P("creator_m","Creator",14,src=U,ev="Creator $14 / month; 100 tracks/mo; Up to 10 min; 50 downloads/mo",checked=D12),
+         P("creator_a","Creator",11.67,billing="annual",list_price=14,promo_price=9.33,promo_note="first year only: Christmas Sale, 33% off monthly list ($112 for the first year; regular annual $11.67/mo, $140/yr); countdown shown without a written end date",src=U,ev="Christmas Sale Creator $9.33/mo $14 -33% / month, Billed $112 for the first year",checked=D12),
+         P("pro_m","Pro",39,src=U,ev="Pro $39 / month; 500 tracks/mo; Up to 25 min; unlimited downloads",checked=D12),
+         P("pro_a","Pro",32.49,billing="annual",list_price=39,promo_price=26,promo_note="first year only: Christmas Sale, 33% off monthly list ($312 for the first year; regular annual $32.49/mo, $390/yr); countdown shown without a written end date",src=U,ev="Christmas Sale Pro $26/mo $39 -33% / month, Billed $312 for the first year",checked=D12),
+         P("ultra_m","Ultra",89,src=U,ev="Ultra $89 / month; 1,000 tracks/mo; Up to 60 min; unlimited downloads",checked=D12),
+         P("ultra_a","Ultra",62.5,billing="annual",list_price=89,promo_price=50,promo_note="first year only: Christmas Sale, 43% off monthly list ($600 for the first year; regular annual $62.50/mo, $750/yr); countdown shown without a written end date",src=U,ev="Christmas Sale Ultra $50/mo $89 -43% / month, Billed $600 for the first year",checked=D12)],
   calcs=[C("creator_m_tr","Creator (monthly), per generated track","song","plan_divided",plan="creator_m",images_included=100,headline=True,
-           assumptions="Plan price / 100 track generations a month. Creator is non-commercial and allows 50 downloads a month."),
+           assumptions="Plan price / 100 track generations a month. Creator allows 50 downloads a month."),
          C("pro_m_tr","Pro (monthly), per generated track","song","plan_divided",plan="pro_m",images_included=500,assumptions="Plan price / 500 track generations a month (unlimited downloads, monetization rights)."),
          C("ultra_m_tr","Ultra (monthly), per generated track","song","plan_divided",plan="ultra_m",images_included=1000,assumptions="Plan price / 1,000 track generations a month.")],
-  gotchas=[G("Ambassador and Creator are non-commercial; monetized content needs Pro, client/app/game use needs Ultra.",U,checked=D3),
+  gotchas=[G("Christmas Sale (checked 2026-12-25): up to 43% off annual plans for the first year — Creator $9.33/mo ($112), Pro $26/mo ($312), Ultra $50/mo ($600); page shows a countdown without a written end date.",U,checked=D12),
+           G("All plans now include unlimited Mubert AIR radio as a free bonus.",U,checked=D12),
            G("Commercial licences exclude selling tracks, publishing on streaming platforms, Content ID registration and stock/library distribution.",U,checked=D3),
            G("Creating a standalone track or a new edited version uses one generation from the monthly allowance.",U,checked=D3)])
 
@@ -1235,11 +1245,9 @@ add_calcs("google-flow",
 # InVideo: Seedance 2.5 720p (about 56 credits per 5 s) on the other paid plans (per seat)
 _iv = "Vendor rate is marked '~' (approximate). Price per seat."
 add_calcs("invideo",
-  C("seed25_starter_a","Seedance 2.5 720p, Starter (annual)","video_second","plan_credits",plan="starter_a",rate="seed25_720",assumptions=_iv),
-  C("seed25_plus_m","Seedance 2.5 720p, Plus (monthly)","video_second","plan_credits",plan="plus_m",rate="seed25_720",assumptions=_iv),
-  C("seed25_plus_a","Seedance 2.5 720p, Plus (annual)","video_second","plan_credits",plan="plus_a",rate="seed25_720",assumptions=_iv),
-  C("seed25_max_m","Seedance 2.5 720p, Max (monthly)","video_second","plan_credits",plan="max_m",rate="seed25_720",assumptions=_iv),
-  C("seed25_max_a","Seedance 2.5 720p, Max (annual)","video_second","plan_credits",plan="max_a",rate="seed25_720",assumptions=_iv))
+  C("seed26_plus_a","Seedance 2.6 720p, Plus (annual)","video_second","plan_credits",plan="plus_a",rate="seed26_720",assumptions=_iv),
+  C("seed26_max_m","Seedance 2.6 720p, Max (monthly)","video_second","plan_credits",plan="max_m",rate="seed26_720",assumptions=_iv),
+  C("seed26_max_a","Seedance 2.6 720p, Max (annual)","video_second","plan_credits",plan="max_a",rate="seed26_720",assumptions=_iv))
 
 # AI Studios: 9 credits per avatar-video minute on the Team annual plan
 add_calcs("ai-studios",

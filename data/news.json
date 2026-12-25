@@ -2718,6 +2718,151 @@
           "name": "AI chat and LLM free plans compared"
         }
       ]
+    },
+    {
+      "slug": "mubert-christmas-sale-annual-plans-december-2026",
+      "date": "2026-12-25",
+      "checked_at": "2026-12-25",
+      "tools": [
+        "mubert"
+      ],
+      "category": "promo",
+      "headline": "Mubert Christmas Sale cuts first-year annual plans by up to 43%",
+      "summary": "Mubert's Christmas Sale drops first-year annual billing to $9.33/mo ($112/yr) on Creator, $26/mo ($312/yr) on Pro, and $50/mo ($600/yr) on Ultra — 20% below its regular annual rates and up to 43% off monthly list prices.",
+      "body": [
+        "Checked on 25 December 2026, Mubert's Render pricing page is running a Christmas Sale that discounts annual subscriptions for the first year. Creator annual drops from $11.67/month ($140/year) to $9.33/month ($112 for the first year, shown as 33% off the $14 monthly price). Pro annual drops from $32.49/month ($390/year) to $26/month ($312 for the first year, 33% off $39 monthly). Ultra annual drops from $62.50/month ($750/year) to $50/month ($600 for the first year, 43% off $89 monthly).",
+        "Monthly billing prices are unchanged at $14 for Creator, $39 for Pro, and $89 for Ultra, and track allowances remain 100, 500, and 1,000 tracks per month respectively. Mubert also added unlimited Mubert AIR radio as a free bonus on all tiers, including the free Ambassador plan.",
+        "The discount applies to the first year only, and the pricing page shows a live countdown without a written end date. Buyers should verify the checkout price before subscribing."
+      ],
+      "impact": "Using the full monthly generation allowance, first-year cost per generated track falls to $0.093 on Creator (down from $0.117 regular annual and $0.14 monthly), $0.052 on Pro (down from $0.065 annual and $0.078 monthly), and $0.050 on Ultra (down from $0.0625 annual and $0.089 monthly). Monetized commercial content still requires Pro or Ultra.",
+      "changes": [
+        {
+          "item": "Creator, annual (first year)",
+          "old": "$11.67/mo ($140/yr)",
+          "new": "$9.33/mo ($112 first year, -33% vs monthly)"
+        },
+        {
+          "item": "Pro, annual (first year)",
+          "old": "$32.49/mo ($390/yr)",
+          "new": "$26/mo ($312 first year, -33% vs monthly)"
+        },
+        {
+          "item": "Ultra, annual (first year)",
+          "old": "$62.50/mo ($750/yr)",
+          "new": "$50/mo ($600 first year, -43% vs monthly)"
+        },
+        {
+          "item": "Mubert AIR radio bonus",
+          "old": "not listed",
+          "new": "Included, unlimited on all plans"
+        }
+      ],
+      "alt": [
+        {
+          "type": "unit",
+          "unit": "song",
+          "exclude": [
+            "mubert"
+          ],
+          "label": "Cheapest AI music generators per song"
+        }
+      ],
+      "sources": [
+        {
+          "url": "https://mubert.com/render/pricing",
+          "label": "Mubert Render pricing"
+        }
+      ],
+      "related": [
+        {
+          "href": "/ai-music/mubert/pricing/",
+          "name": "Mubert pricing"
+        },
+        {
+          "href": "/ai-music/cheapest/",
+          "name": "Cheapest AI music generators"
+        },
+        {
+          "href": "/deals/",
+          "name": "AI pricing deals"
+        }
+      ]
+    },
+    {
+      "slug": "invideo-seedance-2-6-credit-rates-minimax-h3-promo-december-2026",
+      "date": "2026-12-25",
+      "checked_at": "2026-12-25",
+      "tools": [
+        "invideo"
+      ],
+      "category": "new_model",
+      "headline": "InVideo AI adds Seedance 2.6 at higher credit rates and unlimited MiniMax H3 Image until Dec 31",
+      "summary": "InVideo AI replaced Seedance 2.5 with Seedance 2.6 in its pricing table at ~59 credits/5s for 720p, ~145 for 1080p, and ~236 for 4K, added Nano Banana 3 image rates, and made MiniMax H3 Image unlimited through 31 December 2026.",
+      "body": [
+        "On 25 December 2026 we verified an updated model lineup and credit table on InVideo AI's pricing page. Seedance 2.6 now replaces Seedance 2.5 in the comparison table on Plus and Max plans (Starter excludes both Seedance 2.6 and 2.5). Approximate 5-second clip rates are ~59 credits at 720p (up from ~56 on Seedance 2.5), ~145 credits at 1080p (up 51% from ~96 on Seedance 2.5), and ~236 credits for the new 4K tier.",
+        "For still images, InVideo replaced the older Nano Banana Pro 4K (~6.4 credits/image) and GPT Image 2.5 Sunburst (~0.4 credits/image) comparison rows with Nano Banana 3 at ~2.41 credits per 2K image and ~5.44 credits per 4K image. Subscription prices and monthly credit pools did not change: Starter stays $20/mo ($10 annual, 400 credits), Plus $60/mo ($30 annual, 2,000 credits), and Max $150/mo (5,000 credits).",
+        "InVideo also replaced its previous 30-day unlimited image banner with a dated offer: MiniMax H3 Image and MiniMax H3 Image Highspeed are included as unlimited until 31 December 2026 across Starter, Plus, and Max, limited to one generation at a time and shared across all workspace members."
+      ],
+      "impact": "On Plus monthly ($60/mo for 2,000 credits, or $0.03 per credit), a 5-second Seedance 2.6 clip costs about $1.77 at 720p ($21.24/min), $4.35 at 1080p ($52.20/min, up from $34.56/min on Seedance 2.5), and $7.08 at 4K ($84.96/min). On Plus annual ($30/mo, $0.015/credit), those figures halve to $10.62/min at 720p and $26.10/min at 1080p.",
+      "changes": [
+        {
+          "item": "Seedance 720p (5s clip)",
+          "old": "Seedance 2.5: ~56 credits",
+          "new": "Seedance 2.6: ~59 credits (+5.4%)"
+        },
+        {
+          "item": "Seedance 1080p (5s clip)",
+          "old": "Seedance 2.5: ~96 credits",
+          "new": "Seedance 2.6: ~145 credits (+51%)"
+        },
+        {
+          "item": "Seedance 4K (5s clip)",
+          "old": "not listed",
+          "new": "Seedance 2.6: ~236 credits"
+        },
+        {
+          "item": "Nano Banana 3 image rates",
+          "old": "Nano Banana Pro 4K: ~6.4 credits",
+          "new": "2K: ~2.41 credits; 4K: ~5.44 credits"
+        },
+        {
+          "item": "MiniMax H3 Image & Highspeed promo",
+          "old": "not listed",
+          "new": "Unlimited until 31 Dec 2026 (all paid plans)"
+        }
+      ],
+      "alt": [
+        {
+          "type": "unit",
+          "unit": "video_second",
+          "subtype": "generator",
+          "api": false,
+          "exclude": [
+            "invideo"
+          ],
+          "label": "Cheapest AI video subscriptions per minute"
+        }
+      ],
+      "sources": [
+        {
+          "url": "https://invideo.io/pricing/",
+          "label": "InVideo AI pricing"
+        }
+      ],
+      "related": [
+        {
+          "href": "/ai-video/invideo/pricing/",
+          "name": "InVideo AI pricing"
+        },
+        {
+          "href": "/ai-video/cheapest/",
+          "name": "Cheapest AI video generators"
+        },
+        {
+          "href": "/deals/",
+          "name": "AI pricing deals"
+        }
+      ]
     }
   ]
 }

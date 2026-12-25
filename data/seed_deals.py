@@ -4,7 +4,7 @@ Extra rows come from vendor pages re-read on the check date; each has a quote, a
 Never invent a date or an amount: every date below appears on the cited page or in our dated history."""
 import json, os
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
-D = "2026-12-11"; D6 = "2026-12-06"; D14 = "2026-12-14"; D15 = "2026-12-15"; D16 = "2026-12-16"; D17 = "2026-12-17"; D18 = "2026-12-18"; D23 = "2026-12-23"
+D = "2026-12-11"; D6 = "2026-12-06"; D14 = "2026-12-14"; D15 = "2026-12-15"; D16 = "2026-12-16"; D17 = "2026-12-17"; D18 = "2026-12-18"; D23 = "2026-12-23"; D25 = "2026-12-25"
 hist = json.load(open(os.path.join(ROOT, "data", "history.json")))["entries"]
 llm = json.load(open(os.path.join(ROOT, "data", "llm.json")))
 tools = {t["id"]: t for t in json.load(open(os.path.join(ROOT, "data", "tools.json")))["tools"]}
@@ -102,6 +102,13 @@ add(id="meta-code-execution-free-pilot-ends", tool_id="meta", tool_name="Meta Mo
     detail="Meta's pricing page says there is no charge for running code until 11:59pm UTC on January 15, 2027, during a pilot. A request that uses the code_interpreter tool bills its tokens at the model's rates. The page does not say what code execution will cost after the pilot.",
     source_url="https://dev.meta.ai/docs/pricing-rate-limits", evidence="Code execution : no charge for running code until 11:59pm UTC on January 15, 2027, during a pilot. A request that uses the code_interpreter tool bills its tokens at the model's rates.",
     checked_at=D18)
+
+add(id="invideo-minimax-h3-image-unlimited", tool_id="invideo", tool_name="InVideo AI", category="video", type="promo_ends", date="2026-12-31",
+    title="InVideo AI: unlimited MiniMax H3 Image and Highspeed on paid plans ends",
+    detail="InVideo AI's pricing page lists MiniMax H3 Image and MiniMax H3 Image Highspeed as unlimited until 31 December 2026 on Starter, Plus and Max plans (single generation at a time, shared across all members in the workspace). Paid plans start at $20/month billed monthly or $10/month billed annually.",
+    source_url="https://invideo.io/pricing/",
+    evidence="Unlimited models — Included: MiniMax H3 Image Unlimited until 31st Dec. Single generation at a time, shared across all members in the workspace. Included: MiniMax H3 Image Highspeed Unlimited until 31st Dec.",
+    checked_at=D25)
 
 items.sort(key=lambda x: (x["date"], x["id"]))
 ids = [i["id"] for i in items]; assert len(ids) == len(set(ids))

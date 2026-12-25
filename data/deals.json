@@ -115,6 +115,22 @@
    "links": []
   },
   {
+   "id": "invideo-minimax-h3-image-unlimited",
+   "tool_id": "invideo",
+   "tool_name": "InVideo AI",
+   "category": "video",
+   "type": "promo_ends",
+   "date": "2026-12-31",
+   "title": "InVideo AI: unlimited MiniMax H3 Image and Highspeed on paid plans ends",
+   "detail": "InVideo AI's pricing page lists MiniMax H3 Image and MiniMax H3 Image Highspeed as unlimited until 31 December 2026 on Starter, Plus and Max plans (single generation at a time, shared across all members in the workspace). Paid plans start at $20/month billed monthly or $10/month billed annually.",
+   "source_url": "https://invideo.io/pricing/",
+   "evidence": "Unlimited models — Included: MiniMax H3 Image Unlimited until 31st Dec. Single generation at a time, shared across all members in the workspace. Included: MiniMax H3 Image Highspeed Unlimited until 31st Dec.",
+   "checked_at": "2026-12-25",
+   "note": null,
+   "conflict": null,
+   "links": []
+  },
+  {
    "id": "openai-business-promo",
    "tool_id": "openai",
    "tool_name": "ChatGPT Business",

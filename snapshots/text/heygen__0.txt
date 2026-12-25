@@ -618,10 +618,30 @@ Pricing Plans for Creators and Marketers | HeyGen
  39 credit s 
  15 clip s 
  25 clip s 
- More video options ( 34 ) Model
+ More video options ( 42 ) Model
  Credits per clip
  Creator 600 credits/mo 
  Pro 1,000 credits/mo 
+ FLUX 3.1 Video Fast 720p · 5s clip 
+ 12 credit s 
+ 50 clip s 
+ 83 clip s 
+ FLUX 3.1 Video Fast 1080p · 5s clip 
+ 24 credit s 
+ 25 clip s 
+ 41 clip s 
+ FLUX 3.1 Video 720p · 5s clip 
+ 15 credit s 
+ 40 clip s 
+ 66 clip s 
+ FLUX 3.1 Video 1080p · 5s clip 
+ 27 credit s 
+ 22 clip s 
+ 37 clip s 
+ PixVerse V7 480p · 5s clip 
+ 5 credit s 
+ 120 clip s 
+ 200 clip s 
  PixVerse V7 720p · 5s clip 
  9 credit s 
  66 clip s 
@@ -630,6 +650,10 @@ Pricing Plans for Creators and Marketers | HeyGen
  18 credit s 
  33 clip s 
  55 clip s 
+ PixVerse V7 2K · 5s clip 
+ 32 credit s 
+ 18 clip s 
+ 31 clip s 
  Muse Video 2 720p · 5s clip 
  10 credit s 
  60 clip s 
@@ -694,6 +718,10 @@ Pricing Plans for Creators and Marketers | HeyGen
  50 credit s 
  12 clip s 
  20 clip s 
+ Seedance 2.5 4K · 5s clip 
+ 93 credit s 
+ 6 clip s 
+ 10 clip s 
  Seedance 2.5 Flash 480p · 5s clip 
  7 credit s 
  85 clip s 
@@ -710,6 +738,10 @@ Pricing Plans for Creators and Marketers | HeyGen
  97 credit s 
  6 clip s 
  10 clip s 
+ Seedance 2.6 Flash 480p · 5s clip 
+ 6 credit s 
+ 100 clip s 
+ 166 clip s 
  Seedance 2.6 Flash 720p · 5s clip 
  7 credit s 
  85 clip s 
@@ -771,7 +803,7 @@ Pricing Plans for Creators and Marketers | HeyGen
  1 credit 
  600 image s 
  1,000 image s 
- More image options ( 7 ) Model
+ More image options ( 9 ) Model
  Credits per image
  Creator 600 credits/mo 
  Pro 1,000 credits/mo 
@@ -800,6 +832,14 @@ Pricing Plans for Creators and Marketers | HeyGen
  300 image s 
  500 image s 
  Muse Image 2 16:9 image 
+ 1 credit 
+ 600 image s 
+ 1,000 image s 
+ FLUX 3.1 Image Fast 16:9 image 
+ 1 credit 
+ 600 image s 
+ 1,000 image s 
+ FLUX 3.1 Image 16:9 image 
  1 credit 
  600 image s 
  1,000 image s 

@@ -1,7 +1,7 @@
 {
  "schema_version": 1,
- "generated_at": "2026-12-23T07:31:04",
- "checked_at": "2026-12-23",
+ "generated_at": "2026-12-25T07:38:28",
+ "checked_at": "2026-12-25",
  "tools": [
   {
    "id": "runway",
@@ -3917,7 +3917,7 @@
      "status": "ok",
      "note": null,
      "snapshot": "invideo",
-     "checked_at": "2026-12-05"
+     "checked_at": "2026-12-25"
     }
    ],
    "plans": [
@@ -4026,19 +4026,79 @@
    ],
    "rates": [
     {
-     "id": "seed25_720",
-     "label": "Seedance 2.5 720p",
-     "model": "Seedance 2.5",
+     "id": "seed26_720",
+     "label": "Seedance 2.6 720p",
+     "model": "Seedance 2.6",
      "resolution": "720p",
      "audio": null,
      "per": "5s",
-     "credits": 56,
+     "credits": 59,
      "money": null,
      "currency": "USD",
      "approx": true,
      "source_url": "https://invideo.io/pricing/",
-     "evidence": "Seedance 2.5 720p ~56 credits/5s",
-     "checked_at": "2026-12-05"
+     "evidence": "Seedance 2.6 720p ~59 credits/5s (33 videos on Plus, 84 on Max)",
+     "checked_at": "2026-12-25"
+    },
+    {
+     "id": "seed26_1080",
+     "label": "Seedance 2.6 1080p",
+     "model": "Seedance 2.6",
+     "resolution": "1080p",
+     "audio": null,
+     "per": "5s",
+     "credits": 145,
+     "money": null,
+     "currency": "USD",
+     "approx": true,
+     "source_url": "https://invideo.io/pricing/",
+     "evidence": "Seedance 2.6 1080p ~145 credits/5s (13 videos on Plus, 34 on Max)",
+     "checked_at": "2026-12-25"
+    },
+    {
+     "id": "seed26_4k",
+     "label": "Seedance 2.6 4K",
+     "model": "Seedance 2.6",
+     "resolution": "4K",
+     "audio": null,
+     "per": "5s",
+     "credits": 236,
+     "money": null,
+     "currency": "USD",
+     "approx": true,
+     "source_url": "https://invideo.io/pricing/",
+     "evidence": "Seedance 2.6 4K ~236 credits/5s (8 videos on Plus, 21 on Max)",
+     "checked_at": "2026-12-25"
+    },
+    {
+     "id": "nb3_2k",
+     "label": "Nano Banana 3 2K",
+     "model": "Nano Banana 3",
+     "resolution": "2K",
+     "audio": null,
+     "per": "image",
+     "credits": 2.41,
+     "money": null,
+     "currency": "USD",
+     "approx": true,
+     "source_url": "https://invideo.io/pricing/",
+     "evidence": "Nano Banana 3 2K ~2.41 credits/image (165 images on Starter, 829 on Plus, 2,074 on Max)",
+     "checked_at": "2026-12-25"
+    },
+    {
+     "id": "nb3_4k",
+     "label": "Nano Banana 3 4K",
+     "model": "Nano Banana 3",
+     "resolution": "4K",
+     "audio": null,
+     "per": "image",
+     "credits": 5.44,
+     "money": null,
+     "currency": "USD",
+     "approx": true,
+     "source_url": "https://invideo.io/pricing/",
+     "evidence": "Nano Banana 3 4K ~5.44 credits/image (73 images on Starter, 367 on Plus, 919 on Max)",
+     "checked_at": "2026-12-25"
     }
    ],
    "gotchas": [
@@ -4051,6 +4111,16 @@
      "text": "Priced per seat.",
      "source_url": "https://invideo.io/pricing/",
      "checked_at": "2026-12-05"
+    },
+    {
+     "text": "Starter does not include Seedance 2.6 or Seedance 2.5 (Plus and Max include Seedance 2.6 up to 4K).",
+     "source_url": "https://invideo.io/pricing/",
+     "checked_at": "2026-12-25"
+    },
+    {
+     "text": "MiniMax H3 Image and MiniMax H3 Image Highspeed are unlimited until 31 December 2026 on Starter, Plus and Max (single generation at a time, shared across all workspace members).",
+     "source_url": "https://invideo.io/pricing/",
+     "checked_at": "2026-12-25"
     },
     {
      "text": "Annual Plus and Starter are shown at 50% off the monthly price. Annual Max (5,000 credits) is in the 'Christmas sale': 75% off the first year ($37 per seat/mo, $450 today for 1 year, then $1,800/year); the page's offer data gives the end as 2026-12-17 12:24 UTC. On 2026-12-15 annual Max was shown at 50% off ($75 per seat/mo, $900 a year). The page text does not show prices for the Max 8,000 and 10,000 credit options.",
@@ -4067,12 +4137,11 @@
     "video"
    ],
    "calc_ids": [
-    "seed25_starter_m",
-    "seed25_starter_a",
-    "seed25_plus_m",
-    "seed25_plus_a",
-    "seed25_max_m",
-    "seed25_max_a"
+    "seed26_plus_m",
+    "seed26_1080_plus_m",
+    "seed26_plus_a",
+    "seed26_max_m",
+    "seed26_max_a"
    ],
    "under_review": false
   },
@@ -7187,7 +7256,7 @@
      "status": "ok",
      "note": null,
      "snapshot": "nc_mubert",
-     "checked_at": "2026-12-11"
+     "checked_at": "2026-12-25"
     }
    ],
    "plans": [
@@ -7204,8 +7273,8 @@
      "credits_per_month": null,
      "credit_unit": "credits",
      "source_url": "https://mubert.com/render/pricing",
-     "evidence": "Ambassador Non-commercial, Free; 25 tracks/mo; 5 MP3 downloads/mo",
-     "checked_at": "2026-12-11",
+     "evidence": "Ambassador Non-commercial, Free; 25 tracks/mo; 5 MP3 downloads/mo; Mubert AIR radio unlimited",
+     "checked_at": "2026-12-25",
      "note": null
     },
     {
@@ -7221,8 +7290,8 @@
      "credits_per_month": null,
      "credit_unit": "credits",
      "source_url": "https://mubert.com/render/pricing",
-     "evidence": "Creator Non-commercial $11.67/mo $14 / month, Billed $140; 100 tracks/mo; Up to 10 min; 50 downloads/mo",
-     "checked_at": "2026-12-11",
+     "evidence": "Creator $14 / month; 100 tracks/mo; Up to 10 min; 50 downloads/mo",
+     "checked_at": "2026-12-25",
      "note": null
     },
     {
@@ -7231,15 +7300,15 @@
      "billing": "annual",
      "price": 11.67,
      "currency": "USD",
-     "list_price": null,
-     "promo_price": null,
-     "promo_note": null,
+     "list_price": 14,
+     "promo_price": 9.33,
+     "promo_note": "first year only: Christmas Sale, 33% off monthly list ($112 for the first year; regular annual $11.67/mo, $140/yr); countdown shown without a written end date",
      "promo_ends": null,
      "credits_per_month": null,
      "credit_unit": "credits",
      "source_url": "https://mubert.com/render/pricing",
-     "evidence": "$11.67/mo, Billed $140 (annual)",
-     "checked_at": "2026-12-11",
+     "evidence": "Christmas Sale Creator $9.33/mo $14 -33% / month, Billed $112 for the first year",
+     "checked_at": "2026-12-25",
      "note": null
     },
     {
@@ -7255,8 +7324,8 @@
      "credits_per_month": null,
      "credit_unit": "credits",
      "source_url": "https://mubert.com/render/pricing",
-     "evidence": "Pro Monetized content & ads $32.49/mo $39 / month, Billed $390; 500 tracks/mo; Up to 25 min; unlimited downloads",
-     "checked_at": "2026-12-11",
+     "evidence": "Pro $39 / month; 500 tracks/mo; Up to 25 min; unlimited downloads",
+     "checked_at": "2026-12-25",
      "note": null
     },
     {
@@ -7265,15 +7334,15 @@
      "billing": "annual",
      "price": 32.49,
      "currency": "USD",
-     "list_price": null,
-     "promo_price": null,
-     "promo_note": null,
+     "list_price": 39,
+     "promo_price": 26,
+     "promo_note": "first year only: Christmas Sale, 33% off monthly list ($312 for the first year; regular annual $32.49/mo, $390/yr); countdown shown without a written end date",
      "promo_ends": null,
      "credits_per_month": null,
      "credit_unit": "credits",
      "source_url": "https://mubert.com/render/pricing",
-     "evidence": "$32.49/mo, Billed $390 (annual)",
-     "checked_at": "2026-12-11",
+     "evidence": "Christmas Sale Pro $26/mo $39 -33% / month, Billed $312 for the first year",
+     "checked_at": "2026-12-25",
      "note": null
     },
     {
@@ -7289,8 +7358,8 @@
      "credits_per_month": null,
      "credit_unit": "credits",
      "source_url": "https://mubert.com/render/pricing",
-     "evidence": "Ultra Clients, apps & games $62.50/mo $89 / month, Billed $750; 1,000 tracks/mo; Up to 60 min",
-     "checked_at": "2026-12-11",
+     "evidence": "Ultra $89 / month; 1,000 tracks/mo; Up to 60 min; unlimited downloads",
+     "checked_at": "2026-12-25",
      "note": null
     },
     {
@@ -7299,23 +7368,28 @@
      "billing": "annual",
      "price": 62.5,
      "currency": "USD",
-     "list_price": null,
-     "promo_price": null,
-     "promo_note": null,
+     "list_price": 89,
+     "promo_price": 50,
+     "promo_note": "first year only: Christmas Sale, 43% off monthly list ($600 for the first year; regular annual $62.50/mo, $750/yr); countdown shown without a written end date",
      "promo_ends": null,
      "credits_per_month": null,
      "credit_unit": "credits",
      "source_url": "https://mubert.com/render/pricing",
-     "evidence": "$62.50/mo, Billed $750 (annual)",
-     "checked_at": "2026-12-11",
+     "evidence": "Christmas Sale Ultra $50/mo $89 -43% / month, Billed $600 for the first year",
+     "checked_at": "2026-12-25",
      "note": null
     }
    ],
    "gotchas": [
     {
-     "text": "Ambassador and Creator are non-commercial; monetized content needs Pro, client/app/game use needs Ultra.",
+     "text": "Christmas Sale (checked 2026-12-25): up to 43% off annual plans for the first year — Creator $9.33/mo ($112), Pro $26/mo ($312), Ultra $50/mo ($600); page shows a countdown without a written end date.",
      "source_url": "https://mubert.com/render/pricing",
-     "checked_at": "2026-12-11"
+     "checked_at": "2026-12-25"
+    },
+    {
+     "text": "All plans now include unlimited Mubert AIR radio as a free bonus.",
+     "source_url": "https://mubert.com/render/pricing",
+     "checked_at": "2026-12-25"
     },
     {
      "text": "Commercial licences exclude selling tracks, publishing on streaming platforms, Content ID registration and stock/library distribution.",

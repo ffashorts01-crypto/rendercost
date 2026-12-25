@@ -1,9 +1,9 @@
 {
   "source": "European Central Bank euro foreign exchange reference rates",
   "source_url": "https://www.ecb.europa.eu/stats/eurofxref/eurofxref-daily.xml",
-  "rate_date": "2026-12-22",
-  "eur_usd": 1.069,
-  "eur_gbp": 0.83609,
-  "usd_eur": 0.935454,
-  "usd_gbp": 0.782123
+  "rate_date": "2026-12-24",
+  "eur_usd": 1.0695,
+  "eur_gbp": 0.83718,
+  "usd_eur": 0.935016,
+  "usd_gbp": 0.782777
 }
