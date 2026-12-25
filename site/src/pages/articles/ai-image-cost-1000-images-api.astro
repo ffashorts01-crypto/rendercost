@@ -1,0 +1,94 @@
+---
+import Base from '../../layouts/Base.astro';
+import Faq from '../../components/Faq.astro';
+import Icon from '../../components/Icon.astro';
+import { articleBySlug } from '../../lib/articles';
+import { toolById, type Tool } from '../../lib/data';
+import costsJson from '../../../../data/costs.json';
+
+/* Auto-generated cost-question article (scripts/qwen_article.py, GitHub Actions "articles").
+   Every price is a placeholder resolved from data/*.json at build time; the build fails if a
+   referenced rate/plan/cost disappears or its tool goes under review. Metadata: data/articles.json. */
+const SLUG = "ai-image-cost-1000-images-api";
+const a = articleBySlug(SLUG);
+const costs: any[] = (costsJson as any).costs;
+const V: Record<string, number> = {};
+const SRC: Record<string, { url: string; checked: string; name: string }> = {};
+const need = <T,>(x: T | undefined | null, what: string): T => { if (x === undefined || x === null) throw new Error(`article ${SLUG}: missing ${what}`); return x; };
+const tool = (id: string): Tool => { const t = need(toolById(id), id); if (t.under_review) throw new Error(`article ${SLUG}: ${id} is under review`); return t; };
+{ const t = tool("flux-bfl"); const c: any = need(costs.find((x: any) => x.tool_id === "flux-bfl" && x.id === "f31fast"), "cost:flux-bfl:f31fast"); V["cost:flux-bfl:f31fast"] = need(c.value, "cost:flux-bfl:f31fast"); SRC["cost:flux-bfl:f31fast"] = { url: c.source_url, checked: c.checked_at, name: t.name }; }
+{ const t = tool("flux-bfl"); const c: any = need(costs.find((x: any) => x.tool_id === "flux-bfl" && x.id === "f3klein"), "cost:flux-bfl:f3klein"); V["cost:flux-bfl:f3klein"] = need(c.value, "cost:flux-bfl:f3klein"); SRC["cost:flux-bfl:f3klein"] = { url: c.source_url, checked: c.checked_at, name: t.name }; }
+{ const t = tool("gemini-image"); const c: any = need(costs.find((x: any) => x.tool_id === "gemini-image" && x.id === "nb21"), "cost:gemini-image:nb21"); V["cost:gemini-image:nb21"] = need(c.value, "cost:gemini-image:nb21"); SRC["cost:gemini-image:nb21"] = { url: c.source_url, checked: c.checked_at, name: t.name }; }
+{ const t = tool("gemini-image"); const c: any = need(costs.find((x: any) => x.tool_id === "gemini-image" && x.id === "nbpro"), "cost:gemini-image:nbpro"); V["cost:gemini-image:nbpro"] = need(c.value, "cost:gemini-image:nbpro"); SRC["cost:gemini-image:nbpro"] = { url: c.source_url, checked: c.checked_at, name: t.name }; }
+{ const t = tool("ideogram"); const c: any = need(costs.find((x: any) => x.tool_id === "ideogram" && x.id === "api_high"), "cost:ideogram:api_high"); V["cost:ideogram:api_high"] = need(c.value, "cost:ideogram:api_high"); SRC["cost:ideogram:api_high"] = { url: c.source_url, checked: c.checked_at, name: t.name }; }
+{ const t = tool("ideogram"); const c: any = need(costs.find((x: any) => x.tool_id === "ideogram" && x.id === "api_low"), "cost:ideogram:api_low"); V["cost:ideogram:api_low"] = need(c.value, "cost:ideogram:api_low"); SRC["cost:ideogram:api_low"] = { url: c.source_url, checked: c.checked_at, name: t.name }; }
+{ const t = tool("meta-muse-image"); const c: any = need(costs.find((x: any) => x.tool_id === "meta-muse-image" && x.id === "mi1"), "cost:meta-muse-image:mi1"); V["cost:meta-muse-image:mi1"] = need(c.value, "cost:meta-muse-image:mi1"); SRC["cost:meta-muse-image:mi1"] = { url: c.source_url, checked: c.checked_at, name: t.name }; }
+{ const t = tool("meta-muse-image"); const c: any = need(costs.find((x: any) => x.tool_id === "meta-muse-image" && x.id === "mi2"), "cost:meta-muse-image:mi2"); V["cost:meta-muse-image:mi2"] = need(c.value, "cost:meta-muse-image:mi2"); SRC["cost:meta-muse-image:mi2"] = { url: c.source_url, checked: c.checked_at, name: t.name }; }
+{ const t = tool("recraft"); const c: any = need(costs.find((x: any) => x.tool_id === "recraft" && x.id === "v41"), "cost:recraft:v41"); V["cost:recraft:v41"] = need(c.value, "cost:recraft:v41"); SRC["cost:recraft:v41"] = { url: c.source_url, checked: c.checked_at, name: t.name }; }
+{ const t = tool("recraft"); const c: any = need(costs.find((x: any) => x.tool_id === "recraft" && x.id === "v41vector"), "cost:recraft:v41vector"); V["cost:recraft:v41vector"] = need(c.value, "cost:recraft:v41vector"); SRC["cost:recraft:v41vector"] = { url: c.source_url, checked: c.checked_at, name: t.name }; }
+{ const t = tool("midjourney"); const p: any = need(t.plans.find((x: any) => x.id === "basic_m"), "credits:midjourney:basic_m"); V["credits:midjourney:basic_m"] = need(p.credits_per_month, "credits:midjourney:basic_m"); SRC["credits:midjourney:basic_m"] = { url: p.source_url, checked: p.checked_at, name: t.name }; }
+{ const t = tool("midjourney"); const p: any = need(t.plans.find((x: any) => x.id === "basic_m"), "plan:midjourney:basic_m"); V["plan:midjourney:basic_m"] = need(p.price, "plan:midjourney:basic_m"); SRC["plan:midjourney:basic_m"] = { url: p.source_url, checked: p.checked_at, name: t.name }; }
+const fmt = (v: number) => { const a = Math.abs(v); if (a === 0) return '$0'; if (a >= 100) return '$' + (Math.abs(v - Math.round(v)) < 0.005 ? v.toLocaleString('en-US', { maximumFractionDigits: 0 }) : v.toLocaleString('en-US', { minimumFractionDigits: 2, maximumFractionDigits: 2 })); if (a >= 1) return '$' + v.toFixed(2); let s = v.toFixed(4).replace(/0+$/, ''); if (s.split('.')[1].length < 2) s = v.toFixed(2); return '$' + s; };
+const fmtc = (v: number) => (Math.abs(v - Math.round(v)) < 1e-9 ? Math.round(v).toLocaleString('en-US') : v.toLocaleString('en-US', { maximumFractionDigits: 2 }));
+const escHtml = (s: string) => s.replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
+const srcLinks = (keys: string[]) => { const seen = new Map<string, string[]>(); for (const k of keys) { const s = SRC[k]; if (!s || !s.url) continue; const arr = seen.get(s.url) || []; if (s.checked && !arr.includes(s.checked)) arr.push(s.checked); seen.set(s.url, arr); } return [...seen.entries()].map(([u, d]) => `<a href="${escHtml(u)}" rel="nofollow noopener" target="_blank">${escHtml(u.replace(/^https:\/\//, '').split('/')[0])}</a> (checked ${d.sort().join(', ')})`).join(', '); };
+const checkedDates = [...new Set(Object.values(SRC).map((s) => s.checked).filter(Boolean))].sort();
+const citations = [...new Set(Object.values(SRC).map((s) => s.url).filter(Boolean))];
+const faq = [
+  { q: `Are these prices inclusive of taxes?`, a: `No. API prices shown are base rates in USD. VAT, GST, or other regional taxes may apply depending on your billing address and the provider's tax policies.` },
+  { q: `Do API providers offer volume discounts for 1,000+ images?`, a: `Most providers listed do not publish volume discount tiers for pay-as-you-go API usage. Enterprise contracts may include negotiated rates, but these require direct sales contact.` },
+  { q: `Can I mix quality tiers within a single batch?`, a: `Yes. API pricing is per-request, so you can generate some images at low quality and others at high quality within the same account. Total cost is the sum of each tier's per-image rate multiplied by quantity.` }
+];
+const ld = [{ '@context': 'https://schema.org', '@type': 'Article', headline: a.title, description: a.description, datePublished: a.date_published, dateModified: a.date_modified, inLanguage: 'en', author: { '@type': 'Organization', name: 'RenderCost' }, publisher: { '@type': 'Organization', name: 'RenderCost' }, mainEntityOfPage: new URL(`/articles/${a.slug}/`, Astro.site).href, citation: citations },
+  { '@context': 'https://schema.org', '@type': 'FAQPage', mainEntity: faq.map((f) => ({ '@type': 'Question', name: f.q, acceptedAnswer: { '@type': 'Answer', text: f.a } })) }];
+---
+<Base title={a.title} description={a.description} crumbs={[{ name: 'Articles', href: '/articles/' }, { name: "1,000 AI images cost", href: `/articles/${a.slug}/` }]}} ogSlug={`article-${a.slug}`} ogType="article" datePublished={a.date_published} dateModified={a.date_modified} jsonld={ld}>
+  <h1>{a.h1}</h1>
+  <div class="chips"><span class="chip"><Icon name="cal" size={12} />Published {a.date_published}</span><span class="chip">Prices in our data checked {checkedDates.join(', ')}</span><span class="chip">Cost question</span></div>
+  <p class="lead">If you need to generate images at scale, API pricing is often cheaper than subscription plans. This article compares the cost of generating exactly 1,000 AI images using pay-as-you-go API rates from major image generation providers. All prices are from official vendor pages and checked in December 2026.</p>
+  <h2>Short answer</h2>
+  <p>The cheapest API for 1,000 AI images is <strong>FLUX 3 Image Klein</strong> at {fmt(V["cost:flux-bfl:f3klein"] * 1000)} total. Mid-range options like <strong>Meta Muse Image</strong> cost {fmt(V["cost:meta-muse-image:mi2"] * 1000)} for the same volume. High-quality tiers from <strong>Ideogram</strong> and <strong>Gemini Image</strong> range from {fmt(V["cost:ideogram:api_low"] * 1000)} to {fmt(V["cost:gemini-image:nbpro"] * 1000)} depending on resolution and quality settings.</p>
+  <h2>Formula and assumptions</h2>
+  <p><strong>Formula:</strong> Total cost = Per-image rate × 1,000 images</p>
+  <ul><li>All prices are pay-as-you-go API rates, not subscription credits</li><li>Prices assume standard text-to-image generation (no upscaling or variations)</li><li>Resolution and quality tiers affect per-image cost significantly</li><li>No bulk discounts or enterprise pricing included</li><li>Prices checked December 2026; some providers run limited-time promos</li></ul>
+  <h2>API price comparison for 1,000 images</h2>
+  <div class="scroll"><table><thead><tr><th scope="col">Model</th><th scope="col" class="num">Per image</th><th scope="col" class="num">1,000 images</th><th scope="col">Notes</th></tr></thead><tbody>
+    <tr><td><a href="/ai-image/flux-bfl/pricing/">FLUX 3 Klein</a><br /><span class="mut">Cheapest option in December 2026</span></td><td class="num">{fmt(V["cost:flux-bfl:f3klein"])}</td><td class="num">{fmt(V["cost:flux-bfl:f3klein"] * 1000)}</td><td>1K resolution, lowest API tier</td></tr>
+    <tr><td><a href="/ai-image/meta-muse-image/pricing/">Meta Muse Image 2.0</a><br /><span class="mut">Same price as Muse Image 1.0</span></td><td class="num">{fmt(V["cost:meta-muse-image:mi2"])}</td><td class="num">{fmt(V["cost:meta-muse-image:mi2"] * 1000)}</td><td>Flat rate per image</td></tr>
+    <tr><td><a href="/ai-image/meta-muse-image/pricing/">Meta Muse Image 1.0</a><br /><span class="mut">Legacy model, same pricing</span></td><td class="num">{fmt(V["cost:meta-muse-image:mi1"])}</td><td class="num">{fmt(V["cost:meta-muse-image:mi1"] * 1000)}</td><td>Flat rate per image</td></tr>
+    <tr><td><a href="/ai-image/flux-bfl/pricing/">FLUX 3.1 Fast</a><br /><span class="mut">25% off promo until Dec 31, 2026</span></td><td class="num">{fmt(V["cost:flux-bfl:f31fast"])}</td><td class="num">{fmt(V["cost:flux-bfl:f31fast"] * 1000)}</td><td>1K resolution, fast generation</td></tr>
+    <tr><td><a href="/ai-image/ideogram/pricing/">Ideogram Low 1K</a><br /><span class="mut">API-only pricing</span></td><td class="num">{fmt(V["cost:ideogram:api_low"])}</td><td class="num">{fmt(V["cost:ideogram:api_low"] * 1000)}</td><td>Low quality, 1K output</td></tr>
+    <tr><td><a href="/ai-image/gemini-image/pricing/">Gemini Nano Banana 2.1</a><br /><span class="mut">Google's latest image model</span></td><td class="num">{fmt(V["cost:gemini-image:nb21"])}</td><td class="num">{fmt(V["cost:gemini-image:nb21"] * 1000)}</td><td>1K resolution via Gemini API</td></tr>
+    <tr><td><a href="/ai-image/recraft/pricing/">Recraft V4.1</a><br /><span class="mut">Vector output available separately</span></td><td class="num">{fmt(V["cost:recraft:v41"])}</td><td class="num">{fmt(V["cost:recraft:v41"] * 1000)}</td><td>Standard quality API</td></tr>
+    <tr><td><a href="/ai-image/ideogram/pricing/">Ideogram High 1K</a><br /><span class="mut">3.3× the Low tier price</span></td><td class="num">{fmt(V["cost:ideogram:api_high"])}</td><td class="num">{fmt(V["cost:ideogram:api_high"] * 1000)}</td><td>High quality, 1K output</td></tr>
+    <tr><td><a href="/ai-image/recraft/pricing/">Recraft V4.1 Vector</a><br /><span class="mut">For scalable graphics</span></td><td class="num">{fmt(V["cost:recraft:v41vector"])}</td><td class="num">{fmt(V["cost:recraft:v41vector"] * 1000)}</td><td>Vector/SVG output</td></tr>
+    <tr><td><a href="/ai-image/gemini-image/pricing/">Gemini Nano Banana Pro</a><br /><span class="mut">Highest quality tier listed</span></td><td class="num">{fmt(V["cost:gemini-image:nbpro"])}</td><td class="num">{fmt(V["cost:gemini-image:nbpro"] * 1000)}</td><td>Pro quality, 1K/2K output</td></tr>
+  </tbody></table></div>
+  <p class="mut">Sources: <Fragment set:html={srcLinks(["cost:flux-bfl:f3klein", "cost:meta-muse-image:mi2", "cost:meta-muse-image:mi1", "cost:flux-bfl:f31fast", "cost:ideogram:api_low", "cost:gemini-image:nb21", "cost:recraft:v41", "cost:ideogram:api_high", "cost:recraft:v41vector", "cost:gemini-image:nbpro"])} /> Prices are from our dataset; each source shows the date we checked it.</p>
+  <h2>Budget tier: under $15 for 1,000 images</h2>
+  <p>For high-volume, low-cost image generation, <strong>FLUX 3 Image Klein</strong> and <strong>Meta Muse Image</strong> dominate the budget tier. At {fmt(V["cost:flux-bfl:f3klein"] * 1000)} total, FLUX Klein is the cheapest API option available. This works out to less than one cent per image, making it suitable for thumbnail generation, placeholder graphics, or rapid prototyping workflows.</p>
+  <p><strong>Meta Muse Image</strong> (both 1.0 and 2.0) charges a flat {fmt(V["cost:meta-muse-image:mi2"])} per image regardless of prompt length or generation parameters. At {fmt(V["cost:meta-muse-image:mi2"] * 1000)} for 1,000 images, it's slightly more expensive than FLUX Klein but offers Meta's model quality and integration with the broader Meta Model API ecosystem.</p>
+  <p>Note that <strong>FLUX 3.1 Fast</strong> currently runs a 25% discount until December 31, 2026. The list price is {fmt(V["cost:flux-bfl:f31fast"] * 1000)} for 1,000 images, but the promotional rate brings it closer to the Klein tier. Check the <a href="/ai-image/flux-bfl/pricing/">FLUX pricing page</a> for current promo status.</p>
+  <h2>Mid-range: $30 to $40 for 1,000 images</h2>
+  <p>The mid-range tier includes <strong>Ideogram Low 1K</strong> at {fmt(V["cost:ideogram:api_low"] * 1000)} and <strong>Gemini Nano Banana 2.1</strong> at {fmt(V["cost:gemini-image:nb21"] * 1000)}. These options balance cost with improved quality, making them suitable for social media graphics, blog illustrations, or marketing materials where visual fidelity matters.</p>
+  <p><strong>Recraft V4.1</strong> sits at {fmt(V["cost:recraft:v41"] * 1000)} for 1,000 images. Recraft specializes in design-oriented outputs with better text rendering and layout control than general-purpose models. If your workflow requires consistent branding or typography, the slight premium may be justified.</p>
+  <p>For a detailed comparison between Ideogram and other providers, see our <a href="/ai-image/ideogram-alternatives/">Ideogram alternatives</a> guide. You can also compare <a href="/ai-image/flux-bfl-vs-ideogram/">FLUX vs Ideogram</a> directly on quality and pricing dimensions.</p>
+  <h2>Premium tier: $100+ for 1,000 images</h2>
+  <p>High-quality tiers command significantly higher prices. <strong>Ideogram High 1K</strong> costs {fmt(V["cost:ideogram:api_high"] * 1000)} for 1,000 images—more than 3× the Low tier. This reflects the computational cost of higher-fidelity generation and is appropriate for print-ready assets or client deliverables.</p>
+  <p><strong>Recraft V4.1 Vector</strong> at {fmt(V["cost:recraft:v41vector"] * 1000)} produces scalable SVG output rather than raster images. For logo design, icon sets, or illustrations that need to scale across different sizes, vector output eliminates the need for separate upscaling workflows.</p>
+  <p><strong>Gemini Nano Banana Pro</strong> is the most expensive option at {fmt(V["cost:gemini-image:nbpro"] * 1000)}. This tier supports both 1K and 2K output resolutions and represents Google's highest-quality image generation offering. Use this when quality is the primary constraint and budget is secondary.</p>
+  <h2>Subscription plans vs API: when to switch</h2>
+  <p>Subscription plans from providers like <strong>Midjourney</strong>, <strong>Leonardo.Ai</strong>, and <strong>Adobe Firefly</strong> use credit-based pricing rather than per-image API rates. These can be cheaper for predictable monthly volumes but lack the flexibility of pay-as-you-go API access.</p>
+  <p>For example, Midjourney's Basic plan includes {fmtc(V["credits:midjourney:basic_m"])} credits per month at {fmt(V["plan:midjourney:basic_m"])}. If you consistently generate fewer than 1,000 images monthly, a subscription may offer better value. However, API pricing gives you granular control over quality tiers and avoids credit expiry constraints.</p>
+  <p>Use our <a href="/calculators/image-cost/">image cost calculator</a> to compare your specific monthly volume against subscription alternatives. The calculator factors in credit rollover policies and plan renewal dates.</p>
+  <h2>What this does not include</h2>
+  <p>This comparison covers API pricing only. It does not include subscription plan costs (except for reference in the previous section), enterprise or custom pricing tiers, image upscaling or variation generation costs, or third-party API aggregators that may add markup. Prices are subject to change; always verify on official vendor pages before committing to large batches.</p>
+  <h2>FAQ</h2>
+  <p><strong>Q: Are these prices inclusive of taxes?</strong> A: No. API prices shown are base rates in USD. VAT, GST, or other regional taxes may apply depending on your billing address and the provider's tax policies.</p>
+  <p><strong>Q: Do API providers offer volume discounts for 1,000+ images?</strong> A: Most providers listed do not publish volume discount tiers for pay-as-you-go API usage. Enterprise contracts may include negotiated rates, but these require direct sales contact.</p>
+  <p><strong>Q: Can I mix quality tiers within a single batch?</strong> A: Yes. API pricing is per-request, so you can generate some images at low quality and others at high quality within the same account. Total cost is the sum of each tier's per-image rate multiplied by quantity.</p>
+
+  <p>More: <a href="/articles/">all articles</a>, the <a href="/changes/">price change log</a> and the <a href="/ai-price-index/">RenderCost AI Price Index</a>. Data rules: <a href="/methodology/">methodology</a>.</p>
+
+  <Faq items={faq} />
+</Base>
