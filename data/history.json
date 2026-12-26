@@ -5348,6 +5348,19 @@
    "currency": "USD",
    "source_url": "https://invideo.io/pricing/",
    "change": "first_seen"
+  },
+  {
+   "date": "2026-12-26",
+   "tool_id": "higgsfield",
+   "kind": "plan",
+   "item": "ultra9k_a",
+   "field": "price",
+   "old": 119,
+   "new": 115,
+   "currency": "USD",
+   "source_url": "https://higgsfield.ai/pricing.md",
+   "change": "price_change",
+   "note": "Ultra 9,000: price changed"
   }
  ]
 }

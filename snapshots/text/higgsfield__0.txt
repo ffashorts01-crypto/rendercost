@@ -1,11 +1,11 @@
 # Higgsfield pricing
-Last updated: 2026-12-23
+Last updated: 2026-12-25
 Plans and prices for higgsfield.ai in US dollars, as offered to customers in the United States. Prices in other regions can differ; the price that applies to a customer is the one shown at https://higgsfield.ai/pricing.
 ## Best prices right now
 - Plus, 1,200 credits per month: $30/mo billed annually ($360 per year), or $47 for the first month on monthly billing, then $59/mo.
 - Ultra, 3,000 credits per month: $45/mo billed annually ($540 per year), or $79 for the first month on monthly billing, then $129/mo.
 - Ultra, 6,000 credits per month: $80/mo billed annually ($960 per year), or $150 for the first month on monthly billing, then $250/mo.
-- Ultra, 9,000 credits per month: $119/mo billed annually ($1,428 per year), or $225 for the first month on monthly billing, then $375/mo.
+- Ultra, 9,000 credits per month: $115/mo billed annually ($1,380 per year), or $225 for the first month on monthly billing, then $375/mo.
 ## Individual plans
 | Plan | Credits per month | Monthly billing | Annual billing |
 | --- | --- | --- | --- |
@@ -14,7 +14,7 @@ Plans and prices for higgsfield.ai in US dollars, as offered to customers in the
 | Plus | 1,200 | $47 first month, then $59/mo | $30/mo, billed $360 yearly (list price $59/mo) |
 | Ultra | 3,000 | $79 first month, then $129/mo | $45/mo, billed $540 yearly (list price $129/mo) |
 | Ultra | 6,000 | $150 first month, then $250/mo | $80/mo, billed $960 yearly (list price $258/mo) |
-| Ultra | 9,000 | $225 first month, then $375/mo | $119/mo, billed $1,428 yearly (list price $387/mo) |
+| Ultra | 9,000 | $225 first month, then $375/mo | $115/mo, billed $1,380 yearly (list price $387/mo) |
 ## Business plans
 | Plan | Seats | Credits per seat per month | Monthly billing, per seat | Annual billing, per seat |
 | --- | --- | --- | --- | --- |
@@ -52,7 +52,6 @@ Unlimited access and free generations are not available in MCP/CLI, Canvas, or S
 - Seedream 4.5 (No unlimited)
 - Seedream 5.0 Lite (Unlimited): Unlimited for 365 days on web while your subscription is active
 - Flux.2 Pro (1K, Unlimited): Unlimited up to 1K for 365 days on web while your subscription is active
-- OpenAI Hazel Mini (No unlimited)
 **Included in plan**
 - Credit top-ups with discount
 - Parallel generations: up to 2 Videos, 4 Images
@@ -72,7 +71,6 @@ Unlimited access and free generations are not available in MCP/CLI, Canvas, or S
 - Seedream 4.5 (No unlimited)
 - Seedream 5.0 Lite (Unlimited): Unlimited for 365 days on web while your subscription is active
 - Flux.2 Pro (1K, Unlimited): Unlimited up to 1K for 365 days on web while your subscription is active
-- OpenAI Hazel Mini (No unlimited)
 **Included in plan**
 - Credit top-ups with discount
 - Parallel generations: up to 2 Videos, 4 Images
@@ -93,7 +91,6 @@ Unlimited access and free generations are not available in MCP/CLI, Canvas, or S
 - Seedream 4.5 (Unlimited): Unlimited for 365 days on web while your subscription is active
 - Seedream 5.0 Lite (Unlimited): Unlimited for 365 days on web while your subscription is active
 - Flux.2 Pro (2K, Unlimited): Unlimited up to 2K for 365 days on web while your subscription is active
-- OpenAI Hazel Mini (No unlimited)
 **Included in plan**
 - Credit top-ups with discount
 - Parallel generations: up to 6 Videos, 8 Images
@@ -114,7 +111,6 @@ Unlimited access and free generations are not available in MCP/CLI, Canvas, or S
 - Seedream 4.5 (Unlimited): Unlimited for 365 days on web while your subscription is active
 - Seedream 5.0 Lite (Unlimited): Unlimited for 365 days on web while your subscription is active
 - Flux.2 Pro (2K, Unlimited): Unlimited up to 2K for 365 days on web while your subscription is active
-- OpenAI Hazel Mini (No unlimited)
 **Included in plan**
 - Credit top-ups with discount
 - Unlimited paid parallel generations
@@ -135,7 +131,6 @@ Unlimited access and free generations are not available in MCP/CLI, Canvas, or S
 - Seedream 4.5 (Unlimited): Unlimited for 365 days on web while your subscription is active
 - Seedream 5.0 Lite (Unlimited): Unlimited for 365 days on web while your subscription is active
 - Flux.2 Pro (2K, Unlimited): Unlimited up to 2K for 365 days on web while your subscription is active
-- OpenAI Hazel Mini (No unlimited)
 **Included in plan**
 - Credit top-ups with discount
 - Unlimited paid parallel generations
@@ -156,7 +151,6 @@ Unlimited access and free generations are not available in MCP/CLI, Canvas, or S
 - Seedream 4.5 (Unlimited): Unlimited for 365 days on web while your subscription is active
 - Seedream 5.0 Lite (Unlimited): Unlimited for 365 days on web while your subscription is active
 - Flux.2 Pro (2K, Unlimited): Unlimited up to 2K for 365 days on web while your subscription is active
-- OpenAI Hazel Mini (No unlimited)
 **Included in plan**
 - Credit top-ups with discount
 - Unlimited paid parallel generations

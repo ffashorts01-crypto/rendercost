@@ -15,6 +15,7 @@ D9 = "2026-12-19"          # collector-review pass 2026-12-19: only the records 
 D10 = "2026-12-22"         # collector-review pass 2026-12-22: only the records that changed carry this date
 D11 = "2026-12-23"         # collector-review pass 2026-12-23: only the records that changed carry this date
 D12 = "2026-12-25"         # collector-review pass 2026-12-25: only the records that changed carry this date
+D13 = "2026-12-26"         # collector-review pass 2026-12-26: only the records that changed carry this date
 SITE_CHECKED = D2           # date label of the index point written by build_data.py; the site-wide "data last checked" date is computed from the newest recorded check date (see build_data.py)
 
 def P(id, name, price, currency="USD", billing="monthly", credits=None, credit_unit="credits",
@@ -252,7 +253,7 @@ T(id="hailuo", name="Hailuo (MiniMax)", category="video", subtype="generator", w
 
 U="https://higgsfield.ai/pricing.md"
 T(id="higgsfield", name="Higgsfield", category="video", subtype="generator", website="https://higgsfield.ai", status="partial",
-  sources=[S(U,"plans","curl","ok","machine-readable markdown, vendor 'Last updated: 2026-12-23'",snapshot="higgsfield",checked=D11)],
+  sources=[S(U,"plans","curl","ok","machine-readable markdown, vendor 'Last updated: 2026-12-26'",snapshot="higgsfield",checked=D13)],
   plans=[P("starter_m","Starter",19,src=U,credits=270,ev="Starter | 270 | $19/mo",checked=D5),
          P("plus_m","Plus",59,promo_price=47,promo_note="first month",src=U,credits=1200,ev="Plus | 1,200 | $47 first month, then $59/mo | $30/mo billed $360 yearly",checked=D5),
          P("plus_a","Plus",30,billing="annual",src=U,credits=1200,ev="$30/mo, billed $360 yearly (list price $59/mo)",checked=D5),
@@ -261,7 +262,7 @@ T(id="higgsfield", name="Higgsfield", category="video", subtype="generator", web
          P("ultra6k_m","Ultra 6,000",250,promo_price=150,promo_note="first month",src=U,credits=6000,ev="$150 first month, then $250/mo",checked=D5),
          P("ultra6k_a","Ultra 6,000",80,billing="annual",src=U,credits=6000,ev="$80/mo, billed $960 yearly (list price $258/mo)",checked=D5),
          P("ultra9k_m","Ultra 9,000",375,promo_price=225,promo_note="first month",src=U,credits=9000,ev="$225 first month, then $375/mo",checked=D5),
-         P("ultra9k_a","Ultra 9,000",119,billing="annual",src=U,credits=9000,ev="$119/mo, billed $1,428 yearly (list price $387/mo); was $115/mo ($1,380/yr) on 2026-12-18",checked=D11)],
+         P("ultra9k_a","Ultra 9,000",115,billing="annual",src=U,credits=9000,ev="$115/mo, billed $1,380 yearly (list price $387/mo); was $119/mo ($1,428/yr) on 2026-12-23",checked=D13)],
   gotchas=[G("Subscription credits do not roll over and expire at the end of each credit cycle.",U),
            G("Subscriptions renew automatically.",U),
            G("Prices exclude VAT; US prices - other regions can differ.",U),
@@ -836,19 +837,19 @@ T(id="eleven-music", short="Eleven Music", name="Eleven Music (ElevenLabs API)",
 
 U = "https://mubert.com/render/pricing"
 T(id="mubert", name="Mubert", category="music", subtype="music", website="https://mubert.com", status="verified",
-  sources=[S(U, "plans", "curl", "ok", snapshot="nc_mubert", checked=D12)],
+  sources=[S(U, "plans", "curl", "ok", snapshot="nc_mubert", checked=D13)],
   plans=[P("ambassador","Ambassador",0,src=U,ev="Ambassador Non-commercial, Free; 25 tracks/mo; 5 MP3 downloads/mo; Mubert AIR radio unlimited",checked=D12),
          P("creator_m","Creator",14,src=U,ev="Creator $14 / month; 100 tracks/mo; Up to 10 min; 50 downloads/mo",checked=D12),
-         P("creator_a","Creator",11.67,billing="annual",list_price=14,promo_price=9.33,promo_note="first year only: Christmas Sale, 33% off monthly list ($112 for the first year; regular annual $11.67/mo, $140/yr); countdown shown without a written end date",src=U,ev="Christmas Sale Creator $9.33/mo $14 -33% / month, Billed $112 for the first year",checked=D12),
+         P("creator_a","Creator",11.67,billing="annual",list_price=14,src=U,ev="Creator $11.67/mo ($14 monthly list), Billed $140",checked=D13),
          P("pro_m","Pro",39,src=U,ev="Pro $39 / month; 500 tracks/mo; Up to 25 min; unlimited downloads",checked=D12),
-         P("pro_a","Pro",32.49,billing="annual",list_price=39,promo_price=26,promo_note="first year only: Christmas Sale, 33% off monthly list ($312 for the first year; regular annual $32.49/mo, $390/yr); countdown shown without a written end date",src=U,ev="Christmas Sale Pro $26/mo $39 -33% / month, Billed $312 for the first year",checked=D12),
+         P("pro_a","Pro",32.49,billing="annual",list_price=39,src=U,ev="Pro $32.49/mo ($39 monthly list), Billed $390",checked=D13),
          P("ultra_m","Ultra",89,src=U,ev="Ultra $89 / month; 1,000 tracks/mo; Up to 60 min; unlimited downloads",checked=D12),
-         P("ultra_a","Ultra",62.5,billing="annual",list_price=89,promo_price=50,promo_note="first year only: Christmas Sale, 43% off monthly list ($600 for the first year; regular annual $62.50/mo, $750/yr); countdown shown without a written end date",src=U,ev="Christmas Sale Ultra $50/mo $89 -43% / month, Billed $600 for the first year",checked=D12)],
+         P("ultra_a","Ultra",62.5,billing="annual",list_price=89,src=U,ev="Ultra $62.50/mo ($89 monthly list), Billed $750",checked=D13)],
   calcs=[C("creator_m_tr","Creator (monthly), per generated track","song","plan_divided",plan="creator_m",images_included=100,headline=True,
            assumptions="Plan price / 100 track generations a month. Creator allows 50 downloads a month."),
          C("pro_m_tr","Pro (monthly), per generated track","song","plan_divided",plan="pro_m",images_included=500,assumptions="Plan price / 500 track generations a month (unlimited downloads, monetization rights)."),
          C("ultra_m_tr","Ultra (monthly), per generated track","song","plan_divided",plan="ultra_m",images_included=1000,assumptions="Plan price / 1,000 track generations a month.")],
-  gotchas=[G("Christmas Sale (checked 2026-12-25): up to 43% off annual plans for the first year — Creator $9.33/mo ($112), Pro $26/mo ($312), Ultra $50/mo ($600); page shows a countdown without a written end date.",U,checked=D12),
+  gotchas=[
            G("All plans now include unlimited Mubert AIR radio as a free bonus.",U,checked=D12),
            G("Commercial licences exclude selling tracks, publishing on streaming platforms, Content ID registration and stock/library distribution.",U,checked=D3),
            G("Creating a standalone track or a new edited version uses one generation from the monthly allowance.",U,checked=D3)])

@@ -1,7 +1,7 @@
 {
  "schema_version": 1,
- "generated_at": "2026-12-25T07:38:28",
- "checked_at": "2026-12-25",
+ "generated_at": "2026-12-26T07:37:39",
+ "checked_at": "2026-12-26",
  "costs": [
   {
    "id": "gen45_std_m",
@@ -3911,7 +3911,7 @@
    "plan_billing": "annual",
    "rate_label": null,
    "source_url": "https://mubert.com/render/pricing",
-   "checked_at": "2026-12-25"
+   "checked_at": "2026-12-26"
   },
   {
    "id": "pro_a_tr",
@@ -3937,7 +3937,7 @@
    "plan_billing": "annual",
    "rate_label": null,
    "source_url": "https://mubert.com/render/pricing",
-   "checked_at": "2026-12-25"
+   "checked_at": "2026-12-26"
   },
   {
    "id": "ultra_a_tr",
@@ -3963,7 +3963,7 @@
    "plan_billing": "annual",
    "rate_label": null,
    "source_url": "https://mubert.com/render/pricing",
-   "checked_at": "2026-12-25"
+   "checked_at": "2026-12-26"
   },
   {
    "id": "gpt_transcribe_h",

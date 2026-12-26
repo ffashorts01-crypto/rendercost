@@ -1,7 +1,7 @@
 {
  "schema_version": 1,
- "generated_at": "2026-12-25T07:38:28",
- "checked_at": "2026-12-25",
+ "generated_at": "2026-12-26T07:37:39",
+ "checked_at": "2026-12-26",
  "tools": [
   {
    "id": "runway",
@@ -1809,9 +1809,9 @@
      "kind": "plans",
      "fetch_method": "curl",
      "status": "ok",
-     "note": "machine-readable markdown, vendor 'Last updated: 2026-12-23'",
+     "note": "machine-readable markdown, vendor 'Last updated: 2026-12-26'",
      "snapshot": "higgsfield",
-     "checked_at": "2026-12-23"
+     "checked_at": "2026-12-26"
     }
    ],
    "plans": [
@@ -1955,7 +1955,7 @@
      "id": "ultra9k_a",
      "name": "Ultra 9,000",
      "billing": "annual",
-     "price": 119,
+     "price": 115,
      "currency": "USD",
      "list_price": null,
      "promo_price": null,
@@ -1964,8 +1964,8 @@
      "credits_per_month": 9000,
      "credit_unit": "credits",
      "source_url": "https://higgsfield.ai/pricing.md",
-     "evidence": "$119/mo, billed $1,428 yearly (list price $387/mo); was $115/mo ($1,380/yr) on 2026-12-18",
-     "checked_at": "2026-12-23",
+     "evidence": "$115/mo, billed $1,380 yearly (list price $387/mo); was $119/mo ($1,428/yr) on 2026-12-23",
+     "checked_at": "2026-12-26",
      "note": null
     }
    ],
@@ -7256,7 +7256,7 @@
      "status": "ok",
      "note": null,
      "snapshot": "nc_mubert",
-     "checked_at": "2026-12-25"
+     "checked_at": "2026-12-26"
     }
    ],
    "plans": [
@@ -7301,14 +7301,14 @@
      "price": 11.67,
      "currency": "USD",
      "list_price": 14,
-     "promo_price": 9.33,
-     "promo_note": "first year only: Christmas Sale, 33% off monthly list ($112 for the first year; regular annual $11.67/mo, $140/yr); countdown shown without a written end date",
+     "promo_price": null,
+     "promo_note": null,
      "promo_ends": null,
      "credits_per_month": null,
      "credit_unit": "credits",
      "source_url": "https://mubert.com/render/pricing",
-     "evidence": "Christmas Sale Creator $9.33/mo $14 -33% / month, Billed $112 for the first year",
-     "checked_at": "2026-12-25",
+     "evidence": "Creator $11.67/mo ($14 monthly list), Billed $140",
+     "checked_at": "2026-12-26",
      "note": null
     },
     {
@@ -7335,14 +7335,14 @@
      "price": 32.49,
      "currency": "USD",
      "list_price": 39,
-     "promo_price": 26,
-     "promo_note": "first year only: Christmas Sale, 33% off monthly list ($312 for the first year; regular annual $32.49/mo, $390/yr); countdown shown without a written end date",
+     "promo_price": null,
+     "promo_note": null,
      "promo_ends": null,
      "credits_per_month": null,
      "credit_unit": "credits",
      "source_url": "https://mubert.com/render/pricing",
-     "evidence": "Christmas Sale Pro $26/mo $39 -33% / month, Billed $312 for the first year",
-     "checked_at": "2026-12-25",
+     "evidence": "Pro $32.49/mo ($39 monthly list), Billed $390",
+     "checked_at": "2026-12-26",
      "note": null
     },
     {
@@ -7369,23 +7369,18 @@
      "price": 62.5,
      "currency": "USD",
      "list_price": 89,
-     "promo_price": 50,
-     "promo_note": "first year only: Christmas Sale, 43% off monthly list ($600 for the first year; regular annual $62.50/mo, $750/yr); countdown shown without a written end date",
+     "promo_price": null,
+     "promo_note": null,
      "promo_ends": null,
      "credits_per_month": null,
      "credit_unit": "credits",
      "source_url": "https://mubert.com/render/pricing",
-     "evidence": "Christmas Sale Ultra $50/mo $89 -43% / month, Billed $600 for the first year",
-     "checked_at": "2026-12-25",
+     "evidence": "Ultra $62.50/mo ($89 monthly list), Billed $750",
+     "checked_at": "2026-12-26",
      "note": null
     }
    ],
    "gotchas": [
-    {
-     "text": "Christmas Sale (checked 2026-12-25): up to 43% off annual plans for the first year — Creator $9.33/mo ($112), Pro $26/mo ($312), Ultra $50/mo ($600); page shows a countdown without a written end date.",
-     "source_url": "https://mubert.com/render/pricing",
-     "checked_at": "2026-12-25"
-    },
     {
      "text": "All plans now include unlimited Mubert AIR radio as a free bonus.",
      "source_url": "https://mubert.com/render/pricing",

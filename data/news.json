@@ -2863,6 +2863,121 @@
           "name": "AI pricing deals"
         }
       ]
+    },
+    {
+      "slug": "higgsfield-ultra-9000-annual-back-to-115-december-2026",
+      "date": "2026-12-26",
+      "checked_at": "2026-12-26",
+      "tools": [
+        "higgsfield"
+      ],
+      "category": "price_decrease",
+      "headline": "Higgsfield drops Ultra 9,000 annual plan to $115/mo again (down from $119)",
+      "summary": "Higgsfield reduced its Ultra 9,000 annual plan from $119/mo ($1,428/year) back to $115/mo ($1,380/year), reversing its December 23 increase and saving $48 per year.",
+      "body": [
+        "Checked on 26 December 2026, Higgsfield's official pricing markdown (Last updated: 2026-12-26) lowers the annual Ultra 9,000 credits/month tier from $119/month ($1,428 billed yearly) back to $115/month ($1,380 billed yearly, list price $387/month). That $4/month ($48/year) reduction reverses the December 23 increase and returns the plan to its December 18 annual price.",
+        "All other individual tiers are unchanged: Starter stays $19/month (270 credits), Plus stays $30/month billed annually ($360/year, or $47 first month then $59/month monthly), Ultra 3,000 stays $45/month annually ($540/year), and Ultra 6,000 stays $80/month annually ($960/year). Monthly billing on Ultra 9,000 remains $225 for the first month, then $375/month. The updated page also removes OpenAI Hazel Mini from the plan model lists."
+      ],
+      "impact": "At $115/month for 9,000 monthly credits, the effective cost falls from $13.22 to $12.78 per 1,000 credits ($0.0128 per credit), saving $48 per year compared with the December 23 rate. Because Higgsfield's pricing markdown does not list credits per second of video, RenderCost does not compute a per-second video cost for Higgsfield.",
+      "changes": [
+        {
+          "item": "Ultra 9,000 credits, annual (per month)",
+          "old": "$119",
+          "new": "$115"
+        },
+        {
+          "item": "Ultra 9,000 credits, annual (billed yearly)",
+          "old": "$1,428",
+          "new": "$1,380"
+        }
+      ],
+      "alt": [
+        {
+          "type": "unit",
+          "unit": "video_second",
+          "subtype": "generator",
+          "api": false,
+          "exclude": [
+            "higgsfield"
+          ],
+          "label": "Cheapest AI video generators per minute of video"
+        }
+      ],
+      "sources": [
+        {
+          "url": "https://higgsfield.ai/pricing.md",
+          "label": "Higgsfield pricing markdown"
+        }
+      ],
+      "related": [
+        {
+          "href": "/ai-video/higgsfield/pricing/",
+          "name": "Higgsfield pricing"
+        },
+        {
+          "href": "/ai-video/cheapest/",
+          "name": "Cheapest AI video generators"
+        }
+      ]
+    },
+    {
+      "slug": "mubert-christmas-sale-ends-annual-prices-december-2026",
+      "date": "2026-12-26",
+      "checked_at": "2026-12-26",
+      "tools": [
+        "mubert"
+      ],
+      "category": "price_increase",
+      "headline": "Mubert Christmas Sale ends: annual plans return to $11.67–$62.50/mo",
+      "summary": "Mubert's Christmas Sale (up to 43% off first-year annual plans) has ended, returning annual billing to $11.67/mo ($140/yr) on Creator, $32.49/mo ($390/yr) on Pro, and $62.50/mo ($750/yr) on Ultra.",
+      "body": [
+        "Checked on 26 December 2026, Mubert's Render pricing page no longer displays the Christmas Sale banner or its 33%–43% first-year promotional discounts. Annual subscriptions have returned to standard annual pricing (up to 29% off monthly list prices): Creator annual rises from $9.33/month ($112 first year) back to $11.67/month ($140/year), Pro annual rises from $26/month ($312 first year) back to $32.49/month ($390/year), and Ultra annual rises from $50/month ($600 first year) back to $62.50/month ($750/year).",
+        "Monthly billing prices remain unchanged at $14/month for Creator, $39/month for Pro, and $89/month for Ultra. Monthly background track allowances also stay the same at 100 tracks on Creator (50 downloads), 500 tracks on Pro (unlimited downloads), and 1,000 tracks on Ultra (unlimited downloads), alongside up to 65, 200, and 500 generated songs per month respectively."
+      ],
+      "impact": "Using the full monthly background-track generation allowance on annual billing, effective cost per generated track returns from $0.093 to $0.117 on Creator (+25%), from $0.052 to $0.065 on Pro (+25%), and from $0.050 to $0.0625 on Ultra (+25%). Monetized commercial projects still require Pro or Ultra.",
+      "changes": [
+        {
+          "item": "Creator, annual",
+          "old": "$9.33/mo ($112 first year)",
+          "new": "$11.67/mo ($140/yr)"
+        },
+        {
+          "item": "Pro, annual",
+          "old": "$26/mo ($312 first year)",
+          "new": "$32.49/mo ($390/yr)"
+        },
+        {
+          "item": "Ultra, annual",
+          "old": "$50/mo ($600 first year)",
+          "new": "$62.50/mo ($750/yr)"
+        }
+      ],
+      "alt": [
+        {
+          "type": "unit",
+          "unit": "song",
+          "exclude": [
+            "mubert"
+          ],
+          "label": "Cheapest AI music generators per song"
+        }
+      ],
+      "sources": [
+        {
+          "url": "https://mubert.com/render/pricing",
+          "label": "Mubert Render pricing"
+        }
+      ],
+      "related": [
+        {
+          "href": "/ai-music/mubert/pricing/",
+          "name": "Mubert pricing"
+        },
+        {
+          "href": "/ai-music/cheapest/",
+          "name": "Cheapest AI music generators"
+        }
+      ]
     }
   ]
 }
