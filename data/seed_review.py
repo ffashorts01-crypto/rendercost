@@ -3,7 +3,7 @@ It is still shown on the tool page, clearly labeled 'under review', with the ven
 Remove an entry only after the number has been verified by a human on the vendor's own page."""
 REVIEW = {
     "tripo": {
-        "reason": "A Christmas sale (ends Dec 26) was running: the Pro and Max cards show $20 and $90 a month, but the same cards say '$0.16 per model' and '$0.09 per model', which do not match those prices, so the regular plan price is unclear. Tripo's headline cost is the pay-as-you-go API price.",
+        "reason": "The Pro and Max cards show $20 and $90 a month (still so on 2026-12-27, after the Christmas sale ended), but the same cards say '$0.16 per model' and '$0.09 per model', which do not match those prices, and both cards list the same figure for monthly and yearly billing, so the regular plan price is unclear. Tripo's headline cost is the pay-as-you-go API price.",
         "costs": [],
         "plans": ["pro", "max"],
     },

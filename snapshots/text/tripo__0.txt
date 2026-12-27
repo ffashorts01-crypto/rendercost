@@ -8,11 +8,7 @@ Pricing - Tripo AI | Plans for Every 3D Creator
  Try Tripo Studio 
  Try Tripo Studio 
  Tripo Studio Pricing
- Christmas Creator Sale Get up to 60% Off + 50,000 Bonus Credits 
- Create More, Pay Less
- From $0.02/Model
- ENDS DEC 26, 06:00 (UTC+0)
- Annually 55% Off Monthly 
+ Annually 50% Off Monthly 
  Compare Plans
  FAQ
  Credits
@@ -78,12 +74,12 @@ Pricing - Tripo AI | Plans for Every 3D Creator
  Unlimited Access to 8K Textures 
  Early Access to Beta Features 
  Exclusive Elite Club 
- 55% Off
+ 50% Off
  Team
  Best for Teams & Studios
  $110.00 
- $ 49 .50 / Mo / seat 
- billed annually as: $1782.00 / year
+ $ 55 .00 / Mo / seat 
+ billed annually as: $1980.00 / year
  Get Team 
  Credits 
  90000 Monthly Credits ≈ 6000 Models 
@@ -115,7 +111,7 @@ Pricing - Tripo AI | Plans for Every 3D Creator
  Purchase 
  Compare Plans
  Get an overview of what's included in each plan and choose the one that suits you best.
- Save Up to 55%
+ Save Up to 50%
  Free
  Best for Explorers
  $ 0 .00 / Month 
@@ -132,14 +128,14 @@ Pricing - Tripo AI | Plans for Every 3D Creator
  Get Max 
  Team
  Best for Teams & Studios
- $ 49 .50 month / seat billed yearly
+ $ 55 .00 month / seat billed yearly
  $110.00 / month / seat
  Get Team 
  Price
  Monthly: $0.00 Yearly: $0.00 
  Monthly: $20.00 Yearly: $240.00 
  Monthly: $90.00 Yearly: $1080.00 
- Monthly: $330.00 Yearly: $1782.00 
+ Monthly: $330.00 Yearly: $1980.00 
  Value Proposition
  Try Tripo 
  Start Creating 
@@ -274,7 +270,7 @@ Midjourney
  Features
  HD Model Smart Mesh Agentic Canvas Image to 3D Model Text to 3D Model AI Texturing AI Model Segmentation Smart UV Auto Rigging 
  Solution
- 3D Printing Game Development 3D Animation Interior Design E-Commerce Education 
+ 3D Printing Game Development AI 3D Game Maker 3D Animation Interior Design E-Commerce Education 
  3D Tools
  3D File Converter Online 3D Viewer Desktop 3D Viewer STL Repair STL Editor 3D File Compressor 3D Printing Tripo CLI Tripo MCP 3D Avatar Maker Sketch to 3D 3D Text Generator 3D Font Generator 3D Logo Generator Mesh Simplifier Normal Map Generator 3D Model Splitter 
  Resources
@@ -304,7 +300,7 @@ Midjourney
  Features
  HD Model Smart Mesh Agentic Canvas Image to 3D Model Text to 3D Model AI Texturing AI Model Segmentation Smart UV Auto Rigging 
  Solution
- 3D Printing Game Development 3D Animation Interior Design E-Commerce Education 
+ 3D Printing Game Development AI 3D Game Maker 3D Animation Interior Design E-Commerce Education 
  3D Tools
  3D File Converter Online 3D Viewer Desktop 3D Viewer STL Repair STL Editor 3D File Compressor 3D Printing Tripo CLI Tripo MCP 3D Avatar Maker Sketch to 3D 3D Text Generator 3D Font Generator 3D Logo Generator Mesh Simplifier Normal Map Generator 3D Model Splitter 
  Creator Hub

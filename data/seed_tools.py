@@ -16,6 +16,7 @@ D10 = "2026-12-22"         # collector-review pass 2026-12-22: only the records 
 D11 = "2026-12-23"         # collector-review pass 2026-12-23: only the records that changed carry this date
 D12 = "2026-12-25"         # collector-review pass 2026-12-25: only the records that changed carry this date
 D13 = "2026-12-26"         # collector-review pass 2026-12-26: only the records that changed carry this date
+D14 = "2026-12-27"         # collector-review pass 2026-12-27: only the records that changed carry this date
 SITE_CHECKED = D2           # date label of the index point written by build_data.py; the site-wide "data last checked" date is computed from the newest recorded check date (see build_data.py)
 
 def P(id, name, price, currency="USD", billing="monthly", credits=None, credit_unit="credits",
@@ -1093,7 +1094,7 @@ T(id="tripo", name="Tripo AI", category="3d", subtype="3d", website="https://www
          C("api_t3d","API: Text to 3D, H3.1, no texture","model_3d","api_direct",rate="t3d_h31",assumptions="Untextured mesh."),
          C("api_i3d_tex","API: Image to 3D, H3.1, textured","model_3d","api_direct",rate="i3d_h31_tex",assumptions="Standard texture."),
          C("api_i3d_h35","API: Image to 3D, H3.5, textured (preview pricing)","model_3d","api_direct",rate="i3d_h35_tex",assumptions="H3.5 is on preview pricing.")],
-  gotchas=[G("A 'Christmas Creator Sale' (up to 60% off, ends Dec 26, 06:00 UTC) was running when we checked.",U,checked=D3),
+  gotchas=[G("The 'Christmas Creator Sale' (up to 60% off, ended Dec 26, 06:00 UTC) is over: on 2026-12-27 the page shows Pro at $20.00 and Max at $90.00 a month (unchanged), the Team plan at $55.00 per seat a month billed annually ($1,980/year; it was $49.50 during the sale) or $110.00 per seat monthly, and a 'New User 50% Off First Month' coupon.",U,checked=D14),
            G("API add-ons stack on the base price: HD texture +$0.10, 8K texture +$0.20, HD geometry +$0.20, quad mesh +$0.05.",UA,checked=D3),
            G("Free plan models are public and non-commercial.",U,checked=D3)])
 

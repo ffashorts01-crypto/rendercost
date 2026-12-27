@@ -1,6 +1,6 @@
 {
  "schema_version": 1,
- "generated_at": "2026-12-26T07:37:39",
+ "generated_at": "2026-12-27T07:32:10",
  "checked_at": "2026-12-26",
  "tools": [
   {
@@ -9442,7 +9442,7 @@
      "checked_at": "2026-12-11",
      "note": null,
      "under_review": true,
-     "review_reason": "A Christmas sale (ends Dec 26) was running: the Pro and Max cards show $20 and $90 a month, but the same cards say '$0.16 per model' and '$0.09 per model', which do not match those prices, so the regular plan price is unclear. Tripo's headline cost is the pay-as-you-go API price."
+     "review_reason": "The Pro and Max cards show $20 and $90 a month (still so on 2026-12-27, after the Christmas sale ended), but the same cards say '$0.16 per model' and '$0.09 per model', which do not match those prices, and both cards list the same figure for monthly and yearly billing, so the regular plan price is unclear. Tripo's headline cost is the pay-as-you-go API price."
     },
     {
      "id": "max",
@@ -9461,7 +9461,7 @@
      "checked_at": "2026-12-11",
      "note": null,
      "under_review": true,
-     "review_reason": "A Christmas sale (ends Dec 26) was running: the Pro and Max cards show $20 and $90 a month, but the same cards say '$0.16 per model' and '$0.09 per model', which do not match those prices, so the regular plan price is unclear. Tripo's headline cost is the pay-as-you-go API price."
+     "review_reason": "The Pro and Max cards show $20 and $90 a month (still so on 2026-12-27, after the Christmas sale ended), but the same cards say '$0.16 per model' and '$0.09 per model', which do not match those prices, and both cards list the same figure for monthly and yearly billing, so the regular plan price is unclear. Tripo's headline cost is the pay-as-you-go API price."
     }
    ],
    "rates": [
@@ -9528,9 +9528,9 @@
    ],
    "gotchas": [
     {
-     "text": "A 'Christmas Creator Sale' (up to 60% off, ends Dec 26, 06:00 UTC) was running when we checked.",
+     "text": "The 'Christmas Creator Sale' (up to 60% off, ended Dec 26, 06:00 UTC) is over: on 2026-12-27 the page shows Pro at $20.00 and Max at $90.00 a month (unchanged), the Team plan at $55.00 per seat a month billed annually ($1,980/year; it was $49.50 during the sale) or $110.00 per seat monthly, and a 'New User 50% Off First Month' coupon.",
      "source_url": "https://www.tripo3d.ai/pricing",
-     "checked_at": "2026-12-11"
+     "checked_at": "2026-12-27"
     },
     {
      "text": "API add-ons stack on the base price: HD texture +$0.10, 8K texture +$0.20, HD geometry +$0.20, quad mesh +$0.05.",
@@ -9558,10 +9558,10 @@
     "api_i3d_h35"
    ],
    "review_flags": [
-    "A Christmas sale (ends Dec 26) was running: the Pro and Max cards show $20 and $90 a month, but the same cards say '$0.16 per model' and '$0.09 per model', which do not match those prices, so the regular plan price is unclear. Tripo's headline cost is the pay-as-you-go API price."
+    "The Pro and Max cards show $20 and $90 a month (still so on 2026-12-27, after the Christmas sale ended), but the same cards say '$0.16 per model' and '$0.09 per model', which do not match those prices, and both cards list the same figure for monthly and yearly billing, so the regular plan price is unclear. Tripo's headline cost is the pay-as-you-go API price."
    ],
    "under_review": true,
-   "review_reason": "A Christmas sale (ends Dec 26) was running: the Pro and Max cards show $20 and $90 a month, but the same cards say '$0.16 per model' and '$0.09 per model', which do not match those prices, so the regular plan price is unclear. Tripo's headline cost is the pay-as-you-go API price."
+   "review_reason": "The Pro and Max cards show $20 and $90 a month (still so on 2026-12-27, after the Christmas sale ended), but the same cards say '$0.16 per model' and '$0.09 per model', which do not match those prices, and both cards list the same figure for monthly and yearly billing, so the regular plan price is unclear. Tripo's headline cost is the pay-as-you-go API price."
   },
   {
    "id": "rodin",
