@@ -15,7 +15,7 @@ all-products-head
  Alibaba Cloud Model Studio:Model invocation price 
 Document Center
  Alibaba Cloud Model Studio:Model invocation price
-Last Updated:Dec 23, 2026
+Last Updated:Dec 26, 2026
  Model invocation uses the pay-as-you-go billing method by default, covering the billing rules and prices of various models.
  Note This article only shows the original model invocation prices. Go to the Model Studio console to view promotional offers. Actual discounts are subject to your bills.
  Note Some models support context cache (explicit cache and implicit cache). Input tokens that hit the cache and tokens used to create an explicit cache are billed at unit prices different from standard input (for example, explicit cache creation is billed at 125% of the standard input unit price, and cache hits are billed at 10%). The input unit prices in the price tables of this article do not include cache prices. For the billing rules, unit price discounts, and supported models of caching, see Context cache .
@@ -430,7 +430,7 @@ Last Updated:Dec 23, 2026
  Original $0.4 (limited-time 20% discount) 
  Original $1.6 (limited-time 20% discount) 
  Original $1.6 (limited-time 20% discount) 
- 1 million tokens
+ No free quota
  256K<Token≤1M
  Original $1.2 (limited-time 20% discount) 
  Original $4.8 (limited-time 20% discount) 
@@ -443,6 +443,7 @@ Last Updated:Dec 23, 2026
  $0.276
  $1.101
  $1.101
+ No free quota
  256K<Token≤1M
  $0.826
  $3.301
@@ -2125,7 +2126,7 @@ Last Updated:Dec 23, 2026
  0<Token≤32K
  $0.2
  $1.6
- 1 million tokens
+ No free quota
  32K<Token≤128K
  $0.3
  $2.4
@@ -2242,7 +2243,7 @@ Last Updated:Dec 23, 2026
  International
  $0.07
  $0.16
- 1 million tokens
+ No free quota
  qwen-vl-ocr-2025-11-20
  International
  $0.07
@@ -3040,7 +3041,7 @@ Last Updated:Dec 23, 2026
  Off-peak $0.22
  Peak $1.32
  Off-peak $0.66
- 1 million tokens
+ No free quota
  China (Beijing)
  Model ID 
  Input unit price (per million tokens) 
@@ -3486,7 +3487,7 @@ Last Updated:Dec 23, 2026
  No tiered pricing
  $1.400
  $4.400
- 1 million tokens
+ No free quota
  glm-5.2
  International
  Non-thinking and thinking modes
@@ -3753,6 +3754,17 @@ Last Updated:Dec 23, 2026
  $2
  $10
  None
+ mindlab/macaron-v1.1-venti-max
+ International
+ $4
+ $20
+ None
+ mindlab/macaron-v1.1-venti-ultra
+ International
+ $4
+ $20
+ None
+ In Singapore, creating a 5-minute explicit cache in thinking mode costs a fixed USD 4 per million tokens for both mindlab/macaron-v1.1-venti-max and mindlab/macaron-v1.1-venti-ultra.
  Image Generation 
  Billing rule: You are billed for the input images and the number of images successfully generated. For models that do not specify a price for input images, input is free of charge and only output is billed.
  Billing formula: Fee = Input image unit price × Number of input images + Output image unit price × Number of output images .
@@ -4031,7 +4043,7 @@ Last Updated:Dec 23, 2026
  None
  Qwen text-to-image Z-Image 
  Only output is billed. For billing rules, see Image Generation .
- Note The following models have a free quota only in the Singapore region; no free quota is available in other regions.
+ Note The following models have no free quota in all regions.
  Singapore
  Model ID 
  Service Deployment Scope 
@@ -4042,7 +4054,7 @@ Last Updated:Dec 23, 2026
  International
  Prompt rewriting disabled ( prompt_extend=false ): $0.015/image
  Prompt rewriting enabled ( prompt_extend=true ): $0.03/image
- 100 images
+ No free quota
  China (Beijing)
  Model ID 
  Output unit price 
@@ -4051,7 +4063,7 @@ Last Updated:Dec 23, 2026
  Prompt rewriting enabled ( prompt_extend=true ): $0.02868/image
  Wan text-to-image 
  Only output is billed. For billing rules, see Image Generation .
- Note The following models have a free quota only in the Singapore region; no free quota is available in other regions.
+ Note The following models have no free quota in all regions.
  Singapore
  Model ID 
  Service Deployment Scope 
@@ -4077,11 +4089,11 @@ Last Updated:Dec 23, 2026
  wan2.1-t2i-plus
  International
  $0.05/image
- 200 images
+ No free quota
  wan2.1-t2i-turbo
  International
  $0.025/image
- 200 images
+ No free quota
  China (Beijing)
  Model ID 
  Output unit price 
@@ -4354,6 +4366,12 @@ Last Updated:Dec 23, 2026
  1080P
  $0.168/s
  $0.28/s
+ 4K
+ $0.31/s
+ $0.51/s
+ 4K HDR
+ $0.31/s
+ $0.59/s
  happywan-prime
  Global
  480P
@@ -4431,7 +4449,7 @@ Last Updated:Dec 23, 2026
  International
  480P
  $0.07/s
- 10 s
+ No free quota
  720P
  $0.14/s
  1080P
@@ -4525,7 +4543,7 @@ Last Updated:Dec 23, 2026
  International
  480P
  $0.07/s
- 10 s
+ No free quota
  720P
  $0.14/s
  1080P
@@ -4619,7 +4637,7 @@ Last Updated:Dec 23, 2026
  International
  480P
  $0.07/s
- 10 s
+ No free quota
  720P
  $0.14/s
  1080P
@@ -4713,7 +4731,7 @@ Last Updated:Dec 23, 2026
  International
  720P
  $0.14/s
- 10 s
+ No free quota
  1080P
  $0.24/s
  China (Beijing)
@@ -4915,7 +4933,7 @@ Last Updated:Dec 23, 2026
  Wan-T2V 
  Billing rule: Input is not billed; output is billed based on the seconds of video successfully generated.
  Unit prices vary by output video resolution (480P/720P/1080P). Failed requests do not incur fees or consume the free quota.
- Note The following models have a free quota only in the Singapore region; no free quota is available in other regions.
+ Note The following models have no free quota in all regions.
  Singapore
  Model ID 
  Service Deployment Scope 
@@ -4971,14 +4989,14 @@ Last Updated:Dec 23, 2026
  International
  480P
  $0.036/s
- 50 s
+ No free quota
  720P
  $0.036/s
  wan2.1-t2v-plus
  International
  720P
  $0.10/s
- 50 s
+ No free quota
  China (Beijing)
  Model ID 
  Output video resolution 
@@ -5099,7 +5117,7 @@ Last Updated:Dec 23, 2026
  Wanx-I2V based on first frame 
  Billing rule: Input is not billed; output is billed based on the seconds of video successfully generated.
  The unit price varies depending on the output video resolution and video type (with audio/without audio); failed requests do not incur fees or consume the free quota.
- Note The following models have a free quota only in the Singapore region; no free quota is available in other regions.
+ Note The following models have no free quota in all regions.
  Singapore
  Model ID 
  Service Deployment Scope 
@@ -5162,7 +5180,7 @@ Last Updated:Dec 23, 2026
  Video without audio
  480P
  $0.036/s
- 50 s
+ No free quota
  720P
  $0.036/s
  wan2.1-t2v-plus
@@ -5170,7 +5188,7 @@ Last Updated:Dec 23, 2026
  Video without audio
  720P
  $0.10/s
- 50 s
+ No free quota
  China (Beijing)
  Model ID 
  Output video type 
@@ -5255,7 +5273,7 @@ Last Updated:Dec 23, 2026
  Wanx-I2V based on first and last frames 
  Billing rule: Input is not billed; output is billed based on the seconds of video successfully generated.
  The unit price varies depending on the output video resolution; failed requests do not incur fees or consume the free quota.
- Note The following models have a free quota only in the Singapore region; no free quota is available in other regions.
+ Note The following models have no free quota in all regions.
  Singapore
  Model ID 
  Service Deployment Scope 
@@ -5276,7 +5294,7 @@ Last Updated:Dec 23, 2026
  International
  720P
  $0.10/s
- 50 s
+ No free quota
  China (Beijing)
  Model ID 
  Output video resolution 
@@ -5408,7 +5426,7 @@ Last Updated:Dec 23, 2026
  1080P
  $0.143353/s
  Wan-Video Editing 
- Note The following models have a free quota only in the Singapore region; no free quota is available in other regions.
+ Note The following models have no free quota in all regions.
  Billing rule: For wan2.7-videoedit, both the input video and the output video are billed by video seconds ; for wan2.1-vace-plus (wanx2.1-vace-plus in China (Beijing)), only the output video is billed by video seconds .
  Failed requests do not incur fees or consume the free quota.
  Singapore
@@ -5435,7 +5453,7 @@ Last Updated:Dec 23, 2026
  International
  720P
  $0.10/s
- 50 s
+ No free quota
  China (Beijing)
  Model ID 
  Output video resolution 
@@ -5860,30 +5878,30 @@ Last Updated:Dec 23, 2026
  qwen-audio-3.0-asr-flash : Billed based on the duration of input audio in seconds; output is not billed.
  Note The following models have a free quota only in the Singapore region; no free quota is available in other regions.
  Singapore
- Model ID 
- Service Deployment Scope 
- Input unit price 
- Output unit price 
+ Model ID
+ Service Deployment Scope
+ Input unit price
+ Output unit price
  Free quota (Note) 
  Validity: Within 90 days from the date of Bailian activation/model release/application approval (whichever is later) 
- qwen-audio-3.1-asr-flash 
+ qwen-audio-3.1-asr-flash
  International
  0.15 USD/million tokens
  0.47 USD/million tokens
  1 million tokens
- qwen-audio-3.0-asr-flash 
+ qwen-audio-3.0-asr-flash
  International
  $0.000035/second
  Not billed
  None
  China (Beijing)
- Model ID 
- Input unit price 
- Output unit price 
- qwen-audio-3.1-asr-flash 
+ Model ID
+ Input unit price
+ Output unit price
+ qwen-audio-3.1-asr-flash
  0.113 USD/million tokens
  0.382 USD/million tokens
- qwen-audio-3.0-asr-flash 
+ qwen-audio-3.0-asr-flash
  $0.00003/second
  Not billed
  Qwen-Audio-ASR-Streaming 
@@ -5892,30 +5910,30 @@ Last Updated:Dec 23, 2026
  qwen-audio-3.0-asr-flash-streaming : Billed based on the duration of input audio in seconds; output is not billed.
  Note The following models have a free quota only in the Singapore region; no free quota is available in other regions.
  Singapore
- Model ID 
- Service Deployment Scope 
- Input unit price 
- Output unit price 
+ Model ID
+ Service Deployment Scope
+ Input unit price
+ Output unit price
  Free quota (Note) 
  Validity: Within 90 days from the date of Bailian activation/model release/application approval (whichever is later) 
- qwen-audio-3.1-asr-flash-streaming 
+ qwen-audio-3.1-asr-flash-streaming
  International
  0.93 USD/million tokens
  0.70 USD/million tokens
  1 million tokens
- qwen-audio-3.0-asr-flash-streaming 
+ qwen-audio-3.0-asr-flash-streaming
  International
  $0.00009/second
  Not billed
  None
  China (Beijing)
- Model ID 
- Input unit price 
- Output unit price 
- qwen-audio-3.1-asr-flash-streaming 
+ Model ID
+ Input unit price
+ Output unit price
+ qwen-audio-3.1-asr-flash-streaming
  0.848 USD/million tokens
  0.636 USD/million tokens
- qwen-audio-3.0-asr-flash-streaming 
+ qwen-audio-3.0-asr-flash-streaming
  $0.000047/second
  Not billed
  Germany (Frankfurt)
@@ -5932,30 +5950,30 @@ Last Updated:Dec 23, 2026
  qwen-audio-3.0-asr-flash-filetrans : Billed based on the duration of input audio in seconds; output is not billed.
  Note The following models have a free quota only in the Singapore region; no free quota is available in other regions.
  Singapore
- Model ID 
- Service Deployment Scope 
- Input unit price 
- Output unit price 
+ Model ID
+ Service Deployment Scope
+ Input unit price
+ Output unit price
  Free quota (Note) 
  Validity: Within 90 days from the date of Bailian activation/model release/application approval (whichever is later) 
- qwen-audio-3.1-asr-flash-filetrans 
+ qwen-audio-3.1-asr-flash-filetrans
  International
  0.15 USD/million tokens
  0.47 USD/million tokens
  1 million tokens
- qwen-audio-3.0-asr-flash-filetrans 
+ qwen-audio-3.0-asr-flash-filetrans
  International
  $0.000035/second
  Not billed
  None
  China (Beijing)
- Model ID 
- Input unit price 
- Output unit price 
- qwen-audio-3.1-asr-flash-filetrans 
+ Model ID
+ Input unit price
+ Output unit price
+ qwen-audio-3.1-asr-flash-filetrans
  0.113 USD/million tokens
  0.382 USD/million tokens
- qwen-audio-3.0-asr-flash-filetrans 
+ qwen-audio-3.0-asr-flash-filetrans
  $0.000032/second
  Not billed
  Qwen-Audio-ASR-Message 
@@ -5991,32 +6009,32 @@ Last Updated:Dec 23, 2026
  USD 0.70
  Qwen ASR 
  Billing rule: Billing is based on the number of seconds of input audio; output is not billed.
- Note The following models have a free quota only in the Singapore region; no free quota is available in other regions.
+ Note The following models have no free quota in all regions.
  Singapore
- Model ID 
- Service Deployment Scope 
- Input unit price 
+ Model ID
+ Service Deployment Scope
+ Input unit price
  Free quota (Note) 
  Validity: within 90 days from the date you activate Model Studio, the model is released, or your application is approved (whichever is later) 
  qwen3-asr-flash-filetrans
  International
  $0.000035/s
- 36,000 s (10 hours)
+ No free quota
  qwen3-asr-flash
  International
  $0.000035/s
- 36,000 s (10 hours)
+ No free quota
  China (Beijing)
- Model ID 
- Input unit price 
+ Model ID
+ Input unit price
  qwen3-asr-flash-filetrans
  $0.000032/s
  qwen3-asr-flash
  $0.000032/s
  United States (Virginia)
- Model ID 
- Service Deployment Scope 
- Input unit price 
+ Model ID
+ Service Deployment Scope
+ Input unit price
  qwen3-asr-flash
  United States
  $0.000035/second
@@ -6024,18 +6042,18 @@ Last Updated:Dec 23, 2026
  Billing rule: Billing is based on the number of seconds of input audio; output is not billed.
  Note The following models have a free quota only in the Singapore region; no free quota is available in other regions.
  Singapore
- Model ID 
- Service Deployment Scope 
- Input unit price 
+ Model ID
+ Service Deployment Scope
+ Input unit price
  Free quota (Note) 
  Validity: within 90 days from the date you activate Model Studio, the model is released, or your application is approved (whichever is later) 
  qwen3-asr-flash-realtime
  International
  $0.000090/s
- 36,000 s (10 hours)
+ No free quota
  China (Beijing)
- Model ID 
- Input unit price 
+ Model ID
+ Input unit price
  qwen3-asr-flash-realtime
  $0.000047/s
  Fun-ASR 
@@ -6043,22 +6061,22 @@ Last Updated:Dec 23, 2026
  Billing rule: Billing is based on the number of seconds of input audio; output is not billed.
  Note The following models have a free quota only in the Singapore region; no free quota is available in other regions.
  Singapore
- Model ID 
- Service Deployment Scope 
- Input unit price 
+ Model ID
+ Service Deployment Scope
+ Input unit price
  Free quota (Note) 
  Validity: within 90 days from the date you activate Model Studio, the model is released, or your application is approved (whichever is later) 
  fun-asr
  International
  $0.000035/s
- 36,000 s (10 hours)
+ No free quota
  fun-asr-flash-2026-06-15
  International
  $0.000035/s
  36,000 s (10 hours)
  China (Beijing)
- Model ID 
- Input unit price 
+ Model ID
+ Input unit price
  fun-asr
  $0.000032/s
  fun-asr-flash-2026-06-15
@@ -6066,9 +6084,9 @@ Last Updated:Dec 23, 2026
  Real-time Speech Recognition 
  Billing rule: Billing is based on the number of seconds of input audio; output is not billed.
  Singapore
- Model ID 
- Service Deployment Scope 
- Input unit price 
+ Model ID
+ Service Deployment Scope
+ Input unit price
  Free quota (Note) 
  Validity: Within 90 days from the date of Bailian activation/model release/application approval (whichever is later) 
  fun-asr-realtime
@@ -6076,8 +6094,8 @@ Last Updated:Dec 23, 2026
  $0.00009/second
  36,000 s (10 hours)
  China (Beijing)
- Model ID 
- Input unit price 
+ Model ID
+ Input unit price
  fun-asr-realtime
  $0.000047/s
  fun-asr-realtime-2026-02-28
@@ -6093,8 +6111,8 @@ Last Updated:Dec 23, 2026
  Recording file recognition 
  Billing rule: Billing is based on the number of seconds of input audio; output is not billed.
  China (Beijing)
- Model ID 
- Input unit price 
+ Model ID
+ Input unit price
  paraformer-v2
  $0.000012/s
  paraformer-8k-v2
@@ -6102,8 +6120,8 @@ Last Updated:Dec 23, 2026
  Real-time Speech Recognition 
  Billing rule: Billing is based on the number of seconds of input audio; output is not billed.
  China (Beijing)
- Model ID 
- Input unit price 
+ Model ID
+ Input unit price
  Free quota (Note) 
  paraformer-realtime-v2
  $0.000035/second
@@ -6121,18 +6139,18 @@ Last Updated:Dec 23, 2026
  Billing rule: qwen-audio-3.1-tts-flash is billed separately based on the number of input and output tokens; other models are billed based on the number of characters in the input text, and output is not billed.
  Note The following models have a free quota only in the Singapore region; no free quota is available in other regions.
  Singapore
- Model ID 
- Input unit price (per million tokens) 
- Output unit price (per million tokens) 
+ Model ID
+ Input unit price (per million tokens)
+ Output unit price (per million tokens)
  Free quota (Note) 
  Validity: Within 90 days from the date of Bailian activation/model release/application approval (whichever is later) 
  qwen-audio-3.1-tts-flash
  0.23 USD
  1.87 USD
  1 million tokens
- Model ID 
- Service Deployment Scope 
- Input unit price (per 10,000 characters) 
+ Model ID
+ Service Deployment Scope
+ Input unit price (per 10,000 characters)
  Free quota (Note) Validity: Within 90 days from the date of Model Studio activation/model release/application approval (whichever is later) 
  qwen-audio-3.1-tts-plus
  International
@@ -6147,14 +6165,14 @@ Last Updated:Dec 23, 2026
  $0.15
  None
  China (Beijing)
- Model ID 
- Input unit price (per million tokens) 
- Output unit price (per million tokens) 
+ Model ID
+ Input unit price (per million tokens)
+ Output unit price (per million tokens)
  qwen-audio-3.1-tts-flash
  0.212 USD
  1.696 USD
- Model ID 
- Input unit price (per 10,000 characters) 
+ Model ID
+ Input unit price (per 10,000 characters)
  Free quota (Note) 
  Validity: within 90 days from the date you activate Model Studio, the model is released, or your application is approved (whichever is later) 
  qwen-audio-3.1-tts-plus
@@ -6176,23 +6194,23 @@ Last Updated:Dec 23, 2026
  Note The following models have a free quota only in the Singapore region; no free quota is available in other regions.
  Singapore
  Billing rule: Fees are charged based on the number of characters in the input text. Output is not billed.
- Model ID 
- Service Deployment Scope 
- Input unit price (per 10,000 characters) 
+ Model ID
+ Service Deployment Scope
+ Input unit price (per 10,000 characters)
  Free quota (Note) 
  Validity: Within 90 days from the date of Bailian activation/model release/application approval (whichever is later) 
  cosyvoice-v3-plus
  International
  $ 0.26 
- 10,000 characters
+ No free quota
  cosyvoice-v3-flash
  International
  $ 0.13 
  10,000 characters
  China (Beijing)
  Billing rule: Fees are charged based on the number of characters in the input text. Output is not billed.
- Model ID 
- Input unit price (per 10,000 characters) 
+ Model ID
+ Input unit price (per 10,000 characters)
  cosyvoice-v3.5-plus
  $0.22
  cosyvoice-v3.5-flash
@@ -6208,57 +6226,57 @@ Last Updated:Dec 23, 2026
  Singapore
  Qwen3-TTS-Flash
  Billing rule: Fees are charged based on the number of characters in the input text. Output is not billed.
- Model ID 
- Service Deployment Scope 
- Input unit price (per 10,000 characters) 
+ Model ID
+ Service Deployment Scope
+ Input unit price (per 10,000 characters)
  Free quota (Note) 
  Validity: within 90 days from the date you activate Model Studio, the model is released, or your application is approved (whichever is later) 
  qwen3-tts-flash
  International
  $0.1
- 10,000 characters
+ No free quota
  China (Beijing)
  Qwen3-TTS-Flash
  Billing rule: Fees are charged based on the number of characters in the input text. Output is not billed.
- Model ID 
- Service Deployment Scope 
- Input unit price (per 10,000 characters) 
- Output unit price (per 10,000 characters) 
+ Model ID
+ Service Deployment Scope
+ Input unit price (per 10,000 characters)
+ Output unit price (per 10,000 characters)
  qwen3-tts-flash
  the Chinese mainland
  $0.114682
  Not billed
  Qwen-TTS
  Billing rule: Billed by input tokens and output tokens.
- Model ID 
- Service Deployment Scope 
- Input unit price (per million tokens) 
- Output unit price (per million tokens) 
+ Model ID
+ Service Deployment Scope
+ Input unit price (per million tokens)
+ Output unit price (per million tokens)
  qwen-tts-flash
  the Chinese mainland
  $0.23
  $1.434
  Qwen-TTS-Realtime 
- Note The following models have a free quota only in the Singapore region; no free quota is available in other regions.
+ Note The following models have no free quota in all regions.
  Singapore
  Qwen3-TTS-Flash-Realtime
  Billing rule: Fees are charged based on the number of characters in the input text. Output is not billed.
- Model ID 
- Service Deployment Scope 
- Input unit price (per 10,000 characters) 
+ Model ID
+ Service Deployment Scope
+ Input unit price (per 10,000 characters)
  Free quota (Note) 
  Validity: within 90 days from the date you activate Model Studio, the model is released, or your application is approved (whichever is later) 
  qwen3-tts-flash-realtime
  International
  $0.13
- Alibaba Cloud Model Studio activated after 00:00 on November 13, 2025: 10,000 characters
+ No free quota
  China (Beijing)
  Qwen3-TTS-Flash-Realtime
  Billing rule: Fees are charged based on the number of characters in the input text. Output is not billed.
- Model ID 
- Service Deployment Scope 
- Input unit price (per 10,000 characters) 
- Output unit price 
+ Model ID
+ Service Deployment Scope
+ Input unit price (per 10,000 characters)
+ Output unit price
  qwen3-tts-flash-realtime
  the Chinese mainland
  $0.143353
@@ -6315,68 +6333,68 @@ Last Updated:Dec 23, 2026
  As the number of conversation turns increases, the number of tokens accumulated in the context grows progressively. We recommend that you control the number of conversation turns per session appropriately, or start a new session at an appropriate time to optimize usage costs.
  Note The following models have a free quota only in the Singapore region; no free quota is available in other regions.
  Singapore
- Model ID 
- Service Deployment Scope 
- Input unit price (per million tokens) 
- Output unit price (per million tokens) 
+ Model ID
+ Service Deployment Scope
+ Input unit price (per million tokens)
+ Output unit price (per million tokens)
  Free quota (Note) 
  Validity: Within 90 days from the date of Bailian activation/model release/application approval (whichever is later) 
- Text 
- Audio 
- Text 
- Audio 
- qwen-audio-3.1-realtime-plus 
- International 
+ Text
+ Audio
+ Text
+ Audio
+ qwen-audio-3.1-realtime-plus
+ International
  $0.8
  $6.4
  $6.4
  $24
  1 million tokens
- qwen-audio-3.1-realtime-flash 
- International 
+ qwen-audio-3.1-realtime-flash
+ International
  $0.23
  $0.93
  $0.7
  $1.87
  1 million tokens
- qwen-audio-3.0-realtime-plus 
- International 
+ qwen-audio-3.0-realtime-plus
+ International
  $0.8
  $6.4
  $6.4
  $24
  None
- qwen-audio-3.0-realtime-flash 
- International 
+ qwen-audio-3.0-realtime-flash
+ International
  $0.23
  $0.93
  $0.7
  $1.87
  None
  China (Beijing)
- Model ID 
- Input unit price (per million tokens) 
- Output unit price (per million tokens) 
- Text 
- Audio 
- Text 
- Audio 
- qwen-audio-3.1-realtime-plus 
+ Model ID
+ Input unit price (per million tokens)
+ Output unit price (per million tokens)
+ Text
+ Audio
+ Text
+ Audio
+ qwen-audio-3.1-realtime-plus
  $0.707
  $5.653
  $5.653
  $21.2
- qwen-audio-3.1-realtime-flash 
+ qwen-audio-3.1-realtime-flash
  $0.212
  $0.848
  $0.636
  $1.696
- qwen-audio-3.0-realtime-plus 
+ qwen-audio-3.0-realtime-plus
  $0.688
  $5.501
  $5.501
  $20.628
- qwen-audio-3.0-realtime-flash 
+ qwen-audio-3.0-realtime-flash
  $0.212
  $0.848
  $0.636
@@ -6399,16 +6417,16 @@ Last Updated:Dec 23, 2026
  Billing rule: billed by input tokens and output tokens. For the token calculation rules for different modalities, see Billing Details .
  Note The following models have a free quota only in the Singapore region; no free quota is available in other regions.
  Singapore
- Model ID 
- Service Deployment Scope 
- Input unit price (per million tokens) 
- Output unit price (per million tokens) 
+ Model ID
+ Service Deployment Scope
+ Input unit price (per million tokens)
+ Output unit price (per million tokens)
  Free quota (Note) 
  Validity: within 90 days from the date you activate Model Studio, the model is released, or your application is approved (whichever is later) 
- Input: Audio 
- Input: Image 
- Output: Text 
- Output: Audio 
+ Input: Audio
+ Input: Image
+ Output: Text
+ Output: Audio
  qwen3.8-livetranslate-flash-realtime
  International
  $7.5
@@ -6431,13 +6449,13 @@ Last Updated:Dec 23, 2026
  $30
  None
  China (Beijing)
- Model ID 
- Input unit price (per million tokens) 
- Output unit price (per million tokens) 
- Input: Audio 
- Input: Image 
- Output: Text 
- Output: Audio 
+ Model ID
+ Input unit price (per million tokens)
+ Output unit price (per million tokens)
+ Input: Audio
+ Input: Image
+ Output: Text
+ Output: Audio
  qwen3.8-livetranslate-flash-realtime
  $5.653
  $0.466
@@ -6455,25 +6473,25 @@ Last Updated:Dec 23, 2026
  $22.003
  Qwen-LiveTranslate-Flash 
  Billing rule: billed by input tokens and output tokens. For the token calculation rules for different modalities, see Billing Details .
- Note The following models have a free quota only in the Singapore region; no free quota is available in other regions.
+ Note The following models have no free quota in all regions.
  Singapore
- Model ID 
- Service Deployment Scope 
- Input unit price (per million tokens) 
- Output unit price (per million tokens) 
+ Model ID
+ Service Deployment Scope
+ Input unit price (per million tokens)
+ Output unit price (per million tokens)
  Free quota (Note) 
  Validity: Within 90 days from the date of Bailian activation/model release/application approval (whichever is later) 
- Input: Audio 
- Input: Image 
- Output: Text 
- Output: Audio 
+ Input: Audio
+ Input: Image
+ Output: Text
+ Output: Audio
  qwen3-livetranslate-flash
  International
  $1.577
  $0.631
  $1.577
  $6.308
- 1 million tokens
+ No free quota
  qwen3-livetranslate-flash-2025-12-01
  International
  $1.577
@@ -6482,13 +6500,13 @@ Last Updated:Dec 23, 2026
  $6.308
  None
  China (Beijing)
- Model ID 
- Input unit price (per million tokens) 
- Output unit price (per million tokens) 
- Input: Audio 
- Input: Image 
- Output: Text 
- Output: Audio 
+ Model ID
+ Input unit price (per million tokens)
+ Output unit price (per million tokens)
+ Input: Audio
+ Input: Image
+ Output: Text
+ Output: Audio
  qwen3-livetranslate-flash
  $1.434
  $0.573
@@ -6504,9 +6522,9 @@ Last Updated:Dec 23, 2026
  Billing rule: billed by the number of newly created voices.
  Note The following models have a free quota only in the Singapore region; no free quota is available in other regions.
  Singapore
- Model ID 
- Service Deployment Scope 
- Unit price (per voice) 
+ Model ID
+ Service Deployment Scope
+ Unit price (per voice)
  Free quota (Note) 
  Validity: Within 90 days from the date of Bailian activation/model release/application approval (whichever is later) 
  qwen-voice-enrollment
@@ -6514,8 +6532,8 @@ Last Updated:Dec 23, 2026
  $0.01
  1000 voices/account
  China (Beijing)
- Model ID 
- Unit price (per voice) 
+ Model ID
+ Unit price (per voice)
  qwen-voice-enrollment
  $0.01
  Music Generation 
@@ -6523,8 +6541,8 @@ Last Updated:Dec 23, 2026
  Note This model is about to be deprecated. For more information, see the deprecation notice .
  Billing rule: billed by the number of seconds of output audio; input is not billed.
  China (Beijing)
- Model ID 
- Output unit price (per second) 
+ Model ID
+ Output unit price (per second)
  Free quota (Note) 
  fun-music-preview
  $0.000695
@@ -6551,7 +6569,7 @@ Last Updated:Dec 23, 2026
  text-embedding-v4
  International
  $0.07
- 1 million tokens
+ No free quota
  text-embedding-v3
  International
  $0.07
@@ -6608,7 +6626,7 @@ Last Updated:Dec 23, 2026
  qwen3-rerank
  International
  $0.1
- 1 million tokens
+ No free quota
  China (Beijing)
  Model ID 
  Input unit price (per million tokens) 
