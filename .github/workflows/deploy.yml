@@ -61,7 +61,7 @@ jobs:
           sleep 20
           python3 scripts/health.py "$SITE_URL"
       - name: Restore IndexNow manifest (which URLs were already submitted)
-        uses: actions/cache@v4
+        uses: actions/cache@v6
         with:
           path: .indexnow
           key: indexnow-${{ github.run_id }}
