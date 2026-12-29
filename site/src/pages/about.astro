@@ -1,0 +1,32 @@
+---
+import Base from '../layouts/Base.astro';
+import { CHECKED, tools } from '../lib/data';
+const ld = [{ '@context': 'https://schema.org', '@type': 'AboutPage', name: 'About RenderCost', url: new URL('/about/', Astro.site).href,
+  mainEntity: { '@type': 'Organization', name: 'RenderCost', url: 'https://rendercost.com/' } }];
+---
+<Base title="About RenderCost: who we are and how we check AI prices" description="RenderCost is an independent price-tracking project for AI video, voice, image, music and other AI tools. How we collect and verify prices, how often we update, and how to report an error." ogSlug="default" dateModified={CHECKED} crumbs={[{name:'About',href:'/about/'}]} jsonld={ld}>
+  <h1>About RenderCost</h1>
+  <p class="lead">RenderCost is an independent price-tracking project. We compare what AI tools for video, voice, images, music, transcription, coding, 3D and language models really cost, using prices copied from each vendor’s own pages.</p>
+  <p class="mut">Written by the RenderCost team.</p>
+
+  <h2>Who we are</h2>
+  <p>RenderCost is run by the RenderCost team. We are not owned by any of the AI vendors we track. Our goal is to show list prices, plan limits and the cost per unit of output (for example per second of video, per image or per minute of audio) side by side, with the date each figure was checked and a link to its source.</p>
+
+  <h2>How prices are collected and verified</h2>
+  <ul>
+    <li>Every price comes from the vendor’s own pricing page or official API documentation. We store the wording we read, the URL and the check date.</li>
+    <li>A collector re-fetches each source page and compares it with the last accepted snapshot. Detected changes go to a review queue before they are published.</li>
+    <li>If a page cannot be read, we keep the last good data and say so, instead of showing zeros or guesses. We never estimate a price we could not read.</li>
+    <li>Unit costs are calculated from the vendor’s own numbers with open formulas. See our <a href="/methodology/">methodology</a> for the formulas and rules.</li>
+  </ul>
+
+  <h2>How often we update</h2>
+  <p>The collector checks vendor pages every day, and the site is rebuilt every day. Verified price changes are recorded in the <a href="/changes/">price change log</a> and described in <a href="/news/">AI pricing news</a>. Each page shows the date its data was checked; the current data set was checked on {CHECKED}.</p>
+
+  <h2>Affiliate disclosure</h2>
+  <p>Some outbound links may be affiliate links, and if you buy through them we may earn a commission at no extra cost to you. Commissions never change a price, a calculation, the order of a table or any wording about a tool. No affiliate programs are active yet. Details are on our <a href="/disclosure/">affiliate disclosure</a> page.</p>
+
+  <h2 id="contact">Contact and pricing errors</h2>
+  <p>If you spot a price that is wrong or out of date, please <a href="https://github.com/ffashorts01-crypto/rendercost/issues" rel="noopener" target="_blank">open an issue on GitHub</a>. Include the page URL, the figure you think is wrong and a link to the vendor’s official page, and we will re-check it against the source.</p>
+  <p>We currently track {tools.length} tools. You can also download our data as <a href="/data/prices.csv">CSV</a>.</p>
+</Base>

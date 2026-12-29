@@ -18,6 +18,7 @@ export function allUrls(): UrlRow[] {
     { path: '/', lastmod: CHECKED, indexable: true, group: 'pages' },
     { path: '/methodology/', lastmod: CHECKED, indexable: true, group: 'pages' },
     { path: '/disclosure/', lastmod: CHECKED, indexable: true, group: 'pages' },
+    { path: '/about/', lastmod: CHECKED, indexable: true, group: 'pages' },
     { path: '/calculators/budget/', lastmod: CHECKED, indexable: true, group: 'pages' },
     { path: '/compare/', lastmod: CHECKED, indexable: true, group: 'pages' },
     { path: '/featured/', lastmod: CHECKED, indexable: true, group: 'pages' },
