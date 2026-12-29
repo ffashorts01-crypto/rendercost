@@ -9,7 +9,7 @@ BASE = (sys.argv[1] if len(sys.argv) > 1 else os.environ.get("SITE_URL", "https:
 HOST = urlparse(BASE).netloc
 INDEXABLE = os.environ.get("PUBLIC_INDEXABLE", "false").lower() == "true"
 REQ_HTTP = os.environ.get("REQUIRE_HTTP_REDIRECT", "0") == "1"
-PAGES = ["/", "/ai-video/", "/ai-voice/", "/ai-image/", "/ai-video/runway/pricing/", "/ai-video/cost-per-second/",
+PAGES = ["/", "/ai-video/", "/ai-voice/", "/ai-image/", "/ai-video/runway/pricing/", "/ai-video/cheapest/",
          "/shutdowns/", "/shutdowns/sora-shutdown/", "/calculators/video-cost/", "/methodology/", "/changes/",
          "/sitemap.xml", "/robots.txt", "/llms.txt", "/data/prices.csv"]
 fails, warns, rows = [], [], []
