@@ -38,7 +38,7 @@ jobs:
       # qwen-max rejects inputs over 30,720 tokens; the article data pack is ~49k tokens, qwen3.5-plus accepts it.
       QWEN_MODEL: qwen3.5-plus
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v7
         with:
           fetch-depth: 0
       - uses: actions/setup-node@v4
