@@ -2978,6 +2978,68 @@
           "name": "Cheapest AI music generators"
         }
       ]
+    },
+    {
+      "slug": "higgsfield-ultra-9000-annual-up-to-119-again-late-december-2026",
+      "date": "2026-12-28",
+      "checked_at": "2026-12-29",
+      "tools": [
+        "higgsfield"
+      ],
+      "category": "price_increase",
+      "headline": "Higgsfield Ultra 9,000 annual price goes back up to $119 a month ($1,428 a year)",
+      "summary": "Higgsfield's pricing page, read on 29 December 2026, lists the annual Ultra 9,000 plan at $119 a month ($1,428 billed yearly), up from $115 ($1,380) on 26 December. Monthly billing and the other plans are unchanged.",
+      "body": [
+        "Our collector picked up the change on 28 December, and we confirmed it on 29 December on Higgsfield's machine-readable pricing page (vendor mark: “Last updated: 2026-12-29”). It now reads: “$119/mo, billed $1,428 yearly (list price $387/mo)” for Ultra with 9,000 credits a month. On 26 December the same row read $115 a month, billed $1,380 a year. That is $4 more a month, or $48 more a year.",
+        "This annual price keeps moving: our records show $115 on 18 December, $119 on 23 December, $115 again on 26 December, and $119 again now. If you plan to buy the annual Ultra 9,000 plan, check the price at checkout.",
+        "Nothing else changed in the plan table: Starter is $19 a month, Plus is $30 a month billed yearly, Ultra 3,000 is $45 a month and Ultra 6,000 is $80 a month on annual billing. On monthly billing, Ultra 9,000 is still $225 for the first month, then $375 a month. The page also now says that unlimited and free generations work on the web and via MCP in Claude and ChatGPT, but not in the CLI, Canvas or Supercomputer."
+      ],
+      "impact": "At $119 a month for 9,000 credits, annual Ultra 9,000 costs $13.22 per 1,000 credits, up from $12.78 at $115. It is still far below monthly billing ($375 for 9,000 credits, $41.67 per 1,000 credits after the first month). Higgsfield does not list credits per second of video, so RenderCost does not compute a per-second video cost for it.",
+      "changes": [
+        {
+          "item": "Ultra 9,000 credits, annual (per month)",
+          "old": "$115",
+          "new": "$119"
+        },
+        {
+          "item": "Ultra 9,000 credits, annual (billed yearly)",
+          "old": "$1,380",
+          "new": "$1,428"
+        },
+        {
+          "item": "Unlimited and free generations via MCP",
+          "old": "not available",
+          "new": "available (Claude, ChatGPT)"
+        }
+      ],
+      "alt": [
+        {
+          "type": "unit",
+          "unit": "video_second",
+          "subtype": "generator",
+          "api": false,
+          "exclude": [
+            "higgsfield"
+          ],
+          "label": "Cheapest AI video generators per minute of video"
+        }
+      ],
+      "sources": [
+        {
+          "url": "https://higgsfield.ai/pricing.md",
+          "label": "Higgsfield pricing markdown"
+        }
+      ],
+      "related": [
+        {
+          "href": "/ai-video/higgsfield/pricing/",
+          "name": "Higgsfield pricing"
+        },
+        {
+          "href": "/ai-video/cheapest/",
+          "name": "Cheapest AI video generators"
+        }
+      ]
     }
   ]
 }

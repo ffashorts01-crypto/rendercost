@@ -1,7 +1,7 @@
 {
  "schema_version": 1,
- "generated_at": "2026-12-27T07:32:10",
- "checked_at": "2026-12-26",
+ "generated_at": "2026-12-29T07:32:55",
+ "checked_at": "2026-12-29",
  "tools": [
   {
    "id": "runway",
@@ -1809,9 +1809,9 @@
      "kind": "plans",
      "fetch_method": "curl",
      "status": "ok",
-     "note": "machine-readable markdown, vendor 'Last updated: 2026-12-26'",
+     "note": "machine-readable markdown, vendor 'Last updated: 2026-12-29'",
      "snapshot": "higgsfield",
-     "checked_at": "2026-12-26"
+     "checked_at": "2026-12-29"
     }
    ],
    "plans": [
@@ -1955,7 +1955,7 @@
      "id": "ultra9k_a",
      "name": "Ultra 9,000",
      "billing": "annual",
-     "price": 115,
+     "price": 119,
      "currency": "USD",
      "list_price": null,
      "promo_price": null,
@@ -1964,8 +1964,8 @@
      "credits_per_month": 9000,
      "credit_unit": "credits",
      "source_url": "https://higgsfield.ai/pricing.md",
-     "evidence": "$115/mo, billed $1,380 yearly (list price $387/mo); was $119/mo ($1,428/yr) on 2026-12-23",
-     "checked_at": "2026-12-26",
+     "evidence": "$119/mo, billed $1,428 yearly (list price $387/mo); was $115/mo ($1,380/yr) on 2026-12-26",
+     "checked_at": "2026-12-29",
      "note": null
     }
    ],
@@ -1991,9 +1991,9 @@
      "checked_at": "2026-12-15"
     },
     {
-     "text": "'Unlimited' generations work only on higgsfield.ai, not via MCP/CLI, Canvas or Supercomputer.",
+     "text": "'Unlimited' and free generations work on higgsfield.ai and via MCP (Claude chat, Cowork, ChatGPT), not in CLI, Canvas or Supercomputer.",
      "source_url": "https://higgsfield.ai/pricing.md",
-     "checked_at": "2026-12-05"
+     "checked_at": "2026-12-29"
     }
    ],
    "notes": "Pricing markdown lists credits per plan but not credits per second of video, so cost per second is not computed.",

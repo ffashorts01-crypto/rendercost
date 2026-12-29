@@ -17,6 +17,7 @@ D11 = "2026-12-23"         # collector-review pass 2026-12-23: only the records 
 D12 = "2026-12-25"         # collector-review pass 2026-12-25: only the records that changed carry this date
 D13 = "2026-12-26"         # collector-review pass 2026-12-26: only the records that changed carry this date
 D14 = "2026-12-27"         # collector-review pass 2026-12-27: only the records that changed carry this date
+D15 = "2026-12-29"         # collector-review pass 2026-12-29: only the records that changed carry this date
 SITE_CHECKED = D2           # date label of the index point written by build_data.py; the site-wide "data last checked" date is computed from the newest recorded check date (see build_data.py)
 
 def P(id, name, price, currency="USD", billing="monthly", credits=None, credit_unit="credits",
@@ -254,7 +255,7 @@ T(id="hailuo", name="Hailuo (MiniMax)", category="video", subtype="generator", w
 
 U="https://higgsfield.ai/pricing.md"
 T(id="higgsfield", name="Higgsfield", category="video", subtype="generator", website="https://higgsfield.ai", status="partial",
-  sources=[S(U,"plans","curl","ok","machine-readable markdown, vendor 'Last updated: 2026-12-26'",snapshot="higgsfield",checked=D13)],
+  sources=[S(U,"plans","curl","ok","machine-readable markdown, vendor 'Last updated: 2026-12-29'",snapshot="higgsfield",checked=D15)],
   plans=[P("starter_m","Starter",19,src=U,credits=270,ev="Starter | 270 | $19/mo",checked=D5),
          P("plus_m","Plus",59,promo_price=47,promo_note="first month",src=U,credits=1200,ev="Plus | 1,200 | $47 first month, then $59/mo | $30/mo billed $360 yearly",checked=D5),
          P("plus_a","Plus",30,billing="annual",src=U,credits=1200,ev="$30/mo, billed $360 yearly (list price $59/mo)",checked=D5),
@@ -263,12 +264,12 @@ T(id="higgsfield", name="Higgsfield", category="video", subtype="generator", web
          P("ultra6k_m","Ultra 6,000",250,promo_price=150,promo_note="first month",src=U,credits=6000,ev="$150 first month, then $250/mo",checked=D5),
          P("ultra6k_a","Ultra 6,000",80,billing="annual",src=U,credits=6000,ev="$80/mo, billed $960 yearly (list price $258/mo)",checked=D5),
          P("ultra9k_m","Ultra 9,000",375,promo_price=225,promo_note="first month",src=U,credits=9000,ev="$225 first month, then $375/mo",checked=D5),
-         P("ultra9k_a","Ultra 9,000",115,billing="annual",src=U,credits=9000,ev="$115/mo, billed $1,380 yearly (list price $387/mo); was $119/mo ($1,428/yr) on 2026-12-23",checked=D13)],
+         P("ultra9k_a","Ultra 9,000",119,billing="annual",src=U,credits=9000,ev="$119/mo, billed $1,428 yearly (list price $387/mo); was $115/mo ($1,380/yr) on 2026-12-26",checked=D15)],
   gotchas=[G("Subscription credits do not roll over and expire at the end of each credit cycle.",U),
            G("Subscriptions renew automatically.",U),
            G("Prices exclude VAT; US prices - other regions can differ.",U),
            G("Team (2-9 seats, 1,000 credits per seat) is listed at $55/mo per seat on monthly billing (list price $79) and $45/mo per seat billed yearly; Scale (5-15 seats, 2,500 credits per seat) at $119.99/mo (list price $215) monthly and $80/mo billed yearly. Business seat plans are not in our plan table.",U,checked=D5),
-           G("'Unlimited' generations work only on higgsfield.ai, not via MCP/CLI, Canvas or Supercomputer.",U)],
+           G("'Unlimited' and free generations work on higgsfield.ai and via MCP (Claude chat, Cowork, ChatGPT), not in CLI, Canvas or Supercomputer.",U,checked=D15)],
   notes="Pricing markdown lists credits per plan but not credits per second of video, so cost per second is not computed.")
 
 U="https://gemini.google/subscriptions/"; UF="https://support.google.com/flow/answer/16526234?hl=en"; UA="https://ai.google.dev/gemini-api/docs/pricing"
