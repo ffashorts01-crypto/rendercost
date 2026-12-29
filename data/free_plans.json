@@ -156,7 +156,7 @@
    "status": "verified",
    "plan_name": "Free",
    "price_text": "$0",
-   "allowance": "Not stated: the page says free allowances and model access vary by region",
+   "allowance": "The page says free allowances and model access vary by region and gives no number",
    "has_numbers": false,
    "watermark": {
     "v": "n/s",
@@ -1258,7 +1258,7 @@
    "status": "verified",
    "plan_name": "Free",
    "price_text": "$0",
-   "allowance": "Limited credits (amount not stated); 3 generations per style per day",
+   "allowance": "Limited credits (no amount published); 3 generations per style per day",
    "has_numbers": true,
    "watermark": {
     "v": "n/s",
@@ -1336,7 +1336,7 @@
    "status": "verified",
    "plan_name": "Free",
    "price_text": "$0",
-   "allowance": "Not stated on the pricing page; its FAQ confirms a free plan exists",
+   "allowance": "The pricing page gives no allowance; its FAQ confirms a free plan exists",
    "has_numbers": false,
    "watermark": {
     "v": "n/s",

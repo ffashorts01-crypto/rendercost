@@ -17,6 +17,7 @@ export function getStaticPaths() {
 const { t } = Astro.props as { t: Tool };
 const cat = CAT[t.category];
 const cs = costsFor(t.id); const csReview = costsFor(t.id, true).filter((c) => c.under_review); const h = headline(t.id); const pubPlans = publicPlans(t);
+const anyCredits = t.plans.some((p) => !!p.credits_per_month);
 const minP = minPlanPrice(t); const fe = freeOfTool(t.id); const free = hasFreePlan(t);
 const year = t.plans[0]?.checked_at?.slice(0, 4) || '2026';
 const related = tools.filter((x) => x.id !== t.id && x.subtype === t.subtype).slice(0, 6);
@@ -32,13 +33,28 @@ const parts: string[] = [];
 if (t.status === 'missing' && noPublic) parts.push(`${t.name} does not publish prices on its official pricing page (checked ${checked}), so we list no numbers for it — only what its own pages state.`);
 else if (t.status === 'missing') parts.push(`${t.name} does not show its prices in a form we could read on ${checked}, so we list no numbers for it yet — only the rules we could confirm from its own pages.`);
 else {
-  if (t.plans.length) parts.push(`${t.name} has ${(() => { const n = t.plans.filter(p=>p.billing!=='annual').length; return n + ' plan option' + (n === 1 ? '' : 's'); })()} on its pricing page${free ? ', including a free tier' : ''}${minP ? `; the cheapest paid option we found costs ${money(minP)} per month` : ''}.`);
+  if (t.plans.length) parts.push(`${t.name} has ${(() => { const n = new Set(t.plans.map(p=>p.name)).size; return n + ' plan option' + (n === 1 ? '' : 's'); })()} on its pricing page${free ? ', including a free tier' : ''}${minP ? `; the cheapest paid option we found costs ${money(minP)} per month` : ''}.`);
   if (t.rates.some((r) => r.money !== null && r.per !== 'credit')) parts.push(`It also publishes pay-as-you-go API prices, which we list separately from subscriptions.`);
   if (h) parts.push(`Our headline figure: ${h.label} works out to ${h.approx ? 'about ' : ''}${money(h.value, h.currency)} ${UNIT_LABEL[h.unit]}${h.per_minute ? ` (≈ ${money(h.per_minute, h.currency)} per minute of video)` : ''}, calculated from the vendor's own numbers.`);
   else if (t.under_review) parts.push(`Some ${t.name} figures are under review (reason below), so we show no headline cost per ${t.category === 'video' ? 'second or minute' : UNIT_WORD[t.category]} and leave ${t.name} out of rankings until they are checked.`);
   else parts.push(`${t.name} does not publish a credit-to-output conversion we could verify, so we do not show a cost per ${UNIT_WORD[t.category]}.`);
 }
 const my = monthYear(checked);
+// free-plan facts for the intro, only what the official page states
+const freeLead = (() => {
+  if (!fe) return '';
+  const bits: string[] = [];
+  const allow = (fe.allowance || '').replace(/\.$/, '');
+  if (allow) bits.push(allow.charAt(0).toLowerCase() + allow.slice(1));
+  if (fe.watermark.v === 'yes') bits.push('free output is watermarked');
+  else if (fe.watermark.v === 'paid') bits.push('watermark removal is a paid feature');
+  else if (fe.watermark.v === 'no') bits.push('the page lists the free plan as no watermark');
+  if (fe.commercial.v === 'no') bits.push('commercial use is not allowed on the free plan');
+  else if (fe.commercial.v === 'paid') bits.push('commercial use is for paid plans only');
+  else if (fe.commercial.v === 'yes') bits.push('the page states a commercial license for free output');
+  if (!bits.length) return '';
+  return `Free plan (${fe.plan_name || 'Free'}): ${bits.join('; ')}.`;
+})();
 const cheapestPaid = (() => { const m = pubPlans.filter((p) => p.price !== null && p.price > 0 && p.billing === 'monthly'); const any = pubPlans.filter((p) => p.price !== null && p.price > 0); const pool = m.length ? m : any; return pool.length ? Math.min(...pool.map((p) => p.price as number)) : null; })();
 const apiMin = (() => { const a = cs.filter((c) => c.method.startsWith('api')); return a.length ? [...a].sort((x, y) => x.value - y.value)[0] : null; })();
 const UNIT_SHORT: Record<string, string> = { video_second: '/sec', video_minute: '/min', audio_minute: '/min', image: '/image', per_1k_chars: '/1K chars' , song: '/song', music_minute: '/min', audio_hour: '/hr', seat_month: '/seat', model_3d: '/model' };
@@ -140,7 +156,7 @@ if (fe?.page) hubLinks.unshift({ href: freeDetailUrl(fe), name: t.name + ' free 
   <h1>{t.name} Pricing & Cost: How Much Does It Cost in {my}?</h1>
   <div class="chips"><span class={`badge b-${t.status}`} style="margin-left:0">{STATUS_LABEL[t.status]}</span>{t.under_review && <span class="badge b-review">Under review</span>}<span class="chip"><Icon name="cal" size={12} />Checked {checked}</span><span class="chip">{SUB[t.subtype]}</span></div>
   <p class="answer"><strong>Quick answer:</strong> {answer} <span class="mut">Checked {checked} on <a href={mainSrc.url} rel="nofollow noopener" target="_blank">the official page</a>.</span></p>
-  <p class="lead">{parts.join(' ')}</p>
+  <p class="lead">{parts.join(' ')}{freeLead && <> {freeLead}</>}</p>
   {t.review_flags && t.review_flags.map((f) => <div class="note"><strong>Under review:</strong> {f}</div>)}
   <Affiliate tool={t} />
 
@@ -151,11 +167,11 @@ if (fe?.page) hubLinks.unshift({ href: freeDetailUrl(fe), name: t.name + ' free 
   {t.plans.length > 0 && <>
     <h2>{t.name} plans</h2>
     <div class="scroll"><table>
-      <thead><tr><th>Plan</th><th>Billing</th><th class="num">Price / month</th><th>Included</th><th>What the page says</th></tr></thead>
+      <thead><tr><th>Plan</th><th>Billing</th><th class="num">Price / month</th>{anyCredits && <th>Included</th>}<th>What the page says</th></tr></thead>
       <tbody>{t.plans.map((p) => <tr>
         <td>{p.name}{p.under_review && <> <span class="badge b-partial">under review</span></>}</td><td>{p.billing}</td>
         <td class="num">{p.price === null ? 'not shown' : money(p.price, p.currency)}{p.list_price && <div class="mut">list {money(p.list_price, p.currency)}</div>}{p.promo_price !== null && <div class="mut">offer {money(p.promo_price, p.currency)} {p.promo_note}{p.promo_ends && ` until ${p.promo_ends}`}</div>}</td>
-        <td>{p.credits_per_month ? `${p.credits_per_month.toLocaleString('en-US')} ${p.credit_unit}/mo` : '—'}</td>
+        {anyCredits && <td>{p.credits_per_month ? `${p.credits_per_month.toLocaleString('en-US')} ${p.credit_unit}/mo` : ''}</td>}
         <td class="mut">“{p.evidence}”{p.note && <><br/>{p.note}</>}</td></tr>)}</tbody>
     </table></div>
   </>}

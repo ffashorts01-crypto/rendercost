@@ -21,9 +21,9 @@ export const freeDetailUrl = (e: FreeEntry) => { const t = toolById(e.id)!; retu
 export const freePageUrl = (e: FreeEntry) => { const t = toolById(e.id)!; return `/${CAT[t.category].slug}/${t.id}/free-plan/`; };
 export const hasFreePlan = (t: { id: string; plans: { price: number | null; billing: string }[] }) => t.plans.some((p) => p.price === 0 && p.billing !== 'trial') || !!freeOfTool(t.id);
 export const FLAG_LABEL = {
-  watermark: { yes: 'Yes', no: 'No watermark', paid: 'Removed on paid plans', 'n/s': 'Not stated' },
-  commercial: { yes: 'Yes', no: 'No', paid: 'Paid plans only', 'n/s': 'Not stated' },
-  card: { yes: 'Billing required', no: 'Not required', paid: '—', 'n/s': 'Not stated' },
+  watermark: { yes: 'Yes', no: 'No watermark', paid: 'Removed on paid plans', 'n/s': '' },
+  commercial: { yes: 'Yes', no: 'No', paid: 'Paid plans only', 'n/s': '' },
+  card: { yes: 'Billing required', no: 'Not required', paid: '—', 'n/s': '' },
 } as const;
 
 export type Deal = { id: string; tool_id: string; tool_name: string; category: string; type: 'promo_ends' | 'price_change'; date: string; title: string; detail: string; source_url: string; evidence: string; checked_at: string; note: string | null; conflict: string | null };
@@ -56,11 +56,11 @@ export function hubFaq(what: string, kind: string, entries: FreeEntry[], checked
   if (s.wm.length + s.noWm.length > 0) f.push({ q: `Do free ${kind} plans add a watermark?`, a: [
     s.wm.length ? `${list(s.wm.map(nm))}: the official page says free output carries a watermark or that watermark removal is a paid feature.` : '',
     s.noWm.length ? `${list(s.noWm.map(nm))}: the page lists the free plan as no watermark.` : '',
-    s.wmNs.length ? `${list(s.wmNs.map(nm))}: the pricing page does not say, so we show “Not stated” rather than guess.` : '' ].filter(Boolean).join(' ') });
+    s.wmNs.length ? `${list(s.wmNs.map(nm))}: the pricing page does not say, so we leave that cell blank rather than guess.` : '' ].filter(Boolean).join(' ') });
   if (s.comNo.length + s.comYes.length > 0) f.push({ q: `Can I use free ${kind} plan output commercially?`, a: [
     s.comNo.length ? `Not on the free plan according to the vendor: ${list(s.comNo.map(nm))}.` : '',
     s.comYes.length ? `${list(s.comYes.map(nm))} state a commercial license for free output (read their wording in the table).` : '',
-    s.comNs.length ? `${list(s.comNs.map(nm))}: not stated on the pricing page. Check the vendor's terms before you publish.` : '' ].filter(Boolean).join(' ') });
+    s.comNs.length ? `${list(s.comNs.map(nm))}: the pricing page does not say. Check the vendor's terms before you publish.` : '' ].filter(Boolean).join(' ') });
   if (s.trial.length) f.push({ q: `Which ${what} only offer a free trial?`, a: `${list(s.trial.map((e) => `${nm(e)} (${e.allowance})`))}. A trial ends; a free plan does not.` });
   if (s.none.length) f.push({ q: `Which ${what} have no free plan?`, a: s.none.map((e) => `${nm(e)}: ${e.reason}`).join(' ') });
   if (s.nv.length) f.push({ q: `Which ${what} did you not verify?`, a: `${list(s.nv.map(nm))}. For these we could not read the free-plan terms on the official page, so we state nothing about them. We never fill gaps from third-party sites.` });

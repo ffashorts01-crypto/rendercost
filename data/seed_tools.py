@@ -18,6 +18,7 @@ D12 = "2026-12-25"         # collector-review pass 2026-12-25: only the records 
 D13 = "2026-12-26"         # collector-review pass 2026-12-26: only the records that changed carry this date
 D14 = "2026-12-27"         # collector-review pass 2026-12-27: only the records that changed carry this date
 D15 = "2026-12-29"         # collector-review pass 2026-12-29: only the records that changed carry this date
+D16 = "2026-12-30"         # content-quality pass 2026-12-30 (just after midnight Berlin): official pricing pages re-read in a browser; only new facts carry this date
 SITE_CHECKED = D2           # date label of the index point written by build_data.py; the site-wide "data last checked" date is computed from the newest recorded check date (see build_data.py)
 
 def P(id, name, price, currency="USD", billing="monthly", credits=None, credit_unit="credits",
@@ -542,7 +543,7 @@ T(id="opusclip", name="OpusClip", category="video", subtype="editor", website="h
          P("starter_m","Starter",15,src=U,credits=150,ev="$15 billed monthly, 150 credits per month (monthly only)"),
          P("pro_a","Pro",14.5,billing="annual",list_price=29,src=U,credits=300,ev="$29 / $14.5 USD /mo, $174 billed annually, 3600 credits over 12 months")],
   gotchas=[G("Free plan exports have a watermark.",U), G("Unused credits roll over for 2 months.",U)],
-  notes="Credit-to-minute conversion not stated on pricing page.")
+  notes="The pricing page does not give a credit-to-minute conversion.")
 
 # ============================ VOICE ============================
 U="https://elevenlabs.io/pricing"; UA="https://elevenlabs.io/pricing/api"
@@ -669,7 +670,7 @@ T(id="gpt-image", name="GPT Image (OpenAI API)", category="image", subtype="imag
   rates=[R("out_tokens","gpt-image-2.6 image output","1m_tokens",money=30,src=U,ev="gpt-image-2.6-sunburst | Image | $8.00 input | $30.00 output")],
   gotchas=[G("Billed per token; per-image cost depends on quality and size (calculator only).",UG),
            G("Responses API adds the mainline model's tokens on top of image cost.",UG)],
-  notes="Per-image price not stated as a fixed number -> not computed (needs owner-approved token assumption).",
+  notes="No fixed per-image price is published; billed by tokens, so no per-image cost is computed.",
   affiliate={"allowed": False, "url": None, "note": "No affiliate program"})
 
 U="https://ai.google.dev/gemini-api/docs/pricing"
@@ -1426,3 +1427,26 @@ UR = "https://hyper3d.ai/pricing"
 upd_plan("rodin", "creator_a", promo_price=12, promo_note="Christmas offer, 50% off annual billing, gift included ($144 a year)", promo_ends="2027-01-07", checked=D8)
 upd_plan("rodin", "business_a", promo_price=48, promo_note="Christmas offer, 50% off annual billing, gift included ($576 a year)", promo_ends="2027-01-07", checked=D8)
 _tool("rodin")["gotchas"].append(G("Christmas offer, Dec 15, 2026 to Jan 7, 2027 (UTC+0): 'Merry Christmas: 50% off, gift included'. The 50% applies to annual billing only: Creator annual $12/mo ($144 a year) instead of $24/mo ($288 a year), Business annual $48/mo ($576 a year) instead of $96/mo ($1,152 a year). Monthly billing stays $30 Creator and $120 Business. The gift is described as 'Subscribe and get bonus time or credits'. Standard prices above are the regular prices.", UR, checked=D8))
+
+
+# ============================ CONTENT QUALITY PASS 2026-12-30: facts re-read on the official pricing pages (no price changes) ============================
+# Every line below was read on the vendor's own pricing page on 2026-12-30 (rendered in a browser). Plan prices were compared
+# with the stored rows: no stored USD price differed. Pages shown in EUR (Dreamina, LTX Studio, Fliki, VEED, CapCut) are localised for this region.
+def add_gotchas(tid, *gs): _tool(tid)["gotchas"].extend(gs)
+add_gotchas("dreamina",
+  G("The paid plan cards (Basic, Standard, Advanced, Ultra) list 'Remove the Dreamina watermark in downloads' among the included benefits. The page refers commercial-use questions to the Dreamina Terms of Service.", "https://dreamina.capcut.com/pricing/dreamina-price", checked=D16),
+  G("The FAQ on the pricing page still lists the regular US web monthly reference prices: Basic USD 15 (1,575 credits), Standard USD 36 (3,885), Advanced USD 79 (8,645), Advanced higher credit tier USD 159 (17,600), Ultra USD 520 (59,000), 'Reviewed November 17, 2026'. The plan cards themselves are shown in the visitor's local currency.", "https://dreamina.capcut.com/pricing/dreamina-price", checked=D16))
+add_gotchas("pixverse",
+  G("PixVerse's official information page: the free Basic plan lists 60 initial credits and 30 daily credits; Standard lists watermark-free output and resolution up to 720p; Pro, Premium, Ultra and Team Ultra list up to 4K. The page says its prices were checked October 15, 2026 and match the plan prices recorded here.", "https://pixverse.ai/en/ai-info-page", checked=D16))
+add_gotchas("ltx-studio",
+  G("The Lite plan card lists 'No watermarking'. The Free plan is marked 'Personal use license'; the Standard card lists 'Commercial use license'.", "https://ltx.io/studio/pricing", checked=D16))
+add_gotchas("vidu",
+  G("On 2026-12-30 the Standard, Premium and Ultimate cards all show 'Q4 model usage: 540P 2 credits/sec', the same rate as the Free card. The Ultimate card and the compare table both show $95.83/month billed yearly as $1150, but the Ultimate credits still read 20,000 on the card and 10,000 in the compare table, so Ultimate stays unpriced.", "https://www.vidu.com/pricing", checked=D16))
+add_gotchas("leonardo",
+  G("Leonardo's pricing FAQ answers 'Can I use my generated images for commercial projects?' with 'Yes, on every plan.'", "https://leonardo.ai/pricing/", checked=D16))
+add_gotchas("opusclip",
+  G("The Starter card lists 'Remove Watermark'; the Free plan is listed as 'Has watermark'.", "https://www.opus.pro/pricing", checked=D16))
+add_gotchas("fliki",
+  G("Fliki's pricing FAQ: 'The base prices are US$28 a month for Standard and US$88 a month for Premium, with a discount on yearly billing.' On 2026-12-30 the page banner advertised a Christmas sale, 40% off annual Standard and Premium with a code applied at checkout.", "https://fliki.ai/pricing", checked=D16))
+add_gotchas("hailuo",
+  G("Re-read 2026-12-30: the yearly view still shows Standard $8.40/month ($100.80 billed yearly, list $14.99), Pro $30.40 ($364.80, list $54.99), Master $71.20 ($854.40, list $119.99) and Max $184.00 ($2208.00 billed yearly), with 1,000 / 4,500 / 10,500 / 27,000 credits monthly.", "https://hailuoai.video/subscribe", checked=D16))

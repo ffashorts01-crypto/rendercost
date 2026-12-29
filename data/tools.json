@@ -1774,6 +1774,11 @@
      "text": "Since 2026-12-17 the API page lists 1080P for the fal-provided extended models: MiniMax-H3-Max $0.16/s (768P $0.08/s, 480P $0.05/s) and MiniMax-H3-Max-Turbo $0.08/s for text/image to video (768P $0.04/s, 480P $0.025/s).",
      "source_url": "https://platform.minimax.io/docs/guides/pricing",
      "checked_at": "2026-12-17"
+    },
+    {
+     "text": "Re-read 2026-12-30: the yearly view still shows Standard $8.40/month ($100.80 billed yearly, list $14.99), Pro $30.40 ($364.80, list $54.99), Master $71.20 ($854.40, list $119.99) and Max $184.00 ($2208.00 billed yearly), with 1,000 / 4,500 / 10,500 / 27,000 credits monthly.",
+     "source_url": "https://hailuoai.video/subscribe",
+     "checked_at": "2026-12-30"
     }
    ],
    "affiliate": {
@@ -2318,6 +2323,16 @@
      "text": "Subscription, daily, purchased and promo credits can have different expiry dates.",
      "source_url": "https://dreamina.capcut.com/pricing/dreamina-price",
      "checked_at": "2026-12-05"
+    },
+    {
+     "text": "The paid plan cards (Basic, Standard, Advanced, Ultra) list 'Remove the Dreamina watermark in downloads' among the included benefits. The page refers commercial-use questions to the Dreamina Terms of Service.",
+     "source_url": "https://dreamina.capcut.com/pricing/dreamina-price",
+     "checked_at": "2026-12-30"
+    },
+    {
+     "text": "The FAQ on the pricing page still lists the regular US web monthly reference prices: Basic USD 15 (1,575 credits), Standard USD 36 (3,885), Advanced USD 79 (8,645), Advanced higher credit tier USD 159 (17,600), Ultra USD 520 (59,000), 'Reviewed November 17, 2026'. The plan cards themselves are shown in the visitor's local currency.",
+     "source_url": "https://dreamina.capcut.com/pricing/dreamina-price",
+     "checked_at": "2026-12-30"
     }
    ],
    "notes": "Vendor's FAQ table itself says 'Reviewed November 17, 2026'. Credits per second not published -> no per-second cost.",
@@ -2489,6 +2504,11 @@
      "text": "Commercial use and download without watermark are listed on Standard, Premium and Ultimate.",
      "source_url": "https://www.vidu.com/pricing",
      "checked_at": "2026-12-06"
+    },
+    {
+     "text": "On 2026-12-30 the Standard, Premium and Ultimate cards all show 'Q4 model usage: 540P 2 credits/sec', the same rate as the Free card. The Ultimate card and the compare table both show $95.83/month billed yearly as $1150, but the Ultimate credits still read 20,000 on the card and 10,000 in the compare table, so Ultimate stays unpriced.",
+     "source_url": "https://www.vidu.com/pricing",
+     "checked_at": "2026-12-30"
     }
    ],
    "affiliate": {
@@ -2667,6 +2687,11 @@
      "text": "Ultra monthly $199 is a displayed promotion; reference price $249.",
      "source_url": "https://pixverse.ai/en/ai-info-page",
      "checked_at": "2026-12-05"
+    },
+    {
+     "text": "PixVerse's official information page: the free Basic plan lists 60 initial credits and 30 daily credits; Standard lists watermark-free output and resolution up to 720p; Pro, Premium, Ultra and Team Ultra list up to 4K. The page says its prices were checked October 15, 2026 and match the plan prices recorded here.",
+     "source_url": "https://pixverse.ai/en/ai-info-page",
+     "checked_at": "2026-12-30"
     }
    ],
    "affiliate": {
@@ -3167,6 +3192,11 @@
      "text": "Commercial use license is listed from the Standard plan.",
      "source_url": "https://ltx.io/studio/pricing",
      "checked_at": "2026-12-05"
+    },
+    {
+     "text": "The Lite plan card lists 'No watermarking'. The Free plan is marked 'Personal use license'; the Standard card lists 'Commercial use license'.",
+     "source_url": "https://ltx.io/studio/pricing",
+     "checked_at": "2026-12-30"
     }
    ],
    "notes": "Credits per second not on pricing page -> no per-second cost.",
@@ -4401,6 +4431,11 @@
      "text": "The compare table shows 36 credits for Free (looks like a yearly figure) while the plan card shows 3 credits per month. We use the card.",
      "source_url": "https://fliki.ai/pricing",
      "checked_at": "2026-12-06"
+    },
+    {
+     "text": "Fliki's pricing FAQ: 'The base prices are US$28 a month for Standard and US$88 a month for Premium, with a discount on yearly billing.' On 2026-12-30 the page banner advertised a Christmas sale, 40% off annual Standard and Premium with a code applied at checkout.",
+     "source_url": "https://fliki.ai/pricing",
+     "checked_at": "2026-12-30"
     }
    ],
    "rates": [],
@@ -4737,9 +4772,14 @@
      "text": "Unused credits roll over for 2 months.",
      "source_url": "https://www.opus.pro/pricing",
      "checked_at": "2026-12-05"
+    },
+    {
+     "text": "The Starter card lists 'Remove Watermark'; the Free plan is listed as 'Has watermark'.",
+     "source_url": "https://www.opus.pro/pricing",
+     "checked_at": "2026-12-30"
     }
    ],
-   "notes": "Credit-to-minute conversion not stated on pricing page.",
+   "notes": "The pricing page does not give a credit-to-minute conversion.",
    "rates": [],
    "affiliate": {
     "allowed": true,
@@ -5864,7 +5904,7 @@
      "checked_at": "2026-12-05"
     }
    ],
-   "notes": "Per-image price not stated as a fixed number -> not computed (needs owner-approved token assumption).",
+   "notes": "No fixed per-image price is published; billed by tokens, so no per-image cost is computed.",
    "affiliate": {
     "allowed": false,
     "url": null,
@@ -6104,6 +6144,11 @@
      "text": "Free plan: 150 fast tokens per day. Teams: Starter $72/month for 3 seats ($24 per seat), Growth $144/month ($48 per seat), ex. tax.",
      "source_url": "https://leonardo.ai/pricing/",
      "checked_at": "2026-12-15"
+    },
+    {
+     "text": "Leonardo's pricing FAQ answers 'Can I use my generated images for commercial projects?' with 'Yes, on every plan.'",
+     "source_url": "https://leonardo.ai/pricing/",
+     "checked_at": "2026-12-30"
     }
    ],
    "notes": "No credit-to-image conversion is published on the pricing page (token cost varies by model and settings), so no cost per image is computed.",
