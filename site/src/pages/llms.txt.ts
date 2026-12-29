@@ -3,7 +3,7 @@ import { tools, events, CHECKED, toolUrl, CAT, ALT_IDS, altUrl, altThin, toolByI
 import { USE_CASES, ucUrl, ucThin } from '../lib/usecases';
 import { SITE_NAME } from '../lib/site';
 import { articles, articleUrl } from '../lib/articles';
-import { newsItems, newsItemUrl } from '../lib/newsroom';
+import { newsListed, newsItemUrl } from '../lib/newsroom';
 import { llmAllModels, llmProviders, modelUrl, providerUrl } from '../lib/llm';
 export const GET: APIRoute = ({ site }) => {
   const origin = site?.href || 'https://rendercost.com';
@@ -37,7 +37,7 @@ export const GET: APIRoute = ({ site }) => {
     `- ${new URL('/articles/', origin).href}`,
     ...articles.map((a) => `- ${a.title} (${a.date_published}): ${new URL(articleUrl(a), origin).href}`),
     `- ${new URL('/news/', origin).href} (AI pricing news; Atom feed: ${new URL('/news/feed.xml', origin).href})`,
-    ...newsItems.slice(0, 20).map((n) => `- ${n.headline} (${n.date}): ${new URL(newsItemUrl(n), origin).href}`),
+    ...newsListed.slice(0, 20).map((n) => `- ${n.headline} (${n.date}): ${new URL(newsItemUrl(n), origin).href}`),
     ``,
     `## Text / LLM`,
     ...llmProviders.map((p) => `- ${p.name}: ${new URL(providerUrl(p), origin).href}`),

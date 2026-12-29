@@ -27,3 +27,9 @@ REDIRECTS['/contact/'] = '/about/#contact';
 export const isRedirected = (path: string) => path in REDIRECTS;
 /** Target path without the #anchor. */
 export const redirectTarget = (path: string) => (REDIRECTS[path] || '').split('#')[0];
+
+/** Content cleanup (Dec 2026): minor news posts and weak articles that stay live but are noindex and not listed in the sitemap. */
+const NOINDEX_NEWS = new Set<string>((keep as any).noindex_news || []);
+const NOINDEX_ARTICLES = new Set<string>((keep as any).noindex_articles || []);
+export const newsNoindexed = (slug: string) => NOINDEX_NEWS.has(slug);
+export const articleNoindexed = (slug: string) => NOINDEX_ARTICLES.has(slug);

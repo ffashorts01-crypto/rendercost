@@ -12,14 +12,16 @@ export type NewsItem = {
 };
 export const CATEGORY_LABEL: Record<NewsCategory, string> = { price_increase: 'Price increase', price_decrease: 'Price decrease', new_model: 'New model', new_plan: 'New plan', promo: 'Promo', plan_removed: 'Plan removed', upcoming_change: 'Upcoming change', shutdown: 'Shutdown' };
 export const newsItems: NewsItem[] = ((newsJson as any).posts as NewsItem[]).slice().sort((a, b) => b.date.localeCompare(a.date) || a.slug.localeCompare(b.slug));
-import { HIGGS_MERGED_NEWS, HIGGS_HISTORY_SLUG } from './seoKeep';
+import { HIGGS_MERGED_NEWS, HIGGS_HISTORY_SLUG, newsNoindexed } from './seoKeep';
 /** Public URL of a post; the five merged Higgsfield Ultra 9,000 posts 301 to the consolidated price-history post, so links go straight there. */
 export const newsItemUrl = (p: { slug: string }) => `/news/${HIGGS_MERGED_NEWS.includes(p.slug) ? HIGGS_HISTORY_SLUG : p.slug}/`;
 /** URL of the post's own page (used by the page itself for canonical/JSON-LD). */
 export const newsSelfUrl = (p: { slug: string }) => `/news/${p.slug}/`;
 export const newsUpdated = () => newsItems.map((p) => p.checked_at).sort().pop() || '';
 /** latest posts that mention any of these ids (tool ids from tools.json, LLM provider ids, LLM model ids) */
-export const newsFor = (ids: string[], limit = 3) => newsItems.filter((p) => p.tools.some((t) => ids.includes(t))).slice(0, limit);
+/** Posts shown in listings (news index, home, feeds, tool pages): merged Higgsfield posts once, noindexed minor posts not at all. */
+export const newsListed: NewsItem[] = (() => { const seen = new Set<string>(); return newsItems.filter((p) => { if (newsNoindexed(p.slug)) return false; const u = newsItemUrl(p); if (seen.has(u)) return false; seen.add(u); return true; }); })();
+export const newsFor = (ids: string[], limit = 3) => newsListed.filter((p) => p.tools.some((t) => ids.includes(t))).slice(0, limit);
 /** our own pricing pages for the tools a post is about */
 export function pricingLinks(p: NewsItem) {
   const out: { href: string; name: string }[] = [];

@@ -7,7 +7,7 @@ import { articles, articleUrl } from './articles';
 import { newsItems, newsItemUrl, newsUpdated } from './newsroom';
 import { llmProviders, llmAllModels, providerUrl, modelUrl, providerThin, LLM_VS, llmVsSlug, llmVsThin, modelById, LLM_CHECKED } from './llm';
 import { freePages, freePageUrl } from './free';
-import { vsKept, altKept, isRedirected, HIGGS_MERGED_NEWS } from './seoKeep';
+import { vsKept, altKept, isRedirected, HIGGS_MERGED_NEWS, newsNoindexed, articleNoindexed } from './seoKeep';
 import { USE_CASES, ucUrl, ucThin, ucChecked } from './usecases';
 import { tools, toolUrl, altUrl, VS_PAIRS, vsSlug, toolById, CAT, events, eventUrl, CHECKED, vsThin, altThin, ALT_IDS, rowsForUnit, NEW_CATS, catChecked, type Tool } from './data';
 
@@ -83,9 +83,9 @@ export function allUrls(): UrlRow[] {
   rows.push({ path: '/ai-price-index/monthly/', lastmod: CHECKED, indexable: months.length > 0, group: 'news' });
   for (const m of months) rows.push({ path: monthUrl(m.key), lastmod: m.through, indexable: true, group: 'news' });
   rows.push({ path: '/articles/', lastmod: articles[0]?.date_modified || CHECKED, indexable: articles.length > 0, group: 'news' });
-  for (const a of articles) rows.push({ path: articleUrl(a), lastmod: a.date_modified, indexable: true, group: 'news' });
+  for (const a of articles) rows.push({ path: articleUrl(a), lastmod: a.date_modified, indexable: !articleNoindexed(a.slug), group: 'news' });
   rows.push({ path: '/news/', lastmod: newsUpdated() || CHECKED, indexable: newsItems.length > 0, group: 'news' });
-  for (const n of newsItems) { if (HIGGS_MERGED_NEWS.includes(n.slug)) continue; rows.push({ path: newsItemUrl(n), lastmod: n.checked_at, indexable: true, group: 'news' }); }
+  for (const n of newsItems) { if (HIGGS_MERGED_NEWS.includes(n.slug)) continue; rows.push({ path: newsItemUrl(n), lastmod: n.checked_at, indexable: !newsNoindexed(n.slug), group: 'news' }); }
   for (const p of newsPosts) rows.push({ path: newsUrl(p), lastmod: p.dateModified, indexable: true, group: 'news' });
   for (const w of weeks) rows.push({ path: weekUrl(w.key), lastmod: CHECKED, indexable: !w.thin, group: 'news' });
   for (const e of events) {

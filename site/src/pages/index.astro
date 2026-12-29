@@ -2,7 +2,7 @@
 import Base from '../layouts/Base.astro';
 import CostTable from '../components/CostTable.astro';
 import Icon from '../components/Icon.astro';
-import { newsItems, newsItemUrl, CATEGORY_LABEL } from '../lib/newsroom';
+import { newsListed, newsItemUrl, CATEGORY_LABEL } from '../lib/newsroom';
 import { llmModels, modelUrl, usdTok } from '../lib/llm';
 import { tools, CHECKED, videoRows, rowsForUnit, history, discontinued, events, historyLink, toolById, toolUrl, money, costs } from '../lib/data';
 const n = { video: tools.filter(t=>t.categories.includes('video')).length, voice: tools.filter(t=>t.categories.includes('voice')).length, image: tools.filter(t=>t.categories.includes('image')).length };
@@ -84,7 +84,7 @@ const eventsShown = events.slice(0, 6);
   </div>
 
   <h2>Latest AI pricing news</h2>
-  <ul class="news-latest">{newsItems.slice(0, 5).map((x) => <li><a href={newsItemUrl(x)}>{x.headline}</a> <span class="mut">{x.date} · {CATEGORY_LABEL[x.category]}</span></li>)}</ul>
+  <ul class="news-latest">{newsListed.slice(0, 5).map((x) => <li><a href={newsItemUrl(x)}>{x.headline}</a> <span class="mut">{x.date} · {CATEGORY_LABEL[x.category]}</span></li>)}</ul>
   <p><a href="/news/">All AI pricing news →</a> <span class="mut">(<a href="/news/feed.xml">Atom feed</a>)</span></p>
 
   <h2>New: data you can use</h2>

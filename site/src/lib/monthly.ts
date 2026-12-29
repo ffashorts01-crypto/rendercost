@@ -1,5 +1,5 @@
 import { indexPoints, history, CHECKED, toolById, money, historyLink, indexCurrent, type IndexPoint, type IndexSeries } from './data';
-import { newsItems, CATEGORY_LABEL, newsItemUrl, newsUpdated, type NewsItem, type NewsCategory } from './newsroom';
+import { newsItems, newsListed, CATEGORY_LABEL, newsItemUrl, newsUpdated, type NewsItem, type NewsCategory } from './newsroom';
 
 /** Monthly RenderCost AI Price Index reports. Generated at build time from data/index_history.json, data/history.json and data/news.json:
  *  nothing here is typed by hand. A month gets a page as soon as the data holds at least one index point or news post in it,
@@ -52,7 +52,7 @@ function build(): Month[] {
     const through = end < DATA_THROUGH ? end : DATA_THROUGH;
     const points = indexPoints.filter((p) => p.date >= start && p.date <= through).sort((a, b) => a.date.localeCompare(b.date));
     const before = indexPoints.filter((p) => p.date < start).sort((a, b) => b.date.localeCompare(a.date))[0];
-    const news = newsItems.filter((n) => n.date >= start && n.date <= through);
+    const news = newsListed.filter((n) => n.date >= start && n.date <= through);
     const byCat: Record<string, NewsItem[]> = {};
     for (const n of news) (byCat[n.category] ||= []).push(n);
     const changes = history.filter((h) => h.change !== 'first_seen' && h.change !== 'announced' && h.date >= trackingStart && h.date >= start && h.date <= through).sort((a, b) => a.date.localeCompare(b.date));

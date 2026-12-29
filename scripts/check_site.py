@@ -365,8 +365,26 @@ try:
     if "/news/" not in pages: errors.append("/news/ hub missing")
     else:
         hub_html = pages["/news/"][0].read_text(encoding="utf-8", errors="replace")
+        _nin = set(json.load(open(ROOT / "data" / "seo_keep.json")).get("noindex_news", []))
+        sm_paths_all = set()
+        for smf in sorted((DIST / "sitemaps").glob("*.xml")):
+            sm_paths_all |= {urlparse(u).path for u in re.findall(r"<loc>([^<]+)</loc>", smf.read_text())}
         for s in slugs:
+            if s in _nin:
+                if f"/news/{s}/" in hub_html: errors.append(f"/news/: noindexed minor post {s} is listed on the news index")
+                continue
             if f"/news/{s}/" not in hub_html and not (s in _merged and "/news/higgsfield-ultra-9000-annual-price-history-december-2026/" in hub_html): errors.append(f"/news/: post {s} not linked")
+        # noindexed minor posts: page is noindex and not in any sitemap; kept posts stay indexable
+        for s in slugs:
+            pth_ = f"/news/{s}/"
+            if pth_ not in pages or s in _merged: continue
+            ni_ = "noindex" in pages[pth_][1].meta.get("robots", "")
+            if s in _nin and INDEXABLE and not ni_: errors.append(f"{pth_}: listed in seo_keep.json noindex_news but indexable")
+            if s in _nin and pth_ in sm_paths_all: errors.append(f"{pth_}: noindexed news post is in the sitemap")
+            if s not in _nin and INDEXABLE and ni_: errors.append(f"{pth_}: news post is noindex but not in seo_keep.json noindex_news")
+        unknown_ = _nin - set(slugs)
+        if unknown_: errors.append(f"seo_keep.json noindex_news: unknown slugs {sorted(unknown_)}")
+        print(f"news noindex list: {len(_nin)} minor posts noindex")
     feed = DIST / "news" / "feed.xml"
     if not feed.is_file(): errors.append("news/feed.xml missing")
     else:
@@ -374,6 +392,9 @@ try:
         if not ft.startswith("<?xml") or "<feed" not in ft: errors.append("news/feed.xml is not an Atom feed")
         newest_40 = [p["slug"] for p in sorted(sorted(news, key=lambda x: x["slug"]), key=lambda x: x["date"], reverse=True)[:40]]
         for s in newest_40:
+            if s in _nin:
+                if f"/news/{s}/" in ft: errors.append(f"news/feed.xml: noindexed minor post {s} is in the feed")
+                continue
             if f"/news/{s}/" not in ft and s not in _merged: errors.append(f"news/feed.xml: post {s} missing")
     if news:
         newest = sorted(news, key=lambda n: (n["date"], n["slug"]), reverse=True)[0]
@@ -381,7 +402,8 @@ try:
         if not any(a.get("href") == "/news/" for a in pages["/"][1].links): errors.append("homepage lacks a /news/ link (nav)")
         # every affected tool / provider / model pricing page links its newest post under "Latest news"
         for tid in {t for n in news for t in n["tools"]}:
-            posts_ = sorted([n for n in news if tid in n["tools"]], key=lambda n: (n["date"], n["slug"]), reverse=True)
+            posts_ = sorted([n for n in news if tid in n["tools"] and n["slug"] not in _nin], key=lambda n: (n["date"], n["slug"]), reverse=True)
+            if not posts_: continue
             tool = next((t for t in tj_ if t["id"] == tid), None)
             if tool: pp = f"/{CAT_SLUG[tool['category']]}/{tid}/pricing/"
             elif any(p["id"] == tid for p in llm_["providers"]): pp = f"/llm/{tid}/pricing/"

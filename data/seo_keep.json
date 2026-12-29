@@ -47,5 +47,15 @@
     "/ai-image/cost-per-image/": "/ai-image/cheapest/",
     "/ai-video/generators/": "/ai-video/",
     "/calculators/30-shorts-per-month/": "/calculators/10-minutes-of-ai-video/"
-  }
+  },
+  "noindex_news": [
+    "pika-cuts-seedance-2-5-credit-cost-december-2026",
+    "luma-gpt-image-2-6-max-4k-179-credits-december-2026",
+    "elevenlabs-first-month-dollar-extended-december-2026",
+    "captions-free-plan-200-credits-december-2026",
+    "flux-3-1-image-discount-25-off-december-2026",
+    "flux-3-1-video-discount-25-off-december-2026",
+    "mubert-christmas-sale-annual-plans-december-2026"
+  ],
+  "noindex_articles": []
 }
