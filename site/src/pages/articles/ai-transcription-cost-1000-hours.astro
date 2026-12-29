@@ -95,13 +95,14 @@ const faq = [
   { q: 'Does stereo audio cost more to transcribe?', a: 'It can. Google Cloud bills each audio channel separately, and Deepgram bills multichannel audio by total processed duration, so a ten-minute stereo file bills as twenty minutes. Mix down to mono before sending if you do not need per-channel transcripts.' },
 ];
 
-const ld = [{ '@context': 'https://schema.org', '@type': 'Article', headline: a.title, description: a.description, datePublished: a.date_published, dateModified: a.date_modified, inLanguage: 'en', author: { '@type': 'Organization', name: 'RenderCost' }, publisher: { '@type': 'Organization', name: 'RenderCost' }, mainEntityOfPage: new URL(`/articles/${a.slug}/`, Astro.site).href, citation: [OAI, GSTT, GEM, DG, AAI, ELAPI, REV] },
+const ld = [{ '@context': 'https://schema.org', '@type': 'Article', headline: a.title, description: a.description, datePublished: a.date_published, dateModified: a.date_modified, inLanguage: 'en', author: { '@type': 'Organization', name: 'RenderCost team', url: new URL('/about/', Astro.site).href }, publisher: { '@type': 'Organization', name: 'RenderCost' }, mainEntityOfPage: new URL(`/articles/${a.slug}/`, Astro.site).href, citation: [OAI, GSTT, GEM, DG, AAI, ELAPI, REV] },
   { '@context': 'https://schema.org', '@type': 'FAQPage', mainEntity: faq.map((f) => ({ '@type': 'Question', name: f.q, acceptedAnswer: { '@type': 'Answer', text: f.a } })) }];
 const ext = { rel: 'nofollow noopener', target: '_blank' };
 ---
 <Base title={a.title} description={a.description} crumbs={[{ name: 'Articles', href: '/articles/' }, { name: 'AI transcription cost for 1,000 hours', href: `/articles/${a.slug}/` }]} ogSlug={`article-${a.slug}`} ogType="article" datePublished={a.date_published} dateModified={a.date_modified} jsonld={ld}>
   <h1>{a.h1}</h1>
   <div class="chips"><span class="chip"><Icon name="cal" size={12} />Published {a.date_published}</span><span class="chip">Prices in our data checked {dates.join(', ')}</span><span class="chip">Re-checked on official pages {RE_CHECKED}</span><span class="chip">Cost question</span></div>
+  <p class="mut">By <a href="/about/">RenderCost team</a></p>
   <p class="lead">Speech-to-text APIs bill by the length of the audio, so a transcription budget is a multiplication: hours of audio × price per hour. The hard part is that vendors quote per minute, per hour or per token, and hide the real cost in add-ons and billing rules. Below we put 16 options on one per-hour scale and price 10, 100 and 1,000 hours of recorded audio, using only official pricing pages.</p>
 
   <h2>Short answer</h2>

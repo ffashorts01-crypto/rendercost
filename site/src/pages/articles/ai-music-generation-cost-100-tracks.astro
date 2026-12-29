@@ -89,13 +89,14 @@ const faq = [
   { q: 'How much do 100 AI music tracks cost on the Eleven Music API?', a: `Eleven Music is ${fmt(EM_MIN)} per minute of generated music. If every track is ${TRACK_SECONDS} seconds (${TRACK_MIN.toFixed(3)} minutes), one track costs ${fmt(emTrack)} and 100 tracks cost ${fmt(em100)}, with no subscription. Each generation can be up to ${EM_MAX_MIN} minutes long.` },
   { q: 'Why is Suno more expensive for 100 downloadable songs?', a: `Suno's paid plans cap downloads: ${SUNO_DL.pro} songs a month on Pro, ${SUNO_DL.premier} on Premier and ${SUNO_DL.platinum} on Platinum. Getting 100 downloadable songs in one month needs Platinum, at ${fmt(P.sunoPlatM.price)} a month or ${fmt(P.sunoPlatA.price)} a month billed annually.` },
 ];
-const ld = [{ '@context': 'https://schema.org', '@type': 'Article', headline: a.title, description: a.description, datePublished: a.date_published, dateModified: a.date_modified, inLanguage: 'en', author: { '@type': 'Organization', name: 'RenderCost' }, publisher: { '@type': 'Organization', name: 'RenderCost' }, mainEntityOfPage: new URL(`/articles/${a.slug}/`, Astro.site).href, citation: [UDIO, UDIO_HELP, UDIO_UMG, SA, MU, SUNO, ELAPI] },
+const ld = [{ '@context': 'https://schema.org', '@type': 'Article', headline: a.title, description: a.description, datePublished: a.date_published, dateModified: a.date_modified, inLanguage: 'en', author: { '@type': 'Organization', name: 'RenderCost team', url: new URL('/about/', Astro.site).href }, publisher: { '@type': 'Organization', name: 'RenderCost' }, mainEntityOfPage: new URL(`/articles/${a.slug}/`, Astro.site).href, citation: [UDIO, UDIO_HELP, UDIO_UMG, SA, MU, SUNO, ELAPI] },
   { '@context': 'https://schema.org', '@type': 'FAQPage', mainEntity: faq.map((f) => ({ '@type': 'Question', name: f.q, acceptedAnswer: { '@type': 'Answer', text: f.a } })) }];
 const ext = { rel: 'nofollow noopener', target: '_blank' };
 ---
 <Base title={a.title} description={a.description} crumbs={[{ name: 'Articles', href: '/articles/' }, { name: 'AI music generation cost for 100 tracks', href: `/articles/${a.slug}/` }]} ogSlug={`article-${a.slug}`} ogType="article" datePublished={a.date_published} dateModified={a.date_modified} jsonld={ld}>
   <h1>{a.h1}</h1>
   <div class="chips"><span class="chip"><Icon name="cal" size={12} />Published {a.date_published}</span><span class="chip">Prices in our data checked {dates.join(', ')}</span><span class="chip">Re-checked on official pages {RE_CHECKED}</span><span class="chip">Cost question</span></div>
+  <p class="mut">By <a href="/about/">RenderCost team</a></p>
   <p class="lead">AI music tools mostly sell monthly plans with a credit or track allowance, and they count different things: songs generated, tracks generated, or songs downloaded. That makes “cost per song” hard to compare. Below we price one concrete job, 100 tracks in a month, on Udio, Stable Audio, Mubert, Suno and the Eleven Music API, using only the vendors’ official pages, and we separate generating tracks from being able to download them.</p>
 
   <h2>Short answer</h2>

@@ -68,13 +68,14 @@ const faq = [
   { q: 'Does the change affect Gemini 3.8 Flash or the Batch API?', a: 'No. Google says caching behaviour and pricing do not change for Gemini 3 or earlier models, and Batch jobs keep free implicit caching with no cache-write charges for now.' },
 ];
 
-const ld = [{ '@context': 'https://schema.org', '@type': 'Article', headline: a.title, description: a.description, datePublished: a.date_published, dateModified: a.date_modified, inLanguage: 'en', author: { '@type': 'Organization', name: 'RenderCost' }, publisher: { '@type': 'Organization', name: 'RenderCost' }, mainEntityOfPage: new URL(`/articles/${a.slug}/`, Astro.site).href, citation: [PRICING, CACHING, ANTHROPIC] },
+const ld = [{ '@context': 'https://schema.org', '@type': 'Article', headline: a.title, description: a.description, datePublished: a.date_published, dateModified: a.date_modified, inLanguage: 'en', author: { '@type': 'Organization', name: 'RenderCost team', url: new URL('/about/', Astro.site).href }, publisher: { '@type': 'Organization', name: 'RenderCost' }, mainEntityOfPage: new URL(`/articles/${a.slug}/`, Astro.site).href, citation: [PRICING, CACHING, ANTHROPIC] },
   { '@context': 'https://schema.org', '@type': 'FAQPage', mainEntity: faq.map((f) => ({ '@type': 'Question', name: f.q, acceptedAnswer: { '@type': 'Answer', text: f.a } })) }];
 const google = need(providerById('google'), 'provider google');
 ---
 <Base title={a.title} description={a.description} crumbs={[{ name: 'Articles', href: '/articles/' }, { name: 'Gemini 4 cache writes', href: `/articles/${a.slug}/` }]} ogSlug={`article-${a.slug}`} ogType="article" datePublished={a.date_published} dateModified={a.date_modified} jsonld={ld}>
   <h1>{a.h1}</h1>
   <div class="chips"><span class="chip"><Icon name="cal" size={12} />Published {a.date_published}</span><span class="chip">Prices and terms checked {RE_CHECKED}</span><span class="chip">Price change</span></div>
+  <p class="mut">By <a href="/about/">RenderCost team</a></p>
   <p class="lead">Google’s Gemini API pricing page now carries a warning: starting January 12, 2027, cache writes on all Gemini 4 models cost 1.25x the base input rate. Today writing to Gemini’s implicit cache is free. Below is what the change means in dollars for three common workloads on Gemini 4 Hydrogen, Neon and Carbon, when caching still pays for itself, and how to switch it off where it does not.</p>
 
   <h2>What Google announced</h2>
