@@ -28,7 +28,7 @@ export const TASKS: Task[] = [
     assumptions: ['Only AI video generators with a verified cost per second are listed. Editors and avatar tools bill differently and are not mixed in.', 'Every attempt costs the same as a keeper; failed or re-rolled clips are paid for.', 'Footage only: voiceover, music and editing tools are not included.'],
     excludes: ['Free tiers and one-time credits', 'Promotional first-month prices', 'Taxes and currency conversion'],
     hub: { href: '/ai-video/cheapest/', name: 'Cheapest AI video generators' },
-    related: [{ href: '/calculators/video-cost/', name: 'Full video cost calculator' }, { href: '/calculators/10-minutes-of-ai-video/', name: 'Cost of 10 minutes of AI video' }, { href: '/ai-video/cost-per-second/', name: 'AI video cost per second' }],
+    related: [{ href: '/calculators/video-cost/', name: 'Full video cost calculator' }, { href: '/calculators/10-minutes-of-ai-video/', name: 'Cost of 10 minutes of AI video' }],
     faqExtra: [
       { q: 'How many seconds of video is 30 Shorts?', a: 'At 30 seconds each, 30 Shorts is 900 seconds of finished video. With two attempts per keeper you generate about 1,800 seconds, and you pay for all of them.' },
       { q: 'Are subscription plans or APIs cheaper for Shorts?', a: 'It depends on volume. A plan has a fixed monthly price and a credit allowance; an API charges per second with no minimum. The table shows both, and marks plan rows where the estimate exceeds one plan.' },
@@ -48,8 +48,8 @@ export const TASKS: Task[] = [
     mult: 60, volumeNoun: 'seconds generated', unitNoun: 'sec', perUnitDigits: 3,
     assumptions: ['Only AI video generators with a verified cost per second are listed.', 'The estimate assumes you can buy credits at the plan’s rate; a very large job may need a bigger plan or top-ups priced differently.', 'Footage only: no voiceover, music or editing.'],
     excludes: ['Free tiers and one-time credits', 'Promotional first-month prices', 'Taxes and currency conversion'],
-    hub: { href: '/ai-video/cost-per-second/', name: 'AI video cost per second' },
-    related: [{ href: '/calculators/30-shorts-per-month/', name: 'Cost of 30 Shorts a month' }, { href: '/calculators/video-cost/', name: 'Full video cost calculator' }, { href: '/ai-video/api-price-per-second/', name: 'AI video API price per second' }],
+    hub: { href: '/ai-video/cheapest/', name: 'Cheapest AI video generator' },
+    related: [{ href: '/calculators/video-cost/', name: 'Full video cost calculator' }, { href: '/ai-video/cheapest-api/', name: 'Cheapest AI video API' }],
     faqExtra: [
       { q: 'Why is 10 minutes of AI video so expensive?', a: 'Each second is billed separately and re-generated clips cost the same as the first try. Ten finished minutes at three attempts per keeper means paying for about 1,800 seconds.' },
       { q: 'Is it cheaper to generate through an API?', a: 'Sometimes. APIs charge per second with no plan minimum, so they win for one-off jobs, while a subscription wins if you would use most of its credits anyway.' },
@@ -91,7 +91,7 @@ export const TASKS: Task[] = [
     assumptions: ['Only image generators with a verified price per image are listed (API rates and plan-credit rates).', 'Quality, size and style change prices; each row is a specific official rate and model, so quality is not equal across rows.', 'No background removal, editing or upscaling steps are included.'],
     excludes: ['Free tiers and one-time credits', 'Promotional prices', 'Taxes and currency conversion'],
     hub: { href: '/ai-image/cheapest/', name: 'Cheapest AI image generators' },
-    related: [{ href: '/calculators/image-cost/', name: 'Full image cost calculator' }, { href: '/ai-image/cost-per-image/', name: 'AI image cost per image' }, { href: '/ai-image/cheapest-api/', name: 'Cheapest image APIs' }],
+    related: [{ href: '/calculators/image-cost/', name: 'Full image cost calculator' }, { href: '/ai-image/cheapest/', name: 'Cheapest AI image generator' }, { href: '/ai-image/cheapest-api/', name: 'Cheapest image APIs' }],
     faqExtra: [
       { q: 'Does the cheapest option make good product photos?', a: 'We do not rank quality. The cheapest rate is often a fast or small model. Test a few product shots before you commit to a bulk job.' },
       { q: 'Do image prices depend on size?', a: 'Yes. Many vendors price by resolution or quality tier, so each row names the exact model and size it applies to.' },

@@ -16,6 +16,8 @@ export const freeById = (id: string) => freeAll.find((e) => e.id === id);
 /** verified free plan for a tool page (video/voice/image tools only) */
 export const freeOfTool = (toolId: string) => freeAll.find((e) => e.id === toolId && e.status === 'verified');
 export const freePages = freeAll.filter((e) => e.page && toolById(e.id));
+/** Free-plan details now live on the tool pricing page (the old /free-plan/ URLs 301 there). */
+export const freeDetailUrl = (e: FreeEntry) => { const t = toolById(e.id)!; return `/${CAT[t.category].slug}/${t.id}/pricing/#free-plan`; };
 export const freePageUrl = (e: FreeEntry) => { const t = toolById(e.id)!; return `/${CAT[t.category].slug}/${t.id}/free-plan/`; };
 export const hasFreePlan = (t: { id: string; plans: { price: number | null; billing: string }[] }) => t.plans.some((p) => p.price === 0 && p.billing !== 'trial') || !!freeOfTool(t.id);
 export const FLAG_LABEL = {

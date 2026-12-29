@@ -8,7 +8,7 @@ import CostTable from '../../../components/CostTable.astro';
 import NewsLatest from '../../../components/NewsLatest.astro';
 import EmbedThis from '../../../components/EmbedThis.astro';
 import { embedTools } from '../../../lib/embed';
-import { hasFreePlan, freeOfTool, freePageUrl, FLAG_LABEL } from '../../../lib/free';
+import { hasFreePlan, freeOfTool, freeDetailUrl, FLAG_LABEL } from '../../../lib/free';
 import { monthYear, fit, usdShort, faqLd, ART_ROUNDUP } from '../../../lib/seo';
 import { groupPhrase, UNIT_WORD, ONE_UNIT, tools, CAT, SUB, rowsForUnit, isAvatarApiOnly, costsFor, headline, money, minPlanPrice, hasFree, toolUrl, altUrl, STATUS_LABEL, UNIT_LABEL, VS_PAIRS, vsSlug, toolById, lastChecked, eventsForTool, peers, altThin, hasAltPage, offerPriceValidUntil, publicPlans, type Tool } from '../../../lib/data';
 export function getStaticPaths() {
@@ -65,7 +65,7 @@ if (cheapestTxt) {
 } else faq.push({ q: `How much does ${t.name} cost in ${year}?`, a: planListAns });
 if (h) faq.push({ q: `What does ${h.unit === 'video_minute' ? 'one minute of video' : h.unit === 'music_minute' ? 'one minute of music' : ONE_UNIT[t.category]} cost on ${t.name}?`, a: `${h.label}: ${h.approx ? '~' : ''}${money(h.value, h.currency)} ${UNIT_LABEL[h.unit]}. Formula: ${h.formula}. ${h.assumptions}` });
 for (const g of [...paidGroups].sort((x, y) => gLow(x) - gLow(y)).slice(0, 2)) faq.push({ q: `How much does the ${t.name} ${g.name} plan cost?`, a: `The ${t.name} ${g.name} plan costs ${gTxt(g, true)}${planCredits(g.name)}. Checked ${checked} on the official pricing page.` });
-faq.push({ q: `Does ${t.name} have a free plan?`, a: fe ? `Yes. The ${t.name} ${fe.plan_name} plan (${fe.price_text}): ${fe.allowance.replace(/\.$/, '')}.${fe.commercial.v === 'no' || fe.commercial.v === 'paid' ? ' Commercial use: ' + FLAG_LABEL.commercial[fe.commercial.v].toLowerCase() + '.' : ''}${fe.watermark.v === 'yes' || fe.watermark.v === 'paid' ? ' Free output is watermarked or watermark removal is paid.' : ''} Checked ${fe.checked_at} on the official page${fe.page ? '; full limits on our ' + t.name + ' free plan page' : ''}.` : free ? `Yes. ${t.plans.find((p) => p.price === 0)?.evidence}.` : (!t.plans.length && freeTierG) ? `Yes, a free tier: ${freeTierG.text.replace(/^Free tier:\s*/i, '')} Checked ${freeTierG.checked_at}.` : t.plans.length ? `We did not see a free plan on the pricing page on ${checked}.` : (noPublic ? `Not confirmed: ${t.name} does not publish plan details on its pricing page.` : `Not confirmed — the pricing page could not be read.`) });
+faq.push({ q: `Does ${t.name} have a free plan?`, a: fe ? `Yes. The ${t.name} ${fe.plan_name} plan (${fe.price_text}): ${fe.allowance.replace(/\.$/, '')}.${fe.commercial.v === 'no' || fe.commercial.v === 'paid' ? ' Commercial use: ' + FLAG_LABEL.commercial[fe.commercial.v].toLowerCase() + '.' : ''}${fe.watermark.v === 'yes' || fe.watermark.v === 'paid' ? ' Free output is watermarked or watermark removal is paid.' : ''} Checked ${fe.checked_at} on the official page.` : free ? `Yes. ${t.plans.find((p) => p.price === 0)?.evidence}.` : (!t.plans.length && freeTierG) ? `Yes, a free tier: ${freeTierG.text.replace(/^Free tier:\s*/i, '')} Checked ${freeTierG.checked_at}.` : t.plans.length ? `We did not see a free plan on the pricing page on ${checked}.` : (noPublic ? `Not confirmed: ${t.name} does not publish plan details on its pricing page.` : `Not confirmed — the pricing page could not be read.`) });
 const roll = t.gotchas.find((g) => /roll|expire|reset|carry/i.test(g.text));
 if (roll) faq.push({ q: `Do ${t.name} credits roll over?`, a: roll.text });
 // ---- extra FAQ entries, all derived from stored facts ----
@@ -115,7 +115,7 @@ const offers = pubPlans.filter((p) => p.price !== null).map((p) => priceOffer({ 
 if (offers.length) jsonld.push(pricedService({ name: t.name, description: serviceDesc, pagePath: toolUrl(t), category: SUB[t.subtype], serviceType: `${SUB[t.subtype]} (${cat.name})`, provider: { name: t.name, url: t.website }, vendorUrl: t.website, dateModified: checked, offers }));
 const hubLinks: { href: string; name: string }[] = [];
 if (t.category === 'video') {
-  if (t.subtype === 'generator') hubLinks.push({ href: '/ai-video/cheapest/', name: 'Cheapest AI video generator' }, { href: '/ai-video/cheapest-api/', name: 'Cheapest AI video API' }, { href: '/ai-video/cost-per-second/', name: 'AI video cost per second' });
+  if (t.subtype === 'generator') hubLinks.push({ href: '/ai-video/cheapest/', name: 'Cheapest AI video generator' }, { href: '/ai-video/cheapest-api/', name: 'Cheapest AI video API' });
   else if (t.subtype === 'avatar') hubLinks.push({ href: '/ai-video/cheapest-avatar/', name: 'Cheapest AI avatar video tool' }, { href: '/ai-video/free-avatar-video/', name: 'Free AI avatar video generators' }, { href: '/ai-video/cheapest/', name: 'Cheapest AI video generator' });
   else hubLinks.push({ href: '/ai-video/cheapest-editor/', name: 'Cheapest AI video editor' }, { href: '/ai-video/cheapest/', name: 'Cheapest AI video generator' });
   hubLinks.push({ href: '/calculators/video-cost/', name: 'AI video cost calculator' });
@@ -130,11 +130,11 @@ if (t.category === 'video') {
 } else if (t.category === 'voice') {
   hubLinks.push({ href: '/ai-voice/cheapest/', name: 'Cheapest AI voice generator' }, { href: '/ai-voice/cost-per-minute/', name: 'AI voice cost per minute' }, { href: '/ai-voice/api-price-per-1k-characters/', name: 'Text-to-speech API price per 1,000 characters' }, { href: '/calculators/voice-cost/', name: 'AI voice cost calculator' });
 } else {
-  hubLinks.push({ href: '/ai-image/cheapest/', name: 'Cheapest AI image generator' }, { href: '/ai-image/cheapest-api/', name: 'Cheapest AI image API' }, { href: '/ai-image/cost-per-image/', name: 'AI image cost per image' }, { href: '/calculators/image-cost/', name: 'AI image cost calculator' });
+  hubLinks.push({ href: '/ai-image/cheapest/', name: 'Cheapest AI image generator' }, { href: '/ai-image/cheapest-api/', name: 'Cheapest AI image API' }, { href: '/calculators/image-cost/', name: 'AI image cost calculator' });
 }
 hubLinks.push({ href: '/llm/cheapest-api/', name: 'Cheapest LLM API per 1M tokens' });
 hubLinks.push({ href: t.category === 'video' ? '/ai-video/free/' : t.category === 'voice' ? '/ai-voice/free/' : '/ai-image/free/', name: t.category === 'voice' ? 'Free text to speech and AI voice generators' : t.category === 'video' ? 'Free AI video generators' : 'Free AI image generators' }, { href: '/deals/', name: 'AI tool deals and promo deadlines' });
-if (fe?.page) hubLinks.unshift({ href: freePageUrl(fe), name: t.name + ' free plan limits' });
+if (fe?.page) hubLinks.unshift({ href: freeDetailUrl(fe), name: t.name + ' free plan limits' });
 ---
 <Base title={title} description={desc} jsonld={jsonld} crumbs={[{ name: cat.name, href: `/${cat.slug}/` }, { name: `${t.name} pricing`, href: toolUrl(t) }]} ogSlug={t.id} dateModified={checked} noindex={t.status === 'missing'} alertTool={{ id: t.id, name: t.short || t.name }}>
   <h1>{t.name} Pricing & Cost: How Much Does It Cost in {my}?</h1>
@@ -168,10 +168,22 @@ if (fe?.page) hubLinks.unshift({ href: freePageUrl(fe), name: t.name + ' free pl
     </table></div>
   </>}
 
-  {fe && <>
-    <h2>{t.name} free plan</h2>
-    <p>{fe.plan_name} ({fe.price_text}): {fe.allowance} <span class="mut">Watermark: {FLAG_LABEL.watermark[fe.watermark.v].toLowerCase()}. Commercial use: {FLAG_LABEL.commercial[fe.commercial.v].toLowerCase()}. Card: {FLAG_LABEL.card[fe.card.v].toLowerCase()}. Checked {fe.checked_at}, <a href={fe.source_url} rel="nofollow noopener" target="_blank">official page</a>.</span> {fe.page && <a href={freePageUrl(fe)}>{t.name} free plan limits →</a>}</p>
-  </>}
+  {fe && <section id="free-plan">
+    <h2>{t.name} free plan: limits, watermark and commercial use</h2>
+    <div class="scroll"><table>
+      <tbody>
+        <tr><th scope="row">Plan</th><td>{fe.plan_name}{fe.price_text ? ' · ' + fe.price_text : ''}</td></tr>
+        <tr><th scope="row">What you get</th><td>{fe.allowance}</td></tr>
+        {fe.watermark.v !== 'n/s' && <tr><th scope="row">Watermark</th><td>{FLAG_LABEL.watermark[fe.watermark.v]}{fe.watermark.t && <span class="sub">{fe.watermark.t}</span>}</td></tr>}
+        {fe.commercial.v !== 'n/s' && <tr><th scope="row">Commercial use</th><td>{FLAG_LABEL.commercial[fe.commercial.v]}{fe.commercial.t && <span class="sub">{fe.commercial.t}</span>}</td></tr>}
+        {fe.card.v !== 'n/s' && <tr><th scope="row">Credit card</th><td>{FLAG_LABEL.card[fe.card.v]}{fe.card.t && <span class="sub">{fe.card.t}</span>}</td></tr>}
+        {fe.other.map((o) => <tr><th scope="row">Also stated</th><td>{o}</td></tr>)}
+        {fe.quote && <tr><th scope="row">Official wording</th><td class="mut">“{fe.quote}”</td></tr>}
+      </tbody>
+    </table></div>
+    {(() => { const ns = ([['watermark', 'watermark'], ['commercial', 'commercial use'], ['card', 'credit card requirement']] as const).filter(([k]) => fe[k].v === 'n/s').map(([, l]) => l); return ns.length ? <p class="mut">The official page does not state the {ns.length > 1 ? ns.slice(0, -1).join(', ') + ' or ' + ns[ns.length - 1] : ns[0]} for the free plan, so we do not claim either way.</p> : null; })()}
+    <p class="mut">Checked {fe.checked_at}, <a href={fe.source_url} rel="nofollow noopener" target="_blank">official page</a>{fe.extra_sources.map((x) => <>, <a href={x.url} rel="nofollow noopener" target="_blank">{x.label}</a> (checked {x.checked_at})</>)}.</p>
+  </section>}
 
   <h2>Hidden gotchas</h2>
   {t.gotchas.length ? <ul>{t.gotchas.map((g) => <li>{g.text} <a class="mut" href={g.source_url} rel="nofollow noopener" target="_blank">source</a></li>)}</ul> : <p class="mut">No limits confirmed from official pages yet.</p>}

@@ -5,15 +5,20 @@ import CostTable from '../../components/CostTable.astro';
 import Faq from '../../components/Faq.astro';
 import { groupPhrase, ALT_IDS, toolById, toolUrl, altUrl, altThin, altRanking, vsHref, costs, money, UNIT_LABEL, UNIT_WORD, CAT, SUB, STATUS_LABEL, shortName, lastChecked, type Tool, type AltEntry } from '../../lib/data';
 import { ucForCat, ucUrl } from '../../lib/usecases';
-import { freeOfTool, freePageUrl } from '../../lib/free';
+import { freeOfTool, freeDetailUrl } from '../../lib/free';
 import { monthYear, fit, faqLd } from '../../lib/seo';
+import { altKept } from '../../lib/seoKeep';
+import { planSentence, unitSentence, apiSentence, freeSentence, gotchaSentence } from '../../lib/compareText';
+import { minPlanPrice } from '../../lib/data';
 export function getStaticPaths() {
   return ALT_IDS.map((id) => toolById(id)).filter((t): t is Tool => !!t).map((t) => ({
     params: { cat: CAT[t.category].slug, tool: t.id },
     props: { t, thin: altThin(t) },
   }));
 }
-const { t, thin } = Astro.props as { t: Tool; thin: boolean };
+const { t, thin: thinData } = Astro.props as { t: Tool; thin: boolean };
+const kept = altKept(t.id);
+const thin = thinData || !kept;
 const cat = CAT[t.category];
 const { unit, self, list } = altRanking(t);
 const group = SUB[t.subtype] || cat.name;
@@ -55,13 +60,23 @@ const faq = [
   ...(list[0] && vsHref(t, list[0].t) ? [{ q: 'Is ' + t.name + ' cheaper than ' + list[0].t.name + '?', a: self.best && list[0].best ? (self.best.value <= list[0].best.value ? 'Yes on the lowest verified rate: ' : 'No on the lowest verified rate: ') + t.name + ' ' + fmtRow(self) + ' vs ' + list[0].t.name + ' ' + fmtRow(list[0]) + '. See the full comparison page for plans and limits.' : 'They do not publish the same unit; see the full comparison page for plans and limits.' }] : []),
   { q: 'How is this list ranked?', a: (unit ? 'By each tool’s lowest verified cost per ' + uw + ' (public, non-promotional USD rows), then by lowest paid monthly plan for tools without a unit cost.' : 'By lowest paid monthly plan.') + ' It is a price ranking, not a quality score, and affiliate links never change the order.' },
 ];
+const detailAlts = kept ? list.filter((e) => e.t.id !== t.id).slice(0, 4) : [];
+const diffLine = (e: AltEntry) => {
+  const bits: string[] = [];
+  const mp = e.minPlan, mt = minPlanPrice(t);
+  if (mp !== null && mt !== null) bits.push(mp < mt ? `its cheapest paid plan is lower (${money(mp)}/mo vs ${money(mt)}/mo)` : mp > mt ? `its cheapest paid plan is higher (${money(mp)}/mo vs ${money(mt)}/mo)` : `its cheapest paid plan costs the same (${money(mp)}/mo)`);
+  if (e.best && self.best && e.best.unit === self.best.unit) bits.push(`lowest verified cost ${fmtRow(e)} vs ${fmtRow(self)} for ${t.name} (${pct(e) ?? 'same'})`);
+  else if (!e.best) bits.push('no verified unit cost on the same basis');
+  bits.push(hasFreePlan(e.t) ? 'has a free plan' : 'no free plan seen');
+  return bits.join('; ') + '.';
+};
 const itemList = { '@context': 'https://schema.org', '@type': 'ItemList', name: t.name + ' alternatives', itemListOrder: 'https://schema.org/ItemListOrderAscending', numberOfItems: list.length, itemListElement: list.map((x, i) => ({ '@type': 'ListItem', position: i + 1, name: x.t.name, url: new URL(toolUrl(x.t), Astro.site).href })) };
 ---
 <Base title={title} description={'Cheaper ' + t.name + ' alternatives ranked by verified cost' + (unit ? ' per ' + uw : '') + ' and plan price: ' + list.slice(0, 3).map((e) => e.t.name).join(', ') + ' and more. Official prices, checked ' + checked + '.'} crumbs={[{ name: cat.name, href: '/' + cat.slug + '/' }, { name: t.name + ' pricing', href: toolUrl(t) }, { name: 'Alternatives', href: altUrl(t) }]} ogSlug={t.id + '-alternatives'} dateModified={checked} noindex={thin} jsonld={[itemList, faqLd(faq)]}>
   <h1>{t.name} alternatives: cheaper options by real cost</h1>
   <p class="answer"><strong>Quick answer:</strong> {answer} <span class="mut">Official pricing pages, checked up to {checked}.</span></p>
   <p class="lead">We compare {t.name} with {list.length} other {groupPhrase(group)} that publish plans or unit costs we could verify. This is a price ranking from vendor pages, not a quality ranking, and we do not invent feature scores.</p>
-  {thin && <p class="mut">This page is marked noindex until we have at least three alternatives with verified data.</p>}
+  {thinData && <p class="mut">This page is marked noindex until we have at least three alternatives with verified data.</p>}
   <h2>{t.name} alternatives ranked by {unit ? 'cost per ' + uw : 'plan price'}</h2>
   <div class="scroll"><table class="sortable">
     <thead><tr><th scope="col">#</th><th scope="col" data-sort>Tool</th>{unit && <th scope="col" data-sort class="num">Lowest verified cost {UNIT_LABEL[unit]}</th>}{unit && self.best && <th scope="col">vs {t.name}</th>}<th scope="col" data-sort class="num">Lowest paid plan</th><th scope="col">Free plan</th><th scope="col">Data</th><th scope="col">Compare</th></tr></thead>
@@ -83,10 +98,21 @@ const itemList = { '@context': 'https://schema.org', '@type': 'ItemList', name: 
   </table></div>
   <p class="mut">Lowest verified cost = the cheapest public, non-promotional USD row for that tool; models, resolutions and plan rules differ, so check the label. Rows marked ~ rely on a conversion the vendor states itself. "Lowest paid plan" is the cheapest priced plan per month (annual-billing prices are per month).</p>
   {rows.length > 0 && [...new Set(rows.map((c) => c.unit))].map((u) => <><h2>All alternative rows: cost {UNIT_LABEL[u]}</h2><CostTable rows={rows.filter((c) => c.unit === u)} unit={u} /></>)}
+  {!kept && <p class="card"><strong>Looking for alternatives?</strong> This list is not in our index. The <a href={toolUrl(t)}>{t.name} pricing page</a> has its plans and cost per unit, and the <a href="/compare/">side-by-side comparison tool</a> lets you compare {t.name} with any tools we track.</p>}
+  {kept && <section class="compare-notes">
+    <h2>{t.name} and its alternatives: what differs</h2>
+    <h3>{t.name}</h3>
+    {[planSentence(t), unitSentence(t), apiSentence(t), freeSentence(t), gotchaSentence(t)].filter(Boolean).map((p) => <p>{p}</p>)}
+    {detailAlts.map((e) => <><h3>{e.t.name}</h3>
+      <p>Compared with {t.name}, {diffLine(e)}</p>
+      {[planSentence(e.t), apiSentence(e.t), freeSentence(e.t), gotchaSentence(e.t, 1)].filter(Boolean).map((p) => <p>{p}</p>)}
+    </>)}
+    <p class="mut">Built only from the official pricing pages listed on each tool page. Prices, credits and limits change; confirm at checkout. <a href="/compare/">Compare these tools side by side</a>.</p>
+  </section>}
   <h2>More on {t.name} and its alternatives</h2>
   <ul class="related-links">
     <li><a href={toolUrl(t)}>Full {t.name} pricing</a></li>
-    {fe?.page && <li><a href={freePageUrl(fe)}>{t.name} free plan limits</a></li>}
+    {fe?.page && <li><a href={freeDetailUrl(fe)}>{t.name} free plan limits</a></li>}
     {vsLinks.map((x) => <li><a href={x.href!}>{t.name} vs {x.e.t.name} pricing</a></li>)}
     {top.map((e) => <li><a href={toolUrl(e.t)}>{e.t.name} pricing</a></li>)}
     {ucs.map((u) => <li><a href={ucUrl(u)}>{u.h1}</a></li>)}

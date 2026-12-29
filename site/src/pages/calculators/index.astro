@@ -18,7 +18,7 @@ const icon: Record<string, string> = { video_second: 'video', audio_minute: 'voi
   <p class="lead">Pick the job you actually have, not the plan a vendor wants to sell you. Each calculator uses only rates copied from official pricing pages, shows the check date, and leaves out promos and figures we marked “under review”.</p>
   <h2 style="margin-top:36px">Start from a job</h2>
   <div class="grid">
-    {TASKS.map((t) => <a class="card" href={`/calculators/${t.slug}/`}><span class="eyebrow">{t.kicker}</span><strong style="display:block;margin:6px 0">{t.h1.replace(/\?$/, '')}</strong><span class="mut">Adjustable sliders, cheapest option highlighted</span></a>)}
+    {TASKS.filter((t) => t.slug !== '30-shorts-per-month').map((t) => <a class="card" href={`/calculators/${t.slug}/`}><span class="eyebrow">{t.kicker}</span><strong style="display:block;margin:6px 0">{t.h1.replace(/\?$/, '')}</strong><span class="mut">Adjustable sliders, cheapest option highlighted</span></a>)}
   </div>
   <h2>General calculators</h2>
   <div class="grid">

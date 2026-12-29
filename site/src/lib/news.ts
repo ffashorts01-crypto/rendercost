@@ -79,7 +79,7 @@ const BUILDERS: Record<string, { slug: string; build: Builder }> = {
           { q: 'When does the FLUX 3.1 Fast 50% discount end?', a: `The official pricing page we checked on ${fast.checked_at} says the discount runs until ${d}.` },
           { q: 'What does FLUX 3.1 Fast cost per image after the offer?', a: `${money(fast.money!)} per 1K image at list price, according to the same page.` },
         ],
-        also: [{ href: toolUrl(t), name: 'FLUX pricing' }, { href: '/ai-image/cost-per-image/', name: 'AI image cost per image' }, { href: '/calculators/100-product-images/', name: 'Cost of 100 AI product images' }],
+        also: [{ href: toolUrl(t), name: 'FLUX pricing' }, { href: '/ai-image/cheapest/', name: 'AI image cost per image' }, { href: '/calculators/100-product-images/', name: 'Cost of 100 AI product images' }],
       };
     },
   },

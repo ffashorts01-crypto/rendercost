@@ -1,1 +1,33 @@
 # Path redirects only. www → apex is handled by functions/_middleware.js (Pages cannot match on hostname here).
+# SEO recovery (Dec 2026): duplicate rankings/calculators, free-plan pages and merged Higgsfield news. Keep in sync with data/seo_keep.json + site/src/lib/seoKeep.ts (check_site.py verifies).
+/ai-video/cost-per-second/ /ai-video/cheapest/ 301
+/ai-video/api-price-per-second/ /ai-video/cheapest-api/ 301
+/ai-image/cost-per-image/ /ai-image/cheapest/ 301
+/ai-video/generators/ /ai-video/ 301
+/calculators/30-shorts-per-month/ /calculators/10-minutes-of-ai-video/ 301
+/ai-video/runway/free-plan/ /ai-video/runway/pricing/#free-plan 301
+/ai-video/pika/free-plan/ /ai-video/pika/pricing/#free-plan 301
+/ai-video/higgsfield/free-plan/ /ai-video/higgsfield/pricing/#free-plan 301
+/ai-video/google-flow/free-plan/ /ai-video/google-flow/pricing/#free-plan 301
+/ai-video/krea/free-plan/ /ai-video/krea/pricing/#free-plan 301
+/ai-video/vidu/free-plan/ /ai-video/vidu/pricing/#free-plan 301
+/ai-video/ltx-studio/free-plan/ /ai-video/ltx-studio/pricing/#free-plan 301
+/ai-video/heygen/free-plan/ /ai-video/heygen/pricing/#free-plan 301
+/ai-video/synthesia/free-plan/ /ai-video/synthesia/pricing/#free-plan 301
+/ai-video/colossyan/free-plan/ /ai-video/colossyan/pricing/#free-plan 301
+/ai-video/captions/free-plan/ /ai-video/captions/pricing/#free-plan 301
+/ai-video/fliki/free-plan/ /ai-video/fliki/pricing/#free-plan 301
+/ai-video/opusclip/free-plan/ /ai-video/opusclip/pricing/#free-plan 301
+/ai-voice/elevenlabs/free-plan/ /ai-voice/elevenlabs/pricing/#free-plan 301
+/ai-voice/murf/free-plan/ /ai-voice/murf/pricing/#free-plan 301
+/ai-voice/speechify/free-plan/ /ai-voice/speechify/pricing/#free-plan 301
+/ai-voice/cartesia/free-plan/ /ai-voice/cartesia/pricing/#free-plan 301
+/ai-voice/google-tts/free-plan/ /ai-voice/google-tts/pricing/#free-plan 301
+/ai-voice/amazon-polly/free-plan/ /ai-voice/amazon-polly/pricing/#free-plan 301
+/ai-image/leonardo/free-plan/ /ai-image/leonardo/pricing/#free-plan 301
+/ai-image/recraft/free-plan/ /ai-image/recraft/pricing/#free-plan 301
+/news/higgsfield-raises-ultra-9000-annual-price-december-2026/ /news/higgsfield-ultra-9000-annual-price-history-december-2026/ 301
+/news/higgsfield-cuts-ultra-9000-annual-price-december-2026/ /news/higgsfield-ultra-9000-annual-price-history-december-2026/ 301
+/news/higgsfield-ultra-9000-annual-back-to-119-december-2026/ /news/higgsfield-ultra-9000-annual-price-history-december-2026/ 301
+/news/higgsfield-ultra-9000-annual-back-to-115-december-2026/ /news/higgsfield-ultra-9000-annual-price-history-december-2026/ 301
+/news/higgsfield-ultra-9000-annual-up-to-119-again-late-december-2026/ /news/higgsfield-ultra-9000-annual-price-history-december-2026/ 301

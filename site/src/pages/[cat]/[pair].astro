@@ -4,12 +4,16 @@ import Base from '../../layouts/Base.astro';
 import CostTable from '../../components/CostTable.astro';
 import Faq from '../../components/Faq.astro';
 import { monthYear, fit } from '../../lib/seo';
-import { shortName, VS_PAIRS, vsSlug, toolById, CAT, costsFor, headline, money, minPlanPrice, hasFree, toolUrl, altUrl, hasAltPage, STATUS_LABEL, UNIT_LABEL, CHECKED, vsThin, type Tool } from '../../lib/data';
+import { vsKept } from '../../lib/seoKeep';
+import { planSentence, unitSentence, apiSentence, freeSentence, gotchaSentence, fitSentences } from '../../lib/compareText';
+import { shortName, VS_PAIRS, vsSlug, toolById, CAT, costsFor, headline, money, minPlanPrice, hasFree, toolUrl, altUrl, hasAltPage, STATUS_LABEL, UNIT_LABEL, CHECKED, vsThin, lastChecked, type Tool } from '../../lib/data';
 export function getStaticPaths() {
   return VS_PAIRS.map(([a, b]) => { const [x, y] = [a, b].sort(); const tx = toolById(x); return { params: { cat: CAT[tx.category].slug, pair: vsSlug(a, b) }, props: { x, y } }; });
 }
 const { x, y } = Astro.props as { x: string; y: string };
-const A = toolById(x)!, B = toolById(y)!; const cat = CAT[A.category]; const thin = vsThin(A, B);
+const A = toolById(x)!, B = toolById(y)!; const cat = CAT[A.category]; const kept = vsKept(vsSlug(x, y)); const thin = vsThin(A, B) || !kept;
+const cmp = kept ? [A, B].map((t) => [planSentence(t), unitSentence(t), apiSentence(t), freeSentence(t), gotchaSentence(t)].filter(Boolean)) : [];
+const fits = kept ? fitSentences(A, B) : [];
 const hA = headline(A.id), hB = headline(B.id);
 const pairChecked = [A, B].map((t) => t.sources[0]?.checked_at || CHECKED).sort().pop() || CHECKED; const pairMy = monthYear(pairChecked);
 const rows = [...costsFor(A.id), ...costsFor(B.id)];
@@ -43,6 +47,13 @@ const faq = [
       <tr><td>Alternatives</td>{R.map((r) => <td>{hasAltPage(r.t) ? <a href={altUrl(r.t)}>{r.t.name} alternatives</a> : '—'}</td>)}</tr>
     </tbody>
   </table></div>
+  {!kept && <p class="card"><strong>Compare other tools:</strong> this pairing is not in our index. Use the <a href="/compare/">side-by-side comparison tool</a> to compare {A.name}, {B.name} and other tools on plans and cost per unit, or see the <a href={`/${cat.slug}/`}>{cat.name} pricing hub</a>.</p>}
+  {kept && <section class="compare-notes">
+    <h2>{A.name} vs {B.name}: plans, units and limits</h2>
+    {[A, B].map((t, i) => <><h3>{t.name}</h3>{cmp[i].map((p) => <p>{p}</p>)}</>)}
+    {fits.length > 0 && <><h3>Which one costs less for your use</h3><ul>{fits.map((f) => <li>{f}</li>)}</ul></>}
+    <p class="mut">Everything above is taken from the official pricing pages linked on each tool page ({A.name} checked {lastChecked(A)}, {B.name} checked {lastChecked(B)}). Plans, models and limits change; confirm at checkout. <a href="/compare/">Compare more tools side by side</a>.</p>
+  </section>}
   {rows.length > 0 && <><h2>All calculated rows</h2>{['video_second','video_minute','audio_minute','per_1k_chars','image','song','music_minute','audio_hour','seat_month','model_3d'].map((u) => { const rr = rows.filter((r) => r.unit === u); return rr.length ? <CostTable rows={rr} unit={u} /> : null; })}</>}
   <Faq items={faq} />
 </Base>

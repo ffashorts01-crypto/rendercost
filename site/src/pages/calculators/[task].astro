@@ -25,7 +25,7 @@ const ld = [
   { '@context': 'https://schema.org', '@type': 'WebPage', name: t.h1, description: t.desc, dateModified: CHECKED, inLanguage: 'en', about: { '@type': 'Thing', name: t.kicker } },
 ];
 ---
-<Base title={t.title} description={t.desc} crumbs={[{ name: 'Calculators', href: '/calculators/' }, { name: t.h1.replace(/^What (do|does) /, '').replace(/\?$/, ''), href: `/calculators/${t.slug}/` }]} ogSlug="calculator" dateModified={CHECKED} noindex={rows.length < 3} jsonld={ld}>
+<Base title={t.title} description={t.desc} crumbs={[{ name: 'Calculators', href: '/calculators/' }, { name: t.h1.replace(/^What (do|does) /, '').replace(/\?$/, ''), href: `/calculators/${t.slug}/` }]} ogSlug="calculator" dateModified={CHECKED} noindex={rows.length < 3 || t.slug === '30-shorts-per-month'} jsonld={ld}>
   <span class="eyebrow" style="margin-top:24px">{t.kicker}</span>
   <h1 style="margin-top:8px">{t.h1}</h1>
   <p class="lead">{t.lead}</p>

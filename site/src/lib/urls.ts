@@ -7,6 +7,7 @@ import { articles, articleUrl } from './articles';
 import { newsItems, newsItemUrl, newsUpdated } from './newsroom';
 import { llmProviders, llmAllModels, providerUrl, modelUrl, providerThin, LLM_VS, llmVsSlug, llmVsThin, modelById, LLM_CHECKED } from './llm';
 import { freePages, freePageUrl } from './free';
+import { vsKept, altKept, isRedirected, HIGGS_MERGED_NEWS } from './seoKeep';
 import { USE_CASES, ucUrl, ucThin, ucChecked } from './usecases';
 import { tools, toolUrl, altUrl, VS_PAIRS, vsSlug, toolById, CAT, events, eventUrl, CHECKED, vsThin, altThin, ALT_IDS, rowsForUnit, NEW_CATS, catChecked, type Tool } from './data';
 
@@ -24,12 +25,9 @@ export function allUrls(): UrlRow[] {
     { path: '/changes/', lastmod: CHECKED, indexable: true, group: 'pages' },
     { path: '/shutdowns/', lastmod: CHECKED, indexable: true, group: 'events' },
     { path: '/ai-video/', lastmod: CHECKED, indexable: true, group: 'pages' },
-    { path: '/ai-video/generators/', lastmod: CHECKED, indexable: true, group: 'pages' },
     { path: '/ai-video/avatars/', lastmod: CHECKED, indexable: true, group: 'pages' },
     { path: '/ai-video/editors/', lastmod: CHECKED, indexable: true, group: 'pages' },
-    { path: '/ai-video/cost-per-second/', lastmod: CHECKED, indexable: true, group: 'pages' },
     { path: '/ai-video/cheapest/', lastmod: CHECKED, indexable: true, group: 'pages' },
-    { path: '/ai-video/api-price-per-second/', lastmod: CHECKED, indexable: true, group: 'pages' },
     { path: '/ai-video/cheapest-api/', lastmod: CHECKED, indexable: rowsForUnit('video_second').filter((c) => c.method.startsWith('api')).length >= 2, group: 'pages' },
     { path: '/ai-video/free/', lastmod: CHECKED, indexable: true, group: 'pages' },
     { path: '/ai-video/cheapest-avatar/', lastmod: CHECKED, indexable: rowsForUnit('video_minute', (t) => t.subtype === 'avatar').length >= 2, group: 'pages' },
@@ -39,7 +37,6 @@ export function allUrls(): UrlRow[] {
     { path: '/ai-voice/cheapest/', lastmod: CHECKED, indexable: true, group: 'pages' },
     { path: '/ai-voice/free/', lastmod: CHECKED, indexable: true, group: 'pages' },
     { path: '/ai-image/', lastmod: CHECKED, indexable: true, group: 'pages' },
-    { path: '/ai-image/cost-per-image/', lastmod: CHECKED, indexable: true, group: 'pages' },
     { path: '/ai-image/cheapest/', lastmod: CHECKED, indexable: true, group: 'pages' },
     { path: '/ai-image/cheapest-api/', lastmod: CHECKED, indexable: true, group: 'pages' },
     { path: '/calculators/video-cost/', lastmod: CHECKED, indexable: true, group: 'pages' },
@@ -56,7 +53,7 @@ export function allUrls(): UrlRow[] {
     { path: '/llm/free/', lastmod: CHECKED, indexable: true, group: 'pages' },
     { path: '/deals/', lastmod: CHECKED, indexable: true, group: 'pages' },
   ];
-  for (const e of freePages) rows.push({ path: freePageUrl(e), lastmod: e.checked_at, indexable: true, group: 'tools' });
+  // free-plan pages are 301-redirected to the tool pricing page (#free-plan), so they are not listed
   for (const c of NEW_CATS) {
     rows.push({ path: `/${CAT[c].slug}/`, lastmod: catChecked(c), indexable: true, group: 'pages' });
     rows.push({ path: `/${CAT[c].slug}/cheapest/`, lastmod: catChecked(c), indexable: rowsForUnit(CAT[c].unit, (t) => t.categories.includes(c)).length >= 2, group: 'pages' });
@@ -66,11 +63,11 @@ export function allUrls(): UrlRow[] {
   }
   for (const id of ALT_IDS) {
     const t = toolById(id); if (!t) continue;
-    rows.push({ path: altUrl(t), lastmod: CHECKED, indexable: !altThin(t), group: 'comparisons' });
+    rows.push({ path: altUrl(t), lastmod: CHECKED, indexable: !altThin(t) && altKept(t.id), group: 'comparisons' });
   }
   for (const [a, b] of VS_PAIRS) {
     const A = toolById(a), B = toolById(b); if (!A || !B) continue;
-    rows.push({ path: `/${CAT[A.category].slug}/${vsSlug(a, b)}/`, lastmod: CHECKED, indexable: !vsThin(A, B), group: 'comparisons' });
+    rows.push({ path: `/${CAT[A.category].slug}/${vsSlug(a, b)}/`, lastmod: CHECKED, indexable: !vsThin(A, B) && vsKept(vsSlug(a, b)), group: 'comparisons' });
   }
   rows.push({ path: '/llm/', lastmod: LLM_CHECKED, indexable: true, group: 'pages' });
   rows.push({ path: '/llm/cheapest-api/', lastmod: LLM_CHECKED, indexable: true, group: 'pages' });
@@ -87,11 +84,13 @@ export function allUrls(): UrlRow[] {
   rows.push({ path: '/articles/', lastmod: articles[0]?.date_modified || CHECKED, indexable: articles.length > 0, group: 'news' });
   for (const a of articles) rows.push({ path: articleUrl(a), lastmod: a.date_modified, indexable: true, group: 'news' });
   rows.push({ path: '/news/', lastmod: newsUpdated() || CHECKED, indexable: newsItems.length > 0, group: 'news' });
-  for (const n of newsItems) rows.push({ path: newsItemUrl(n), lastmod: n.checked_at, indexable: true, group: 'news' });
+  for (const n of newsItems) { if (HIGGS_MERGED_NEWS.includes(n.slug)) continue; rows.push({ path: newsItemUrl(n), lastmod: n.checked_at, indexable: true, group: 'news' }); }
   for (const p of newsPosts) rows.push({ path: newsUrl(p), lastmod: p.dateModified, indexable: true, group: 'news' });
   for (const w of weeks) rows.push({ path: weekUrl(w.key), lastmod: CHECKED, indexable: !w.thin, group: 'news' });
   for (const e of events) {
     rows.push({ path: eventUrl(e), lastmod: e.date_modified, indexable: true, group: 'events' });
   }
-  return rows;
+  const seen = new Set<string>();
+  return rows.filter((r) => !isRedirected(r.path) && !seen.has(r.path) && seen.add(r.path));
 }
+

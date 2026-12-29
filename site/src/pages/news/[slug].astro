@@ -1,18 +1,19 @@
 ---
 import Base from '../../layouts/Base.astro';
 import Icon from '../../components/Icon.astro';
-import { newsItems, newsItemUrl, CATEGORY_LABEL, altBlocks, pricingLinks, compareLinks, type NewsItem } from '../../lib/newsroom';
+import { HIGGS_MERGED_NEWS } from '../../lib/seoKeep';
+import { newsItems, newsItemUrl, newsSelfUrl, CATEGORY_LABEL, altBlocks, pricingLinks, compareLinks, type NewsItem } from '../../lib/newsroom';
 export function getStaticPaths() { return newsItems.map((p) => ({ params: { slug: p.slug }, props: { p } })); }
 const { p } = Astro.props as { p: NewsItem };
 const pricing = pricingLinks(p); const alts = altBlocks(p);
 const shown = new Set([...pricing, ...p.related].map((l) => l.href));
 const compare = compareLinks(p).filter((l) => !shown.has(l.href));
-const url = new URL(newsItemUrl(p), Astro.site).href;
+const url = new URL(newsSelfUrl(p), Astro.site).href;
 const ld = [{ '@context': 'https://schema.org', '@type': 'NewsArticle', headline: p.headline, description: p.summary, datePublished: p.date, dateModified: p.checked_at, inLanguage: 'en', articleSection: CATEGORY_LABEL[p.category],
   mainEntityOfPage: url, author: { '@type': 'Organization', name: 'RenderCost' }, publisher: { '@type': 'Organization', name: 'RenderCost' }, citation: p.sources.map((s) => s.url) }];
 const hasChanges = p.changes.length > 0;
 ---
-<Base title={p.headline} description={p.summary.length > 300 ? p.summary.slice(0, 297) + '...' : p.summary} crumbs={[{ name: 'News', href: '/news/' }, { name: p.headline, href: newsItemUrl(p) }]} ogSlug={`news-${p.slug}`} ogType="article" datePublished={p.date} dateModified={p.checked_at} jsonld={ld}>
+<Base noindex={HIGGS_MERGED_NEWS.includes(p.slug)} title={p.headline} description={p.summary.length > 300 ? p.summary.slice(0, 297) + '...' : p.summary} crumbs={[{ name: 'News', href: '/news/' }, { name: p.headline, href: newsSelfUrl(p) }]} ogSlug={`news-${p.slug}`} ogType="article" datePublished={p.date} dateModified={p.checked_at} jsonld={ld}>
   <h1>{p.headline}</h1>
   <div class="chips"><span class="chip"><Icon name="cal" size={12} />Published {p.date}</span><span class="chip">Checked {p.checked_at}</span><span class="badge">{CATEGORY_LABEL[p.category]}</span>{pricing.slice(0, 3).map((l) => <a class="chip" href={l.href}>{l.name}</a>)}</div>
   <p class="lead">{p.summary}</p>

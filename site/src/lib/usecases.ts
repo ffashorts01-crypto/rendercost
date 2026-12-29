@@ -64,7 +64,7 @@ export const USE_CASES: UseCase[] = [
     intro: 'Thirty images a month is a small volume, so for subscriptions the plan price, not the per-image rate, usually sets the bill. Pay-as-you-go APIs have no minimum, which changes the ranking compared with a simple cost-per-image list.',
     assumptions: ['30 generated images per month; extra attempts count as extra images.', 'Every verified per-image row (plans and APIs) is included; resolution and quality tiers differ, see the row label.', 'Subscription rows are billed at least the plan price.'],
     excludes: ['Text-in-image quality and editing features', 'Free tiers and promotional prices (not ranked)', 'Taxes'],
-    related: [{ href: '/ai-image/cost-per-image/', name: 'AI image cost per image' }, { href: '/calculators/100-product-images/', name: 'Cost of 100 product images' }, { href: '/ai-image/free/', name: 'Free AI image generators' }],
+    related: [{ href: '/ai-image/cheapest/', name: 'Cheapest AI image generator' }, { href: '/calculators/100-product-images/', name: 'Cost of 100 product images' }, { href: '/ai-image/free/', name: 'Free AI image generators' }],
     faqExtra: [],
   },
   {
@@ -75,7 +75,7 @@ export const USE_CASES: UseCase[] = [
     intro: 'An app that generates about 330 images a day uses roughly 10,000 a month. Only pay-as-you-go API prices are compared here, since subscription plans are not built for programmatic use.',
     assumptions: ['10,000 images per month via API.', 'API rows only (no subscription plans).', 'List prices; volume or enterprise discounts are not assumed.'],
     excludes: ['Storage, bandwidth and moderation costs', 'Promotional rates (not ranked)', 'Taxes'],
-    related: [{ href: '/ai-image/cheapest-api/', name: 'Cheapest AI image API' }, { href: '/ai-image/cost-per-image/', name: 'AI image cost per image' }],
+    related: [{ href: '/ai-image/cheapest-api/', name: 'Cheapest AI image API' }, { href: '/ai-image/cheapest/', name: 'Cheapest AI image generator' }],
     faqExtra: [],
   },
   {
@@ -86,7 +86,7 @@ export const USE_CASES: UseCase[] = [
     intro: 'A small business testing eight 15-second ads a month, with three generations per ad to get a usable take, pays for 360 seconds of video. We price that volume on every generator with a verified cost per second.',
     assumptions: ['360 generated seconds per month (8 × 15 s × 3 attempts).', 'AI video generators only; editors and avatar tools bill differently.', 'Resolution, audio and model differ by row; see the label. Subscription rows are billed at least the plan price.'],
     excludes: ['Voiceover, music and editing', 'Free tiers and promotional prices (not ranked)', 'Taxes'],
-    related: [{ href: '/ai-video/cheapest/', name: 'Cheapest AI video generator' }, { href: '/ai-video/cost-per-second/', name: 'AI video cost per second' }, { href: '/calculators/30-shorts-per-month/', name: 'Cost of 30 Shorts a month' }, { href: '/ai-video/cheapest-api/', name: 'Cheapest AI video API' }],
+    related: [{ href: '/ai-video/cheapest/', name: 'Cheapest AI video generator' }, { href: '/calculators/10-minutes-of-ai-video/', name: 'Cost of 10 minutes of AI video' }, { href: '/ai-video/cheapest-api/', name: 'Cheapest AI video API' }],
     faqExtra: [],
   },
   {

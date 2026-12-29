@@ -31,7 +31,7 @@ const sources = [{ url: e.source_url, label: 'Official pricing page', checked_at
 const jsonld: any[] = [faqLd(faq), pricedService({ name: `${e.name} free plan`, description: `${e.name} free plan limits, watermark, commercial-use and card terms, copied from the official page (checked ${e.checked_at}).`, pagePath: freePageUrl(e), category: SUB[t.subtype], serviceType: `${SUB[t.subtype]} free plan`, provider: { name: t.name, url: t.website }, vendorUrl: t.website, offers: [priceOffer({ name: e.plan_name || 'Free', price: 0, currency: 'USD', url: e.source_url })] })];
 const catHub = cat.slug + '/free/';
 ---
-<Base title={title} description={description} jsonld={jsonld} crumbs={[{ name: cat.name, href: `/${cat.slug}/` }, { name: 'Free plans', href: `/${catHub}` }, { name: `${t.name} free plan`, href: freePageUrl(e) }]} ogSlug={t.id} dateModified={e.checked_at}>
+<Base noindex={true} title={title} description={description} jsonld={jsonld} crumbs={[{ name: cat.name, href: `/${cat.slug}/` }, { name: 'Free plans', href: `/${catHub}` }, { name: `${t.name} free plan`, href: freePageUrl(e) }]} ogSlug={t.id} dateModified={e.checked_at}>
   <h1>{e.name} free plan: limits, watermark and commercial use</h1>
   <div class="chips"><span class="chip"><Icon name="cal" size={12} />Checked {e.checked_at}</span><span class="chip">{SUB[t.subtype]}</span></div>
   <p class="answer"><strong>Quick answer:</strong> {answer} <span class="mut">Source: <a href={e.source_url} rel="nofollow noopener" target="_blank">official page</a>.</span></p>

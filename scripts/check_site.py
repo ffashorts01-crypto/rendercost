@@ -237,6 +237,82 @@ except Exception as e:
     errors.append(f"under_review check failed: {e}")
 
 
+
+# ---- SEO recovery guards: redirects (_redirects), noindex/redirected URLs out of the sitemap, internal links not pointing at redirected URLs ----
+try:
+    red = {}
+    rf = DIST / "_redirects"
+    if not rf.is_file(): errors.append("_redirects missing from build")
+    else:
+        for ln in rf.read_text().splitlines():
+            ln = ln.strip()
+            if not ln or ln.startswith("#"): continue
+            parts = ln.split()
+            if len(parts) >= 2: red[parts[0]] = (parts[1], parts[2] if len(parts) > 2 else "301")
+    for src, (dst, code) in red.items():
+        if code != "301": errors.append(f"_redirects: {src} uses {code}, expected 301")
+        tgt = dst.split("#")[0]
+        if tgt in red: errors.append(f"_redirects: {src} -> {dst} is a redirect chain")
+        tf = DIST / tgt.strip("/") / "index.html" if tgt != "/" else DIST / "index.html"
+        if not tf.is_file(): errors.append(f"_redirects: target {dst} of {src} is not a built page")
+        elif "noindex" in tf.read_text(errors="ignore").split("</head>")[0]: errors.append(f"_redirects: target {dst} of {src} is noindex")
+        sf = DIST / src.strip("/") / "index.html"
+        if sf.is_file() and INDEXABLE and "noindex" not in sf.read_text(errors="ignore").split("</head>")[0]:
+            errors.append(f"{src}: redirected URL is still indexable (should be noindex)")
+    sm_paths = set()
+    for smf in sorted((DIST / "sitemaps").glob("*.xml")):
+        sm_paths |= {urlparse(u).path for u in re.findall(r"<loc>([^<]+)</loc>", smf.read_text())}
+    for src in red:
+        if src in sm_paths: errors.append(f"sitemap lists redirected URL {src}")
+    keep = json.load(open(ROOT / "data" / "seo_keep.json"))
+    exp = dict(keep.get("redirects", {}))
+    _tj = {t["id"]: t for t in json.load(open(ROOT / "data" / "tools.json"))["tools"]}
+    _cs = {"video": "ai-video", "voice": "ai-voice", "image": "ai-image", "music": "ai-music", "stt": "speech-to-text", "coding": "ai-coding", "3d": "ai-3d"}
+    for e in json.load(open(ROOT / "data" / "free_plans.json"))["entries"]:
+        if e.get("page") and e["id"] in _tj:
+            c = _cs[_tj[e["id"]]["category"]]
+            exp[f"/{c}/{e['id']}/free-plan/"] = f"/{c}/{e['id']}/pricing/#free-plan"
+    _merged = {"higgsfield-raises-ultra-9000-annual-price-december-2026", "higgsfield-cuts-ultra-9000-annual-price-december-2026", "higgsfield-ultra-9000-annual-back-to-119-december-2026", "higgsfield-ultra-9000-annual-back-to-115-december-2026", "higgsfield-ultra-9000-annual-up-to-119-again-late-december-2026"}
+    for s_ in sorted(_merged):
+        exp[f"/news/{s_}/"] = "/news/higgsfield-ultra-9000-annual-price-history-december-2026/"
+    exp["/contact/"] = "/about/#contact"
+    for src, dst in exp.items():
+        if src not in red: errors.append(f"_redirects: expected redirect {src} -> {dst} missing")
+        elif red[src][0] != dst: errors.append(f"_redirects: {src} -> {red[src][0]}, expected {dst}")
+    if INDEXABLE:
+        vs_pages = [pth for pth in pages if "-vs-" in pth and not pth.startswith("/llm/") and pth != "/calculators/plan-vs-api/"]
+        alt_pages = [pth for pth in pages if pth.endswith("-alternatives/")]
+        for kind, lst, key in (("vs", vs_pages, "keep_vs"), ("alternatives", alt_pages, "keep_alternatives")):
+            kept = set(keep.get(key, []))
+            slug = (lambda pth: pth.strip("/").split("/")[-1]) if kind == "vs" else (lambda pth: pth.strip("/").split("/")[-1][: -len("-alternatives")])
+            missing = kept - {slug(p_) for p_ in lst}
+            if missing: errors.append(f"seo_keep.json {key}: unknown entries {sorted(missing)}")
+            nk = 0
+            for pth in lst:
+                noidx = "noindex" in pages[pth][1].meta.get("robots", "")
+                if slug(pth) in kept:
+                    nk += 1
+                    if noidx: errors.append(f"{pth}: kept {kind} page is noindex")
+                    if pth not in sm_paths: errors.append(f"{pth}: kept {kind} page missing from sitemap")
+                else:
+                    if not noidx: errors.append(f"{pth}: {kind} page not in keep list but indexable")
+                    if pth in sm_paths: errors.append(f"{pth}: {kind} page not in keep list but in sitemap")
+            print(f"seo keep list: {kind}: {nk} kept indexable, {len(lst) - nk} noindex")
+    bad_links = 0
+    for pth, (f_, p_) in pages.items():
+        if pth in red: continue
+        for a in p_.links:
+            h = (a.get("href") or "").strip()
+            if h.startswith("/"):
+                hp = urlparse(h).path
+                if hp in red:
+                    bad_links += 1
+                    if bad_links <= 10: errors.append(f"{pth}: internal link to redirected URL {h} (link to {red[hp][0]} instead)")
+    if bad_links > 10: errors.append(f"{bad_links} internal links to redirected URLs in total")
+    print(f"redirect guard: {len(red)} redirects checked")
+except Exception as e:
+    errors.append(f"redirect guard failed: {type(e).__name__}: {e}")
+
 # ---- News section (data/news.json -> /news/, /news/{slug}/, /news/feed.xml) ----------------------------------------------
 import datetime as _dt
 try:
@@ -290,7 +366,7 @@ try:
     else:
         hub_html = pages["/news/"][0].read_text(encoding="utf-8", errors="replace")
         for s in slugs:
-            if f"/news/{s}/" not in hub_html: errors.append(f"/news/: post {s} not linked")
+            if f"/news/{s}/" not in hub_html and not (s in _merged and "/news/higgsfield-ultra-9000-annual-price-history-december-2026/" in hub_html): errors.append(f"/news/: post {s} not linked")
     feed = DIST / "news" / "feed.xml"
     if not feed.is_file(): errors.append("news/feed.xml missing")
     else:
@@ -298,7 +374,7 @@ try:
         if not ft.startswith("<?xml") or "<feed" not in ft: errors.append("news/feed.xml is not an Atom feed")
         newest_40 = [p["slug"] for p in sorted(sorted(news, key=lambda x: x["slug"]), key=lambda x: x["date"], reverse=True)[:40]]
         for s in newest_40:
-            if f"/news/{s}/" not in ft: errors.append(f"news/feed.xml: post {s} missing")
+            if f"/news/{s}/" not in ft and s not in _merged: errors.append(f"news/feed.xml: post {s} missing")
     if news:
         newest = sorted(news, key=lambda n: (n["date"], n["slug"]), reverse=True)[0]
         if f"/news/{newest['slug']}/" not in pages["/"][0].read_text(encoding="utf-8", errors="replace"): errors.append("homepage does not link the newest news post")

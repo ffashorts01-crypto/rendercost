@@ -1,0 +1,51 @@
+{
+  "_comment": "SEO recovery (Dec 2026). vs: pair slugs as in the URL ({a}-vs-{b}, alphabetical). alternatives: tool ids. Pages not listed stay live but are served noindex and left out of the sitemap; add an entry to re-index. redirects: old path -> target (also written to _redirects).",
+  "keep_vs": [
+    "claude-code-vs-cursor",
+    "cursor-vs-github-copilot",
+    "adobe-firefly-vs-midjourney",
+    "flux-bfl-vs-midjourney",
+    "ideogram-vs-midjourney",
+    "leonardo-vs-midjourney",
+    "suno-vs-udio",
+    "google-flow-vs-kling",
+    "google-flow-vs-pika",
+    "google-flow-vs-runway",
+    "hailuo-vs-kling",
+    "hailuo-vs-runway",
+    "heygen-vs-synthesia",
+    "higgsfield-vs-kling",
+    "higgsfield-vs-runway",
+    "kling-vs-luma",
+    "kling-vs-pika",
+    "kling-vs-runway",
+    "luma-vs-pika",
+    "luma-vs-runway",
+    "pika-vs-runway",
+    "cartesia-vs-elevenlabs",
+    "elevenlabs-vs-murf",
+    "elevenlabs-vs-openai-tts",
+    "elevenlabs-vs-speechify"
+  ],
+  "keep_alternatives": [
+    "leonardo",
+    "midjourney",
+    "suno",
+    "google-flow",
+    "hailuo",
+    "heygen",
+    "kling",
+    "luma",
+    "pika",
+    "runway",
+    "synthesia",
+    "elevenlabs"
+  ],
+  "redirects": {
+    "/ai-video/cost-per-second/": "/ai-video/cheapest/",
+    "/ai-video/api-price-per-second/": "/ai-video/cheapest-api/",
+    "/ai-image/cost-per-image/": "/ai-image/cheapest/",
+    "/ai-video/generators/": "/ai-video/",
+    "/calculators/30-shorts-per-month/": "/calculators/10-minutes-of-ai-video/"
+  }
+}

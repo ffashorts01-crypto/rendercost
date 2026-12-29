@@ -37,7 +37,7 @@ const tasks = TASKS.filter((t) => t.unit === unitOf[cat] && taskRows(t).length >
   <ul class="cols-list" style="columns:2;column-gap:32px;padding-left:20px">
     {vs.map(([A, B]) => <li><a href={`/${CAT[A!.category].slug}/${vsSlug(A!.id, B!.id)}/`}>{A!.name} vs {B!.name}</a></li>)}
     {alts.map((t) => <li><a href={altUrl(t!)}>{t!.name} alternatives</a></li>)}
-    {tasks.map((t) => <li><a href={`/calculators/${t.slug}/`}>{t.h1}</a></li>)}
+    {tasks.filter((t) => t.slug !== '30-shorts-per-month').map((t) => <li><a href={`/calculators/${t.slug}/`}>{t.h1}</a></li>)}
   </ul>
 </>}
 <p><a class="btn btn-ghost" href={'/calculators/budget/?cat=' + (subtype === 'avatar' ? 'avatar' : cat)}>What fits your monthly budget? Open the budget picker →</a></p>

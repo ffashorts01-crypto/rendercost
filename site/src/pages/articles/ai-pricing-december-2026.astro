@@ -16,9 +16,9 @@ const need = <T,>(x: T | undefined | null, what: string): T => { if (x === undef
 const p5 = need(indexPoints.find((p) => p.date === '2026-12-05'), 'index point 2026-12-05');
 const p6 = need(indexPoints.find((p) => p.date === '2026-12-06'), 'index point 2026-12-06');
 const S = [
-  { unit: 'video_second', name: 'AI video generators', per: 'per second of video', href: '/ai-video/cost-per-second/' },
+  { unit: 'video_second', name: 'AI video generators', per: 'per second of video', href: '/ai-video/cheapest/' },
   { unit: 'audio_minute', name: 'Text to speech', per: 'per minute of speech', href: '/ai-voice/cost-per-minute/' },
-  { unit: 'image', name: 'Image generators', per: 'per image', href: '/ai-image/cost-per-image/' },
+  { unit: 'image', name: 'Image generators', per: 'per image', href: '/ai-image/cheapest/' },
   { unit: 'llm_1m', name: 'LLM APIs', per: 'per 1M tokens (75% input / 25% output)', href: '/llm/cheapest-api/' },
 ].map((s) => {
   const rows = need(indexCurrent.tools[s.unit], `index tools ${s.unit}`).slice().sort((x, y) => x.value - y.value);
