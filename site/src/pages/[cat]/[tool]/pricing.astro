@@ -10,7 +10,7 @@ import EmbedThis from '../../../components/EmbedThis.astro';
 import { embedTools } from '../../../lib/embed';
 import { hasFreePlan, freeOfTool, freePageUrl, FLAG_LABEL } from '../../../lib/free';
 import { monthYear, fit, usdShort, faqLd, ART_ROUNDUP } from '../../../lib/seo';
-import { UNIT_WORD, ONE_UNIT, tools, CAT, SUB, rowsForUnit, isAvatarApiOnly, costsFor, headline, money, minPlanPrice, hasFree, toolUrl, altUrl, STATUS_LABEL, UNIT_LABEL, VS_PAIRS, vsSlug, toolById, lastChecked, eventsForTool, peers, altThin, hasAltPage, offerPriceValidUntil, publicPlans, type Tool } from '../../../lib/data';
+import { groupPhrase, UNIT_WORD, ONE_UNIT, tools, CAT, SUB, rowsForUnit, isAvatarApiOnly, costsFor, headline, money, minPlanPrice, hasFree, toolUrl, altUrl, STATUS_LABEL, UNIT_LABEL, VS_PAIRS, vsSlug, toolById, lastChecked, eventsForTool, peers, altThin, hasAltPage, offerPriceValidUntil, publicPlans, type Tool } from '../../../lib/data';
 export function getStaticPaths() {
   return tools.map((t) => ({ params: { cat: CAT[t.category].slug, tool: t.id }, props: { t } }));
 }
@@ -32,7 +32,7 @@ const parts: string[] = [];
 if (t.status === 'missing' && noPublic) parts.push(`${t.name} does not publish prices on its official pricing page (checked ${checked}), so we list no numbers for it — only what its own pages state.`);
 else if (t.status === 'missing') parts.push(`${t.name} does not show its prices in a form we could read on ${checked}, so we list no numbers for it yet — only the rules we could confirm from its own pages.`);
 else {
-  if (t.plans.length) parts.push(`${t.name} has ${t.plans.filter(p=>p.billing!=='annual').length} plan option(s) on its pricing page${free ? ', including a free tier' : ''}${minP ? `; the cheapest paid option we found costs ${money(minP)} per month` : ''}.`);
+  if (t.plans.length) parts.push(`${t.name} has ${(() => { const n = t.plans.filter(p=>p.billing!=='annual').length; return n + ' plan option' + (n === 1 ? '' : 's'); })()} on its pricing page${free ? ', including a free tier' : ''}${minP ? `; the cheapest paid option we found costs ${money(minP)} per month` : ''}.`);
   if (t.rates.some((r) => r.money !== null && r.per !== 'credit')) parts.push(`It also publishes pay-as-you-go API prices, which we list separately from subscriptions.`);
   if (h) parts.push(`Our headline figure: ${h.label} works out to ${h.approx ? 'about ' : ''}${money(h.value, h.currency)} ${UNIT_LABEL[h.unit]}${h.per_minute ? ` (≈ ${money(h.per_minute, h.currency)} per minute of video)` : ''}, calculated from the vendor's own numbers.`);
   else if (t.under_review) parts.push(`Some ${t.name} figures are under review (reason below), so we show no headline cost per ${t.category === 'video' ? 'second or minute' : UNIT_WORD[t.category]} and leave ${t.name} out of rankings until they are checked.`);
@@ -75,7 +75,7 @@ else if (t.rates.some((r) => r.money !== null && r.per !== 'credit')) faq.push({
 const unitKey = h?.unit;
 const rivals = unitKey ? rowsForUnit(unitKey, (x) => x.id !== t.id && x.subtype === t.subtype && !(unitKey === 'video_second' && isAvatarApiOnly(x.id))).sort((a, b) => a.value - b.value) : [];
 const seenR = new Set<string>(); const topRivals = rivals.filter((r) => !seenR.has(r.tool_id) && seenR.add(r.tool_id)).slice(0, 3);
-if (h && topRivals.length) faq.push({ q: `Is ${t.name} cheap compared with other ${SUB[t.subtype].toLowerCase()}?`, a: `${t.name}'s headline figure is ${h.approx ? '~' : ''}${money(h.value, h.currency)} ${UNIT_LABEL[h.unit]} (${h.label}). The lowest verified figures for other tools on the same unit are ${topRivals.map((r) => `${toolById(r.tool_id).name} ${r.approx ? '~' : ''}${money(r.value, r.currency)}`).join(', ')}. Plans, resolution and limits differ, so read the details on each page.` });
+if (h && topRivals.length) faq.push({ q: `Is ${t.name} cheap compared with other ${groupPhrase(SUB[t.subtype])}?`, a: `${t.name}'s headline figure is ${h.approx ? '~' : ''}${money(h.value, h.currency)} ${UNIT_LABEL[h.unit]} (${h.label}). The lowest verified figures for other tools on the same unit are ${topRivals.map((r) => `${toolById(r.tool_id).name} ${r.approx ? '~' : ''}${money(r.value, r.currency)}`).join(', ')}. Plans, resolution and limits differ, so read the details on each page.` });
 if (t.under_review && t.review_reason) faq.push({ q: `Why are some ${t.name} prices marked "under review"?`, a: `${t.review_reason} We show the vendor's exact wording, do not rank these figures, and will update them after a manual check.` });
 const faqShown = faq.slice(0, 8);
 // ---- query-matched title, description and direct answer ----

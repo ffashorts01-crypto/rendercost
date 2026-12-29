@@ -3,7 +3,7 @@ import { hasFreePlan } from '../../lib/free';
 import Base from '../../layouts/Base.astro';
 import CostTable from '../../components/CostTable.astro';
 import Faq from '../../components/Faq.astro';
-import { ALT_IDS, toolById, toolUrl, altUrl, altThin, altRanking, vsHref, costs, money, UNIT_LABEL, UNIT_WORD, CAT, SUB, STATUS_LABEL, shortName, lastChecked, type Tool, type AltEntry } from '../../lib/data';
+import { groupPhrase, ALT_IDS, toolById, toolUrl, altUrl, altThin, altRanking, vsHref, costs, money, UNIT_LABEL, UNIT_WORD, CAT, SUB, STATUS_LABEL, shortName, lastChecked, type Tool, type AltEntry } from '../../lib/data';
 import { ucForCat, ucUrl } from '../../lib/usecases';
 import { freeOfTool, freePageUrl } from '../../lib/free';
 import { monthYear, fit, faqLd } from '../../lib/seo';
@@ -35,7 +35,7 @@ const top = list.slice(0, 3);
 let answer = '';
 if (self.best && ranked.length) {
   answer = cheaperUnit.length
-    ? cheaperUnit.length + ' of the ' + ranked.length + ' ' + group.toLowerCase() + ' with a verified cost per ' + uw + ' come in below ' + t.name + '’s lowest rate (' + fmtRow(self) + ', ' + self.best.label + '). Cheapest: ' + cheaperUnit.slice(0, 3).map((e) => e.t.name + ' ' + fmtRow(e) + ' (' + e.best!.label + ')').join('; ') + '.'
+    ? cheaperUnit.length + ' of the ' + ranked.length + ' ' + groupPhrase(group) + ' with a verified cost per ' + uw + ' come in below ' + t.name + '’s lowest rate (' + fmtRow(self) + ', ' + self.best.label + '). Cheapest: ' + cheaperUnit.slice(0, 3).map((e) => e.t.name + ' ' + fmtRow(e) + ' (' + e.best!.label + ')').join('; ') + '.'
     : t.name + ' already has the lowest verified cost per ' + uw + ' in this group (' + fmtRow(self) + ', ' + self.best.label + '). The next cheapest: ' + ranked.slice(0, 2).map((e) => e.t.name + ' ' + fmtRow(e)).join('; ') + '.';
 } else if (ranked.length) {
   answer = t.name + ' publishes no cost per ' + uw + ' we could verify, so alternatives are ranked by their own lowest verified rate: ' + ranked.slice(0, 3).map((e) => e.t.name + ' ' + fmtRow(e) + ' (' + e.best!.label + ')').join('; ') + '.';
@@ -60,7 +60,7 @@ const itemList = { '@context': 'https://schema.org', '@type': 'ItemList', name: 
 <Base title={title} description={'Cheaper ' + t.name + ' alternatives ranked by verified cost' + (unit ? ' per ' + uw : '') + ' and plan price: ' + list.slice(0, 3).map((e) => e.t.name).join(', ') + ' and more. Official prices, checked ' + checked + '.'} crumbs={[{ name: cat.name, href: '/' + cat.slug + '/' }, { name: t.name + ' pricing', href: toolUrl(t) }, { name: 'Alternatives', href: altUrl(t) }]} ogSlug={t.id + '-alternatives'} dateModified={checked} noindex={thin} jsonld={[itemList, faqLd(faq)]}>
   <h1>{t.name} alternatives: cheaper options by real cost</h1>
   <p class="answer"><strong>Quick answer:</strong> {answer} <span class="mut">Official pricing pages, checked up to {checked}.</span></p>
-  <p class="lead">We compare {t.name} with {list.length} other {group.toLowerCase()} that publish plans or unit costs we could verify. This is a price ranking from vendor pages, not a quality ranking, and we do not invent feature scores.</p>
+  <p class="lead">We compare {t.name} with {list.length} other {groupPhrase(group)} that publish plans or unit costs we could verify. This is a price ranking from vendor pages, not a quality ranking, and we do not invent feature scores.</p>
   {thin && <p class="mut">This page is marked noindex until we have at least three alternatives with verified data.</p>}
   <h2>{t.name} alternatives ranked by {unit ? 'cost per ' + uw : 'plan price'}</h2>
   <div class="scroll"><table class="sortable">
@@ -90,7 +90,7 @@ const itemList = { '@context': 'https://schema.org', '@type': 'ItemList', name: 
     {vsLinks.map((x) => <li><a href={x.href!}>{t.name} vs {x.e.t.name} pricing</a></li>)}
     {top.map((e) => <li><a href={toolUrl(e.t)}>{e.t.name} pricing</a></li>)}
     {ucs.map((u) => <li><a href={ucUrl(u)}>{u.h1}</a></li>)}
-    <li><a href={'/' + cat.slug + '/cheapest/'}>{t.subtype === 'generator' ? 'Cheapest AI video generator' : 'Cheapest ' + group.toLowerCase().replace(/^ai/, 'AI')}</a></li>
+    <li><a href={'/' + cat.slug + '/cheapest/'}>{t.subtype === 'generator' ? 'Cheapest AI video generator' : 'Cheapest ' + groupPhrase(group)}</a></li>
     <li><a href={'/' + cat.slug + '/'}>{cat.name} pricing hub</a></li>
   </ul>
   <Faq items={faq} />

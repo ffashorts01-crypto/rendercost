@@ -53,6 +53,8 @@ export const SUB: Record<string, string> = { generator: 'AI video generators', a
 
 export const toolById = (id: string) => tools.find((t) => t.id === id);
 /** Short display name for titles (falls back to the full name). */
+/** Group label for mid-sentence use: lowercase, but keep the acronym 'AI' capitalised ('AI video generators'). */
+export const groupPhrase = (g: string) => g.toLowerCase().replace(/\bai\b/g, 'AI').replace(/\bapis\b/g, 'APIs');
 export const shortName = (t: Tool) => t.short || t.name;
 export const toolUrl = (t: Tool) => `/${CAT[t.category].slug}/${t.id}/pricing/`;
 export const altUrl = (t: Tool) => `/${CAT[t.category].slug}/${t.id}-alternatives/`;

@@ -22,12 +22,12 @@ const verdict = sameUnit
   : `${A.name} and ${B.name} don't publish comparable units on their pricing pages (${hA ? UNIT_LABEL[hA.unit] : 'no unit cost'} vs ${hB ? UNIT_LABEL[hB.unit] : 'no unit cost'}), so we compare plans and rules instead of declaring a winner.`;
 const faq = [
   { q: `Is ${A.name} cheaper than ${B.name}?`, a: verdict },
-  { q: `Which has a free plan, ${A.name} or ${B.name}?`, a: `${A.name}: ${R[0].free ? 'yes' : R[0].t.plans.length ? 'no free plan seen' : 'not confirmed'}. ${B.name}: ${R[1].free ? 'yes' : R[1].t.plans.length ? 'no free plan seen' : 'not confirmed'}. Checked ${CHECKED}.` },
+  { q: `Which has a free plan, ${A.name} or ${B.name}?`, a: `${A.name}: ${R[0].free ? 'yes' : R[0].t.plans.length ? 'no free plan seen' : 'not confirmed'}. ${B.name}: ${R[1].free ? 'yes' : R[1].t.plans.length ? 'no free plan seen' : 'not confirmed'}. Checked ${pairChecked}.` },
 ];
 ---
-<Base title={fit(60, `${shortName(A)} vs ${shortName(B)} Pricing (${pairMy}): Which Is Cheaper?`, `${shortName(A)} vs ${shortName(B)} Pricing (${pairMy})`)} description={`${A.name} vs ${B.name}: plans, real cost ${cat.unitLabel}, free tiers and hidden limits, from official pricing pages checked ${CHECKED}.`}
+<Base title={fit(60, `${shortName(A)} vs ${shortName(B)} Pricing (${pairMy}): Which Is Cheaper?`, `${shortName(A)} vs ${shortName(B)} Pricing (${pairMy})`)} description={`${A.name} vs ${B.name}: plans, real cost ${cat.unitLabel}, free tiers and hidden limits, from official pricing pages checked ${pairChecked}.`}
   crumbs={[{ name: cat.name, href: `/${cat.slug}/` }, { name: `${A.name} vs ${B.name}`, href: `/${cat.slug}/${vsSlug(x, y)}/` }]}
-  ogSlug="default" dateModified={CHECKED} noindex={thin}
+  ogSlug="default" dateModified={pairChecked} noindex={thin}
   jsonld={[{ '@context':'https://schema.org','@type':'FAQPage', mainEntity: faq.map((f) => ({ '@type':'Question', name: f.q, acceptedAnswer: { '@type':'Answer', text: f.a } })) }]}>
   <h1>{A.name} vs {B.name}: pricing compared</h1>
   <p class="answer"><strong>Quick answer:</strong> {verdict} <span class="mut">Official pricing pages, checked {pairChecked}.</span></p>
