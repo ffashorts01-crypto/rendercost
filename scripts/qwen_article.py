@@ -163,6 +163,10 @@ You write one practical "cost question" article. Hard rules:
 - The unit costs in the pack already state their billing (monthly/annual); name the plan exactly as the label does.
 - Write 1,000 to 1,300 words.
 - Compare like with like: only put rates with the same unit and comparable conditions in one table, and say what each price is per.
+- Plain text only: never write HTML tags such as <br>, <br/>, <b> or <p>; put separate points into separate list items instead.
+- Never use the words "review", "reviews", "reviewed", "rating", "rated" or "stars" anywhere, not even in passing (write "check", "checking" or "inspection" instead).
+- Copy internal link paths character by character from INTERNAL PATHS. X-vs-Y paths exist in one name order only (e.g. /llm/gpt-6-2-sol-vs-claude-sonnet-5-5/); never reverse or invent them.
+- Keep the article between 1,000 and 1,300 words; fewer than 800 words is rejected.
 Return ONLY a JSON object."""
 
 SCHEMA = """JSON schema:
@@ -225,7 +229,10 @@ def make_prompt(pack, arts, files, paths, topic, feedback=None):
     user.append("INTERNAL PATHS:\n" + " ".join(sorted(paths)))
     user.append(SCHEMA)
     if feedback:
-        user.append("Your previous answer failed validation. Fix ALL of these problems and return the full corrected JSON:\n- " + "\n- ".join(feedback[:40]))
+        user.append("Your previous answer failed validation. Fix ALL of these problems and return the full corrected JSON:\n- " + "\n- ".join(feedback[:40])
+                    + "\nReminders: no HTML at all (no <br>, <br/>, <b>, <p> tags); never use the words review/reviews/reviewed/rating/rated/stars; "
+                      "use only internal paths copied exactly from INTERNAL PATHS (X-vs-Y pages exist in one name order only); "
+                      "write 1,000 to 1,300 words in total (minimum 800, maximum 1,500), keep every required section.")
     user.append("DATA PACK (verified data; the only allowed source of numbers). Formats: rates = [key, label, price, per unit, checked date, evidence text from the official page]; "
                 "plans = [key, plan name, billing, price, credits per month, checked date]; unit_costs = [key, label, USD per unit, unit, checked date]; "
                 "llm fields are {key, usd}.\n" + json.dumps(compact_pack(pack), ensure_ascii=False, separators=(",", ":")))
@@ -341,6 +348,108 @@ def source_numbers():
     return nums
 
 
+# ---------------- deterministic clean-up of harmless model slips ----------------
+# Only formatting and dead links are touched. Anything that could carry a rating, a review of a
+# product or real HTML is left as is, so validate() still rejects it.
+BR_RE = re.compile(r"<\s*br\s*/?\s*>", re.I)
+SAFE_TAG_RE = re.compile(r"</?\s*(?:b|strong|i|em|u|p|span|small|sup|sub|ul|ol|li|code)\s*/?\s*>", re.I)
+# "review" used for something other than a product review / rating (e.g. "human voice actor review time").
+INNOCENT_REVIEW_RE = re.compile(
+    r"\b(?:(?:voice[- ]actor|actor|human|manual|legal|compliance|proofreading|approval)\s+reviews?"
+    r"|reviews?\s+(?:time|process|cycle|rounds?|stage)"
+    r"|under\s+review)\b", re.I)
+REVIEW_WORD_RE = re.compile(r"\b(?:reviews?|reviewed)\b", re.I)
+
+
+def clean_text_field(text, paths, notes, where):
+    orig = text
+    text = BR_RE.sub("; ", text)
+    text = SAFE_TAG_RE.sub(" ", text)
+    if text != orig:
+        text = re.sub(r"[ \t]{2,}", " ", text)
+        text = re.sub(r"\s+([,.;:)])", r"\1", text)
+        text = re.sub(r";(?:\s*;)+", ";", text).strip()
+        if text.endswith(";"):
+            text = text[:-1].rstrip()
+        notes.append(f"{where}: removed HTML formatting tags")
+
+    def fix_link(m):
+        label, href = m.group(1), m.group(2)
+        if not href.startswith("/"):
+            return m.group(0)
+        base, _, frag = href.partition("#")
+        if base in paths:
+            return m.group(0)
+        # X-vs-Y page written with the two names swapped: point to the real page
+        mm = re.fullmatch(r"(/.*/)([^/]+?)-vs-([^/]+)/", base)
+        if mm and not frag:
+            swapped = f"{mm.group(1)}{mm.group(3)}-vs-{mm.group(2)}/"
+            if swapped in paths:
+                notes.append(f"{where}: internal link {href} -> {swapped} (names swapped)")
+                return f"[{label}]({swapped})"
+        notes.append(f"{where}: removed link to nonexistent internal path {href} (kept text '{label}')")
+        return label
+    return LINK_RE.sub(fix_link, text)
+
+
+def map_texts(art, fn):
+    """Apply fn(where, text) -> text to every text field that collect_texts() reads."""
+    for f in ("title", "h1", "description", "crumb", "og_title", "lead"):
+        if isinstance(art.get(f), str):
+            art[f] = fn(f, art[f])
+    for i, s in enumerate(art.get("sections") or []):
+        if isinstance(s.get("h2"), str):
+            s["h2"] = fn(f"sections[{i}].h2", s["h2"])
+        for j, b in enumerate(s.get("blocks") or []):
+            w = f"sections[{i}].blocks[{j}]"
+            if b.get("type") == "p" and isinstance(b.get("text"), str):
+                b["text"] = fn(w, b["text"])
+            elif b.get("type") in ("ul", "ol"):
+                items = b.get("items") or []
+                for k, it in enumerate(items):
+                    if isinstance(it, str):
+                        items[k] = fn(f"{w}.items[{k}]", it)
+            elif b.get("type") == "table":
+                cols = b.get("columns") or []
+                for k, c in enumerate(cols):
+                    if isinstance(c, str):
+                        cols[k] = fn(f"{w}.columns[{k}]", c)
+                for r_i, row in enumerate(b.get("rows") or []):
+                    cells = row.get("cells") or []
+                    for k, c in enumerate(cells):
+                        if isinstance(c, str):
+                            cells[k] = fn(f"{w}.rows[{r_i}].cells[{k}]", c)
+                    if isinstance(row.get("note"), str):
+                        row["note"] = fn(f"{w}.rows[{r_i}].note", row["note"])
+    for i, f in enumerate(art.get("faq") or []):
+        for k in ("q", "a"):
+            if isinstance(f, dict) and isinstance(f.get(k), str):
+                f[k] = fn(f"faq[{i}].{k}", f[k])
+    return art
+
+
+def sanitize_article(art, paths):
+    """Fix harmless slips in place; returns a list of notes for the log."""
+    notes = []
+    if not isinstance(art, dict) or not all(art.get(f) for f in ("sections", "faq")):
+        return notes
+    try:
+        map_texts(art, lambda where, text: clean_text_field(text, paths, notes, where))
+    except Exception as e:  # never let clean-up break validation
+        notes.append(f"clean-up skipped: {type(e).__name__}: {e}")
+    return notes
+
+
+def banned_hit(no_links):
+    """Return the first forbidden fragment, ignoring 'review' only in clearly non-rating phrases."""
+    innocent = [m.span() for m in INNOCENT_REVIEW_RE.finditer(no_links)]
+    for bm in BANNED_RE.finditer(no_links):
+        if REVIEW_WORD_RE.fullmatch(bm.group(0)) and any(a <= bm.start() and bm.end() <= b for a, b in innocent):
+            continue
+        return bm
+    return None
+
+
 def validate(art, values, arts, files, paths):
     errors = []
     for f in ("slug", "title", "h1", "description", "crumb", "og_title", "lead", "sections", "faq"):
@@ -401,7 +510,7 @@ def validate(art, values, arts, files, paths):
             n = _norm_num(pm.group(0))
             if n is None or n not in ALLOWED_LITERALS:
                 errors.append(f"{where}: literal price/credit/percentage '{pm.group(0)}' is not in our recorded source data - use a placeholder or drop it")
-        bm = BANNED_RE.search(no_links)
+        bm = banned_hit(no_links)
         if bm:
             errors.append(f"{where}: forbidden text '{bm.group(0)}' (no ratings/reviews/HTML/braces)")
         for lm in LINK_RE.finditer(text):
@@ -646,7 +755,7 @@ def main():
     ap.add_argument("--topic", default="")
     ap.add_argument("--date", default="")
     ap.add_argument("--out-dir", default="")
-    ap.add_argument("--attempts", type=int, default=4)
+    ap.add_argument("--attempts", type=int, default=6)
     ap.add_argument("--from-json", default="", help="use a saved model response instead of calling Qwen (testing)")
     ap.add_argument("--force", action="store_true", help="write even if an article is already published today")
     a = ap.parse_args()
@@ -671,6 +780,8 @@ def main():
             resp_text = qwen_chat(make_prompt(pack, arts, files, paths, a.topic.strip(), feedback), temperature=0.3, max_tokens=8000)
         try:
             cand = parse_json(resp_text)
+            for n in sanitize_article(cand, paths):
+                log("  clean-up: " + n)
             errs = validate(cand, values, arts, files, paths)
         except Exception as e:
             cand, errs = None, [f"response could not be parsed/validated: {type(e).__name__}: {e}"]

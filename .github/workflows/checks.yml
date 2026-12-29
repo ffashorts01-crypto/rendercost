@@ -35,6 +35,8 @@ jobs:
         run: bash scripts/prepare_site.sh
       - name: Collector sanitizer self-test
         run: python3 scripts/test_sanitize.py
+      - name: Article generator clean-up self-test
+        run: python3 scripts/test_qwen_article.py
       - run: npm ci
         working-directory: site
       - name: npm audit (high and critical fail the check)
