@@ -1,7 +1,7 @@
 {
  "schema_version": 1,
- "generated_at": "2026-12-29T07:32:55",
- "checked_at": "2026-12-29",
+ "generated_at": "2026-12-30T07:30:22",
+ "checked_at": "2026-12-30",
  "tools": [
   {
    "id": "runway",
@@ -8454,6 +8454,21 @@
      "source_url": "https://www.aistudios.com/pricing",
      "evidence": "Credits are used by content length: avatar video 9 credits per minute, AI dubbing 3 credits per minute",
      "checked_at": "2026-12-11"
+    },
+    {
+     "id": "live_std_min",
+     "label": "Interactive Avatar usage (Standard plan, base model)",
+     "model": null,
+     "resolution": null,
+     "audio": null,
+     "per": "minute",
+     "credits": 0.4,
+     "money": null,
+     "currency": "USD",
+     "approx": false,
+     "source_url": "https://www.aistudios.com/pricing",
+     "evidence": "Interactive Avatar Standard $99 /mo, $79/mo billed annually; 100 Credits (≈ 250 min); Usage billed at 0.4 credits/min (base model; varies by model). Was 1 credit per 5 minutes on 2026-12-11.",
+     "checked_at": "2026-12-30"
     }
    ],
    "gotchas": [
@@ -8468,9 +8483,9 @@
      "checked_at": "2026-12-11"
     },
     {
-     "text": "Interactive (live) avatars are a separate product: Standard $99/mo ($79/mo annual) with 100 credits, billed at 1 credit per 5 minutes.",
+     "text": "Interactive (live) avatars are a separate product: Standard $99/mo ($79/mo annual) with 100 credits (about 250 minutes), billed at 0.4 credits per minute on the base model (other models vary); this was 1 credit per 5 minutes until late December 2026. The free Interactive Avatar plan gives 4 credits.",
      "source_url": "https://www.aistudios.com/pricing",
-     "checked_at": "2026-12-11"
+     "checked_at": "2026-12-30"
     }
    ],
    "affiliate": {

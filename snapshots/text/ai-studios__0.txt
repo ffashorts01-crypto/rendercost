@@ -44,6 +44,8 @@ AI STUDIOS Pricing: Free Credits, Personal and Team
  Blogs
  Additional Resources
  Integrations
+ MCP NEW 
+ API
  Company
  about Deepbrain AI
  Connect with Us
@@ -71,7 +73,7 @@ AI STUDIOS Pricing: Free Credits, Personal and Team
  Videos up to 1 minute
  1 Avatar Slot
  Export videos in 720p
- 1 Priority video per month
+ Faster processing for up to 1 video a month
  AI Dubbing
  Lip-sync AI Dubbing (with watermark)
  Credit Usage
@@ -91,7 +93,7 @@ AI STUDIOS Pricing: Free Credits, Personal and Team
  Videos up to 30 minutes
  3 Avatar Slots
  Export videos in 1080p
- 50 priority videos per month
+ Faster processing for up to 50 videos a month The number of videos you can make depends on your credits.
  AI Dubbing
  AI Dubbing with lip-sync
  Multi-language dubbing
@@ -120,7 +122,7 @@ AI STUDIOS Pricing: Free Credits, Personal and Team
  Videos up to 60 minutes
  5 Avatar Slots
  Export videos in 4K
- 150 priority videos per month
+ Faster processing for up to 150 videos a month The number of videos you can make depends on your credits.
  AI Dubbing
  AI Dubbing with lip-sync
  Proofread and refine translated scripts
@@ -157,10 +159,11 @@ AI STUDIOS Pricing: Free Credits, Personal and Team
  More enterprise-ready features
  View All Features
  Annual plans are billed once a year (e.g. Personal $288/yr). Refunds are available within 14 days of purchase only if the service has not been used. You can cancel anytime; access continues until the end of your billing period. Team plans start at 2 seats, and included credits are shared by the whole team.
+ Videos beyond your monthly priority limit are processed within 36 hours.
  Free
  $0
  /mo
- 2 Credits
+ 4 Credits
  Explore Interactive Avatar with basic features
  Get started
  What’s included
@@ -174,7 +177,7 @@ AI STUDIOS Pricing: Free Credits, Personal and Team
  $99
  /mo
  $79/mo billed annually
- 100 Credits
+ 100 Credits (≈ 250 min)
  Launch and scale live AI avatar experiences with full control
  Get started
  What’s included
@@ -182,7 +185,7 @@ AI STUDIOS Pricing: Free Credits, Personal and Team
  Live conversation via URL
  API-based session access
  All-in-one solution with LLM & TTS included
- Usage billed at 1 Credit per 5 minutes
+ Usage billed at 0.4 credits/min (base model; varies by model)
  Limits
  Max 60 minutes per session
  Max 20 concurrent users
@@ -545,38 +548,15 @@ Inc.540 University Ave., Suite 200, Palo Alto, CA 94301
  AI Avatar
  AI Avatars Voices & Languages Gesture Control Multi-Avatar Scenes Studio Avatar 3D Avatars Custom Dictionary Custom Avatar Photo Avatar Talking Avatar 
  Video Editor
- AI Video Generator Auto Captions Screen Recording Brand Assets Text to Speech AI Video Editor Video Messages AI Video Translator 
+ AI Video Generator Auto Captions Screen Recording Brand Assets AI Video Editor Video Messages AI Video Translator 
  Templates
- All Templates Education & Training Business News Commerce Marketing Youtube & Tiktok 
+ All Templates Education & Training Business Commerce Marketing Youtube & Tiktok 
  Technology
- AI Studios AI Human AI Interview re;memory Deepfake Detector Face Swap ChatGPT Custom LLMs 
+ AI Human AI Interview re;memory Deepfake Detector Face Swap ChatGPT Custom LLMs 
  Resources
- Pricing Help Center Developer Docs Blog Integrations Customer Stories 
- Language
- Russian to English 
- English to Russian 
- German to English 
- English to German 
- Japanese to English 
- English to Japanese 
- English to Portuguese 
- Portuguese to English 
- English to Bengali 
- Bengali to English 
- Vietnamese to English 
- English to Vietnamese 
- Arabic to English 
- English to Arabic 
- Chinese to English 
- English to Chinese 
- Hindi to English 
- English to Hindi 
- French to English 
- English to French 
- Spanish to English 
- English to Spanish 
+ Pricing Help Center API Blog Integrations Customer Stories 
  AI Tools
- Text to Video Topic to Video URL to Video Docs to Video Article to Video AI Script Assistant AI Media Generator PowerPoint to Video PDF to Video Online Video Maker AI Podcast Video Seedance2.5 Veo3.1 Video Generator Kling 4.0 Nano Banana Pro Image Generator Image to Video 
+ Text to Video Topic to Video URL to Video Docs to Video Article to Video AI Script Assistant AI Media Generator PowerPoint to Video PDF to Video Online Video Maker AI Podcast Video Seedance2.5 Veo3.1 Video Generator Kling 4.0 Nano Banana Pro Image Generator Image to Video AI UGC Video Generator 
  Compare
  Invideo VS AI Studios 
  Synthesia VS AI Studios 

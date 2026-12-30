@@ -18,6 +18,7 @@ D12 = "2026-12-25"         # collector-review pass 2026-12-25: only the records 
 D13 = "2026-12-26"         # collector-review pass 2026-12-26: only the records that changed carry this date
 D14 = "2026-12-27"         # collector-review pass 2026-12-27: only the records that changed carry this date
 D15 = "2026-12-29"         # collector-review pass 2026-12-29: only the records that changed carry this date
+D16 = "2026-12-30"         # collector-review pass 2026-12-30: only the records that changed carry this date
 D16 = "2026-12-30"         # content-quality pass 2026-12-30 (just after midnight Berlin): official pricing pages re-read in a browser; only new facts carry this date
 SITE_CHECKED = D2           # date label of the index point written by build_data.py; the site-wide "data last checked" date is computed from the newest recorded check date (see build_data.py)
 
@@ -971,13 +972,14 @@ T(id="ai-studios", short="AI Studios", name="AI Studios (DeepBrain AI)", categor
          P("personal_a","Personal",24,billing="annual",src=U,credits=700,ev="$24 /mo, $288 billed annually",checked=D3),
          P("team_m","Team (per seat)",69,src=U,credits=1000,ev="$55 /seat/mo, $660/seat billed annually (or $69 monthly); 1,000 shared credits per seat per month",checked=D3),
          P("team_a","Team (per seat)",55,billing="annual",src=U,credits=1000,ev="$55 /seat/mo, $660/seat billed annually",checked=D3)],
-  rates=[R("avatar_min","Avatar video export","minute",credits=9,src=U,ev="Credits are used by content length: avatar video 9 credits per minute, AI dubbing 3 credits per minute",checked=D3)],
+  rates=[R("avatar_min","Avatar video export","minute",credits=9,src=U,ev="Credits are used by content length: avatar video 9 credits per minute, AI dubbing 3 credits per minute",checked=D3),
+         R("live_std_min","Interactive Avatar usage (Standard plan, base model)","minute",credits=0.4,src=U,ev="Interactive Avatar Standard $99 /mo, $79/mo billed annually; 100 Credits (≈ 250 min); Usage billed at 0.4 credits/min (base model; varies by model). Was 1 credit per 5 minutes on 2026-12-11.",checked=D16)],
   calcs=[C("personal_m","Personal (monthly)","video_minute","plan_credits",plan="personal_m",rate="avatar_min",headline=True,assumptions="All 700 credits spent on avatar video at 9 credits per minute (about 77 minutes)."),
          C("personal_a","Personal (annual)","video_minute","plan_credits",plan="personal_a",rate="avatar_min",assumptions="700 credits at 9 credits per minute."),
          C("team_m","Team seat (monthly)","video_minute","plan_credits",plan="team_m",rate="avatar_min",assumptions="1,000 credits per seat at 9 credits per minute.")],
   gotchas=[G("One credit balance covers video export, dubbing and voice/image/video generation, so other features reduce avatar minutes.",U,checked=D3),
            G("Team plans start at 2 seats; refunds only within 14 days if the service has not been used.",U,checked=D3),
-           G("Interactive (live) avatars are a separate product: Standard $99/mo ($79/mo annual) with 100 credits, billed at 1 credit per 5 minutes.",U,checked=D3)])
+           G("Interactive (live) avatars are a separate product: Standard $99/mo ($79/mo annual) with 100 credits (about 250 minutes), billed at 0.4 credits per minute on the base model (other models vary); this was 1 credit per 5 minutes until late December 2026. The free Interactive Avatar plan gives 4 credits.",U,checked=D16)])
 
 U = "https://www.tavus.io/pricing"
 T(id="tavus", name="Tavus", category="video", subtype="avatar", website="https://www.tavus.io", status="verified",

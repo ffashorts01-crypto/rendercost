@@ -5374,6 +5374,19 @@
    "source_url": "https://higgsfield.ai/pricing.md",
    "change": "price_change",
    "note": "Ultra 9,000: price changed"
+  },
+  {
+   "date": "2026-12-30",
+   "tool_id": "ai-studios",
+   "kind": "rate",
+   "item": "live_std_min",
+   "field": "credits",
+   "old": 0.2,
+   "new": 0.4,
+   "currency": "USD",
+   "source_url": "https://www.aistudios.com/pricing",
+   "change": "price_change",
+   "note": "Interactive Avatar (Standard): usage rate doubled from 1 credit per 5 minutes (0.2 credits/min) to 0.4 credits/min on the base model; 100 credits now cover about 250 minutes"
   }
  ]
 }
