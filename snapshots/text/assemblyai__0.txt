@@ -393,10 +393,10 @@ Get started
  Bias transcription toward the names and terms your users care about, like teammates, customers, product names and internal jargon.
  Included 
  STT Prompting 
- Give the transcription model context about your domain and the kind of speech your users produce, so it transcribes more accurately before the rewrite.
+ Give the transcription model context about your domain and the kind of speech your users produce, so it transcribes more accurately before the formatting step.
  Included 
- Transcript Rewriting 
- Tell the rewrite step what shape you want the text in and the output arrives that way, whether that is a bulleted task list, a clinical note, or a chat message. Omit it to keep the default cleanup.
+ Formatting Instructions 
+ Tell the formatting step what shape you want the text in and the output arrives that way, whether that is a bulleted task list, a clinical note, or a chat message. Omit it to keep the default cleanup.
  Included 
  Add-on features
  Dictation API
@@ -404,10 +404,10 @@ Get started
  Bias transcription toward the names and terms your users care about, like teammates, customers, product names and internal jargon.
  Included 
  STT Prompting 
- Give the transcription model context about your domain and the kind of speech your users produce, so it transcribes more accurately before the rewrite.
+ Give the transcription model context about your domain and the kind of speech your users produce, so it transcribes more accurately before the formatting step.
  Included 
- Transcript Rewriting 
- Tell the rewrite step what shape you want the text in and the output arrives that way, whether that is a bulleted task list, a clinical note, or a chat message. Omit it to keep the default cleanup.
+ Formatting Instructions 
+ Tell the formatting step what shape you want the text in and the output arrives that way, whether that is a bulleted task list, a clinical note, or a chat message. Omit it to keep the default cleanup.
  Included 
  Every feature is included in the $0.62/hr rate. One line on your bill covers the whole request, with no second rate to model and no token math to do.
  Text-to-Speech API
@@ -568,11 +568,11 @@ Get started
  Apply powerful language models directly to your audio data through a single API. Ask questions, generate insights, and build custom workflows all without managing LLM infrastructure.
  Search models 
  Sort Input price — low to high Output price — low to high Provider — grouped Model name — A to Z 
- Provider AssemblyAI 1 AWS Bedrock 26 Digital Ocean 4 Fireworks 8 Vertex 13 Inception Labs 2 Open AI 10 
- Input rate Under $1 / 1M in 31 $1–$5 / 1M in 24 $5+ / 1M in 9 
- Service tiers Has Fast 37 Has Ultrafast 2 
+ Provider AssemblyAI 2 AWS Bedrock 28 Digital Ocean 4 Fireworks 9 Vertex 14 Open AI 10 
+ Input rate Under $1 / 1M in 30 $1–$5 / 1M in 27 $5+ / 1M in 10 
+ Service tiers Has Fast 39 Has Ultrafast 2 
  Reset 
-Showing 64 of 64 models
+Showing 67 of 67 models
  Models
  Input
  Output
@@ -615,9 +615,6 @@ Showing 64 of 64 models
  Haiku 5.5
  $0.10 / 1M 
  $0.50 / 1M 
- Mercury 3
- $0.10 / 1M 
- $0.35 / 1M 
  Qwen3.5 4B Fast
  $0.10 / 1M 
  $0.50 / 1M 
@@ -627,6 +624,12 @@ Showing 64 of 64 models
  gemma-4-31b Fast tier
  $0.24 / 1M 
  $0.70 / 1M 
+ DeepSeek V4.1 Flash 1214
+ $0.15 / 1M 
+ $0.60 / 1M 
+ DeepSeek V4.1 Flash 1214 Fast tier
+ $0.19 / 1M 
+ $0.75 / 1M 
  GLM-5.3 Flash
  $0.15 / 1M 
  $0.50 / 1M 
@@ -669,9 +672,6 @@ Showing 64 of 64 models
  GPT-5.6 Luna Fast tier
  $0.40 / 1M 
  $2.40 / 1M 
- Mercury Voice
- $0.20 / 1M 
- $0.75 / 1M 
  Gemini 3.1 Flash Lite
  $0.25 / 1M 
  $1.50 / 1M 
@@ -705,6 +705,9 @@ Showing 64 of 64 models
  Minimax M3 Fast tier
  $0.45 / 1M 
  $1.80 / 1M 
+ AssemblyAI Gemma 4 31b
+ $0.35 / 1M 
+ $1.00 / 1M 
  Beam 1.0
  $0.40 / 1M 
  $1.20 / 1M 
@@ -726,9 +729,6 @@ Showing 64 of 64 models
  Gemini 3.8 Flash Fast tier
  $1.35 / 1M 
  $6.75 / 1M 
- GLM-5.3
- $0.95 / 1M 
- $3.40 / 1M 
  GPT-6.1 Terra
  $1.00 / 1M 
  $5.00 / 1M 
@@ -750,6 +750,9 @@ Showing 64 of 64 models
  Muse Spark Open Fast tier
  $1.88 / 1M 
  $6.38 / 1M 
+ GLM-5.3
+ $1.40 / 1M 
+ $4.40 / 1M 
  Gemini 3.5 Flash
  $1.50 / 1M 
  $9.00 / 1M 
@@ -760,6 +763,12 @@ Showing 64 of 64 models
  $1.50 / 1M 
  $7.50 / 1M 
  Gemini 4 Hydrogen Fast tier
+ $2.70 / 1M 
+ $13.50 / 1M 
+ Gemini Helium
+ $1.50 / 1M 
+ $7.50 / 1M 
+ Gemini Helium Fast tier
  $2.70 / 1M 
  $13.50 / 1M 
  GPT-5.2
@@ -804,7 +813,13 @@ Showing 64 of 64 models
  Kimi K3.1 Pro Fast tier
  $3.00 / 1M 
  $15.00 / 1M 
+ Sonnet 5
+ $2.00 / 1M 
+ $10.00 / 1M 
  Sonnet 5.5
+ $2.00 / 1M 
+ $10.00 / 1M 
+ Sonnet 5.6
  $2.00 / 1M 
  $10.00 / 1M 
  Gemini 4 Neon
@@ -823,9 +838,6 @@ Showing 64 of 64 models
  $3.00 / 1M 
  $15.00 / 1M 
  Sonnet 4.6
- $3.00 / 1M 
- $15.00 / 1M 
- Sonnet 5
  $3.00 / 1M 
  $15.00 / 1M 
  Gemini 4 Argon
@@ -876,6 +888,9 @@ Showing 64 of 64 models
  GPT-6.2 Astra Fast tier
  $16.00 / 1M 
  $80.00 / 1M 
+ GPT-6.3 Astra
+ $8.00 / 1M 
+ $40.00 / 1M 
  GPT-6 Astra
  $10.00 / 1M 
  $50.00 / 1M 

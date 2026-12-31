@@ -3044,16 +3044,16 @@
     {
       "slug": "higgsfield-ultra-9000-annual-price-history-december-2026",
       "date": "2026-12-29",
-      "checked_at": "2026-12-29",
+      "checked_at": "2026-12-31",
       "tools": [
         "higgsfield"
       ],
       "category": "price_increase",
       "headline": "Higgsfield Ultra 9,000 annual price history: $115 and $119 a month in December 2026",
-      "summary": "Higgsfield's annual Ultra 9,000 plan moved between $115 a month ($1,380 a year) and $119 a month ($1,428 a year) five times between 16 and 29 December 2026. This page collects every change we recorded, with dates and the source.",
+      "summary": "Higgsfield's annual Ultra 9,000 plan moved between $115 a month ($1,380 a year) and $119 a month ($1,428 a year) six times between 16 and 30 December 2026. This page collects every change we recorded, with dates and the source.",
       "body": [
-        "Our price history first recorded the annual Ultra 9,000 plan (9,000 credits a month) at $115 a month, billed $1,380 a year, on 15 December 2026. Since then the price has switched between $115 and $119 a month five times, and each switch changed the yearly bill by $48.",
-        "Recorded changes: 16 December, from $115 to $119 a month ($1,380 to $1,428 a year). 18 December, back from $119 to $115. 23 December, back from $115 to $119. 26 December, back from $119 to $115. 29 December, back from $115 to $119. On 29 December 2026 Higgsfield's machine-readable pricing page (vendor mark: “Last updated: 2026-12-29”) reads “$119/mo, billed $1,428 yearly (list price $387/mo)” for Ultra with 9,000 credits a month.",
+        "Our price history first recorded the annual Ultra 9,000 plan (9,000 credits a month) at $115 a month, billed $1,380 a year, on 15 December 2026. Since then the price has switched between $115 and $119 a month six times, and each switch changed the yearly bill by $48.",
+        "Recorded changes: 16 December, from $115 to $119 a month ($1,380 to $1,428 a year). 18 December, back from $119 to $115. 23 December, back from $115 to $119. 26 December, back from $119 to $115. 29 December, back from $115 to $119. 30 December, back from $119 to $115. On 31 December 2026 Higgsfield's machine-readable pricing page (vendor mark: “Last updated: 2026-12-31”) reads “$115/mo, billed $1,380 yearly (list price $387/mo)” for Ultra with 9,000 credits a month.",
         "The other individual plans did not move with it: Starter $19 a month, Plus $30 a month billed annually ($59 monthly), Ultra 3,000 $45 a month billed annually and Ultra 6,000 $80 a month billed annually. On monthly billing, Ultra 9,000 stayed at $225 for the first month, then $375 a month. Some of the same updates also changed free-generation perks or model lists, which we described in the earlier posts that this page replaces.",
         "Because the annual price keeps moving, check the price at checkout if you plan to buy annual Ultra 9,000. We add later changes to this page instead of publishing a new post for each switch."
       ],
@@ -3088,6 +3088,11 @@
           "item": "29 December 2026: Ultra 9,000 annual, per month",
           "old": "$115",
           "new": "$119 ($1,428 a year)"
+        },
+        {
+          "item": "30 December 2026: Ultra 9,000 annual, per month",
+          "old": "$119",
+          "new": "$115 ($1,380 a year)"
         }
       ],
       "alt": [

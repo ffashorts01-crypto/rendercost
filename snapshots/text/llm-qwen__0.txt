@@ -15,7 +15,7 @@ all-products-head
  Alibaba Cloud Model Studio:Model invocation price 
 Document Center
  Alibaba Cloud Model Studio:Model invocation price
-Last Updated:Dec 26, 2026
+Last Updated:Dec 30, 2026
  Model invocation uses the pay-as-you-go billing method by default, covering the billing rules and prices of various models.
  Note This article only shows the original model invocation prices. Go to the Model Studio console to view promotional offers. Actual discounts are subject to your bills.
  Note Some models support context cache (explicit cache and implicit cache). Input tokens that hit the cache and tokens used to create an explicit cache are billed at unit prices different from standard input (for example, explicit cache creation is billed at 125% of the standard input unit price, and cache hits are billed at 10%). The input unit prices in the price tables of this article do not include cache prices. For the billing rules, unit price discounts, and supported models of caching, see Context cache .
@@ -3784,6 +3784,21 @@ Last Updated:Dec 26, 2026
  Output unit price 
  Free quota (Note) 
  Validity: Within 90 days from the date of Bailian activation/model release/application approval (whichever is later) 
+ qwen-image-3.5
+ International
+ 1K
+ $0.008/image
+ $0.012/image
+ 10 images total across input and output
+ 2K
+ $0.024/image
+ qwen-image-3.5
+ Global
+ 1K
+ $0.007067/image
+ $0.011307/image
+ 2K
+ $0.022613/image
  qwen-image-3.0-pro
  International
  1k
@@ -3821,6 +3836,12 @@ Last Updated:Dec 26, 2026
  Output image resolution 
  Input unit price 
  Output unit price 
+ qwen-image-3.5
+ 1K
+ $0.007067/image
+ $0.011307/image
+ 2K
+ $0.022613/image
  qwen-image-3.0-pro
  1k
  $0.002750/image
@@ -3839,6 +3860,13 @@ Last Updated:Dec 26, 2026
  Output image resolution 
  Input unit price 
  Output unit price 
+ qwen-image-3.5
+ Global
+ 1K
+ $0.007067/image
+ $0.011307/image
+ 2K
+ $0.022613/image
  qwen-image-3.0-pro
  Global
  1k
@@ -3859,6 +3887,13 @@ Last Updated:Dec 26, 2026
  Output image resolution 
  Input unit price 
  Output unit price 
+ qwen-image-3.5
+ Global
+ 1K
+ $0.007067/image
+ $0.011307/image
+ 2K
+ $0.022613/image
  qwen-image-3.0-pro
  Global
  1k
@@ -3879,6 +3914,13 @@ Last Updated:Dec 26, 2026
  Output image resolution 
  Input unit price 
  Output unit price 
+ qwen-image-3.5
+ Global
+ 1K
+ $0.007067/image
+ $0.011307/image
+ 2K
+ $0.022613/image
  qwen-image-3.0-pro
  Global
  1k
@@ -3899,6 +3941,13 @@ Last Updated:Dec 26, 2026
  Output image resolution 
  Input unit price 
  Output unit price 
+ qwen-image-3.5
+ Global
+ 1K
+ $0.007067/image
+ $0.011307/image
+ 2K
+ $0.022613/image
  qwen-image-3.0-pro
  Global
  1k
@@ -5003,14 +5052,14 @@ Last Updated:Dec 26, 2026
  Output unit price 
  wan2.7-t2v-2026-06-12
  720P
- $0.086012/s
+ $0.082513/s
  1080P
- $0.143353/s
+ $0.137521/s
  wan2.7-t2v-2026-04-25
  720P
- $0.086012/s
+ $0.082513/s
  1080P
- $0.143353/s
+ $0.137521/s
  wan2.7-t2v
  720P
  $0.086012/s

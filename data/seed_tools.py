@@ -20,6 +20,7 @@ D14 = "2026-12-27"         # collector-review pass 2026-12-27: only the records 
 D15 = "2026-12-29"         # collector-review pass 2026-12-29: only the records that changed carry this date
 D16 = "2026-12-30"         # collector-review pass 2026-12-30: only the records that changed carry this date
 D16 = "2026-12-30"         # content-quality pass 2026-12-30 (just after midnight Berlin): official pricing pages re-read in a browser; only new facts carry this date
+D17 = "2026-12-31"         # collector-review pass 2026-12-31: only the records that changed carry this date
 SITE_CHECKED = D2           # date label of the index point written by build_data.py; the site-wide "data last checked" date is computed from the newest recorded check date (see build_data.py)
 
 def P(id, name, price, currency="USD", billing="monthly", credits=None, credit_unit="credits",
@@ -266,7 +267,7 @@ T(id="higgsfield", name="Higgsfield", category="video", subtype="generator", web
          P("ultra6k_m","Ultra 6,000",250,promo_price=150,promo_note="first month",src=U,credits=6000,ev="$150 first month, then $250/mo",checked=D5),
          P("ultra6k_a","Ultra 6,000",80,billing="annual",src=U,credits=6000,ev="$80/mo, billed $960 yearly (list price $258/mo)",checked=D5),
          P("ultra9k_m","Ultra 9,000",375,promo_price=225,promo_note="first month",src=U,credits=9000,ev="$225 first month, then $375/mo",checked=D5),
-         P("ultra9k_a","Ultra 9,000",119,billing="annual",src=U,credits=9000,ev="$119/mo, billed $1,428 yearly (list price $387/mo); was $115/mo ($1,380/yr) on 2026-12-26",checked=D15)],
+         P("ultra9k_a","Ultra 9,000",115,billing="annual",src=U,credits=9000,ev="$115/mo, billed $1,380 yearly (list price $387/mo); was $119/mo ($1,428/yr) on 2026-12-29",checked=D17)],
   gotchas=[G("Subscription credits do not roll over and expire at the end of each credit cycle.",U),
            G("Subscriptions renew automatically.",U),
            G("Prices exclude VAT; US prices - other regions can differ.",U),
@@ -1398,7 +1399,8 @@ _tool("wan")["gotchas"].append(G("HappyWan on Model Studio: happywan-prime now l
 
 U = "https://www.assemblyai.com/pricing"
 _tool("assemblyai")["gotchas"].extend([
-  G("LLM Gateway (apply language models to transcripts through one API): 64 models from AssemblyAI, AWS Bedrock, Digital Ocean, Fireworks, Vertex, Inception Labs and OpenAI, priced per 1M input and output tokens. Since 2026-12-17, 37 models list a Fast tier and 2 an Ultrafast tier; you pick one with the service_tier parameter.",U,checked=D7),
+  G("LLM Gateway (apply language models to transcripts through one API): 67 models from AssemblyAI, AWS Bedrock, Digital Ocean, Fireworks, Vertex and OpenAI, priced per 1M input and output tokens (Inception Labs Mercury models were removed in late December 2026). 39 models list a Fast tier and 2 an Ultrafast tier; you pick one with the service_tier parameter.",U,checked=D17),
+  G("LLM Gateway changes seen 2026-12-31: GLM-5.3 went from $0.95 / $3.40 to $1.40 / $4.40 per 1M input / output tokens. New rows: DeepSeek V4.1 Flash 1214 $0.15 / $0.60 ($0.19 / $0.75 Fast tier) and AssemblyAI Gemma 4 31b $0.35 / $1.00.",U,checked=D17),
   G("LLM Gateway tier examples (input / output per 1M tokens): GPT-6 Astra $10 / $50 standard, $20 / $100 Fast, $60 / $300 Ultrafast; DeepSeek V4.1 Flash 1017 $0.30 / $1.20 standard, $0.38 / $1.50 Fast, $1.20 / $4.80 Ultrafast; GPT-6.2 Astra Fast $16 / $80; Gemini 3.8 Flash Fast $1.35 / $6.75; cheapest Fast row: Nemotron Lightning 3.5 30B A3B $0.06 / $0.25.",U,checked=D7)])
 
 # ============================ ELEVENLABS ELEVEN LIPSYNC (added 2026-12-18, owner-approved) ============================
