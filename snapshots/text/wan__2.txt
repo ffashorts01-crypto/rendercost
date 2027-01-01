@@ -15,7 +15,7 @@ all-products-head
  Alibaba Cloud Model Studio:Model invocation price 
 Document Center
  Alibaba Cloud Model Studio:Model invocation price
-Last Updated:Dec 30, 2026
+Last Updated:Dec 31, 2026
  Model invocation uses the pay-as-you-go billing method by default, covering the billing rules and prices of various models.
  Note This article only shows the original model invocation prices. Go to the Model Studio console to view promotional offers. Actual discounts are subject to your bills.
  Note Some models support context cache (explicit cache and implicit cache). Input tokens that hit the cache and tokens used to create an explicit cache are billed at unit prices different from standard input (for example, explicit cache creation is billed at 125% of the standard input unit price, and cache hits are billed at 10%). The input unit prices in the price tables of this article do not include cache prices. For the billing rules, unit price discounts, and supported models of caching, see Context cache .
@@ -2163,40 +2163,6 @@ Last Updated:Dec 30, 2026
  qwen3-vl-plus
  Context cache enjoys discounts
  Hong Kong (China)
- Non-thinking and thinking modes
- 0<Token≤32K
- $0.2
- $1.6
- 32K<Token≤128K
- $0.3
- $2.4
- 128K<Token≤256K
- $0.6
- $4.8
- Germany (Frankfurt)
- Model ID 
- Service Deployment Scope 
- Mode 
- Number of input tokens per request 
- Input unit price (per million tokens) 
- Output unit price (per million tokens) 
- Chain-of-thought + response 
- qwen3-vl-plus
- Context cache enjoys discounts
- Global
- Non-thinking and thinking modes
- 0<Token≤32K
- $0.143
- $1.434
- 32K<Token≤128K
- $0.215
- $2.15
- 128K<Token≤256K
- $0.43
- $4.301
- qwen3-vl-plus
- Context cache enjoys discounts
- European Union
  Non-thinking and thinking modes
  0<Token≤32K
  $0.2
@@ -5923,6 +5889,7 @@ Last Updated:Dec 30, 2026
  Speech recognition 
  Qwen-Audio-ASR 
  Billing rule:
+ qwen-audio-4-asr: You pay only for the full duration of the input audio, including silence.
  qwen-audio-3.1-asr-flash : Billed separately based on the number of input and output tokens.
  qwen-audio-3.0-asr-flash : Billed based on the duration of input audio in seconds; output is not billed.
  Note The following models have a free quota only in the Singapore region; no free quota is available in other regions.
@@ -5933,6 +5900,11 @@ Last Updated:Dec 30, 2026
  Output unit price
  Free quota (Note) 
  Validity: Within 90 days from the date of Bailian activation/model release/application approval (whichever is later) 
+ qwen-audio-4-asr
+ International
+ $0.00003/second
+ Not billed
+ 36,000 seconds
  qwen-audio-3.1-asr-flash
  International
  0.15 USD/million tokens
@@ -5947,14 +5919,26 @@ Last Updated:Dec 30, 2026
  Model ID
  Input unit price
  Output unit price
+ qwen-audio-4-asr
+ $0.000028/second
+ Not billed
  qwen-audio-3.1-asr-flash
  0.113 USD/million tokens
  0.382 USD/million tokens
  qwen-audio-3.0-asr-flash
  $0.00003/second
  Not billed
+ Germany (Frankfurt)
+ Deployment scope: European Union
+ Model ID
+ Input unit price
+ Output unit price
+ qwen-audio-4-asr
+ $0.00003/second
+ Not billed
  Qwen-Audio-ASR-Streaming 
  Billing rule:
+ qwen-audio-4-asr-streaming: Only input audio duration is billed. Billable audio runs from the start of the audio to the end of the last detected sentence, rounded to the nearest second. It includes leading silence and pauses between sentences and excludes trailing silence.
  qwen-audio-3.1-asr-flash-streaming : Billed separately based on the number of input and output tokens.
  qwen-audio-3.0-asr-flash-streaming : Billed based on the duration of input audio in seconds; output is not billed.
  Note The following models have a free quota only in the Singapore region; no free quota is available in other regions.
@@ -5965,6 +5949,11 @@ Last Updated:Dec 30, 2026
  Output unit price
  Free quota (Note) 
  Validity: Within 90 days from the date of Bailian activation/model release/application approval (whichever is later) 
+ qwen-audio-4-asr-streaming
+ International
+ $0.00005/second
+ Not billed
+ 36,000 seconds
  qwen-audio-3.1-asr-flash-streaming
  International
  0.93 USD/million tokens
@@ -5979,6 +5968,9 @@ Last Updated:Dec 30, 2026
  Model ID
  Input unit price
  Output unit price
+ qwen-audio-4-asr-streaming
+ $0.000035/second
+ Not billed
  qwen-audio-3.1-asr-flash-streaming
  0.848 USD/million tokens
  0.636 USD/million tokens
@@ -6189,47 +6181,55 @@ Last Updated:Dec 30, 2026
  Note The following models have a free quota only in the Singapore region; no free quota is available in other regions.
  Singapore
  Model ID
- Input unit price (per million tokens)
- Output unit price (per million tokens)
+ Service Deployment Scope
+ Input unit price
+ Output unit price
  Free quota (Note) 
  Validity: Within 90 days from the date of Bailian activation/model release/application approval (whichever is later) 
- qwen-audio-3.1-tts-flash
- 0.23 USD
- 1.87 USD
- 1 million tokens
- Model ID
- Service Deployment Scope
- Input unit price (per 10,000 characters)
- Free quota (Note) Validity: Within 90 days from the date of Model Studio activation/model release/application approval (whichever is later) 
+ qwen-audio-4-tts
+ International
+ $0.2/10,000 characters
+ Not billed
+ 10,000 characters
  qwen-audio-3.1-tts-plus
  International
- $0.3
+ $0.3/10,000 characters
+ Not billed
  10,000 characters
+ qwen-audio-3.1-tts-flash
+ International
+ 0.23 USD/million tokens
+ 1.87 USD/million tokens
+ 1 million tokens
  qwen-audio-3.0-tts-plus
  International
- $0.2
+ $0.2/10,000 characters
+ Not billed
  None
  qwen-audio-3.0-tts-flash
  International
- $0.15
+ $0.15/10,000 characters
+ Not billed
  None
  China (Beijing)
  Model ID
- Input unit price (per million tokens)
- Output unit price (per million tokens)
- qwen-audio-3.1-tts-flash
- 0.212 USD
- 1.696 USD
- Model ID
- Input unit price (per 10,000 characters)
- Free quota (Note) 
- Validity: within 90 days from the date you activate Model Studio, the model is released, or your application is approved (whichever is later) 
+ Input unit price
+ Output unit price
+ qwen-audio-4-tts
+ $0.197866/10,000 characters
+ Not billed
  qwen-audio-3.1-tts-plus
- $0.2
+ $0.2/10,000 characters
+ Not billed
+ qwen-audio-3.1-tts-flash
+ 0.212 USD/million tokens
+ 1.696 USD/million tokens
  qwen-audio-3.0-tts-plus
- $0.19253
+ $0.19253/10,000 characters
+ Not billed
  qwen-audio-3.0-tts-flash
- $0.137521
+ $0.137521/10,000 characters
+ Not billed
  Germany (Frankfurt)
  Model ID
  Service deployment scope
@@ -6449,18 +6449,34 @@ Last Updated:Dec 30, 2026
  $0.636
  $1.696
  Qwen-Audio-Live 
- Qwen-Audio-Live is billed based on the session duration (in seconds). After a successful connection, each session is billed for at least 3 seconds. Sending text messages, muting, or being idle during a session is still billed based on the session duration. When Model Studio calls the backend model, it is billed separately based on the actual token usage and unit price of that model.
+ Model Studio bills Qwen-Audio-Live by the second. In Responses mode, backend model tokens are counted separately from session duration.
+ For qwen-audio-4-live, active time and standby time have different rates. Standby time runs from session.paused until session.resumed or the end of the session. Muting the microphone or sending no audio does not by itself put the session in standby. See session.closed for the final durations.
+ For qwen-audio-3.1-live, the minimum charge per session is 3 seconds. After 3 seconds, billing is based on actual session duration. Text input, silence, and idle time all count toward the duration. When Model Studio calls a backend model, it bills the tokens separately at that model’s rates.
  Singapore
+ Deployment scope: International
  Model ID
- Unit price (USD/second)
- qwen-audio-3.1-live 
+ Active rate (USD/second)
+ Standby rate (USD/second)
+ Free quota (Note) 
+ Valid for 90 days from the latest of these dates: Model Studio activation, model release, or application approval. 
+ qwen-audio-4-live
+ 0.000650
+ 0.000325
+ 36,000 seconds
+ qwen-audio-3.1-live
  0.000710
- The free quota is 36,000 seconds (10 hours) and applies only to the Singapore region. It is valid for 90 days, calculated from the later of the date when you activate Alibaba Cloud Model Studio, the model release date, or the date when your model application is approved. You can view the quota and balance in the console. For more information, see Free quota for new users .
+ Not applicable
+ 36,000 seconds
  China (Beijing)
  Model ID
- Unit price (USD/second)
- qwen-audio-3.1-live 
+ Active rate (USD/second)
+ Standby rate (USD/second)
+ qwen-audio-4-live
+ 0.000424
+ 0.000212
+ qwen-audio-3.1-live
  0.000471
+ Not applicable
  Audio and Video Translation 
  Qwen-LiveTranslate-Flash-Realtime 
  Billing rule: billed by input tokens and output tokens. For the token calculation rules for different modalities, see Billing Details .
@@ -6601,20 +6617,21 @@ Last Updated:Dec 30, 2026
  None
  Text Embedding 
  Billing rule: billed by input tokens; output is not billed.
+ Factors that affect billing: When using Batch calls with a supported model, input tokens are billed at 50% of the real-time inference price.
  Singapore
  Model ID 
  Service Deployment Scope 
  Input unit price (per million tokens) 
  Free quota (Note) 
- Validity: Within 90 days from the date of Bailian activation/model release/application approval (whichever is later) 
+ Validity: Within 90 days from the date of Model Studio activation/model release/application approval (whichever is later) 
  qwen3.7-text-embedding
  International
  $0.07
- 1 million tokens
+ None
  qwen3.7-text-embedding
  Global
  $0.069
- 1 million tokens
+ None
  text-embedding-v4
  International
  $0.07
@@ -6626,15 +6643,42 @@ Last Updated:Dec 30, 2026
  China (Beijing)
  Model ID 
  Input unit price (per million tokens) 
+ qwen3.7-text-embedding
+ Batch calls : $0.035 per million tokens (50% off)
+ $0.069
  text-embedding-v4
  $0.072
  Hong Kong (China)
  Model ID 
  Service Deployment Scope 
  Input unit price (per million tokens) 
+ qwen3.7-text-embedding
+ Global
+ $0.069
  text-embedding-v4
  Hong Kong (China)
  $0.07
+ United States (Virginia)
+ Model ID 
+ Service Deployment Scope 
+ Input unit price (per million tokens) 
+ qwen3.7-text-embedding
+ Global
+ $0.069
+ Germany (Frankfurt)
+ Model ID 
+ Service Deployment Scope 
+ Input unit price (per million tokens) 
+ qwen3.7-text-embedding
+ Global
+ $0.069
+ Japan (Tokyo)
+ Model ID 
+ Service Deployment Scope 
+ Input unit price (per million tokens) 
+ qwen3.7-text-embedding
+ Global
+ $0.069
  Multimodal Embedding 
  Billing rule: billed by input tokens; output is not billed.
  Singapore
