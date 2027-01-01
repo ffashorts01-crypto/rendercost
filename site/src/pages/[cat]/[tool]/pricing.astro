@@ -15,11 +15,13 @@ export function getStaticPaths() {
   return tools.map((t) => ({ params: { cat: CAT[t.category].slug, tool: t.id }, props: { t } }));
 }
 const { t } = Astro.props as { t: Tool };
+const exactRateMoney = ['qwen-image', 'qwen-audio-asr'].includes(t.id);
+const rateMoney = (v: number | null | undefined, cur = 'USD') => exactRateMoney && v != null && cur === 'USD' ? '$' + String(+v.toFixed(6)) : money(v, cur);
 const cat = CAT[t.category];
 const cs = costsFor(t.id); const csReview = costsFor(t.id, true).filter((c) => c.under_review); const h = headline(t.id); const pubPlans = publicPlans(t);
 const anyCredits = t.plans.some((p) => !!p.credits_per_month);
 const minP = minPlanPrice(t); const fe = freeOfTool(t.id); const free = hasFreePlan(t);
-const year = t.plans[0]?.checked_at?.slice(0, 4) || '2026';
+const year = t.plans[0]?.checked_at?.slice(0, 4) || (exactRateMoney ? t.sources[0]?.checked_at?.slice(0, 4) : undefined) || '2026';
 const related = tools.filter((x) => x.id !== t.id && x.subtype === t.subtype).slice(0, 6);
 const vs = VS_PAIRS.filter(([a, b]) => a === t.id || b === t.id);
 const okSources = t.sources.filter((s) => s.status.startsWith('ok'));
@@ -34,7 +36,7 @@ if (t.status === 'missing' && noPublic) parts.push(`${t.name} does not publish p
 else if (t.status === 'missing') parts.push(`${t.name} does not show its prices in a form we could read on ${checked}, so we list no numbers for it yet — only the rules we could confirm from its own pages.`);
 else {
   if (t.plans.length) parts.push(`${t.name} has ${(() => { const n = new Set(t.plans.map(p=>p.name)).size; return n + ' plan option' + (n === 1 ? '' : 's'); })()} on its pricing page${free ? ', including a free tier' : ''}${minP ? `; the cheapest paid option we found costs ${money(minP)} per month` : ''}.`);
-  if (t.rates.some((r) => r.money !== null && r.per !== 'credit')) parts.push(`It also publishes pay-as-you-go API prices, which we list separately from subscriptions.`);
+  if (t.rates.some((r) => r.money !== null && r.per !== 'credit')) parts.push((exactRateMoney ? `These are the official API list prices; regional differences and additional billing rules are listed below.` : `It also publishes pay-as-you-go API prices, which we list separately from subscriptions.`));
   if (h) parts.push(`Our headline figure: ${h.label} works out to ${h.approx ? 'about ' : ''}${money(h.value, h.currency)} ${UNIT_LABEL[h.unit]}${h.per_minute ? ` (≈ ${money(h.per_minute, h.currency)} per minute of video)` : ''}, calculated from the vendor's own numbers.`);
   else if (t.under_review) parts.push(`Some ${t.name} figures are under review (reason below), so we show no headline cost per ${t.category === 'video' ? 'second or minute' : UNIT_WORD[t.category]} and leave ${t.name} out of rankings until they are checked.`);
   else parts.push(`${t.name} does not publish a credit-to-output conversion we could verify, so we do not show a cost per ${UNIT_WORD[t.category]}.`);
@@ -73,7 +75,7 @@ const cheapestShort = cheapestG ? (cheapestG.mo !== undefined ? `${pm(cheapestG.
 const planCredits = (name: string) => { const x = pubPlans.find((p) => p.name === name && p.credits_per_month); return x ? ` and includes ${x.credits_per_month!.toLocaleString('en-US')} ${x.credit_unit} per month` : ''; };
 const freeTierG = t.gotchas.find((g) => /^Free tier:/i.test(g.text));
 const faq: { q: string; a: string }[] = [];
-const planListAns = (t.plans.length && !pubPlans.length) ? `The plan prices on ${t.name}'s page are under review: ${t.review_reason} The vendor's exact wording is in the plans table below; we do not rank or headline these figures.` : t.plans.length ? pubPlans.filter(p => p.price !== null).map((p) => `${p.name}${p.billing === 'annual' ? ' (annual billing)' : p.billing === 'unclear' ? '' : ' (monthly)'}: ${pm(p.price, p.currency)}/month${p.credits_per_month ? ` for ${p.credits_per_month.toLocaleString('en-US')} ${p.credit_unit}` : ''}`).join('; ') + `. Checked ${checked} on the official pricing page.` : (t.rates.length ? (noPublic ? `${t.name} publishes API prices only (its subscription prices are not published): ` : `${t.name} is priced pay-as-you-go: `) + t.rates.filter(r=>r.money!==null && r.per!=='credit').slice(0,3).map((r) => `${r.label} ${money(r.money, r.currency)} per ${r.per.replace('1k_chars','1,000 characters')}`).join('; ') + '.' : (noPublic ? `${t.name} does not publish prices on its official pricing page (checked ${checked}). Check the official page linked below.` : `We could not read ${t.name}'s prices on ${checked}. Check the official page linked below.`));
+const planListAns = (t.plans.length && !pubPlans.length) ? `The plan prices on ${t.name}'s page are under review: ${t.review_reason} The vendor's exact wording is in the plans table below; we do not rank or headline these figures.` : t.plans.length ? pubPlans.filter(p => p.price !== null).map((p) => `${p.name}${p.billing === 'annual' ? ' (annual billing)' : p.billing === 'unclear' ? '' : ' (monthly)'}: ${pm(p.price, p.currency)}/month${p.credits_per_month ? ` for ${p.credits_per_month.toLocaleString('en-US')} ${p.credit_unit}` : ''}`).join('; ') + `. Checked ${checked} on the official pricing page.` : (t.rates.length ? (noPublic ? `${t.name} publishes API prices only (its subscription prices are not published): ` : `${t.name} is priced pay-as-you-go: `) + t.rates.filter(r=>r.money!==null && r.per!=='credit').slice(0,3).map((r) => `${r.label} ${rateMoney(r.money, r.currency)} per ${r.per.replace('1k_chars','1,000 characters')}`).join('; ') + '.' : (noPublic ? `${t.name} does not publish prices on its official pricing page (checked ${checked}). Check the official page linked below.` : `We could not read ${t.name}'s prices on ${checked}. Check the official page linked below.`));
 if (cheapestTxt) {
   const topG = [...paidGroups].sort((x, y) => gHigh(y) - gHigh(x))[0];
   faq.push({ q: `How much does ${t.name} cost per month?`, a: `${t.name} ${free ? 'has a free plan, and its paid plans' : 'paid plans'} start at ${cheapestTxt}${topG && topG !== cheapestG ? ` and go up to ${topG.name} at ${gTxt(topG, false)}` : ''}. Checked ${checked} on the official pricing page.` });
@@ -87,7 +89,7 @@ if (roll) faq.push({ q: `Do ${t.name} credits roll over?`, a: roll.text });
 // ---- extra FAQ entries, all derived from stored facts ----
 const apiSrc = t.sources.find((x) => x.kind === 'api');
 if (apiSrc && !apiSrc.status.startsWith('ok')) faq.push({ q: `How much does the ${t.name} API cost?`, a: `We have no verified ${t.name} API price. The API pricing page (${apiSrc.url}) could not be read automatically on ${apiSrc.checked_at} (${apiSrc.status.replace(/_/g, ' ')}), and we never fill gaps from third-party sites or estimates.` });
-else if (t.rates.some((r) => r.money !== null && r.per !== 'credit')) faq.push({ q: `How much does the ${t.name} API cost?`, a: t.rates.filter((r) => r.money !== null && r.per !== 'credit').slice(0, 4).map((r) => `${r.label}: ${money(r.money, r.currency)} per ${r.per.replace('1k_chars', '1,000 characters').replace('1m_tokens', '1M tokens')}`).join('; ') + `. Official API pricing page, checked ${((ds) => (ds.length > 1 ? ds.join(' and ') : apiSrc?.checked_at || checked))([...new Set(t.rates.filter((r) => r.money !== null && r.per !== 'credit').slice(0, 4).map((r) => r.checked_at).filter(Boolean))].sort())}.` });
+else if (t.rates.some((r) => r.money !== null && r.per !== 'credit')) faq.push({ q: `How much does the ${t.name} API cost?`, a: t.rates.filter((r) => r.money !== null && r.per !== 'credit').slice(0, 4).map((r) => `${r.label}: ${rateMoney(r.money, r.currency)} per ${r.per.replace('1k_chars', '1,000 characters').replace('1m_tokens', '1M tokens')}`).join('; ') + `. Official API pricing page, checked ${((ds) => (ds.length > 1 ? ds.join(' and ') : apiSrc?.checked_at || checked))([...new Set(t.rates.filter((r) => r.money !== null && r.per !== 'credit').slice(0, 4).map((r) => r.checked_at).filter(Boolean))].sort())}.` });
 const unitKey = h?.unit;
 const rivals = unitKey ? rowsForUnit(unitKey, (x) => x.id !== t.id && x.subtype === t.subtype && !(unitKey === 'video_second' && isAvatarApiOnly(x.id))).sort((a, b) => a.value - b.value) : [];
 const seenR = new Set<string>(); const topRivals = rivals.filter((r) => !seenR.has(r.tool_id) && seenR.add(r.tool_id)).slice(0, 3);
@@ -180,7 +182,7 @@ if (fe?.page) hubLinks.unshift({ href: freeDetailUrl(fe), name: t.name + ' free 
     <h2>Credit costs and API rates</h2>
     <div class="scroll"><table>
       <thead><tr><th>Item</th><th class="num">Cost</th><th>Per</th><th>Vendor wording</th></tr></thead>
-      <tbody>{t.rates.map((r) => <tr><td>{r.label}</td><td class="num">{r.credits !== null ? `${r.credits} credits` : money(r.money, r.currency)}</td><td>{r.per.replace('1k_chars', '1,000 characters').replace('1m_tokens', '1M tokens')}</td><td class="mut">“{r.evidence}”</td></tr>)}</tbody>
+      <tbody>{t.rates.map((r) => <tr><td>{r.label}</td><td class="num">{r.credits !== null ? `${r.credits} credits` : rateMoney(r.money, r.currency)}</td><td>{r.per.replace('1k_chars', '1,000 characters').replace('1m_tokens', '1M tokens')}</td><td class="mut">“{r.evidence}”</td></tr>)}</tbody>
     </table></div>
   </>}
 

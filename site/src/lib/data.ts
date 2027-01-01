@@ -154,7 +154,7 @@ export function altPeers(t: Tool) {
   return tools.filter((x) => x.id !== t.id && g.includes(x.subtype) && hasNumbers(x) && !(t.subtype === 'generator' && isAvatarApiOnly(x.id)));
 }
 /** Every published tool with public numbers gets an alternatives page; tools under review only if the page already existed. */
-export const ALT_IDS = tools.filter((t) => LEGACY_ALT_IDS.includes(t.id) || (t.status !== 'missing' && !t.under_review && hasNumbers(t) && altPeers(t).length >= 3)).map((t) => t.id);
+export const ALT_IDS = tools.filter((t) => !['qwen-image', 'qwen-audio-asr'].includes(t.id)).filter((t) => LEGACY_ALT_IDS.includes(t.id) || (t.status !== 'missing' && !t.under_review && hasNumbers(t) && altPeers(t).length >= 3)).map((t) => t.id);
 export const hasAltPage = (t: Tool) => ALT_IDS.includes(t.id);
 export function altThin(t: Tool) {
   return t.status === 'missing' || altPeers(t).length < 3;

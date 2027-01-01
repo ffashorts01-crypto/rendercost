@@ -74,7 +74,8 @@ draw(os.path.join(OUT, "embed.png"), "Free widget", "Embed verified AI prices on
 draw(os.path.join(OUT, "changes.png"), "Price changes", "Every verified price change we log")
 for t in tools:
     draw(os.path.join(OUT, f"{t['id']}.png"), f"{t['name']} pricing", f"{t['name']}: real cost and official plans")
-    draw(os.path.join(OUT, f"{t['id']}-alternatives.png"), f"{t['name']} alternatives", f"What to use instead of {t['name']}")
+    if t["id"] not in ("qwen-image", "qwen-audio-asr"):  # no alternatives pages for these tools
+        draw(os.path.join(OUT, f"{t['id']}-alternatives.png"), f"{t['name']} alternatives", f"What to use instead of {t['name']}")
 for ev in events:
     draw(os.path.join(OUT, f"event-{ev['id']}.png"), ev["type_labels"][0], ev["title"])
 draw(os.path.join(OUT, "articles.png"), "Articles", "AI pricing reports and cost questions")

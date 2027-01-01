@@ -1,7 +1,7 @@
 {
  "schema_version": 1,
- "generated_at": "2026-12-31T07:29:40",
- "checked_at": "2026-12-31",
+ "generated_at": "2027-01-01T11:43:34",
+ "checked_at": "2027-01-01",
  "tools": [
   {
    "id": "runway",
@@ -10656,6 +10656,291 @@
    "calc_ids": [
     "api_1080",
     "api_4k"
+   ],
+   "under_review": false
+  },
+  {
+   "id": "qwen-image",
+   "short": "Qwen Image",
+   "name": "Qwen Image (Alibaba Cloud Model Studio)",
+   "category": "image",
+   "subtype": "image",
+   "website": "https://www.alibabacloud.com/product/modelstudio",
+   "status": "verified",
+   "affiliate": {
+    "allowed": false,
+    "url": null,
+    "note": "No affiliate link"
+   },
+   "sources": [
+    {
+     "url": "https://www.alibabacloud.com/help/en/model-studio/model-pricing",
+     "kind": "api",
+     "fetch_method": "curl",
+     "status": "ok",
+     "note": "Alibaba Cloud Model Studio model pricing page (same page the LLM collector watches as llm-qwen__0)",
+     "snapshot": null,
+     "checked_at": "2027-01-01"
+    }
+   ],
+   "rates": [
+    {
+     "id": "qi_3_5_1k",
+     "label": "API qwen-image-3.5, 1K output image (Singapore, international)",
+     "model": "qwen-image-3.5",
+     "resolution": "1K",
+     "audio": null,
+     "per": "image",
+     "credits": null,
+     "money": 0.012,
+     "currency": "USD",
+     "approx": false,
+     "source_url": "https://www.alibabacloud.com/help/en/model-studio/model-pricing",
+     "evidence": "Qwen Image Generation and Editing | Singapore | Model ID | Service Deployment Scope | Output image resolution | Input unit price | Output unit price ... qwen-image-3.5 | International | 1K | $0.008/image | $0.012/image",
+     "checked_at": "2027-01-01"
+    },
+    {
+     "id": "qi_3_5_2k",
+     "label": "API qwen-image-3.5, 2K output image (Singapore, international)",
+     "model": "qwen-image-3.5",
+     "resolution": "2K",
+     "audio": null,
+     "per": "image",
+     "credits": null,
+     "money": 0.024,
+     "currency": "USD",
+     "approx": false,
+     "source_url": "https://www.alibabacloud.com/help/en/model-studio/model-pricing",
+     "evidence": "Qwen Image Generation and Editing | Singapore | Model ID | Service Deployment Scope | Output image resolution | Input unit price | Output unit price ... qwen-image-3.5 | International | 2K | $0.008/image | $0.024/image",
+     "checked_at": "2027-01-01"
+    },
+    {
+     "id": "qi_3_5_input",
+     "label": "API qwen-image-3.5, input image (Singapore, international)",
+     "model": "qwen-image-3.5",
+     "resolution": null,
+     "audio": null,
+     "per": "image",
+     "credits": null,
+     "money": 0.008,
+     "currency": "USD",
+     "approx": false,
+     "source_url": "https://www.alibabacloud.com/help/en/model-studio/model-pricing",
+     "evidence": "Qwen Image Generation and Editing | Singapore | Input unit price | qwen-image-3.5 | International | 1K | $0.008/image | $0.012/image",
+     "checked_at": "2027-01-01"
+    },
+    {
+     "id": "qi_3_0_pro_1k",
+     "label": "API qwen-image-3.0-pro, 1K output image (Singapore, international)",
+     "model": "qwen-image-3.0-pro",
+     "resolution": "1K",
+     "audio": null,
+     "per": "image",
+     "credits": null,
+     "money": 0.04,
+     "currency": "USD",
+     "approx": false,
+     "source_url": "https://www.alibabacloud.com/help/en/model-studio/model-pricing",
+     "evidence": "Qwen Image Generation and Editing | Singapore | Model ID | Service Deployment Scope | Output image resolution | Input unit price | Output unit price ... qwen-image-3.0-pro | International | 1k | $0.003/image | $0.04/image",
+     "checked_at": "2027-01-01"
+    },
+    {
+     "id": "qi_3_0_pro_2k",
+     "label": "API qwen-image-3.0-pro, 2K output image (Singapore, international)",
+     "model": "qwen-image-3.0-pro",
+     "resolution": "2K",
+     "audio": null,
+     "per": "image",
+     "credits": null,
+     "money": 0.075,
+     "currency": "USD",
+     "approx": false,
+     "source_url": "https://www.alibabacloud.com/help/en/model-studio/model-pricing",
+     "evidence": "Qwen Image Generation and Editing | Singapore | Model ID | Service Deployment Scope | Output image resolution | Input unit price | Output unit price ... qwen-image-3.0-pro | International | 2k | $0.003/image | $0.075/image",
+     "checked_at": "2027-01-01"
+    },
+    {
+     "id": "qi_3_0_pro_input",
+     "label": "API qwen-image-3.0-pro, input image (Singapore, international)",
+     "model": "qwen-image-3.0-pro",
+     "resolution": null,
+     "audio": null,
+     "per": "image",
+     "credits": null,
+     "money": 0.003,
+     "currency": "USD",
+     "approx": false,
+     "source_url": "https://www.alibabacloud.com/help/en/model-studio/model-pricing",
+     "evidence": "Qwen Image Generation and Editing | Singapore | Input unit price | qwen-image-3.0-pro | International | 1k | $0.003/image | $0.04/image",
+     "checked_at": "2027-01-01"
+    },
+    {
+     "id": "qi_3_0_1k",
+     "label": "API qwen-image-3.0, 1K output image (Singapore, international)",
+     "model": "qwen-image-3.0",
+     "resolution": "1K",
+     "audio": null,
+     "per": "image",
+     "credits": null,
+     "money": 0.03,
+     "currency": "USD",
+     "approx": false,
+     "source_url": "https://www.alibabacloud.com/help/en/model-studio/model-pricing",
+     "evidence": "Qwen Image Generation and Editing | Singapore | Model ID | Service Deployment Scope | Output image resolution | Input unit price | Output unit price ... qwen-image-3.0 | International | 1k | $0.003/image | $0.03/image",
+     "checked_at": "2027-01-01"
+    },
+    {
+     "id": "qi_3_0_2k",
+     "label": "API qwen-image-3.0, 2K output image (Singapore, international)",
+     "model": "qwen-image-3.0",
+     "resolution": "2K",
+     "audio": null,
+     "per": "image",
+     "credits": null,
+     "money": 0.03,
+     "currency": "USD",
+     "approx": false,
+     "source_url": "https://www.alibabacloud.com/help/en/model-studio/model-pricing",
+     "evidence": "Qwen Image Generation and Editing | Singapore | Model ID | Service Deployment Scope | Output image resolution | Input unit price | Output unit price ... qwen-image-3.0 | International | 2k | $0.003/image | $0.03/image",
+     "checked_at": "2027-01-01"
+    },
+    {
+     "id": "qi_3_0_input",
+     "label": "API qwen-image-3.0, input image (Singapore, international)",
+     "model": "qwen-image-3.0",
+     "resolution": null,
+     "audio": null,
+     "per": "image",
+     "credits": null,
+     "money": 0.003,
+     "currency": "USD",
+     "approx": false,
+     "source_url": "https://www.alibabacloud.com/help/en/model-studio/model-pricing",
+     "evidence": "Qwen Image Generation and Editing | Singapore | Input unit price | qwen-image-3.0 | International | 1k | $0.003/image | $0.03/image",
+     "checked_at": "2027-01-01"
+    }
+   ],
+   "gotchas": [
+    {
+     "text": "Alibaba bills input images and successfully generated output images: fee = input image unit price x number of input images + output image unit price x number of output images. In Singapore (International), each input image costs $0.008 on qwen-image-3.5 and $0.003 on qwen-image-3.0-pro and qwen-image-3.0.",
+     "source_url": "https://www.alibabacloud.com/help/en/model-studio/model-pricing",
+     "checked_at": "2027-01-01"
+    },
+    {
+     "text": "Failed requests incur no fees and do not consume the free quota.",
+     "source_url": "https://www.alibabacloud.com/help/en/model-studio/model-pricing",
+     "checked_at": "2027-01-01"
+    },
+    {
+     "text": "Free tier: 10 images total across input and output are listed as the free quota in Singapore only, for the International deployment of all three models and for the Global deployment of qwen-image-3.5; the Global rows for qwen-image-3.0-pro and qwen-image-3.0 list none. The quota is valid within 90 days from the date of Bailian activation, model release or application approval (whichever is later). Other regions have no free quota.",
+     "source_url": "https://www.alibabacloud.com/help/en/model-studio/model-pricing",
+     "checked_at": "2027-01-01"
+    },
+    {
+     "text": "Other prices, per input image / 1K output image / 2K output image: Singapore with the Global deployment scope, China (Beijing), Hong Kong (Global), Germany (Frankfurt, Global), United States (Virginia, Global) and Japan (Tokyo, Global) list $0.007067 / $0.011307 / $0.022613 for qwen-image-3.5; $0.002750 / $0.034380 / $0.068761 for qwen-image-3.0-pro; and $0.002750 / $0.024754 / $0.024754 for qwen-image-3.0. The headline price is Singapore (International).",
+     "source_url": "https://www.alibabacloud.com/help/en/model-studio/model-pricing",
+     "checked_at": "2027-01-01"
+    }
+   ],
+   "plans": [],
+   "categories": [
+    "image"
+   ],
+   "calc_ids": [
+    "qi_3_5_1k",
+    "qi_3_5_2k",
+    "qi_3_0_pro_1k",
+    "qi_3_0_pro_2k",
+    "qi_3_0_1k",
+    "qi_3_0_2k"
+   ],
+   "under_review": false
+  },
+  {
+   "id": "qwen-audio-asr",
+   "short": "Qwen Audio ASR",
+   "name": "Qwen Audio ASR (Alibaba Cloud Model Studio)",
+   "category": "stt",
+   "subtype": "stt",
+   "website": "https://www.alibabacloud.com/product/modelstudio",
+   "status": "verified",
+   "affiliate": {
+    "allowed": false,
+    "url": null,
+    "note": "No affiliate link"
+   },
+   "sources": [
+    {
+     "url": "https://www.alibabacloud.com/help/en/model-studio/model-pricing",
+     "kind": "api",
+     "fetch_method": "curl",
+     "status": "ok",
+     "note": "Alibaba Cloud Model Studio model pricing page (same page the LLM collector watches as llm-qwen__0)",
+     "snapshot": null,
+     "checked_at": "2027-01-01"
+    }
+   ],
+   "rates": [
+    {
+     "id": "asr4",
+     "label": "qwen-audio-4-asr (Singapore, international)",
+     "model": "qwen-audio-4-asr",
+     "resolution": null,
+     "audio": null,
+     "per": "second",
+     "credits": null,
+     "money": 3e-05,
+     "currency": "USD",
+     "approx": false,
+     "source_url": "https://www.alibabacloud.com/help/en/model-studio/model-pricing",
+     "evidence": "Speech recognition | Qwen-Audio-ASR | Singapore | Model ID | Service Deployment Scope | Input unit price | Output unit price ... qwen-audio-4-asr | International | $0.00003/second | Not billed | 36,000 seconds",
+     "checked_at": "2027-01-01"
+    },
+    {
+     "id": "asr4_stream",
+     "label": "qwen-audio-4-asr-streaming (Singapore, international)",
+     "model": "qwen-audio-4-asr-streaming",
+     "resolution": null,
+     "audio": null,
+     "per": "second",
+     "credits": null,
+     "money": 5e-05,
+     "currency": "USD",
+     "approx": false,
+     "source_url": "https://www.alibabacloud.com/help/en/model-studio/model-pricing",
+     "evidence": "Speech recognition | Qwen-Audio-ASR-Streaming | Singapore | Model ID | Service Deployment Scope | Input unit price | Output unit price ... qwen-audio-4-asr-streaming | International | $0.00005/second | Not billed | 36,000 seconds",
+     "checked_at": "2027-01-01"
+    }
+   ],
+   "gotchas": [
+    {
+     "text": "qwen-audio-4-asr: you pay only for the full duration of the input audio, including silence.",
+     "source_url": "https://www.alibabacloud.com/help/en/model-studio/model-pricing",
+     "checked_at": "2027-01-01"
+    },
+    {
+     "text": "qwen-audio-4-asr-streaming: only input audio duration is billed, from the start of the audio to the end of the last detected sentence, rounded to the nearest second. This includes leading silence and pauses between sentences and excludes trailing silence.",
+     "source_url": "https://www.alibabacloud.com/help/en/model-studio/model-pricing",
+     "checked_at": "2027-01-01"
+    },
+    {
+     "text": "Free tier: the Singapore (International) table lists 36,000 seconds as the free quota for each of qwen-audio-4-asr and qwen-audio-4-asr-streaming, valid within 90 days from the date of Bailian activation, model release or application approval (whichever is later). Other regions have no free quota.",
+     "source_url": "https://www.alibabacloud.com/help/en/model-studio/model-pricing",
+     "checked_at": "2027-01-01"
+    },
+    {
+     "text": "Other regions: in China (Beijing), qwen-audio-4-asr costs $0.000028 per second ($0.1008 per hour) and qwen-audio-4-asr-streaming costs $0.000035 per second ($0.126 per hour). In Germany (Frankfurt, European Union deployment scope), qwen-audio-4-asr costs $0.00003 per second, the same as Singapore (International). Output is not billed in any of these regions.",
+     "source_url": "https://www.alibabacloud.com/help/en/model-studio/model-pricing",
+     "checked_at": "2027-01-01"
+    }
+   ],
+   "plans": [],
+   "categories": [
+    "stt"
+   ],
+   "calc_ids": [
+    "asr4_h",
+    "asr4_stream_h"
    ],
    "under_review": false
   }

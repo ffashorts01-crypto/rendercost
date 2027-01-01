@@ -1,5 +1,5 @@
 {
- "date": "2026-12-22",
+ "date": "2027-01-01",
  "series": {
   "video_second": {
    "label": "AI video generators, USD per second of video",
@@ -29,14 +29,14 @@
   },
   "image": {
    "label": "Image generators, USD per image",
-   "median": 0.025,
-   "n": 9,
+   "median": 0.02375,
+   "n": 10,
    "min": 0.009,
    "max": 0.064,
    "n_approx": 2,
    "published": true,
-   "api_median": 0.03,
-   "api_n": 5,
+   "api_median": 0.021,
+   "api_n": 6,
    "plan_median": 0.02375,
    "plan_n": 4
   },
@@ -229,6 +229,16 @@
     "cost_id": "mi2",
     "label": "Muse Image 2.0 API",
     "source_url": "https://dev.meta.ai/docs/pricing-rate-limits"
+   },
+   {
+    "tool_id": "qwen-image",
+    "tool": "Qwen Image (Alibaba Cloud Model Studio)",
+    "api": true,
+    "approx": false,
+    "value": 0.012,
+    "cost_id": "qi_3_5_1k",
+    "label": "qwen-image-3.5 API, 1K output (Singapore, international)",
+    "source_url": "https://www.alibabacloud.com/help/en/model-studio/model-pricing"
    },
    {
     "tool_id": "adobe-firefly",

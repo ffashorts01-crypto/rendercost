@@ -3126,6 +3126,85 @@
           "name": "Cheapest AI video generator"
         }
       ]
+    },
+    {
+      "slug": "alibaba-qwen-image-and-audio-asr-pricing-january-2027",
+      "date": "2027-01-01",
+      "checked_at": "2027-01-01",
+      "tools": [
+        "qwen-image",
+        "qwen-audio-asr"
+      ],
+      "category": "new_model",
+      "headline": "Qwen Image 3.5 costs $0.012 per 1K image; Qwen Audio 4 ASR costs $0.108 per hour",
+      "summary": "Alibaba Cloud Model Studio lists qwen-image-3.5 at $0.012 per 1K output image and qwen-audio-4-asr at $0.00003 per second, or $0.108 per hour, in Singapore (International).",
+      "body": [
+        "We recorded the new image model on Alibaba Cloud Model Studio's pricing page on 31 December 2026 and the speech recognition model on 1 January 2027. All prices below were checked on 1 January 2027 and refer to Singapore (International) unless stated otherwise.",
+        "qwen-image-3.5 costs $0.012 per output image at 1K and $0.024 at 2K, plus $0.008 for each input image. The same page lists qwen-image-3.0-pro at $0.04 (1K) and $0.075 (2K), and qwen-image-3.0 at $0.03 for both resolutions; both of those models charge $0.003 per input image. Failed image requests are not charged.",
+        "In Singapore, the Global deployment scope lists qwen-image-3.5 output at $0.011307 (1K) and $0.022613 (2K), with $0.007067 per input image.",
+        "For qwen-audio-4-asr, Alibaba bills the full duration of the input audio, including silence; output is not billed. It costs $0.000028 per second in China (Beijing) and $0.00003 per second in Germany (Frankfurt). The streaming model qwen-audio-4-asr-streaming costs $0.00005 per second in Singapore (International).",
+        "Alibaba lists a free quota in Singapore only: 10 images total across input and output for these image models (International scope), and 36,000 seconds for each speech recognition model. The quotas are valid within 90 days from Bailian activation, model release or application approval, whichever is later."
+      ],
+      "impact": "One qwen-image-3.5 1K output image generated from one input image costs $0.008 + $0.012 = $0.020 after any free quota. For speech recognition, $0.00003 x 60 = $0.0018 per minute and $0.00003 x 3,600 = $0.108 per hour of billed audio; streaming is $0.00005 x 3,600 = $0.18 per hour.",
+      "changes": [
+        {
+          "item": "qwen-image-3.5, output per image (1K / 2K)",
+          "old": "not listed",
+          "new": "$0.012 / $0.024"
+        },
+        {
+          "item": "qwen-image-3.5, input per image",
+          "old": "not listed",
+          "new": "$0.008"
+        },
+        {
+          "item": "qwen-audio-4-asr, per second",
+          "old": "not listed",
+          "new": "$0.00003"
+        },
+        {
+          "item": "qwen-audio-4-asr-streaming, per second",
+          "old": "not listed",
+          "new": "$0.00005"
+        }
+      ],
+      "alt": [
+        {
+          "type": "unit",
+          "unit": "image",
+          "api": true,
+          "exclude": [
+            "qwen-image"
+          ],
+          "label": "Cheapest AI image APIs per image"
+        },
+        {
+          "type": "unit",
+          "unit": "audio_hour",
+          "subtype": "stt",
+          "api": true,
+          "exclude": [
+            "qwen-audio-asr"
+          ],
+          "label": "Cheapest speech-to-text APIs per hour of audio"
+        }
+      ],
+      "sources": [
+        {
+          "url": "https://www.alibabacloud.com/help/en/model-studio/model-pricing",
+          "label": "Alibaba Cloud Model Studio model pricing"
+        }
+      ],
+      "related": [
+        {
+          "href": "/ai-image/qwen-image/pricing/",
+          "name": "Qwen Image pricing"
+        },
+        {
+          "href": "/speech-to-text/qwen-audio-asr/pricing/",
+          "name": "Qwen Audio ASR pricing"
+        }
+      ]
     }
   ]
 }

@@ -90,8 +90,9 @@ def compute(t, c):
         noun = {"song": "songs or tracks a month", "audio_hour": "hours of transcription a month", "model_3d": "3D models a month"}.get(c["unit"], "units a month")
         v = price / c["images_included"]; formula = f"{price} {cur} / {c['images_included']:,} vendor-stated {noun}"; approx = bool(c.get("approx"))
     elif m == "api_per_hour":
-        cur = r["currency"]; mult = {"minute": 60, "hour": 1}[r["per"]]
-        v = r["money"] * mult; formula = f"{r['money']} {cur} per {r['per']}" + (" x 60 min" if mult == 60 else ""); approx = r["approx"]
+        cur = r["currency"]; mult = {"second": 3600, "minute": 60, "hour": 1}[r["per"]]
+        v = r["money"] * mult; formula = (f"{format(r['money'], '.10f').rstrip('0').rstrip('.')} {cur} per second x 3,600 s" if r["per"] == "second"
+                    else f"{r['money']} {cur} per {r['per']}" + (" x 60 min" if mult == 60 else "")); approx = r["approx"]
     elif m == "plan_price":
         v = price; formula = f"{price} {cur} list price per month ({p['billing']} billing)"; approx = False
     else:

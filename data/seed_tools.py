@@ -21,6 +21,7 @@ D15 = "2026-12-29"         # collector-review pass 2026-12-29: only the records 
 D16 = "2026-12-30"         # collector-review pass 2026-12-30: only the records that changed carry this date
 D16 = "2026-12-30"         # content-quality pass 2026-12-30 (just after midnight Berlin): official pricing pages re-read in a browser; only new facts carry this date
 D17 = "2026-12-31"         # collector-review pass 2026-12-31: only the records that changed carry this date
+D18 = "2027-01-01"         # owner-approved addition 2027-01-01: Qwen Image and Qwen speech recognition; official Alibaba Model Studio pricing
 SITE_CHECKED = D2           # date label of the index point written by build_data.py; the site-wide "data last checked" date is computed from the newest recorded check date (see build_data.py)
 
 def P(id, name, price, currency="USD", billing="monthly", credits=None, credit_unit="credits",
@@ -1454,3 +1455,59 @@ add_gotchas("fliki",
   G("Fliki's pricing FAQ: 'The base prices are US$28 a month for Standard and US$88 a month for Premium, with a discount on yearly billing.' On 2026-12-30 the page banner advertised a Christmas sale, 40% off annual Standard and Premium with a code applied at checkout.", "https://fliki.ai/pricing", checked=D16))
 add_gotchas("hailuo",
   G("Re-read 2026-12-30: the yearly view still shows Standard $8.40/month ($100.80 billed yearly, list $14.99), Pro $30.40 ($364.80, list $54.99), Master $71.20 ($854.40, list $119.99) and Max $184.00 ($2208.00 billed yearly), with 1,000 / 4,500 / 10,500 / 27,000 credits monthly.", "https://hailuoai.video/subscribe", checked=D16))
+
+# ============================ QWEN IMAGE + QWEN ASR (added 2027-01-01, owner-approved) ============================
+U = "https://www.alibabacloud.com/help/en/model-studio/model-pricing"
+_qi_rates, _qi_calcs = [], []
+# model, output price for 1K, output price for 2K, input price per image
+for _m, _o1, _o2, _in in [("qwen-image-3.5","$0.012","$0.024","$0.008"),
+                          ("qwen-image-3.0-pro","$0.04","$0.075","$0.003"),
+                          ("qwen-image-3.0","$0.03","$0.03","$0.003")]:
+    _k = _m.replace("qwen-image-", "qi_").replace(".", "_").replace("-", "_")
+    for _res, _out in [("1K",_o1),("2K",_o2)]:
+        _rid = f"{_k}_{_res.lower()}"
+        _vendor_res = _res if _m == "qwen-image-3.5" else _res.lower()
+        _qi_rates.append(R(_rid, f"API {_m}, {_res} output image (Singapore, international)", "image",
+                           money=float(_out[1:]), src=U, model=_m, resolution=_res, checked=D18,
+                           ev=f"Qwen Image Generation and Editing | Singapore | Model ID | Service Deployment Scope | Output image resolution | Input unit price | Output unit price ... {_m} | International | {_vendor_res} | {_in}/image | {_out}/image"))
+        _qi_calcs.append(C(_rid, f"{_m} API, {_res} output (Singapore, international)", "image", "api_direct", rate=_rid,
+                           headline=(_m == "qwen-image-3.5" and _res == "1K"),
+                           assumptions=f"Output price per successfully generated image. Input images are billed separately at {_in} each; free quota not deducted."))
+    _qi_rates.append(R(f"{_k}_input", f"API {_m}, input image (Singapore, international)", "image",
+                       money=float(_in[1:]), src=U, model=_m, checked=D18,
+                       ev=f"Qwen Image Generation and Editing | Singapore | Input unit price | {_m} | International | {'1K' if _m == 'qwen-image-3.5' else '1k'} | {_in}/image | {_o1}/image"))
+
+T(id="qwen-image", short="Qwen Image", name="Qwen Image (Alibaba Cloud Model Studio)", category="image", subtype="image",
+  website="https://www.alibabacloud.com/product/modelstudio", status="verified",
+  affiliate={"allowed": False, "url": None, "note": "No affiliate link"},
+  sources=[S(U, "api", "curl", "ok", "Alibaba Cloud Model Studio model pricing page (same page the LLM collector watches as llm-qwen__0)", checked=D18)],
+  rates=_qi_rates, calcs=_qi_calcs,
+  gotchas=[
+    G("Alibaba bills input images and successfully generated output images: fee = input image unit price x number of input images + output image unit price x number of output images. In Singapore (International), each input image costs $0.008 on qwen-image-3.5 and $0.003 on qwen-image-3.0-pro and qwen-image-3.0.", U, checked=D18),
+    G("Failed requests incur no fees and do not consume the free quota.", U, checked=D18),
+    G("Free tier: 10 images total across input and output are listed as the free quota in Singapore only, for the International deployment of all three models and for the Global deployment of qwen-image-3.5; the Global rows for qwen-image-3.0-pro and qwen-image-3.0 list none. The quota is valid within 90 days from the date of Bailian activation, model release or application approval (whichever is later). Other regions have no free quota.", U, checked=D18),
+    G("Other prices, per input image / 1K output image / 2K output image: Singapore with the Global deployment scope, China (Beijing), Hong Kong (Global), Germany (Frankfurt, Global), United States (Virginia, Global) and Japan (Tokyo, Global) list $0.007067 / $0.011307 / $0.022613 for qwen-image-3.5; $0.002750 / $0.034380 / $0.068761 for qwen-image-3.0-pro; and $0.002750 / $0.024754 / $0.024754 for qwen-image-3.0. The headline price is Singapore (International).", U, checked=D18),
+  ])
+
+T(id="qwen-audio-asr", short="Qwen Audio ASR", name="Qwen Audio ASR (Alibaba Cloud Model Studio)", category="stt", subtype="stt",
+  website="https://www.alibabacloud.com/product/modelstudio", status="verified",
+  affiliate={"allowed": False, "url": None, "note": "No affiliate link"},
+  sources=[S(U, "api", "curl", "ok", "Alibaba Cloud Model Studio model pricing page (same page the LLM collector watches as llm-qwen__0)", checked=D18)],
+  rates=[
+    R("asr4","qwen-audio-4-asr (Singapore, international)","second",money=0.00003,src=U,model="qwen-audio-4-asr",checked=D18,
+      ev="Speech recognition | Qwen-Audio-ASR | Singapore | Model ID | Service Deployment Scope | Input unit price | Output unit price ... qwen-audio-4-asr | International | $0.00003/second | Not billed | 36,000 seconds"),
+    R("asr4_stream","qwen-audio-4-asr-streaming (Singapore, international)","second",money=0.00005,src=U,model="qwen-audio-4-asr-streaming",checked=D18,
+      ev="Speech recognition | Qwen-Audio-ASR-Streaming | Singapore | Model ID | Service Deployment Scope | Input unit price | Output unit price ... qwen-audio-4-asr-streaming | International | $0.00005/second | Not billed | 36,000 seconds"),
+  ],
+  calcs=[
+    C("asr4_h","qwen-audio-4-asr (Singapore, international)","audio_hour","api_per_hour",rate="asr4",headline=True,
+      assumptions="$0.00003 per second x 60 = $0.0018 per minute; x 3,600 = $0.108 per hour of billed input audio. Output is not billed; free quota not deducted."),
+    C("asr4_stream_h","qwen-audio-4-asr-streaming (Singapore, international)","audio_hour","api_per_hour",rate="asr4_stream",
+      assumptions="$0.00005 per second x 60 = $0.003 per minute; x 3,600 = $0.18 per hour of billed input audio. Output is not billed; free quota not deducted."),
+  ],
+  gotchas=[
+    G("qwen-audio-4-asr: you pay only for the full duration of the input audio, including silence.",U,checked=D18),
+    G("qwen-audio-4-asr-streaming: only input audio duration is billed, from the start of the audio to the end of the last detected sentence, rounded to the nearest second. This includes leading silence and pauses between sentences and excludes trailing silence.",U,checked=D18),
+    G("Free tier: the Singapore (International) table lists 36,000 seconds as the free quota for each of qwen-audio-4-asr and qwen-audio-4-asr-streaming, valid within 90 days from the date of Bailian activation, model release or application approval (whichever is later). Other regions have no free quota.",U,checked=D18),
+    G("Other regions: in China (Beijing), qwen-audio-4-asr costs $0.000028 per second ($0.1008 per hour) and qwen-audio-4-asr-streaming costs $0.000035 per second ($0.126 per hour). In Germany (Frankfurt, European Union deployment scope), qwen-audio-4-asr costs $0.00003 per second, the same as Singapore (International). Output is not billed in any of these regions.",U,checked=D18),
+  ])

@@ -5400,6 +5400,138 @@
    "source_url": "https://higgsfield.ai/pricing.md",
    "change": "price_change",
    "note": "Ultra 9,000: price changed"
+  },
+  {
+   "date": "2027-01-01",
+   "tool_id": "qwen-image",
+   "kind": "rate",
+   "item": "qi_3_5_1k",
+   "field": "money",
+   "old": null,
+   "new": 0.012,
+   "currency": "USD",
+   "source_url": "https://www.alibabacloud.com/help/en/model-studio/model-pricing",
+   "change": "first_seen"
+  },
+  {
+   "date": "2027-01-01",
+   "tool_id": "qwen-image",
+   "kind": "rate",
+   "item": "qi_3_5_2k",
+   "field": "money",
+   "old": null,
+   "new": 0.024,
+   "currency": "USD",
+   "source_url": "https://www.alibabacloud.com/help/en/model-studio/model-pricing",
+   "change": "first_seen"
+  },
+  {
+   "date": "2027-01-01",
+   "tool_id": "qwen-image",
+   "kind": "rate",
+   "item": "qi_3_5_input",
+   "field": "money",
+   "old": null,
+   "new": 0.008,
+   "currency": "USD",
+   "source_url": "https://www.alibabacloud.com/help/en/model-studio/model-pricing",
+   "change": "first_seen"
+  },
+  {
+   "date": "2027-01-01",
+   "tool_id": "qwen-image",
+   "kind": "rate",
+   "item": "qi_3_0_pro_1k",
+   "field": "money",
+   "old": null,
+   "new": 0.04,
+   "currency": "USD",
+   "source_url": "https://www.alibabacloud.com/help/en/model-studio/model-pricing",
+   "change": "first_seen"
+  },
+  {
+   "date": "2027-01-01",
+   "tool_id": "qwen-image",
+   "kind": "rate",
+   "item": "qi_3_0_pro_2k",
+   "field": "money",
+   "old": null,
+   "new": 0.075,
+   "currency": "USD",
+   "source_url": "https://www.alibabacloud.com/help/en/model-studio/model-pricing",
+   "change": "first_seen"
+  },
+  {
+   "date": "2027-01-01",
+   "tool_id": "qwen-image",
+   "kind": "rate",
+   "item": "qi_3_0_pro_input",
+   "field": "money",
+   "old": null,
+   "new": 0.003,
+   "currency": "USD",
+   "source_url": "https://www.alibabacloud.com/help/en/model-studio/model-pricing",
+   "change": "first_seen"
+  },
+  {
+   "date": "2027-01-01",
+   "tool_id": "qwen-image",
+   "kind": "rate",
+   "item": "qi_3_0_1k",
+   "field": "money",
+   "old": null,
+   "new": 0.03,
+   "currency": "USD",
+   "source_url": "https://www.alibabacloud.com/help/en/model-studio/model-pricing",
+   "change": "first_seen"
+  },
+  {
+   "date": "2027-01-01",
+   "tool_id": "qwen-image",
+   "kind": "rate",
+   "item": "qi_3_0_2k",
+   "field": "money",
+   "old": null,
+   "new": 0.03,
+   "currency": "USD",
+   "source_url": "https://www.alibabacloud.com/help/en/model-studio/model-pricing",
+   "change": "first_seen"
+  },
+  {
+   "date": "2027-01-01",
+   "tool_id": "qwen-image",
+   "kind": "rate",
+   "item": "qi_3_0_input",
+   "field": "money",
+   "old": null,
+   "new": 0.003,
+   "currency": "USD",
+   "source_url": "https://www.alibabacloud.com/help/en/model-studio/model-pricing",
+   "change": "first_seen"
+  },
+  {
+   "date": "2027-01-01",
+   "tool_id": "qwen-audio-asr",
+   "kind": "rate",
+   "item": "asr4",
+   "field": "money",
+   "old": null,
+   "new": 3e-05,
+   "currency": "USD",
+   "source_url": "https://www.alibabacloud.com/help/en/model-studio/model-pricing",
+   "change": "first_seen"
+  },
+  {
+   "date": "2027-01-01",
+   "tool_id": "qwen-audio-asr",
+   "kind": "rate",
+   "item": "asr4_stream",
+   "field": "money",
+   "old": null,
+   "new": 5e-05,
+   "currency": "USD",
+   "source_url": "https://www.alibabacloud.com/help/en/model-studio/model-pricing",
+   "change": "first_seen"
   }
  ]
 }
