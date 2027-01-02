@@ -1,0 +1,274 @@
+Pricing | invideo AI 
+ Get an additional discount on premium plans after signing up Extra discount after you sign up Get discount 
+ Product invideo Agent Two invideo Editor invideo Studio Context & memory Multi-agent processing Prompt engineering & routing Reference extraction Self-review & auto-correction Character consistency Shot-to-shot continuity Casting Production Design Storyboarding PDP Assets Transitions More workflows → Filmmaking Micro-drama Ad filmmaking Performance marketing AI UGC AI VFX Pre-viz Time video editor Color grading Audio editing Video effects Keyframe animation Video collaboration Video feedback tool Rought cut editing Multicam editing Add b-rolls Edit from reference Cutdowns and versioning Semantic search Youtube videos Podcast editing Instagram reels TikTok videos 
+ Models Video Seedance 2.6 MAGI-2 Kling 4.5 MiniMax H3 Flux 3.1 Gemini Omni Flash Runway Gen 4.5 Muse Video 2 Image Nano Banana 3 GPT Image 2.6 Flux 2 Recraft Nano Banana Pro Qwen Image 2.0 Happy Horse 1.0 Muse Image 2 Sonic 3.5 ElevenLabs Gemini 3.1 Flash TTS ElevenLabs Voice Cloning Mureka Google Lyria MiniMax Music ElevenLabs Music Topaz Astra 2 ByteDance Upscale Topaz Video Upscale Magnific Image Upscaler 
+ Enterprise Pricing MCP API Resources Filmmaking Marketing Research Live Webinar FAQs News Blogs Docs Agency Partners invideo AI Film Festival Customer Stories X LinkedIn YouTube Instagram 
+ Community 
+ Login Sign up 
+ Pricing
+ Monthly Annual 50% off Not sure which plan? Team plans Business plans 
+ Starter
+ 50% off 
+ For first-time AI creators
+ 400 credits/mo.
+ = 400 credits per seat/mo
+ = 165 Nano Banana 3 generations
+ ~ 15 Seedance 2 fast videos
+ 400 credits per seat/mo
+ Was $20. $10 per seat/mo, billed annually. $120 billed annually for 1 seat.. Billed $120 annually $20 $10 per seat/mo, billed annually 
+ Billed $120 annually
+ Get Starter Save $120 per seat compared to monthly
+ − 1 seat + 
+ No guest seats on Starter
+ Invideo editor
+ ✓ Included: Multiplayer editing 
+ Up to 5 seats 
+ ✕ Limited access: Access to frontier agents 
+ Lite only 
+ ✓ Included: Timeline editor 
+ Full access 
+ ✓ Included: Professional tools 
+ Color, Audio, 3D 
+ No access to Seedance 2.5
+ Not included: Seedance 2.6 
+ No access 
+ Not included: Seedance 2.5 
+ No access 
+ ✓ Included: Access to Agent Two Lite only 
+ ✓ Included: Access to selected models and features Available models and features depend on the selected plan. 
+ ✓ Included: Access to Seedance 2.0 Fast & 2.0 Mini 
+ ✓ Included: 100 Premium stock footage 
+ ✓ Included: 200 GB storage 
+ ✕ Not included: Early access to advanced AI features 
+ ✕ Not included: Lowest cost per credit 
+ Plus
+ 50% off 
+ For everyday AI creation
+ 2,000 credits/mo.
+ = 2,000 credits per seat/mo
+ = 829 Nano Banana 3 generations
+ ~ 52 Seedance 2 videos
+ 2,000 credits per seat/mo
+ Was $60. $30 per seat/mo, billed annually. $360 billed annually for 1 seat.. Billed $360 annually $60 $30 per seat/mo, billed annually 
+ Billed $360 annually
+ Get Plus Save $360 per seat compared to monthly
+ − 1 seat + 
+ + 10 guest seats , 190 credits each FREE 
+ Invideo editor
+ ✓ Included: Multiplayer editing 
+ Up to 10 seats 
+ ✓ Included: Access to frontier agents 
+ Lite, Pro, Ultra 
+ ✓ Included: Timeline editor 
+ Full access 
+ ✓ Included: Professional tools 
+ Color, Audio, 3D 
+ Access to Seedance models
+ Included: Seedance 2.6 
+ 4K Full access 
+ Included: Seedance 2.5 
+ 4K Full access 
+ ✓ Included: Access to Agent Two Lite, Pro & Ultra 
+ ✓ Included: Access to all models and features Available models and features depend on the selected plan. 
+ ✓ Included: Access to all Seedance models 
+ ✓ Included: 200 Premium stock footage 
+ ✓ Included: 600 GB storage 
+ ✓ Included: Early access to advanced AI features 
+ ✕ Not included: Lowest cost per credit 
+ Max
+ 50% off Best value 
+ For ambitious AI projects
+ 5,000 credits/mo.
+ = 5,000 credits per seat/mo
+ = 2,074 Nano Banana 3 generations
+ ~ 131 Seedance 2 videos
+ 5,000 8,000 10,000 
+ Was $150. $75 per seat/mo, billed annually. $900 billed annually for 1 seat.. Billed $900 annually $150 $75 per seat/mo, billed annually 
+ Billed $900 annually
+ Get Max Save $885 per seat compared to monthly
+ − 1 seat + 
+ + 20 guest seats , 190 credits each FREE 
+ Invideo editor
+ ✓ Included: Multiplayer editing 
+ Up to 20 seats 
+ ✓ Included: Access to frontier agents 
+ Lite, Pro, Ultra 
+ ✓ Included: Timeline editor 
+ Full access 
+ ✓ Included: Professional tools 
+ Color, Audio, 3D 
+ Access to Seedance models
+ Included: Seedance 2.6 
+ 4K Full access 
+ Included: Seedance 2.5 
+ 4K Full access 
+ ✓ Included: Access to Agent Two Lite, Pro & Ultra 
+ ✓ Included: Access to all models and features Available models and features depend on the selected plan. 
+ ✓ Included: Access to all Seedance models 
+ ✓ Included: 500 Premium stock footage 
+ ✓ Included: 2,000 GB storage 
+ ✓ Included: Early access to advanced AI features 
+ ✓ Included: Lowest cost per credit 
+ 60% CHEAPER 
+ See all pricing & credits FAQs 
+ Trusted by teams at
+ Frequently asked questions
+ Everything about credits, seats and billing
+ What is a credit, and how is it charged? 
+ Credits work like currency on our platform and are used for video creation, generative models and across other features, not for downloading content. Generative models are priced differently. All models are available at their original API pricing. You can use your credits however you like across the platform. We reserve the right to update credit costs at any time, without prior notice.
+ Heads up: Unused credits don't roll over to the next month.
+ Am I charged for every generation? 
+ Yes! Credits are charged differently for video creation, generative models and other features as per their pricing.
+ What happens if I upgrade, downgrade, or cancel my subscription? 
+ If you upgrade to a higher plan, any unused credits from your previous plan will be rolled over to the new plan. If you downgrade or cancel your subscription, your subscription will remain active until the end of the current billing cycle. After that, your account will be downgraded to the Free plan and any unused paid credits will expire.
+ What should I do if I run out of credits? Do you offer add-ons? 
+ If you need more credits, you can upgrade your plan for a higher monthly limit or buy credit packs to generate more media without changing your current subscription. Purchased credits are added instantly and can be used across the platform.
+ When do my credits reset, and do unused credits roll over? 
+ Your credit allowance resets every month, on the day of the month you subscribed — on annual plans too, since credits are allocated per month. Unused credits do not roll over to the next month.
+ What is counted as a seat? 
+ Any teammate you added in your invideo workspace would be counted as a seat. Teammates are invited from Members page. Learn more .
+ What payments do you support? 
+ We accept Credit Card, Apple Pay, and Google Pay. Subscriptions are billed on a monthly or yearly basis starting from the day you subscribe.
+ Do you offer Enterprise plans? / How can I contact the sales team? 
+ Yes we do offer enterprise plans. For inquiries about choosing the right plan or creating a personalised package for your organisation, please reach out to our sales team .
+ Products
+ Editor New 
+ CLI New 
+ MCP 
+ Agent Two 
+ Studio legacy 
+ Create
+ AI video generator 
+ AI Video Effects 
+ AI Image to Video 
+ AI Ads 
+ AI UGC 
+ AI Avatars 
+ AI Animation 
+ AI Text to Video 
+ AI Shorts 
+ AI Explainer 
+ AI Image Generator 
+ Edit
+ AI Video editor 
+ Online video editor 
+ Color grading 
+ Keyframe animation 
+ Video collaboration 
+ Video feedback tool 
+ Video effects 
+ Add text to video 
+ Sound Design 
+ 400+ AI models 
+ Video models 
+ Seedance 2.6 4k 
+ Kling 4.5 
+ Google Veo 3.1 
+ MAGI-2 New 
+ Happy Wan 
+ Muse Video 2 
+ Image models 
+ GPT Image 2.6 
+ Nano Banana Pro 
+ Nano Banana 3 
+ Muse Image 2 
+ Audio models 
+ ElevenLabs 
+ ElevenLabs Music 
+ Tools
+ Video trimmer 
+ Video resizer 
+ Video speed changer 
+ Face swap video 
+ Video background remover 
+ Blur video 
+ View all tools 
+ Help
+ Email Us 
+ Docs 
+ Affiliate program 
+ Academy 
+ Get the app
+ Privacy policy · Terms of service · Child safety 
+ © 2027 invideo
+ Not sure? Work it out
+ Tell us about your month and we will point you at the plan that covers it
+ 1
+ What are you here to make?
+ Pick everything that applies
+ Timeline editing Filmmaking Marketing Personal use 
+ 2
+ How much a month?
+ ≈ 30 credits each · per Seedance 2.0 Fast video
+ = 3.2 credits each · per Nano Banana Pro image
+ 8 Seedance 2.0 Fast videos · 240 credits 340+ 
+ 60 Nano Banana Pro images · 192 credits 2000+ 
+ 40 Hours of timeline editing 160+ 
+ 3
+ How many seats do you need?
+ Everyone who will create or edit — credits are shared per seat
+ − 3 seats + 
+ 4
+ Features and capabilities
+ Anything else you will need
+ + Add features 2 
+ Timeline editing and multiplayer from Starter Your own footage, unlimited export from Starter Seedance 2.5 from Plus Seedance 2.0 at 4K from Plus Early access to new models from Plus Lowest cost per credit from Max SOC 2 and single sign-on from Enterprise Indemnification from Enterprise 
+ Starter Timeline editing and multiplayer × Starter Your own footage, unlimited export × 
+ We recommend Starter 
+ Based on your volume of ~432 credits a month, Starter is the right fit. Calculated with regular quality and annual billing. See why 
+ Starter
+ 50% off 
+ For first-time AI creators
+ 1,200 credits/mo.
+ = 400 credits per seat/mo
+ = 495 Nano Banana 3 generations
+ ~ 45 Seedance 2 fast videos
+ 400 credits per seat/mo
+ $20 $10 per seat/mo, billed annually 
+ $360 up front for 3 seats
+ Get Starter Save $360 compared to monthly
+ − 3 seats + 
+ Covers your 432 credits a month.
+ The full timeline, multiplayer editing, colour, audio and 3D are on every plan, including Starter at $20 a seat. 40 hours of editing costs nothing. 
+ Regular quality uses Seedance 2.0 Fast
+Premium quality uses Seedance 2.5 Premium quality Monthly Annual 
+ Compare features
+ See in detail what each plan gives you
+ Annual 50% off 
+ Starter
+ $10 $20 per seat/mo, billed annually 
+ Get Starter 
+ Plus
+ $30 $60 per seat/mo, billed annually 
+ Get Plus 
+ Max Best value 
+ $75 $150 per seat/mo, billed annually 
+ Get Max 
+ Video
+ Seedance 2.6 720p ~59 credits/5s 
+ ✕ 
+ 33 videos
+ 84 videos
+ Seedance 2.6 1080p ~145 credits/5s 
+ ✕ 
+ 13 videos
+ 34 videos
+ Seedance 2.6 4K ~236 credits/5s 
+ ✕ 
+ 8 videos
+ 21 videos
+ View more Image
+ Nano Banana 3 2K ~2.41 credits/image 
+ 165 images
+ 829 images
+ 2,074 images
+ Nano Banana 3 4K ~5.44 credits/image 
+ 73 images
+ 367 images
+ 919 images
+ Nano Banana Pro ~3.2 credits/image 
+ 125 images
+ 625 images
+ 1,562 images
+ View more Invideo editor Agents & models 
+ Compare features
